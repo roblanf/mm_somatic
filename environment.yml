@@ -1,0 +1,6 @@
+name: mm_somatic
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.14
