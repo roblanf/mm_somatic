@@ -2,3 +2,6 @@
 raw_data/
 pdfs/
 exploration/
+
+# Confidential field records: never committed
+notes_private/
