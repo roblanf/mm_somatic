@@ -88,7 +88,7 @@ The plan is to look for somatic mutations one branch at a time. All 48 libraries
 | Stage | What happens | Data used |
 |---|---|---|
 | 0 | Read QC: adapter trimming only, and a check that every library is the same plant | each library alone |
-| 1 | Genome step: map all the libraries to the two haplotypes together, correct the genome where the short reads consistently disagree with it, map again, mask repeats, and mark the regions where reads can be placed with confidence | all libraries together (the only pooled step) |
+| 1 | Genome step: map all the libraries to the two haplotypes together, assemble the reads that do not map and add them to the genome as decoys for DNA from other organisms, map again, correct the genome where the short reads consistently disagree with it, map again, mask repeats, and mark the regions where reads can be placed with confidence | all libraries together (the only pooled step) |
 | 2 | Alignments for each library, and its sequencing error rates measured from its own reads | each library alone |
 | 3 | Counts of each base at every site, for each sample | each branch alone |
 | 4 | Genotype likelihoods from those counts, computed without using the genome's base at the site | each branch alone |
@@ -96,4 +96,19 @@ The plan is to look for somatic mutations one branch at a time. All 48 libraries
 | 6 | Controls through the same steps: sets of three samples from three different stems, mutations planted in the reads, and one sequencing run against the other | made-up branches |
 | 7 | Comparison between branches | the results for each branch |
 
-This is the plan as of December 2026. The stages will be added to this repo as they are built.
+This is the plan as of December 2026. The stages are added to this repo as they are built. Each stage has its own folder, with its workflow and a report (the folder's `README.md`), and a short section below.
+
+# Stage 0: Read QC
+
+The workflow, and a full report with figures, are in [`stage_00_read_qc/`](stage_00_read_qc/).
+
+* **Identity check: done.** A Mash sketch of each library's raw reads was compared with every other library and with the genome. All 48 libraries are the same plant as the genome, and the differences between libraries are almost all differences in depth.
+* **DNA that is not in the genome.** Some libraries carry it, most of all `MMQB`, `MMSC` and `MMJC`. It is probably from microbes on or in the leaves, and it will be dealt with when the reads are mapped (stage 1).
+* **Adapter trimming: done.** Adapters and very poor read pairs were removed with fastp, and nothing else was done to the reads. 99.76% of read pairs were kept.
+
+To reproduce, from the top folder of the repo, in the conda environment of `environment.yml`:
+
+```bash
+snakemake -s stage_00_read_qc/Snakefile --sdm conda --cores 48 mash   # identity check
+snakemake -s stage_00_read_qc/Snakefile --sdm conda --cores 48 trim   # adapter trimming
+```
