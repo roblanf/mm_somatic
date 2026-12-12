@@ -1,6 +1,6 @@
 # Meelup Mallee somatic mutation analysis: decisions and ideas
 
-A running list for the somatic mutation analysis, starting with SNVs. Each entry has the date it was added. Only idea 3 has been run so far. The stage-by-stage outline of the analysis is in `README.md`, and the workflow for its first two stages (read QC and mapping) is in `workflow/`.
+A running list for the somatic mutation analysis, starting with SNVs. Each entry has the date it was added. Only idea 3 has been run so far. The stage-by-stage outline of the analysis is in `README.md`. Each stage has its own folder with its workflow, and a report once the stage has been run: `stage_00_read_qc/` (read QC, with its report in `README.md`) and `stage_01_genome/` (mapping so far, not yet run).
 
 ## Decisions
 
@@ -14,9 +14,10 @@ A running list for the somatic mutation analysis, starting with SNVs. Each entry
 - **Other variant callers flag sites only (2026-12-12).** A caller that tests against the reference may mark candidate sites but never supplies the likelihood. Two will be tried alongside our own likelihood, because calls made by two unlike callers were confirmed far more often than calls made by one (Fan et al. 2016, doi:10.1186/s13059-016-1029-6).
 - **Masks (2026-12-12).** Depth and mapping quality from the pooled mapping may shape the callable regions; pooled allele counts may not. Repeats are masked too: the assembly has no repeat annotation, so RepeatModeler and RepeatMasker are run here. The masks are settled only after the mapping has been looked at carefully.
 - **Left-out contigs as decoys (2026-12-12).** The contigs left out of the two haplotype files are added to the mapping reference when available, so that reads from them are not forced onto the chromosomes.
+- **Foreign DNA goes to decoys (2026-12-12).** The Mash check found DNA in several libraries that is not in the assembly, some of it shared between leaves of one branch (see `stage_00_read_qc/README.md`). A foreign read that maps wrongly to a conserved gene would look like a mutation shared by the leaves of a branch. So after the first mapping round the unmapped reads are assembled, the contigs are identified, and they are added to the mapping reference as decoys. No read is classified and removed before mapping, because classifiers confuse plant and microbe in exactly the conserved sequence where the risk lies.
 - **Light read QC (2026-12-12).** Adapter trimming and removal of very poor read pairs only, with Mash sketches of the raw reads as a check that every library is the same plant.
 - **Organelles get their own track (2026-12-12).** The chloroplast and mitochondrion are followed separately at every stage. Their depth is very high (see idea 3), so depth limits are set explicitly in every tool and downsampling is tried before calling and polishing.
-- **Tools (2026-12-12).** Standard tools, pinned in `environment.yml`. Where a tool's latest release will not install beside the others, it gets its own environment and is not held back at an older release (fastp, `workflow/envs/fastp.yaml`).
+- **Tools (2026-12-12).** Standard tools, pinned in `environment.yml`. Where a tool's latest release will not install beside the others, it gets its own environment and is not held back at an older release (fastp, `stage_00_read_qc/envs/fastp.yaml`).
 - **One step at a time (2026-12-12).** Each step is run, its results are looked at in detail, and the next starts only when we are happy with them. The Mash check of the raw reads comes first, before any mapping.
 
 The 48 libraries are PCR-free, which keeps polymerase errors made before sequencing out of the data.
