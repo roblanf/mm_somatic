@@ -8,8 +8,17 @@ dependencies:
   - gfastats=1.3.11
   - tidk=0.5.0
   - blast=2.17.0
+  - bwa-mem2=2.3
+  - samtools=1.24
+  - mosdepth=0.3.14
+  - bcftools=1.24
+  - mash=2.3
+  - multiqc=1.35
+  - snakemake-minimal=9.27.2
   - numpy=2.5.5
   - pandas=3.1.2
   - openpyxl=3.1.5
+  - xlrd=2.0.2
   - matplotlib=3.11.2
   - pyproj=3.8.0
+  - markdown=3.11.4
