@@ -1,0 +1,60 @@
+tips 48; tip branch lengths 0.00079 to 0.00364 (median 0.00141); internal branch lengths 0.00000 to 0.00011 (median 0.00001)
+longest tip branches: MMSC 0.00364, MMPB 0.00297, MMLA 0.00291, MMQB 0.00267, MMPA 0.00249, MMTA 0.00235, MMLB 0.00233, MMQC 0.00233
+
+Branches whose three leaves form a group of their own:
+  A (stem  2): no
+  B (stem  3): no
+  D (stem  7): no
+  E (stem  8): no
+  G (stem 13): no
+  H (stem 14): no
+  J (stem 16): YES, internal branch 0.00002
+  K (stem 17): no; two of its leaves pair up: MMKA MMKB
+  L (stem 19): no
+  N (stem 20): no
+  O (stem 22): YES, internal branch 0.00001
+  P (stem 28): no
+  Q (stem 17): YES, internal branch 0.00005
+  R (stem 19): no
+  S (stem 23): no
+  T (stem 23): no; two of its leaves pair up: MMTA MMTB
+
+Stems with two branches: do the six leaves form a group of their own?
+  stem 17 (K and Q): YES, internal branch 0.00002
+  stem 19 (L and R): no
+  stem 23 (S and T): no
+
+All groups of two to six libraries in the tree, longest internal branch first (then the depth of each library):
+  0.00011  MMQA MMQB                            depths 5.9 6.5
+  0.00005  MMKC MMQA MMQB MMQC                  depths 4.9 5.9 6.5 5.3
+  0.00005  MMQA MMQB MMQC                       depths 5.9 6.5 5.3
+  0.00004  MMHC MMLA MMPB                       depths 4.6 4.5 4.3
+  0.00003  MMPC MMRA                            depths 6.0 5.8
+  0.00003  MMGB MMHB                            depths 5.9 5.9
+  0.00003  MMHC MMPB                            depths 4.6 4.3
+  0.00003  MMAB MMSA                            depths 6.2 6.4
+  0.00003  MMEC MMNC                            depths 6.2 5.7
+  0.00003  MMAC MMBA                            depths 7.0 6.3
+  0.00002  MMDC MMEB                            depths 6.0 5.9
+  0.00002  MMJA MMJB MMJC                       depths 5.7 5.4 6.2
+  0.00002  MMGA MMHC MMLA MMPA MMPB MMSC        depths 4.7 4.6 4.5 4.6 4.3 4.9
+  0.00002  MMGA MMSC                            depths 4.7 4.9
+  0.00002  MMKA MMKB MMKC MMQA MMQB MMQC        depths 5.6 6.7 4.9 5.9 6.5 5.3
+  0.00002  MMDB MMEA                            depths 6.7 7.6
+  0.00002  MMBB MMSB                            depths 7.3 6.4
+  0.00002  MMBC MMLC                            depths 6.9 7.2
+  0.00001  MMGB MMHB MMRB                       depths 5.9 5.9 6.2
+  0.00001  MMDC MMEB MMJA MMJB MMJC             depths 6.0 5.9 5.7 5.4 6.2
+  0.00001  MMJA MMJC                            depths 5.7 6.2
+  0.00001  MMOA MMOB MMOC                       depths 5.3 5.9 5.6
+  0.00001  MMOB MMOC                            depths 5.9 5.6
+  0.00001  MMTA MMTB                            depths 4.9 5.3
+  0.00001  MMGA MMPA MMSC                       depths 4.7 4.6 4.9
+  0.00001  MMKA MMKB                            depths 5.6 6.7
+  0.00001  MMDA MMDB MMEA MMEC MMNB MMNC        depths 7.1 6.7 7.6 6.2 7.2 5.7
+  0.00001  MMDA MMEC MMNC                       depths 7.1 6.2 5.7
+  0.00001  MMHA MMTC                            depths 7.6 6.3
+  0.00001  MMBB MMBC MMLC MMNA MMSB             depths 7.3 6.9 7.2 7.5 6.4
+  0.00001  MMBC MMLC MMNA                       depths 6.9 7.2 7.5
+  0.00000  MMGB MMHB MMPC MMRA MMRB             depths 5.9 5.9 6.0 5.8 6.2
+  0.00000  MMDA MMEC MMNB MMNC                  depths 7.1 6.2 7.2 5.7
