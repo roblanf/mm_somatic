@@ -1,0 +1,41 @@
+# Settings for workflow/Snakefile. Paths are relative to the repository root unless absolute.
+
+# one row per library per sequencing run; made by workflow/scripts/make_libraries_table.py
+libraries: config/libraries.tsv
+
+# folder that holds the raw FASTQ files named in the r1 and r2 columns of the library table
+reads_dir: /home/raw_data/MM/2018_short_reads
+
+# everything the workflow writes goes here (not tracked by git)
+results: results
+
+# The reference that reads are mapped to. Sequences are joined in this order and each name gets its
+# prefix, so "dec_chr01" and "vir_chr01" are the two copies of chromosome 1.
+# `name` labels the mapping round; change it (and the parts) to map to a different reference
+# without overwriting the earlier round.
+reference:
+  name: round1
+  parts:
+    dec: raw_data/E_phylacis_decipiens_like.scaffolds.fa
+    vir: raw_data/E_phylacis_virginea_like.scaffolds.fa
+    pltd: raw_data/E_phylacis.pltd.ctg.fasta
+    mito: raw_data/E_phylacis.mito.ctg.fasta
+  # PhiX is the control DNA added to Illumina runs. It is fetched from NCBI and added as a decoy.
+  phix_accession: NC_001422.1
+
+# Mash sketches for the identity check
+mash:
+  kmer: 21
+  sketch_size: 10000
+  min_copies: 2      # ignore k-mers seen once in a read set (mostly sequencing errors)
+
+# window size (bp) for per-library depth
+depth_window: 1000
+
+# One mapping job uses bwa + sort threads. With the defaults below two mapping jobs fit in
+# `snakemake --cores 52`, which is what socket 0 of nova can spare at the moment.
+threads:
+  fastp: 8
+  bwa: 22
+  sort: 4
+  samtools: 8

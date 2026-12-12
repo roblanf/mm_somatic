@@ -5,3 +5,7 @@ exploration/
 
 # Confidential field records: never committed
 notes_private/
+
+# Workflow output and Snakemake bookkeeping: never committed
+results/
+.snakemake/

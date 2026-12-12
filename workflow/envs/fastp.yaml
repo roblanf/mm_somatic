@@ -1,0 +1,8 @@
+# fastp runs in its own environment so that it can stay at the latest release:
+# fastp 1.4.0 cannot be installed beside the other tools in environment.yml without downgrading them.
+# Snakemake builds this environment itself when run with `--sdm conda`.
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - fastp=1.4.0

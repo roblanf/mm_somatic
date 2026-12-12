@@ -1,0 +1,296 @@
+# Meelup Mallee somatic mutations: read QC and mapping (stages 0 and 1 of the outline in README.md).
+#
+# Run from the repository root, in the mm_somatic conda environment (environment.yml).
+# fastp runs in its own environment (workflow/envs/fastp.yaml), which `--sdm conda` builds on first use.
+# On nova, keep to socket 0:
+#   numactl --cpunodebind=0 --preferred=0 snakemake --sdm conda --cores 52
+#
+# A "unit" is one library on one sequencing run, e.g. MMAA.429. Each library has two units.
+#
+# Per unit:
+#   fastp        adapter trimming and removal of very poor read pairs; nothing else
+#   bwa-mem2     mapping of the trimmed reads to the joined reference
+# Per library (e.g. MMAA):
+#   mash sketch  of its raw reads, for the identity check
+#   samtools     merge of its two runs, duplicate marking, CRAM
+#   statistics   samtools flagstat/stats/idxstats, mosdepth depth in windows
+# Once:
+#   mash dist    every library against every other library, the joined reference and its parts
+#   multiqc      one report over all of the above
+
+import os
+
+import pandas as pd
+
+configfile: "config/config.yaml"
+
+LIBS = pd.read_csv(config["libraries"], sep="\t", keep_default_na=False, dtype=str)  # "NA" is a library name
+LIBS["unit"] = LIBS["library"] + "." + LIBS["run"]
+UNITS = LIBS.set_index("unit", drop=False)
+LIBRARIES = sorted(LIBS["library"].unique())
+READS = config["reads_dir"]
+OUT = config["results"]
+REF = config["reference"]["name"]
+PARTS = config["reference"]["parts"]
+T = config["threads"]
+
+wildcard_constraints:
+    library=r"[A-Za-z0-9]+",
+    unit=r"[A-Za-z0-9]+\.[0-9]+",
+    ref=r"[A-Za-z0-9_]+",
+    q=r"[0-9]+",
+
+
+def units_of(library):
+    return sorted(LIBS.loc[LIBS["library"] == library, "unit"])
+
+
+rule all:
+    input:
+        f"{OUT}/qc/mash/distances.tsv",
+        f"{OUT}/qc/multiqc_{REF}/multiqc_report.html",
+        expand(f"{OUT}/map/{REF}/{{library}}.cram.crai", library=LIBRARIES),
+
+
+# ---------------------------------------------------------------------------- stage 0: read QC
+
+rule fastp:
+    """Adapter trimming only. No quality trimming, no base correction, no deduplication.
+    fastp's default whole-pair filter stays on: a pair is dropped if either read has more than
+    40% of bases below Q15, more than 5 Ns, or is shorter than 15 bases after adapter removal."""
+    input:
+        r1=lambda w: f"{READS}/{UNITS.loc[w.unit, 'r1']}",
+        r2=lambda w: f"{READS}/{UNITS.loc[w.unit, 'r2']}",
+    output:
+        r1=f"{OUT}/trimmed/{{unit}}_R1.fastq.gz",
+        r2=f"{OUT}/trimmed/{{unit}}_R2.fastq.gz",
+        json=f"{OUT}/qc/fastp/{{unit}}.fastp.json",
+        html=f"{OUT}/qc/fastp/{{unit}}.fastp.html",
+    log:
+        f"{OUT}/logs/fastp/{{unit}}.log",
+    conda:
+        "envs/fastp.yaml"
+    threads: T["fastp"]
+    shell:
+        "fastp --in1 {input.r1} --in2 {input.r2} --out1 {output.r1} --out2 {output.r2} "
+        "--disable_trim_poly_g --thread {threads} "
+        "--json {output.json} --html {output.html} --report_title {wildcards.unit} 2> {log}"
+
+
+rule mash_sketch_reads:
+    """Sketch of the raw reads of one library (both runs, both reads of the pair).
+    Sketching a whole library, about 6x per haplotype, means nearly every real k-mer is seen at
+    least twice, so two libraries of the same plant come out almost identical."""
+    input:
+        lambda w: [f"{READS}/{f}" for u in units_of(w.library) for f in (UNITS.loc[u, "r1"], UNITS.loc[u, "r2"])],
+    output:
+        f"{OUT}/qc/mash/reads/{{library}}.msh",
+    log:
+        f"{OUT}/logs/mash/{{library}}.log",
+    params:
+        prefix=lambda w, output: output[0][:-4],
+        k=config["mash"]["kmer"],
+        s=config["mash"]["sketch_size"],
+        m=config["mash"]["min_copies"],
+    threads: 2
+    shell:
+        "(zcat {input} | "
+        "mash sketch -r -m {params.m} -k {params.k} -s {params.s} -I {wildcards.library} -o {params.prefix} -) 2> {log}"
+
+
+rule mash_sketch_reference:
+    """Sketch of one part of the reference (each haplotype, each organelle)."""
+    input:
+        lambda w: PARTS[w.part],
+    output:
+        f"{OUT}/qc/mash/reference/{{part}}.msh",
+    log:
+        f"{OUT}/logs/mash/reference_{{part}}.log",
+    params:
+        prefix=lambda w, output: output[0][:-4],
+        k=config["mash"]["kmer"],
+        s=config["mash"]["sketch_size"],
+    shell:
+        "(cat {input} | mash sketch -k {params.k} -s {params.s} -I {wildcards.part} -o {params.prefix} -) 2> {log}"
+
+
+rule mash_sketch_joined_reference:
+    """Sketch of the whole joined reference: what a library of this plant should look like."""
+    input:
+        f"{OUT}/ref/{{ref}}/ref.fa",
+    output:
+        f"{OUT}/qc/mash/joined_reference/{{ref}}.msh",
+    log:
+        f"{OUT}/logs/mash/joined_reference_{{ref}}.log",
+    params:
+        prefix=lambda w, output: output[0][:-4],
+        k=config["mash"]["kmer"],
+        s=config["mash"]["sketch_size"],
+    shell:
+        "(cat {input} | mash sketch -k {params.k} -s {params.s} -I joined_{wildcards.ref} -o {params.prefix} -) 2> {log}"
+
+
+rule mash_dist:
+    """Distance between every pair of sketches: all libraries, the joined reference and its parts."""
+    input:
+        reads=expand(f"{OUT}/qc/mash/reads/{{library}}.msh", library=LIBRARIES),
+        ref=expand(f"{OUT}/qc/mash/reference/{{part}}.msh", part=sorted(PARTS)),
+        joined=f"{OUT}/qc/mash/joined_reference/{REF}.msh",
+    output:
+        paste=f"{OUT}/qc/mash/all.msh",
+        dist=f"{OUT}/qc/mash/distances.tsv",
+    log:
+        f"{OUT}/logs/mash/dist.log",
+    params:
+        prefix=lambda w, output: output.paste[:-4],
+    threads: 4
+    shell:
+        "(mash paste {params.prefix} {input.reads} {input.joined} {input.ref} && "
+        "(printf 'a\\tb\\tdistance\\tp_value\\tshared_hashes\\n'; mash dist -p {threads} {output.paste} {output.paste}) "
+        "> {output.dist}) 2> {log}"
+
+
+# ------------------------------------------------------------------- stage 1: reference and mapping
+
+rule get_phix:
+    output:
+        f"{OUT}/ref/phix.fa",
+    log:
+        f"{OUT}/logs/ref/get_phix.log",
+    params:
+        acc=config["reference"]["phix_accession"],
+    shell:
+        "(curl -sS --fail --retry 3 "
+        "'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id={params.acc}&rettype=fasta&retmode=text' "
+        "> {output}.tmp && test $(seqkit stats -T {output}.tmp | tail -1 | cut -f4) -eq 1 && mv {output}.tmp {output}) 2> {log}"
+
+
+rule build_reference:
+    """Join the parts into one FASTA, each sequence name given its part's prefix, PhiX last."""
+    input:
+        parts=[PARTS[p] for p in PARTS],
+        phix=f"{OUT}/ref/phix.fa",
+    output:
+        fa=f"{OUT}/ref/{{ref}}/ref.fa",
+        fai=f"{OUT}/ref/{{ref}}/ref.fa.fai",
+    log:
+        f"{OUT}/logs/ref/{{ref}}.build.log",
+    params:
+        cmds=" ; ".join(f"seqkit seq -i {fa} | seqkit replace -p '^' -r '{p}_'" for p, fa in PARTS.items()),
+    shell:
+        "(( {params.cmds} ; seqkit seq -i {input.phix} | seqkit replace -p '^' -r 'phix_' ) > {output.fa} "
+        "&& samtools faidx {output.fa}) 2> {log}"
+
+
+rule bwa_index:
+    input:
+        f"{OUT}/ref/{{ref}}/ref.fa",
+    output:
+        multiext(f"{OUT}/ref/{{ref}}/ref.fa", ".0123", ".amb", ".ann", ".bwt.2bit.64", ".pac"),
+    log:
+        f"{OUT}/logs/ref/{{ref}}.bwa_index.log",
+    shell:
+        "bwa-mem2 index {input} > {log} 2>&1"
+
+
+rule map_unit:
+    """Map one unit. The read group records library (SM, LB), run and flowcell (ID, PU).
+    -K fixes the batch size so the output does not depend on the number of threads;
+    -Y keeps the full read in supplementary alignments (soft clipping)."""
+    input:
+        r1=f"{OUT}/trimmed/{{unit}}_R1.fastq.gz",
+        r2=f"{OUT}/trimmed/{{unit}}_R2.fastq.gz",
+        fa=f"{OUT}/ref/{{ref}}/ref.fa",
+        idx=multiext(f"{OUT}/ref/{{ref}}/ref.fa", ".0123", ".amb", ".ann", ".bwt.2bit.64", ".pac"),
+    output:
+        temp(f"{OUT}/map/{{ref}}/units/{{unit}}.bam"),
+    log:
+        bwa=f"{OUT}/logs/map/{{ref}}/{{unit}}.bwa.log",
+        sort=f"{OUT}/logs/map/{{ref}}/{{unit}}.sort.log",
+    params:
+        rg=lambda w: r"@RG\tID:{u}\tSM:{lib}\tLB:{lib}\tPL:ILLUMINA\tPU:{fc}.{u}".format(
+            u=w.unit, lib=UNITS.loc[w.unit, "library"], fc=UNITS.loc[w.unit, "flowcell"]),
+        bwa_threads=T["bwa"],
+        sort_threads=T["sort"],
+        tmp=lambda w, output: output[0] + ".tmp",
+    threads: T["bwa"] + T["sort"]
+    shell:
+        "bwa-mem2 mem -t {params.bwa_threads} -K 100000000 -Y -R '{params.rg}' {input.fa} {input.r1} {input.r2} 2> {log.bwa} "
+        "| samtools fixmate -m -u - - "
+        "| samtools sort -@ {params.sort_threads} -m 2G -T {params.tmp} -o {output} - 2> {log.sort}"
+
+
+rule merge_markdup:
+    """One CRAM per library: its runs merged, duplicates marked (not removed).
+    -d 100 also labels optical duplicates, which is where duplicates should come from in PCR-free libraries."""
+    input:
+        bams=lambda w: expand(f"{OUT}/map/{w.ref}/units/{{unit}}.bam", unit=units_of(w.library)),
+        fa=f"{OUT}/ref/{{ref}}/ref.fa",
+    output:
+        cram=f"{OUT}/map/{{ref}}/{{library}}.cram",
+        crai=f"{OUT}/map/{{ref}}/{{library}}.cram.crai",
+        stats=f"{OUT}/qc/map/{{ref}}/{{library}}.markdup.txt",
+    log:
+        f"{OUT}/logs/map/{{ref}}/{{library}}.markdup.log",
+    threads: T["samtools"]
+    shell:
+        "(samtools merge -@ {threads} -u -o - {input.bams} "
+        "| samtools markdup -@ {threads} -d 100 -s -f {output.stats} --reference {input.fa} -O cram - {output.cram} "
+        "&& samtools index -@ {threads} {output.cram}) 2> {log}"
+
+
+rule map_stats:
+    input:
+        cram=f"{OUT}/map/{{ref}}/{{library}}.cram",
+        crai=f"{OUT}/map/{{ref}}/{{library}}.cram.crai",
+        fa=f"{OUT}/ref/{{ref}}/ref.fa",
+    output:
+        flagstat=f"{OUT}/qc/map/{{ref}}/{{library}}.flagstat.txt",
+        stats=f"{OUT}/qc/map/{{ref}}/{{library}}.stats.txt",
+        idxstats=f"{OUT}/qc/map/{{ref}}/{{library}}.idxstats.txt",
+    log:
+        f"{OUT}/logs/map/{{ref}}/{{library}}.stats.log",
+    threads: T["samtools"]
+    shell:
+        "(samtools flagstat -@ {threads} {input.cram} > {output.flagstat} "
+        "&& samtools stats -@ {threads} --reference {input.fa} {input.cram} > {output.stats} "
+        "&& samtools idxstats {input.cram} > {output.idxstats}) 2> {log}"
+
+
+rule depth:
+    """Depth in windows, counting reads at or above a mapping quality. Duplicates are left out and
+    the overlapping part of a read pair is counted once (mosdepth without its fast mode)."""
+    input:
+        cram=f"{OUT}/map/{{ref}}/{{library}}.cram",
+        crai=f"{OUT}/map/{{ref}}/{{library}}.cram.crai",
+        fa=f"{OUT}/ref/{{ref}}/ref.fa",
+    output:
+        f"{OUT}/qc/map/{{ref}}/depth/{{library}}.Q{{q}}.mosdepth.summary.txt",
+        f"{OUT}/qc/map/{{ref}}/depth/{{library}}.Q{{q}}.regions.bed.gz",
+        f"{OUT}/qc/map/{{ref}}/depth/{{library}}.Q{{q}}.mosdepth.global.dist.txt",
+    log:
+        f"{OUT}/logs/map/{{ref}}/{{library}}.Q{{q}}.mosdepth.log",
+    params:
+        prefix=lambda w, output: output[0].replace(".mosdepth.summary.txt", ""),
+        window=config["depth_window"],
+    threads: 4
+    shell:
+        "mosdepth -n -t {threads} -Q {wildcards.q} --by {params.window} --fasta {input.fa} "
+        "{params.prefix} {input.cram} 2> {log}"
+
+
+rule multiqc:
+    input:
+        expand(f"{OUT}/qc/fastp/{{unit}}.fastp.json", unit=sorted(UNITS.index)),
+        expand(f"{OUT}/qc/map/{REF}/{{library}}.{{ext}}", library=LIBRARIES,
+               ext=["flagstat.txt", "stats.txt", "idxstats.txt", "markdup.txt"]),
+        expand(f"{OUT}/qc/map/{REF}/depth/{{library}}.Q{{q}}.mosdepth.summary.txt", library=LIBRARIES, q=[0, 30]),
+    output:
+        f"{OUT}/qc/multiqc_{REF}/multiqc_report.html",
+    log:
+        f"{OUT}/logs/multiqc_{REF}.log",
+    params:
+        outdir=lambda w, output: os.path.dirname(output[0]),
+        dirs=f"{OUT}/qc/fastp {OUT}/qc/map/{REF}",
+    shell:
+        "multiqc --force --outdir {params.outdir} {params.dirs} > {log} 2>&1"
