@@ -88,11 +88,11 @@ The plan is to look for somatic mutations one branch at a time. All 48 libraries
 | Stage | What happens | Data used |
 |---|---|---|
 | 0 | Read QC: adapter trimming only, and a check that every library is the same plant | each library alone |
-| 1 | Genome step: map all the libraries to the two haplotypes together, correct the genome where the short reads consistently disagree with it, map again, and mark the regions where reads can be placed with confidence | all libraries together (the only pooled step) |
+| 1 | Genome step: map all the libraries to the two haplotypes together, correct the genome where the short reads consistently disagree with it, map again, mask repeats, and mark the regions where reads can be placed with confidence | all libraries together (the only pooled step) |
 | 2 | Alignments for each library, and its sequencing error rates measured from its own reads | each library alone |
 | 3 | Counts of each base at every site, for each sample | each branch alone |
 | 4 | Genotype likelihoods from those counts, computed without using the genome's base at the site | each branch alone |
-| 5 | Notes on each candidate site (strand, position in the read, mapping quality, repeats), and a cross-check with a second variant caller | each branch alone |
+| 5 | Notes on each candidate site (strand, position in the read, mapping quality, repeats), and a cross-check with two other variant callers | each branch alone |
 | 6 | Controls through the same steps: sets of three samples from three different stems, mutations planted in the reads, and one sequencing run against the other | made-up branches |
 | 7 | Comparison between branches | the results for each branch |
 
