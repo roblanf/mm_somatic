@@ -1,11 +1,25 @@
 # Meelup Mallee somatic mutation analysis: decisions and ideas
 
-A running list for the somatic mutation analysis, starting with SNVs. Each entry has the date it was added. Only idea 3 has been run so far.
+A running list for the somatic mutation analysis, starting with SNVs. Each entry has the date it was added. Only idea 3 has been run so far. The stage-by-stage outline of the analysis is in `README.md`, and the workflow for its first two stages (read QC and mapping) is in `workflow/`.
 
 ## Decisions
 
 - **Callable regions only (2026-12-11).** Ignore all low-complexity regions. Work only in callable, high-complexity regions where read mapping is as certain as possible. Replicate leaves do not protect against repeat and paralog artefacts, because those replicate perfectly, so a mask defined in advance has to do that job.
 - **Strictly branch by branch (2026-12-11).** Genotyping starts from the genome and the three leaf libraries of one branch, with no reference to any other sample. The output for each branch is genotype probabilities at each site, keeping all the underlying information: allele counts, base qualities, mapping qualities and so on. This keeps the information from each branch independent. Branches are compared only afterwards, by comparing those genotype likelihoods in light of cell layers and somatic mutation.
+- **Polish the genome first, with all libraries together (2026-12-12).** Step 1 maps all 48 libraries and corrects the genome where the short reads consistently disagree with it. This is the only step that pools samples. The corrected genome is for this analysis.
+- **Genotype likelihoods without the genome (2026-12-12).** Likelihoods are computed from the mapped reads alone. The genome's base at a site is not an observation and not a prior, so nothing pushes a result towards what the genome says. Mapping is the one unavoidable way the genome still acts. This replaces "starts from the genome" in the decision above: the genome gives the coordinates and nothing else.
+- **Combining branches comes later (2026-12-12).** Combining all the data would give more power, but each branch is analysed completely independently first. That first analysis is also the sanity check for anything that follows.
+- **Substitutions first (2026-12-12).** Insertions and deletions later.
+- **Error rates from the data (2026-12-12).** Each library's error rates are measured from its own reads above a base-quality cut, with a test of whether per-base quality scores add anything.
+- **Other variant callers flag sites only (2026-12-12).** A caller that tests against the reference may mark candidate sites but never supplies the likelihood. Two will be tried alongside our own likelihood, because calls made by two unlike callers were confirmed far more often than calls made by one (Fan et al. 2016, doi:10.1186/s13059-016-1029-6).
+- **Masks (2026-12-12).** Depth and mapping quality from the pooled mapping may shape the callable regions; pooled allele counts may not. Repeats are masked too: the assembly has no repeat annotation, so RepeatModeler and RepeatMasker are run here. The masks are settled only after the mapping has been looked at carefully.
+- **Left-out contigs as decoys (2026-12-12).** The contigs left out of the two haplotype files are added to the mapping reference when available, so that reads from them are not forced onto the chromosomes.
+- **Light read QC (2026-12-12).** Adapter trimming and removal of very poor read pairs only, with Mash sketches of the raw reads as a check that every library is the same plant.
+- **Organelles get their own track (2026-12-12).** The chloroplast and mitochondrion are followed separately at every stage. Their depth is very high (see idea 3), so depth limits are set explicitly in every tool and downsampling is tried before calling and polishing.
+- **Tools (2026-12-12).** Standard tools, pinned in `environment.yml`. Where a tool's latest release will not install beside the others, it gets its own environment and is not held back at an older release (fastp, `workflow/envs/fastp.yaml`).
+- **One step at a time (2026-12-12).** Each step is run, its results are looked at in detail, and the next starts only when we are happy with them. The Mash check of the raw reads comes first, before any mapping.
+
+The 48 libraries are PCR-free, which keeps polymerase errors made before sequencing out of the data.
 
 ## Ideas
 
