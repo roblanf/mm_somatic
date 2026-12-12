@@ -13,6 +13,8 @@ dependencies:
   - mosdepth=0.3.14
   - bcftools=1.24
   - mash=2.3
+  - quicktree=2.5
+  - newick_utils=1.6
   - multiqc=1.35
   - snakemake-minimal=9.27.2
   - numpy=2.5.5

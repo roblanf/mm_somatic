@@ -1,13 +1,14 @@
-# Settings for workflow/Snakefile. Paths are relative to the repository root unless absolute.
+# Settings for stage 1 (genome). Paths are relative to the repository root unless absolute.
 
-# one row per library per sequencing run; made by workflow/scripts/make_libraries_table.py
+# one row per library per sequencing run; made by config/make_libraries_table.py
 libraries: config/libraries.tsv
 
-# folder that holds the raw FASTQ files named in the r1 and r2 columns of the library table
-reads_dir: /home/raw_data/MM/2018_short_reads
+# output of stage 0: the trimmed reads (<unit>_R1.fastq.gz, <unit>_R2.fastq.gz) and the fastp reports
+trimmed_dir: results/stage_00_read_qc/trimmed
+fastp_dir: results/stage_00_read_qc/fastp
 
-# everything the workflow writes goes here (not tracked by git)
-results: results
+# large output (reference, CRAM files, statistics, logs); not tracked by git
+results: results/stage_01_genome
 
 # The reference that reads are mapped to. Sequences are joined in this order and each name gets its
 # prefix, so "dec_chr01" and "vir_chr01" are the two copies of chromosome 1.
@@ -23,19 +24,12 @@ reference:
   # PhiX is the control DNA added to Illumina runs. It is fetched from NCBI and added as a decoy.
   phix_accession: NC_001422.1
 
-# Mash sketches for the identity check
-mash:
-  kmer: 21
-  sketch_size: 10000
-  min_copies: 2      # ignore k-mers seen once in a read set (mostly sequencing errors)
-
 # window size (bp) for per-library depth
 depth_window: 1000
 
 # One mapping job uses bwa + sort threads. With the defaults below two mapping jobs fit in
 # `snakemake --cores 52`, which is what socket 0 of nova can spare at the moment.
 threads:
-  fastp: 8
   bwa: 22
   sort: 4
   samtools: 8

@@ -2,7 +2,7 @@
 """Write config/libraries.tsv: one row per library per sequencing run (96 rows).
 
 Built from the manifest of raw files, notes/mm_short_read_files.tsv. Run from the repository root:
-  python workflow/scripts/make_libraries_table.py > config/libraries.tsv
+  python config/make_libraries_table.py > config/libraries.tsv
 
 Three quirks of the raw file names are resolved here (see notes/mm_short_reads_summary.md):
   - eight libraries in runs 426 and 427 lack the "MM" prefix (BA, BB, GB, KB, NA, NB, SA, SB);

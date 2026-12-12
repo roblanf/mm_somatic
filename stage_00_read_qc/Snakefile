@@ -1,0 +1,272 @@
+# Stage 0: read QC.
+#
+# Two parts, each with its own target so that one can be run and looked at before the other:
+#   mash   identity check on the raw reads: is every library the same plant as the assembly?
+#   trim   adapter trimming and removal of very poor read pairs (fastp); nothing else
+#
+# Run from the repository root, in the mm_somatic conda environment (environment.yml).
+# fastp runs in its own environment (envs/fastp.yaml), which `--sdm conda` builds on first use.
+# On nova, keep to socket 0. For trimming, give Snakemake a fixed set of CPUs, because fastp takes
+# every core it can see (here 48 cores of socket 0):
+#   numactl --cpunodebind=0 --preferred=0 snakemake -s stage_00_read_qc/Snakefile --sdm conda --cores 48 mash
+#   numactl --physcpubind=48-95 --preferred=0 snakemake -s stage_00_read_qc/Snakefile --sdm conda --cores 48 trim
+#
+# A "unit" is one library on one sequencing run, e.g. MMAA.429. Each library has two units.
+# Large output goes to results/stage_00_read_qc/. The small tables and figures used by README.md
+# go to stage_00_read_qc/report_files/.
+
+import os
+
+import pandas as pd
+
+configfile: "stage_00_read_qc/config.yaml"
+
+LIBS = pd.read_csv(config["libraries"], sep="\t", keep_default_na=False, dtype=str)  # "NA" is a library name
+LIBS["unit"] = LIBS["library"] + "." + LIBS["run"]
+UNITS = LIBS.set_index("unit", drop=False)
+LIBRARIES = sorted(LIBS["library"].unique())
+READS = config["reads_dir"]
+OUT = config["results"]
+REP = config["report_files"]
+GENOME = config["genome"]
+SCRIPTS = "stage_00_read_qc/scripts"
+MASH = config["mash"]
+
+wildcard_constraints:
+    library=r"[A-Za-z0-9]+",
+    unit=r"[A-Za-z0-9]+\.[0-9]+",
+    part=r"[A-Za-z0-9]+",
+
+
+def units_of(library):
+    return sorted(LIBS.loc[LIBS["library"] == library, "unit"])
+
+
+MASH_TARGETS = [
+    f"{REP}/mash_library_summary.tsv",
+    f"{REP}/mash_distance_heatmap.png",
+    f"{REP}/mash_distance_vs_depth.png",
+    f"{REP}/mash_hash_analysis.txt",
+    f"{REP}/mash_tree.nwk",
+    f"{REP}/mash_tree.png",
+    f"{REP}/mash_tree_groups.txt",
+]
+TRIM_TARGETS = (
+    expand(f"{OUT}/trimmed/{{unit}}_R{{r}}.fastq.gz", unit=sorted(UNITS.index), r=[1, 2])
+    + [f"{REP}/fastp_summary.tsv", f"{REP}/fastp_summary.png"]
+)
+
+
+rule all:
+    input:
+        MASH_TARGETS,
+        TRIM_TARGETS,
+
+
+rule mash:
+    input:
+        MASH_TARGETS,
+
+
+rule trim:
+    input:
+        TRIM_TARGETS,
+
+
+# ------------------------------------------------------------------------------ identity check
+
+rule mash_sketch_reads:
+    """Sketch of the raw reads of one library (both runs, both reads of the pair).
+    Sketching a whole library, about 6x per haplotype, means nearly every real k-mer is seen at
+    least twice, so two libraries of the same plant come out almost identical."""
+    input:
+        lambda w: [f"{READS}/{f}" for u in units_of(w.library) for f in (UNITS.loc[u, "r1"], UNITS.loc[u, "r2"])],
+    output:
+        f"{OUT}/mash/reads/{{library}}.msh",
+    log:
+        f"{OUT}/logs/mash/{{library}}.log",
+    params:
+        prefix=lambda w, output: output[0][:-4],
+    threads: 2
+    shell:
+        "(zcat {input} | mash sketch -r -m {MASH[min_copies]} -k {MASH[kmer]} -s {MASH[sketch_size]} "
+        "-I {wildcards.library} -o {params.prefix} -) 2> {log}"
+
+
+rule mash_sketch_genome_part:
+    """Sketch of one part of the assembly (each haplotype, each organelle)."""
+    input:
+        lambda w: GENOME[w.part],
+    output:
+        f"{OUT}/mash/genome/{{part}}.msh",
+    log:
+        f"{OUT}/logs/mash/genome_{{part}}.log",
+    params:
+        prefix=lambda w, output: output[0][:-4],
+    shell:
+        "(cat {input} | mash sketch -k {MASH[kmer]} -s {MASH[sketch_size]} -I {wildcards.part} -o {params.prefix} -) 2> {log}"
+
+
+rule mash_sketch_genome_joined:
+    """Sketch of the whole assembly, all parts together: what a library of this plant should look like."""
+    input:
+        [GENOME[p] for p in GENOME],
+    output:
+        f"{OUT}/mash/genome_joined/joined_genome.msh",
+    log:
+        f"{OUT}/logs/mash/genome_joined.log",
+    params:
+        prefix=lambda w, output: output[0][:-4],
+    shell:
+        "(cat {input} | mash sketch -k {MASH[kmer]} -s {MASH[sketch_size]} -I joined_genome -o {params.prefix} -) 2> {log}"
+
+
+rule mash_dist:
+    """Distance between every pair of sketches: all libraries, the joined assembly and its parts."""
+    input:
+        reads=expand(f"{OUT}/mash/reads/{{library}}.msh", library=LIBRARIES),
+        parts=expand(f"{OUT}/mash/genome/{{part}}.msh", part=sorted(GENOME)),
+        joined=f"{OUT}/mash/genome_joined/joined_genome.msh",
+    output:
+        paste=f"{OUT}/mash/all.msh",
+        dist=f"{OUT}/mash/distances.tsv",
+        dump=f"{OUT}/mash/all_sketches.json",
+    log:
+        f"{OUT}/logs/mash/dist.log",
+    params:
+        prefix=lambda w, output: output.paste[:-4],
+    threads: 4
+    shell:
+        "(mash paste {params.prefix} {input.reads} {input.joined} {input.parts} && "
+        "(printf 'a\\tb\\tdistance\\tp_value\\tshared_hashes\\n'; mash dist -p {threads} {output.paste} {output.paste}) "
+        "> {output.dist} && mash info -d {output.paste} > {output.dump}) 2> {log}"
+
+
+rule mash_tree:
+    """Neighbour-joining tree of the libraries from their Mash distances.
+    mash triangle writes the distance matrix; QuickTree builds the tree; nw_order sorts its groups by size."""
+    input:
+        expand(f"{OUT}/mash/reads/{{library}}.msh", library=LIBRARIES),
+    output:
+        phylip=f"{OUT}/mash/libraries.phylip",
+        nwk=f"{REP}/mash_tree.nwk",
+    log:
+        f"{OUT}/logs/mash/tree.log",
+    threads: 4
+    shell:
+        "(mash triangle -p {threads} {input} > {output.phylip} && "
+        "quicktree -in m -out t {output.phylip} | nw_order -c n - > {output.nwk}) 2> {log}"
+
+
+rule mash_report:
+    """One table per library, the distance matrix, and two figures."""
+    input:
+        script=f"{SCRIPTS}/mash_report.py",
+        libraries=config["libraries"],
+        manifest=config["manifest"],
+        dist=f"{OUT}/mash/distances.tsv",
+        logs=expand(f"{OUT}/logs/mash/{{library}}.log", library=LIBRARIES),
+    output:
+        f"{REP}/mash_library_summary.tsv",
+        f"{REP}/mash_distance_matrix.tsv",
+        f"{REP}/mash_shared_matrix.tsv",
+        f"{REP}/mash_distance_heatmap.png",
+        f"{REP}/mash_distance_vs_depth.png",
+    log:
+        f"{OUT}/logs/mash/report.log",
+    shell:
+        "python {input.script} {input.libraries} {input.manifest} {input.dist} {OUT}/logs/mash {REP} > {log} 2>&1"
+
+
+rule mash_hash_analysis:
+    """Hash-by-hash comparison of the sketches: k-mers of the assembly missing from libraries,
+    k-mers in libraries that are not in the assembly, and which libraries share them."""
+    input:
+        script=f"{SCRIPTS}/mash_hash_analysis.py",
+        dump=f"{OUT}/mash/all_sketches.json",
+        summary=f"{REP}/mash_library_summary.tsv",
+        matrix=f"{REP}/mash_distance_matrix.tsv",
+    output:
+        txt=f"{REP}/mash_hash_analysis.txt",
+        tsv=f"{REP}/mash_hash_classes_per_library.tsv",
+    log:
+        f"{OUT}/logs/mash/hash_analysis.log",
+    shell:
+        "python {input.script} {input.dump} {input.summary} {input.matrix} {output.tsv} > {output.txt} 2> {log}"
+
+
+rule mash_tree_groups:
+    """A picture of the tree, and which branches and stems form a group of their own in it."""
+    input:
+        script=f"{SCRIPTS}/mash_tree_groups.py",
+        nwk=f"{REP}/mash_tree.nwk",
+        summary=f"{REP}/mash_library_summary.tsv",
+    output:
+        txt=f"{REP}/mash_tree_groups.txt",
+        png=f"{REP}/mash_tree.png",
+    log:
+        f"{OUT}/logs/mash/tree_groups.log",
+    shell:
+        "python {input.script} {input.nwk} {input.summary} {output.png} > {output.txt} 2> {log}"
+
+
+# ------------------------------------------------------------------------------------ trimming
+
+rule fastp:
+    """Adapter trimming only. No quality trimming, no base correction, no deduplication.
+    fastp's default whole-pair filter stays on: a pair is dropped if either read has more than
+    40% of bases below Q15, more than 5 Ns, or is shorter than 15 bases after adapter removal.
+    fastp 1.4.0 uses far more cores than its --thread setting, because it adds threads for reading
+    and writing gzip: one job with --thread 8 was seen to use 42 cores. Snakemake reserves
+    threads.fastp_cores per job, but the only hard limit is the set of CPUs Snakemake itself is
+    given (see the top of this file)."""
+    input:
+        r1=lambda w: f"{READS}/{UNITS.loc[w.unit, 'r1']}",
+        r2=lambda w: f"{READS}/{UNITS.loc[w.unit, 'r2']}",
+    output:
+        r1=f"{OUT}/trimmed/{{unit}}_R1.fastq.gz",
+        r2=f"{OUT}/trimmed/{{unit}}_R2.fastq.gz",
+        json=f"{OUT}/fastp/{{unit}}.fastp.json",
+        html=f"{OUT}/fastp/{{unit}}.fastp.html",
+    log:
+        f"{OUT}/logs/fastp/{{unit}}.log",
+    conda:
+        "envs/fastp.yaml"
+    params:
+        workers=config["threads"]["fastp"],
+    threads: config["threads"]["fastp_cores"]
+    shell:
+        "fastp --in1 {input.r1} --in2 {input.r2} --out1 {output.r1} --out2 {output.r2} "
+        "--disable_trim_poly_g --thread {params.workers} "
+        "--json {output.json} --html {output.html} --report_title {wildcards.unit} 2> {log}"
+
+
+rule trimmed_stats:
+    """Count the reads and bases in every trimmed file, to check that each file is complete."""
+    input:
+        expand(f"{OUT}/trimmed/{{unit}}_R{{r}}.fastq.gz", unit=sorted(UNITS.index), r=[1, 2]),
+    output:
+        f"{OUT}/trimmed_stats.tsv",
+    log:
+        f"{OUT}/logs/fastp/trimmed_stats.log",
+    threads: 24
+    shell:
+        "seqkit stats -T -j {threads} {input} > {output} 2> {log}"
+
+
+rule fastp_summary:
+    """One row per unit (read pairs in and out, why pairs were removed, adapter trimming, duplication),
+    a table per run and a figure. Fails if a trimmed file does not hold what fastp reported writing."""
+    input:
+        script=f"{SCRIPTS}/fastp_summary.py",
+        libraries=config["libraries"],
+        stats=f"{OUT}/trimmed_stats.tsv",
+        json=expand(f"{OUT}/fastp/{{unit}}.fastp.json", unit=sorted(UNITS.index)),
+    output:
+        f"{REP}/fastp_summary.tsv",
+        f"{REP}/fastp_summary_by_run.tsv",
+        f"{REP}/fastp_summary.png",
+    log:
+        f"{OUT}/logs/fastp/summary.log",
+    shell:
+        "python {input.script} {input.libraries} {input.stats} {REP} {input.json} > {log} 2>&1"

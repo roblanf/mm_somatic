@@ -1,0 +1,34 @@
+# Settings for stage 0 (read QC). Paths are relative to the repository root unless absolute.
+
+# one row per library per sequencing run; made by config/make_libraries_table.py
+libraries: config/libraries.tsv
+
+# folder that holds the raw FASTQ files named in the r1 and r2 columns of the library table
+reads_dir: /home/raw_data/MM/2018_short_reads
+
+# per-file read counts, GC content and base quality of the raw files (see notes/mm_short_reads_summary.md)
+manifest: notes/mm_short_read_files.tsv
+
+# large output (sketches, trimmed reads, logs); not tracked by git
+results: results/stage_00_read_qc
+
+# small tables and figures that the stage report (README.md in this folder) uses; tracked by git
+report_files: stage_00_read_qc/report_files
+
+# the assembly, used only to compare the reads with it
+genome:
+  dec: raw_data/E_phylacis_decipiens_like.scaffolds.fa
+  vir: raw_data/E_phylacis_virginea_like.scaffolds.fa
+  pltd: raw_data/E_phylacis.pltd.ctg.fasta
+  mito: raw_data/E_phylacis.mito.ctg.fasta
+
+# Mash sketches for the identity check
+mash:
+  kmer: 21
+  sketch_size: 10000
+  min_copies: 2      # ignore k-mers seen once in a library (mostly sequencing errors)
+
+threads:
+  fastp: 8          # fastp's --thread setting
+  fastp_cores: 24   # cores Snakemake reserves for one fastp job. fastp 1.4.0 uses many more cores than
+                    # its --thread setting, so limit the CPUs given to Snakemake as well (see the Snakefile)

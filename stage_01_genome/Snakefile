@@ -1,34 +1,34 @@
-# Meelup Mallee somatic mutations: read QC and mapping (stages 0 and 1 of the outline in README.md).
+# Stage 1: genome. Map the trimmed reads of stage 0 to the assembly and measure the result.
+# (Polishing and repeat masking will be added to this stage once the mapping has been looked at.)
 #
-# Run from the repository root, in the mm_somatic conda environment (environment.yml).
-# fastp runs in its own environment (workflow/envs/fastp.yaml), which `--sdm conda` builds on first use.
-# On nova, keep to socket 0:
-#   numactl --cpunodebind=0 --preferred=0 snakemake --sdm conda --cores 52
+# Run from the repository root, in the mm_somatic conda environment (environment.yml), after the
+# `trim` target of stage 0. On nova, keep to socket 0:
+#   numactl --cpunodebind=0 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 52
 #
 # A "unit" is one library on one sequencing run, e.g. MMAA.429. Each library has two units.
 #
+# Once:
+#   reference    the two haplotypes, the organelles and PhiX joined into one FASTA; bwa-mem2 index
 # Per unit:
-#   fastp        adapter trimming and removal of very poor read pairs; nothing else
 #   bwa-mem2     mapping of the trimmed reads to the joined reference
 # Per library (e.g. MMAA):
-#   mash sketch  of its raw reads, for the identity check
 #   samtools     merge of its two runs, duplicate marking, CRAM
 #   statistics   samtools flagstat/stats/idxstats, mosdepth depth in windows
 # Once:
-#   mash dist    every library against every other library, the joined reference and its parts
-#   multiqc      one report over all of the above
+#   multiqc      one report over the fastp reports of stage 0 and all of the above
 
 import os
 
 import pandas as pd
 
-configfile: "config/config.yaml"
+configfile: "stage_01_genome/config.yaml"
 
 LIBS = pd.read_csv(config["libraries"], sep="\t", keep_default_na=False, dtype=str)  # "NA" is a library name
 LIBS["unit"] = LIBS["library"] + "." + LIBS["run"]
 UNITS = LIBS.set_index("unit", drop=False)
 LIBRARIES = sorted(LIBS["library"].unique())
-READS = config["reads_dir"]
+TRIMMED = config["trimmed_dir"]
+FASTP = config["fastp_dir"]
 OUT = config["results"]
 REF = config["reference"]["name"]
 PARTS = config["reference"]["parts"]
@@ -47,110 +47,11 @@ def units_of(library):
 
 rule all:
     input:
-        f"{OUT}/qc/mash/distances.tsv",
         f"{OUT}/qc/multiqc_{REF}/multiqc_report.html",
         expand(f"{OUT}/map/{REF}/{{library}}.cram.crai", library=LIBRARIES),
 
 
-# ---------------------------------------------------------------------------- stage 0: read QC
-
-rule fastp:
-    """Adapter trimming only. No quality trimming, no base correction, no deduplication.
-    fastp's default whole-pair filter stays on: a pair is dropped if either read has more than
-    40% of bases below Q15, more than 5 Ns, or is shorter than 15 bases after adapter removal."""
-    input:
-        r1=lambda w: f"{READS}/{UNITS.loc[w.unit, 'r1']}",
-        r2=lambda w: f"{READS}/{UNITS.loc[w.unit, 'r2']}",
-    output:
-        r1=f"{OUT}/trimmed/{{unit}}_R1.fastq.gz",
-        r2=f"{OUT}/trimmed/{{unit}}_R2.fastq.gz",
-        json=f"{OUT}/qc/fastp/{{unit}}.fastp.json",
-        html=f"{OUT}/qc/fastp/{{unit}}.fastp.html",
-    log:
-        f"{OUT}/logs/fastp/{{unit}}.log",
-    conda:
-        "envs/fastp.yaml"
-    threads: T["fastp"]
-    shell:
-        "fastp --in1 {input.r1} --in2 {input.r2} --out1 {output.r1} --out2 {output.r2} "
-        "--disable_trim_poly_g --thread {threads} "
-        "--json {output.json} --html {output.html} --report_title {wildcards.unit} 2> {log}"
-
-
-rule mash_sketch_reads:
-    """Sketch of the raw reads of one library (both runs, both reads of the pair).
-    Sketching a whole library, about 6x per haplotype, means nearly every real k-mer is seen at
-    least twice, so two libraries of the same plant come out almost identical."""
-    input:
-        lambda w: [f"{READS}/{f}" for u in units_of(w.library) for f in (UNITS.loc[u, "r1"], UNITS.loc[u, "r2"])],
-    output:
-        f"{OUT}/qc/mash/reads/{{library}}.msh",
-    log:
-        f"{OUT}/logs/mash/{{library}}.log",
-    params:
-        prefix=lambda w, output: output[0][:-4],
-        k=config["mash"]["kmer"],
-        s=config["mash"]["sketch_size"],
-        m=config["mash"]["min_copies"],
-    threads: 2
-    shell:
-        "(zcat {input} | "
-        "mash sketch -r -m {params.m} -k {params.k} -s {params.s} -I {wildcards.library} -o {params.prefix} -) 2> {log}"
-
-
-rule mash_sketch_reference:
-    """Sketch of one part of the reference (each haplotype, each organelle)."""
-    input:
-        lambda w: PARTS[w.part],
-    output:
-        f"{OUT}/qc/mash/reference/{{part}}.msh",
-    log:
-        f"{OUT}/logs/mash/reference_{{part}}.log",
-    params:
-        prefix=lambda w, output: output[0][:-4],
-        k=config["mash"]["kmer"],
-        s=config["mash"]["sketch_size"],
-    shell:
-        "(cat {input} | mash sketch -k {params.k} -s {params.s} -I {wildcards.part} -o {params.prefix} -) 2> {log}"
-
-
-rule mash_sketch_joined_reference:
-    """Sketch of the whole joined reference: what a library of this plant should look like."""
-    input:
-        f"{OUT}/ref/{{ref}}/ref.fa",
-    output:
-        f"{OUT}/qc/mash/joined_reference/{{ref}}.msh",
-    log:
-        f"{OUT}/logs/mash/joined_reference_{{ref}}.log",
-    params:
-        prefix=lambda w, output: output[0][:-4],
-        k=config["mash"]["kmer"],
-        s=config["mash"]["sketch_size"],
-    shell:
-        "(cat {input} | mash sketch -k {params.k} -s {params.s} -I joined_{wildcards.ref} -o {params.prefix} -) 2> {log}"
-
-
-rule mash_dist:
-    """Distance between every pair of sketches: all libraries, the joined reference and its parts."""
-    input:
-        reads=expand(f"{OUT}/qc/mash/reads/{{library}}.msh", library=LIBRARIES),
-        ref=expand(f"{OUT}/qc/mash/reference/{{part}}.msh", part=sorted(PARTS)),
-        joined=f"{OUT}/qc/mash/joined_reference/{REF}.msh",
-    output:
-        paste=f"{OUT}/qc/mash/all.msh",
-        dist=f"{OUT}/qc/mash/distances.tsv",
-    log:
-        f"{OUT}/logs/mash/dist.log",
-    params:
-        prefix=lambda w, output: output.paste[:-4],
-    threads: 4
-    shell:
-        "(mash paste {params.prefix} {input.reads} {input.joined} {input.ref} && "
-        "(printf 'a\\tb\\tdistance\\tp_value\\tshared_hashes\\n'; mash dist -p {threads} {output.paste} {output.paste}) "
-        "> {output.dist}) 2> {log}"
-
-
-# ------------------------------------------------------------------- stage 1: reference and mapping
+# ----------------------------------------------------------------------------------- reference
 
 rule get_phix:
     output:
@@ -193,13 +94,15 @@ rule bwa_index:
         "bwa-mem2 index {input} > {log} 2>&1"
 
 
+# ------------------------------------------------------------------------------------- mapping
+
 rule map_unit:
     """Map one unit. The read group records library (SM, LB), run and flowcell (ID, PU).
     -K fixes the batch size so the output does not depend on the number of threads;
     -Y keeps the full read in supplementary alignments (soft clipping)."""
     input:
-        r1=f"{OUT}/trimmed/{{unit}}_R1.fastq.gz",
-        r2=f"{OUT}/trimmed/{{unit}}_R2.fastq.gz",
+        r1=f"{TRIMMED}/{{unit}}_R1.fastq.gz",
+        r2=f"{TRIMMED}/{{unit}}_R2.fastq.gz",
         fa=f"{OUT}/ref/{{ref}}/ref.fa",
         idx=multiext(f"{OUT}/ref/{{ref}}/ref.fa", ".0123", ".amb", ".ann", ".bwt.2bit.64", ".pac"),
     output:
@@ -238,6 +141,8 @@ rule merge_markdup:
         "| samtools markdup -@ {threads} -d 100 -s -f {output.stats} --reference {input.fa} -O cram - {output.cram} "
         "&& samtools index -@ {threads} {output.cram}) 2> {log}"
 
+
+# ---------------------------------------------------------------------------------- statistics
 
 rule map_stats:
     input:
@@ -281,7 +186,7 @@ rule depth:
 
 rule multiqc:
     input:
-        expand(f"{OUT}/qc/fastp/{{unit}}.fastp.json", unit=sorted(UNITS.index)),
+        expand(f"{FASTP}/{{unit}}.fastp.json", unit=sorted(UNITS.index)),
         expand(f"{OUT}/qc/map/{REF}/{{library}}.{{ext}}", library=LIBRARIES,
                ext=["flagstat.txt", "stats.txt", "idxstats.txt", "markdup.txt"]),
         expand(f"{OUT}/qc/map/{REF}/depth/{{library}}.Q{{q}}.mosdepth.summary.txt", library=LIBRARIES, q=[0, 30]),
@@ -291,6 +196,6 @@ rule multiqc:
         f"{OUT}/logs/multiqc_{REF}.log",
     params:
         outdir=lambda w, output: os.path.dirname(output[0]),
-        dirs=f"{OUT}/qc/fastp {OUT}/qc/map/{REF}",
+        dirs=f"{FASTP} {OUT}/qc/map/{REF}",
     shell:
         "multiqc --force --outdir {params.outdir} {params.dirs} > {log} 2>&1"
