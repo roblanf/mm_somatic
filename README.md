@@ -19,4 +19,81 @@ Briefly, there are 11 full length chromosomes in each of the nuclear files. The 
 
 A full summary and brief QC of these data is provided (by Claude) in `notes/mm_genome_summary.md`
 
-Raw short read sequencing data. 
+Raw short read sequencing data.
+
+* 16 branches were sampled, from 13 stems of the plant. Stems 17, 19 and 23 each have two branches (K and Q, L and R, S and T).
+* Three leaves were taken from the tip of each branch. Each leaf is one sample and one sequencing library, so there are 48 libraries.
+* The libraries are PCR-free and were sequenced with Illumina paired reads of 151 bp. Each library was sequenced on two runs.
+* In total there are 1,032 million read pairs (312 Gbp).
+
+In the table below a branch is named by its letter, and its three samples are numbered 1 to 3 (leaves A, B and C in the library and file names). Depth is the raw bases divided by 1,089 Mbp, the two haplotypes together, so it is the depth to expect on each haplotype before any filtering. Added over its three samples, a branch has 14.9× (branch P) to 20.4× (branches B and N).
+
+| Branch | Stem | Sample | Library | Read pairs (millions) | Bases (Gbp) | Depth (×) |
+|---|---|---|---|---|---|---|
+| A | 2 | 1 | `MMAA` | 23.0 | 6.94 | 6.4 |
+| A | 2 | 2 | `MMAB` | 22.4 | 6.78 | 6.2 |
+| A | 2 | 3 | `MMAC` | 25.2 | 7.61 | 7.0 |
+| B | 3 | 1 | `MMBA` | 22.6 | 6.84 | 6.3 |
+| B | 3 | 2 | `MMBB` | 26.3 | 7.93 | 7.3 |
+| B | 3 | 3 | `MMBC` | 24.8 | 7.48 | 6.9 |
+| D | 7 | 1 | `MMDA` | 25.6 | 7.74 | 7.1 |
+| D | 7 | 2 | `MMDB` | 24.0 | 7.26 | 6.7 |
+| D | 7 | 3 | `MMDC` | 21.8 | 6.57 | 6.0 |
+| E | 8 | 1 | `MMEA` | 27.4 | 8.26 | 7.6 |
+| E | 8 | 2 | `MMEB` | 21.2 | 6.39 | 5.9 |
+| E | 8 | 3 | `MMEC` | 22.3 | 6.73 | 6.2 |
+| G | 13 | 1 | `MMGA` | 17.1 | 5.16 | 4.7 |
+| G | 13 | 2 | `MMGB` | 21.2 | 6.41 | 5.9 |
+| G | 13 | 3 | `MMGC` | 17.3 | 5.23 | 4.8 |
+| H | 14 | 1 | `MMHA` | 27.4 | 8.28 | 7.6 |
+| H | 14 | 2 | `MMHB` | 21.2 | 6.40 | 5.9 |
+| H | 14 | 3 | `MMHC` | 16.7 | 5.06 | 4.6 |
+| J | 16 | 1 | `MMJA` | 20.6 | 6.23 | 5.7 |
+| J | 16 | 2 | `MMJB` | 19.3 | 5.83 | 5.4 |
+| J | 16 | 3 | `MMJC` | 22.4 | 6.77 | 6.2 |
+| K | 17 | 1 | `MMKA` | 20.2 | 6.11 | 5.6 |
+| K | 17 | 2 | `MMKB` | 24.0 | 7.26 | 6.7 |
+| K | 17 | 3 | `MMKC` | 17.7 | 5.34 | 4.9 |
+| L | 19 | 1 | `MMLA` | 16.3 | 4.94 | 4.5 |
+| L | 19 | 2 | `MMLB` | 18.4 | 5.56 | 5.1 |
+| L | 19 | 3 | `MMLC` | 25.8 | 7.79 | 7.2 |
+| N | 20 | 1 | `MMNA` | 27.1 | 8.18 | 7.5 |
+| N | 20 | 2 | `MMNB` | 25.8 | 7.81 | 7.2 |
+| N | 20 | 3 | `MMNC` | 20.5 | 6.18 | 5.7 |
+| O | 22 | 1 | `MMOA` | 19.0 | 5.74 | 5.3 |
+| O | 22 | 2 | `MMOB` | 21.2 | 6.40 | 5.9 |
+| O | 22 | 3 | `MMOC` | 20.3 | 6.14 | 5.6 |
+| P | 28 | 1 | `MMPA` | 16.6 | 5.02 | 4.6 |
+| P | 28 | 2 | `MMPB` | 15.4 | 4.64 | 4.3 |
+| P | 28 | 3 | `MMPC` | 21.8 | 6.59 | 6.0 |
+| Q | 17 | 1 | `MMQA` | 21.2 | 6.41 | 5.9 |
+| Q | 17 | 2 | `MMQB` | 23.5 | 7.09 | 6.5 |
+| Q | 17 | 3 | `MMQC` | 19.3 | 5.82 | 5.3 |
+| R | 19 | 1 | `MMRA` | 20.8 | 6.27 | 5.8 |
+| R | 19 | 2 | `MMRB` | 22.4 | 6.75 | 6.2 |
+| R | 19 | 3 | `MMRC` | 21.7 | 6.56 | 6.0 |
+| S | 23 | 1 | `MMSA` | 23.2 | 7.00 | 6.4 |
+| S | 23 | 2 | `MMSB` | 23.0 | 6.95 | 6.4 |
+| S | 23 | 3 | `MMSC` | 17.6 | 5.33 | 4.9 |
+| T | 23 | 1 | `MMTA` | 17.7 | 5.34 | 4.9 |
+| T | 23 | 2 | `MMTB` | 19.0 | 5.75 | 5.3 |
+| T | 23 | 3 | `MMTC` | 22.6 | 6.82 | 6.3 |
+
+A full summary and brief QC of these data is provided (by Claude) in `notes/mm_short_reads_summary.md`, with every file listed in `notes/mm_short_read_files.tsv`.
+
+# Analysis outline
+
+The plan is to look for somatic mutations one branch at a time. All 48 libraries are used together only once, at the start, to check and correct the genome. After that each branch is analysed on its own from its three samples, and the branches are compared only at the end.
+
+| Stage | What happens | Data used |
+|---|---|---|
+| 0 | Read QC: adapter trimming only, and a check that every library is the same plant | each library alone |
+| 1 | Genome step: map all the libraries to the two haplotypes together, correct the genome where the short reads consistently disagree with it, map again, and mark the regions where reads can be placed with confidence | all libraries together (the only pooled step) |
+| 2 | Alignments for each library, and its sequencing error rates measured from its own reads | each library alone |
+| 3 | Counts of each base at every site, for each sample | each branch alone |
+| 4 | Genotype likelihoods from those counts, computed without using the genome's base at the site | each branch alone |
+| 5 | Notes on each candidate site (strand, position in the read, mapping quality, repeats), and a cross-check with a second variant caller | each branch alone |
+| 6 | Controls through the same steps: sets of three samples from three different stems, mutations planted in the reads, and one sequencing run against the other | made-up branches |
+| 7 | Comparison between branches | the results for each branch |
+
+This is the plan as of December 2026. The stages will be added to this repo as they are built.
