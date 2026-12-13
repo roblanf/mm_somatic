@@ -40,6 +40,8 @@ snakemake -s stage_00_read_qc/Snakefile --sdm conda --cores 48 trim
 
 On our server every command is prefixed with `numactl --cpunodebind=0 --preferred=0` to keep it on one CPU socket.
 
+**`--sdm conda` is needed in every command.** fastp is only in its own environment, and without the flag Snakemake would take the trimmed reads for the output of other software and delete them. The workflow stops with a message if the flag is missing.
+
 **Cores for trimming.** fastp 1.4.0 uses many more cores than its `--thread` setting, because it adds threads for reading and writing gzip: one job with `--thread 8` was seen using 42 cores. `--cores` therefore does not limit it. To limit it, restrict the CPUs that Snakemake itself may use. We ran the `trim` command above as `numactl --physcpubind=48-95 --preferred=0 snakemake ...`, which holds everything to 48 cores.
 
 **Inputs**, all set in `stage_00_read_qc/config.yaml`:
@@ -51,11 +53,13 @@ On our server every command is prefixed with `numactl --cpunodebind=0 --preferre
 | Read count, GC content and base quality of each raw file | `notes/mm_short_read_files.tsv` | yes |
 | Assembly: two haplotypes, chloroplast, mitochondrion | four FASTA files in `raw_data/`, named under `genome` | no |
 
-**Software:** Mash 2.3, QuickTree 2.5, Newick Utilities 1.6, Snakemake 9.27.2 and Python 3.14 with pandas, NumPy and Matplotlib, all pinned in `environment.yml`. fastp 1.4.0 is in its own environment (`stage_00_read_qc/envs/fastp.yaml`), which Snakemake builds on first use because of `--sdm conda`.
+**With a new genome.** Only the identity check uses the assembly. Set the new files under `genome` in `config.yaml`, set `genome_bp` to the summed length of the two haplotype files, and run the `mash` target again. The trimmed reads do not depend on the assembly and stay as they are. The steps for the whole workflow are in [`stage_01_genome/README.md`](../stage_01_genome/README.md) (*How to re-run with a new genome*).
+
+**Software:** Mash 2.3, QuickTree 2.5, Newick Utilities 1.6, SeqKit 2.14.0, Snakemake 9.27.2 and Python 3.14 with pandas, NumPy and Matplotlib, all pinned in `environment.yml`. fastp 1.4.0 is in its own environment (`stage_00_read_qc/envs/fastp.yaml`), which Snakemake builds on first use because of `--sdm conda`.
 
 **Outputs:** sketches, distances and logs go to `results/stage_00_read_qc/`, which is not tracked by git. The small tables and figures used in this report go to `stage_00_read_qc/report_files/`, which is tracked.
 
-**Time:** sketching the 48 libraries and computing the distances took 8 minutes 13 seconds on 48 cores. Everything after the sketches takes about one minute on 6 cores. Trimming took 31 minutes 19 seconds on 48 cores, two fastp jobs at a time, and counting the trimmed files and making the summary took 2 minutes 42 seconds. The trimmed reads take 210 GB.
+**Time:** sketching the 48 libraries and computing the distances took 8 minutes 13 seconds on 48 cores. Everything after the sketches takes about one minute on 6 cores. Trimming took 31 minutes 19 seconds on 48 cores, two fastp jobs at a time, and counting the trimmed files and making the summary took 2 minutes 42 seconds. The trimmed reads take 225 GB.
 
 **What was run, exactly.** The 48 library sketches were made on 12 December 2026 with the command in the table below, before the workflow was moved into this folder. They were then moved to `results/stage_00_read_qc/mash/reads/`, and every later step was run from this folder with the `mash` command above. To confirm that this folder's sketch rule gives the same result, MMAA was sketched again from the raw reads with it: the new sketch shares 10,000 of 10,000 hashes with the first one (Mash distance 0).
 
@@ -128,7 +132,7 @@ Dark rows in the heatmap are libraries that are far from every other library. Th
 
 - Seven assembly k-mers (0.07%) are in no library. These are candidates for errors in the assembly, or for sequence that these libraries cover poorly.
 - Five k-mers that are not in the assembly are in nearly every library. That is 0.05% of a library's k-mers, or about 0.3 Mbp. So the reads hold very little eucalypt sequence that the assembly lacks.
-- Of the assembly's k-mers, 3,568 are in the decipiens-like haplotype only, 3,365 in the virginea-like haplotype only, and 2,671 in both.
+- Of the assembly's k-mers, 3,568 are in the decipiens-like haplotype only, 3,365 in the virginea-like haplotype only, and 2,671 in both. The other four are in the mitochondrion.
 
 ### Some libraries carry DNA that is not in the assembly
 
@@ -158,14 +162,14 @@ After each library's own number is taken out (the model above), what is left ove
 
 | Kind of pair | Pairs | Mean (hashes) |
 |---|---|---|
-| Two leaves of one branch | 48 | −20.0 |
+| Two leaves of one branch | 48 | −19.9 |
 | Two branches of one stem | 27 | −17.7 |
 | Different stems, same sequencing batch | 495 | +0.3 |
 | Different stems, different batch | 558 | +2.3 |
 
-- **Leaves of a branch are slightly more alike than other pairs.** None of 2,000 random reassignments of libraries to branches gave a mean as low as −20.0 (they gave 0.0 ± 2.9).
-- **Most of it is branch Q.** By branch the mean is: A −6, B −17, D −12, E −15, G −17, H −2, J −22, K −21, L −10, N −19, O −21, P −28, Q −113, R −6, S +2, T −12.
-- **Branches K and Q, on stem 17, are alike too** (−52). The other two stems with two branches are not: L and R on stem 19 (+5), S and T on stem 23 (−5). Over all 120 pairs of branches the mean is +0.9 with a standard deviation of 9.5.
+- **Leaves of a branch are slightly more alike than other pairs.** None of 2,000 random reassignments of libraries to branches gave a mean as low as −19.9 (they gave 0.0 ± 2.9).
+- **Most of it is branch Q.** By branch the mean is: A −6, B −17, D −12, E −15, G −16, H −2, J −22, K −21, L −10, N −19, O −21, P −28, Q −113, R −6, S +2, T −12.
+- **Branches K and Q, on stem 17, are alike too** (−53). The other two stems with two branches are not: L and R on stem 19 (+5), S and T on stem 23 (−5). Over all 120 pairs of branches the mean is +0.9 with a standard deviation of 9.5.
 - **What Q's leaves share is DNA that is not in the assembly.** Of the k-mers that are not in the assembly, 35 are in at least two leaves of Q and in no other library. No other branch has more than 4.
 - **K and Q share it as well.** 46 such k-mers are found only in libraries of K and Q, with both branches represented. For the 117 pairs of branches on different stems the median is 2 and the largest is 22.
 - **This is not a sequencing artefact.** K was sequenced on runs 426 and 427 and Q on runs 429 and 435. The shared DNA was in the samples. It could be the same microbes living on both branches of stem 17, or the same contamination reaching both sets of samples during DNA extraction. These data cannot tell which.
@@ -189,7 +193,7 @@ MMLC was flagged before this stage because its two runs differ in size (6.9 and 
 
 ### Every library
 
-Depth is raw bases divided by the length of the two haplotypes (1,089 Mbp). The last four columns count the sampled hashes described under Method.
+Depth is raw bases divided by the length of the two haplotypes (1,089 Mbp). The last three columns count the sampled hashes described under Method. The column before them counts all 10,000 hashes of the sketch.
 
 | Library | Branch | Stem | Runs | Depth (×) | GC (%) | Distance to assembly | Hashes shared with assembly (of 10,000) | Assembly hashes missed | Not in assembly (%) | Of those, in this library only |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -330,3 +334,4 @@ The two runs of MMLC differ in size (6.9 and 18.9 million read pairs), which was
 | `report_files/mash_distance_heatmap.png`, `mash_distance_vs_depth.png` | The two other figures of the identity check |
 | `report_files/fastp_summary.tsv` | One row per unit: read pairs in, kept and removed, the reason, adapter, bases, quality, duplication, overlapping pairs, and the counts made from the trimmed files |
 | `report_files/fastp_summary_by_run.tsv`, `fastp_summary.png` | The same by sequencing run, and its figure |
+| `report_files/fastp_summary.txt` | The other trimming numbers quoted in this report: totals, depth by branch before and after, the correlations, and the adapter sequences |

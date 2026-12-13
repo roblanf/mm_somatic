@@ -18,8 +18,17 @@
 import os
 
 import pandas as pd
+from snakemake.exceptions import WorkflowError
+from snakemake.settings.types import DeploymentMethod
 
 configfile: "stage_00_read_qc/config.yaml"
+
+# fastp exists only in its own conda environment. Without `--sdm conda` Snakemake takes the trimmed
+# reads for the output of different software: it would delete them, and then fail to make them again
+# because there is no fastp to run. So stop before anything is touched.
+if DeploymentMethod.CONDA not in workflow.deployment_settings.deployment_method:
+    raise WorkflowError("Run stage 0 with `--sdm conda` (see the top of stage_00_read_qc/Snakefile): "
+                        "fastp is only in its own environment, envs/fastp.yaml.")
 
 LIBS = pd.read_csv(config["libraries"], sep="\t", keep_default_na=False, dtype=str)  # "NA" is a library name
 LIBS["unit"] = LIBS["library"] + "." + LIBS["run"]
@@ -53,7 +62,7 @@ MASH_TARGETS = [
 ]
 TRIM_TARGETS = (
     expand(f"{OUT}/trimmed/{{unit}}_R{{r}}.fastq.gz", unit=sorted(UNITS.index), r=[1, 2])
-    + [f"{REP}/fastp_summary.tsv", f"{REP}/fastp_summary.png"]
+    + [f"{REP}/fastp_summary.tsv", f"{REP}/fastp_summary.txt", f"{REP}/fastp_summary.png"]
 )
 
 
@@ -175,7 +184,8 @@ rule mash_report:
     log:
         f"{OUT}/logs/mash/report.log",
     shell:
-        "python {input.script} {input.libraries} {input.manifest} {input.dist} {OUT}/logs/mash {REP} > {log} 2>&1"
+        "python {input.script} {input.libraries} {input.manifest} {input.dist} {OUT}/logs/mash {REP} "
+        "{config[genome_bp]} > {log} 2>&1"
 
 
 rule mash_hash_analysis:
@@ -256,7 +266,8 @@ rule trimmed_stats:
 
 rule fastp_summary:
     """One row per unit (read pairs in and out, why pairs were removed, adapter trimming, duplication),
-    a table per run and a figure. Fails if a trimmed file does not hold what fastp reported writing."""
+    a table per run, a figure, and the numbers quoted in README.md. Fails if a trimmed file does not
+    hold what fastp reported writing."""
     input:
         script=f"{SCRIPTS}/fastp_summary.py",
         libraries=config["libraries"],
@@ -265,8 +276,9 @@ rule fastp_summary:
     output:
         f"{REP}/fastp_summary.tsv",
         f"{REP}/fastp_summary_by_run.tsv",
+        f"{REP}/fastp_summary.txt",
         f"{REP}/fastp_summary.png",
     log:
         f"{OUT}/logs/fastp/summary.log",
     shell:
-        "python {input.script} {input.libraries} {input.stats} {REP} {input.json} > {log} 2>&1"
+        "python {input.script} {input.libraries} {input.stats} {REP} {config[genome_bp]} {input.json} > {log} 2>&1"

@@ -22,6 +22,10 @@ genome:
   pltd: raw_data/E_phylacis.pltd.ctg.fasta
   mito: raw_data/E_phylacis.mito.ctg.fasta
 
+# length of the two haplotypes together (566,937,098 + 522,192,019 bp). Bases of a library divided by
+# this is its depth per haplotype.
+genome_bp: 1089129117
+
 # Mash sketches for the identity check
 mash:
   kmer: 21

@@ -26,6 +26,7 @@ threshold T = 296286132510345; assembly hashes below T: 9608
   correlation of that share with GC content: +0.54
   correlation of that share with share of bases at Q30 or above: -0.08
   correlation of that share with depth: +0.16
+  correlation of the number of assembly hashes a library misses with depth: -0.94
 
   per library (hashes below T):
   library branch stem    runs  depth_per_haplotype  hashes_below_T  in_assembly  assembly_missed  not_in_assembly  not_in_assembly_pct  private  own_branch_only  in_37_or_more  other  not_in_assembly_excess_mbp
@@ -79,22 +80,22 @@ threshold T = 296286132510345; assembly hashes below T: 9608
      MMTC      T   23 426+427                 6.26            9337         9183              425              154                 1.65       79                0              4     71                         1.1
 
 4. Distances: a model with one number per library, d_ij = a_i + a_j
-  R^2 = 0.9962; residual SD = 5.76e-05 (one hash is about 2.9e-06)
+  R^2 = 0.9962; residual SD = 5.77e-05 (one hash is about 2.9e-06)
   correlation of a_i with depth: -0.804
   mean residual by kind of pair, in hashes (negative = more alike than the two libraries' own numbers predict):
-    same branch                     n=  48  mean   -20.0  SD 30.5
+    same branch                     n=  48  mean   -19.9  SD 30.5
     different branches of one stem  n=  27  mean   -17.7  SD 33.5
     same sequencing batch           n= 495  mean    +0.3  SD 18.2
     different batch                 n= 558  mean    +2.3  SD 17.7
-  same-branch mean -20.0 hashes; shuffling libraries among branches 2000 times gives -0.0 +/- 2.9; share of shuffles as low: 0.0000
+  same-branch mean -19.9 hashes; shuffling libraries among branches 2000 times gives -0.0 +/- 2.9; share of shuffles as low: 0.0000
   mean residual of the pairs within each branch (hashes):
-    A -6  B -17  D -12  E -15  G -17  H -2  J -22  K -21  L -10  N -19  O -21  P -28  Q -113  R -6  S +2  T -12
+    A -6  B -17  D -12  E -15  G -16  H -2  J -22  K -21  L -10  N -19  O -21  P -28  Q -113  R -6  S +2  T -12
   mean residual between the two branches of one stem (9 pairs each, hashes):
-    stem 17, K-Q: -52 (range -111 to -12)
+    stem 17, K-Q: -53 (range -111 to -12)
     stem 19, L-R: +5 (range -23 to +31)
     stem 23, S-T: -5 (range -42 to +22)
-  all 120 pairs of different branches: mean +0.9, SD 9.5, min -52, max +24
-  the ten most alike pairs of branches: K-Q -52, Q-R -18, D-E -17, G-P -17, L-P -16, E-N -14, H-P -11, J-P -11, N-O -11, B-N -10
+  all 120 pairs of different branches: mean +0.9, SD 9.5, min -53, max +24
+  the ten most alike pairs of branches: K-Q -53, Q-R -18, D-E -17, G-P -17, L-P -16, E-N -14, H-P -11, J-P -11, N-O -11, B-N -10
 
 5. K-mers not in the assembly that are shared by a group of libraries and found nowhere else
   in at least two leaves of a branch:

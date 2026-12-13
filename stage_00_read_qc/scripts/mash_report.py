@@ -3,7 +3,8 @@
 
 Run by stage_00_read_qc/Snakefile (rule mash_report). By hand, from the repository root:
   python stage_00_read_qc/scripts/mash_report.py config/libraries.tsv notes/mm_short_read_files.tsv \
-      results/stage_00_read_qc/mash/distances.tsv results/stage_00_read_qc/logs/mash stage_00_read_qc/report_files
+      results/stage_00_read_qc/mash/distances.tsv results/stage_00_read_qc/logs/mash stage_00_read_qc/report_files \
+      1089129117
 
 Arguments:
   1  library table (one row per library per run)
@@ -11,6 +12,7 @@ Arguments:
   3  distances.tsv from `mash dist` (all sketches against all sketches)
   4  folder with the log of each `mash sketch` run (<library>.log)
   5  output folder
+  6  length of the two haplotypes together, in bp (genome_bp in config.yaml)
 
 Writes, in the output folder:
   mash_library_summary.tsv   one row per library
@@ -31,11 +33,11 @@ import numpy as np
 import pandas as pd
 from matplotlib.colors import LinearSegmentedColormap
 
-GENOME = 566_937_098 + 522_192_019   # both nuclear haplotypes, bp
 N_LABELS = 4                         # libraries named in the scatter plot
 
 libs_file, manifest_file, dist_file = sys.argv[1], sys.argv[2], sys.argv[3]
 log_dir, out_dir = Path(sys.argv[4]), Path(sys.argv[5])
+GENOME = int(sys.argv[6])            # both nuclear haplotypes, bp
 out_dir.mkdir(parents=True, exist_ok=True)
 
 # ---------------------------------------------------------------- libraries
@@ -84,7 +86,7 @@ others = [c for c in dist.columns if c not in order]          # sketches of the 
 
 D = dist.loc[order, order]
 S = shared.loc[order, order]
-D.to_csv(out_dir / "mash_distance_matrix.tsv", sep="\t", float_format="%.6f")
+D.to_csv(out_dir / "mash_distance_matrix.tsv", sep="\t", float_format="%.8f")     # all the digits Mash gives
 S.to_csv(out_dir / "mash_shared_matrix.tsv", sep="\t")
 
 off = D.values.copy()

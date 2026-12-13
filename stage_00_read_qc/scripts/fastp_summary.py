@@ -3,15 +3,17 @@
 
 Run by stage_00_read_qc/Snakefile (rule fastp_summary). By hand, from the repository root:
   python stage_00_read_qc/scripts/fastp_summary.py config/libraries.tsv results/stage_00_read_qc/trimmed_stats.tsv \
-      stage_00_read_qc/report_files results/stage_00_read_qc/fastp/*.fastp.json
+      stage_00_read_qc/report_files 1089129117 results/stage_00_read_qc/fastp/*.fastp.json
 
-Arguments: the library table, the `seqkit stats -T` table of the trimmed files, the output folder, then
-the fastp JSON reports. The script stops with an error if the reads or bases in any trimmed file differ
-from what fastp reported writing, or if any raw file's read count differs from the library table.
+Arguments: the library table, the `seqkit stats -T` table of the trimmed files, the output folder, the
+length of the two haplotypes together in bp (genome_bp in config.yaml), then the fastp JSON reports.
+The script stops with an error if the reads or bases in any trimmed file differ from what fastp
+reported writing, or if any raw file's read count differs from the library table.
 
 Writes, in the output folder:
   fastp_summary.tsv         one row per unit
   fastp_summary_by_run.tsv  median and range of the main numbers for each sequencing run
+  fastp_summary.txt         the numbers quoted in README.md that are not in the two tables
   fastp_summary.png         the main numbers for every unit, by sequencing run
 """
 import json
@@ -25,20 +27,23 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-libs_file, stats_file, out_dir, files = sys.argv[1], sys.argv[2], Path(sys.argv[3]), sys.argv[4:]
+libs_file, stats_file, out_dir, genome_bp, files = sys.argv[1], sys.argv[2], Path(sys.argv[3]), int(sys.argv[4]), sys.argv[5:]
 out_dir.mkdir(parents=True, exist_ok=True)
 N_LABELS = 3      # units named in each panel of the figure
+ADAPTER = "AGATCGGAAGAGC"      # start of the Illumina adapter
 
 libs = pd.read_csv(libs_file, sep="\t", keep_default_na=False, dtype=str)
 libs["unit"] = libs["library"] + "." + libs["run"]
 expected = dict(zip(libs["unit"], libs["read_pairs"].astype(int)))
+branch_of = dict(zip(libs["unit"], libs["branch"]))
 
 # what is really in the trimmed files, counted by seqkit
-stats = pd.read_csv(stats_file, sep="	")
+stats = pd.read_csv(stats_file, sep="\t")
 stats["name"] = stats["file"].map(lambda f: Path(f).name.replace(".fastq.gz", ""))
 stats = stats.set_index("name")
 
 rows = []
+pieces_listed = pieces_other = pieces_unexpected = 0      # adapter pieces removed, by what fastp says of their sequence
 for f in sorted(files):
     j = json.load(open(f))
     unit = Path(f).name.replace(".fastp.json", "")
@@ -49,8 +54,16 @@ for f in sorted(files):
     # (insert shorter than about 272 bases for reads of 151) are in the histogram, the rest are "unknown".
     ins = j.get("insert_size", {})
     overlapping, not_overlapping = sum(ins.get("histogram", [])), ins.get("unknown", 0)
+    for read in ("read1_adapter_counts", "read2_adapter_counts"):
+        for seq, n in cut.get(read, {}).items():
+            if seq == "others":
+                pieces_other += n
+            else:
+                pieces_listed += n
+                if not (seq.startswith(ADAPTER) or ADAPTER.startswith(seq)):
+                    pieces_unexpected += n
     rows.append(dict(
-        unit=unit, library=unit.split(".")[0], run=unit.split(".")[1],
+        unit=unit, library=unit.split(".")[0], run=unit.split(".")[1], branch=branch_of.get(unit, ""),
         fastp_version=j["summary"].get("fastp_version", ""),
         pairs_expected=expected.get(unit, -1),
         pairs_in=reads_in // 2,
@@ -69,8 +82,9 @@ for f in sorted(files):
         file_bases=int(stats.loc[f"{unit}_R1", "sum_len"] + stats.loc[f"{unit}_R2", "sum_len"]),
         shortest_read_out=int(min(stats.loc[f"{unit}_R1", "min_len"], stats.loc[f"{unit}_R2", "min_len"])),
         bases_adapter_trimmed=cut.get("adapter_trimmed_bases", 0),
-        mean_length_out_r1=after.get("read1_mean_length", ""),
-        mean_length_out_r2=after.get("read2_mean_length", ""),
+        # from the trimmed files; fastp's own report gives the mean length as a whole number
+        mean_length_out_r1=stats.loc[f"{unit}_R1", "sum_len"] / stats.loc[f"{unit}_R1", "num_seqs"],
+        mean_length_out_r2=stats.loc[f"{unit}_R2", "sum_len"] / stats.loc[f"{unit}_R2", "num_seqs"],
         q30_pct_in=100 * before["q30_rate"],
         q30_pct_out=100 * after["q30_rate"],
         gc_pct_out=100 * after["gc_content"],
@@ -120,6 +134,52 @@ fig.suptitle(f"fastp on {len(t)} units (one library on one run). Each dot is a u
              x=0.01, ha="left", fontsize=10, color=INK)
 fig.tight_layout(rect=(0, 0, 1, 0.95))
 fig.savefig(out_dir / "fastp_summary.png")
+
+# ---------------------------------------------------------------- the numbers quoted in the report
+L = []
+say = L.append
+reads_in = 2 * t["pairs_in"].sum()
+say("fastp: summary")
+say("==============")
+say(f"units {len(t)}; read pairs in {t['pairs_in'].sum():,}; kept {t['pairs_out'].sum():,} "
+    f"({100 * t['pairs_out'].sum() / t['pairs_in'].sum():.3f}%); removed {t['pairs_in'].sum() - t['pairs_out'].sum():,} "
+    f"({100 * (1 - t['pairs_out'].sum() / t['pairs_in'].sum()):.3f}%)")
+say("reads that failed fastp's filter (fastp counts reads, and both reads of a pair are removed together):")
+for col, label in [("reads_failed_low_quality", "low quality"), ("reads_failed_too_many_N", "too many N"),
+                   ("reads_failed_too_short", "too short")]:
+    say(f"  {label}: {t[col].sum():,} reads ({100 * t[col].sum() / reads_in:.3f}% of reads)")
+say(f"reads with adapter removed: {t['reads_adapter_trimmed'].sum():,} ({100 * t['reads_adapter_trimmed'].sum() / reads_in:.2f}%)")
+say(f"bases kept: {100 * t['bases_out'].sum() / t['bases_in'].sum():.3f}%; removed {100 * (1 - t['bases_out'].sum() / t['bases_in'].sum()):.3f}%; "
+    f"removed as adapter {100 * t['bases_adapter_trimmed'].sum() / t['bases_in'].sum():.3f}%")
+mean_len = pd.concat([t["mean_length_out_r1"], t["mean_length_out_r2"]])
+unit_len = t["bases_out"] / (2 * t["pairs_out"])
+say(f"mean read length after trimming, by unit: {unit_len.min():.2f} to {unit_len.max():.2f} "
+    f"(by file: {mean_len.min():.2f} to {mean_len.max():.2f}); shortest read kept: {t['shortest_read_out'].min()}")
+say("")
+say(f"Depth per haplotype by branch (bases / {genome_bp:,} bp), before and after trimming")
+b = t.groupby("branch")[["bases_in", "bases_out"]].sum() / genome_bp
+for name, r in b.iterrows():
+    say(f"  {name}: {r.bases_in:.2f} -> {r.bases_out:.2f} (lost {r.bases_in - r.bases_out:.3f})")
+lost = b.bases_in - b.bases_out
+say(f"  after trimming: lowest {b.bases_out.idxmin()} {b.bases_out.min():.1f}, highest {b.bases_out.idxmax()} {b.bases_out.max():.1f}; "
+    f"largest loss {lost.idxmax()} {lost.max():.3f}")
+say("")
+say(f"Over the {len(t)} units")
+say(f"  correlation of the share of pairs removed with the share of bases at Q30 or above (before trimming): "
+    f"{np.corrcoef(t['pairs_removed_pct'], t['q30_pct_in'])[0, 1]:+.2f}")
+say("The two runs of each library")
+for col, label in [("reads_adapter_trimmed_pct", "reads with adapter (%)"), ("pairs_overlapping_pct", "pairs overlapping (%)"),
+                   ("duplication_pct", "duplication (%)"), ("gc_pct_out", "GC content (%)")]:
+    two = t.sort_values("run").groupby("library")[col].agg(["first", "last", "size"])
+    two = two[two["size"] == 2]
+    say(f"  {label}: correlation {np.corrcoef(two['first'], two['last'])[0, 1]:.4f} over {len(two)} libraries; "
+        f"mean absolute difference {(two['first'] - two['last']).abs().mean():.3f} points")
+say("")
+say("Adapter pieces removed")
+say(f"  fastp lists the sequence of {pieces_listed:,} of {pieces_listed + pieces_other:,} "
+    f"({100 * pieces_listed / max(1, pieces_listed + pieces_other):.1f}%); the rest are under 'others'")
+say(f"  listed pieces that are not the start of the Illumina adapter {ADAPTER}: {pieces_unexpected:,}")
+(out_dir / "fastp_summary.txt").write_text("\n".join(L) + "\n")
 
 bad_files = t[(t["file_reads_r1"] != t["pairs_out"]) | (t["file_reads_r2"] != t["pairs_out"]) | (t["file_bases"] != t["bases_out"])]
 mismatch = t[t["pairs_in"] != t["pairs_expected"]]

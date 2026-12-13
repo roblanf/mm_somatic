@@ -109,6 +109,8 @@ print(f"  correlation of the number of private hashes with depth: {np.corrcoef(t
 x = summ.set_index("library").loc[libs]
 for col, label in [("gc_pct", "GC content"), ("q30_pct", "share of bases at Q30 or above"), ("depth_per_haplotype", "depth")]:
     print(f"  correlation of that share with {label}: {np.corrcoef(share, x[col].astype(float))[0, 1]:+.2f}")
+print(f"  correlation of the number of assembly hashes a library misses with depth: "
+      f"{np.corrcoef(t['assembly_missed'], x['depth_per_haplotype'].astype(float))[0, 1]:+.2f}")
 print("\n  per library (hashes below T):")
 print("  " + t.to_string(index=False).replace("\n", "\n  "))
 

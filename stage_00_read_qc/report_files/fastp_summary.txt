@@ -1,0 +1,41 @@
+fastp: summary
+==============
+units 96; read pairs in 1,032,138,638; kept 1,029,680,769 (99.762%); removed 2,457,869 (0.238%)
+reads that failed fastp's filter (fastp counts reads, and both reads of a pair are removed together):
+  low quality: 4,194,356 reads (0.203% of reads)
+  too many N: 721,382 reads (0.035% of reads)
+  too short: 0 reads (0.000% of reads)
+reads with adapter removed: 33,073,984 (1.60%)
+bases kept: 99.428%; removed 0.572%; removed as adapter 0.333%
+mean read length after trimming, by unit: 150.23 to 150.66 (by file: 150.23 to 150.66); shortest read kept: 31
+
+Depth per haplotype by branch (bases / 1,089,129,117 bp), before and after trimming
+  A: 19.59 -> 19.44 (lost 0.143)
+  B: 20.43 -> 20.35 (lost 0.080)
+  D: 19.81 -> 19.68 (lost 0.128)
+  E: 19.63 -> 19.51 (lost 0.125)
+  G: 15.44 -> 15.36 (lost 0.071)
+  H: 18.13 -> 17.98 (lost 0.148)
+  J: 17.29 -> 17.16 (lost 0.127)
+  K: 17.18 -> 17.10 (lost 0.086)
+  L: 16.79 -> 16.72 (lost 0.075)
+  N: 20.35 -> 20.27 (lost 0.084)
+  O: 16.78 -> 16.69 (lost 0.089)
+  P: 14.92 -> 14.82 (lost 0.091)
+  Q: 17.74 -> 17.61 (lost 0.129)
+  R: 17.98 -> 17.85 (lost 0.128)
+  S: 17.70 -> 17.63 (lost 0.069)
+  T: 16.44 -> 16.38 (lost 0.061)
+  after trimming: lowest P 14.8, highest B 20.4; largest loss H 0.148
+
+Over the 96 units
+  correlation of the share of pairs removed with the share of bases at Q30 or above (before trimming): -0.92
+The two runs of each library
+  reads with adapter (%): correlation 0.9990 over 48 libraries; mean absolute difference 0.014 points
+  pairs overlapping (%): correlation 0.9995 over 48 libraries; mean absolute difference 0.124 points
+  duplication (%): correlation 0.9534 over 48 libraries; mean absolute difference 0.079 points
+  GC content (%): correlation 0.9957 over 48 libraries; mean absolute difference 0.049 points
+
+Adapter pieces removed
+  fastp lists the sequence of 15,002,638 of 32,723,699 (45.8%); the rest are under 'others'
+  listed pieces that are not the start of the Illumina adapter AGATCGGAAGAGC: 0
