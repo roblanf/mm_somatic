@@ -784,6 +784,7 @@ The duplicate rule deals with the first kind for whole contigs outside the chrom
 - **M2 asks for exactly two places.** With three or more, two stretches cannot say how many the tree has.
 - **M2 does not mask one of two overlapping stretches.** They are an array of repeats, and taking one copy away does not leave one clean place.
 - **When in doubt, exclude.** The genome is large enough to leave out every stretch that is even mildly suspect.
+- **Excluded sequence stays in the reference.** For mapping, every read should have a good place to go, also in sequence that will not be used for calling. So nothing is taken out of the reference because it is suspect. A mask removes only a second copy of sequence that the reference keeps.
 - **Masking is better than excluding where it is safe.** Excluding a pair loses both copies. Masking the false copy gives the reads back to the real one, which can then be called.
 - **E3 is the net for what the alignments miss:** copies shorter or less alike than a pair, sequence that the assembly lacks, and sequence that the tree lacks.
 

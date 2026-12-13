@@ -14,8 +14,9 @@ The Meelup mallee diploid genome, sorted into two haplotypes by parental lineage
 * `E_phylacis_virginea_like.scaffolds.fa`
 * `E_phylacis.mito.ctg.fasta`
 * `E_phylacis.pltd.ctg.fasta`
+* `E_phylacis_unassigned_contigs.fa`
 
-Briefly, there are 11 full length chromosomes in each of the nuclear files. The plastid is complete and circular, and high quality. The mitochondrion is in 2 linear and 1 circular fragment and is much less certain.
+Briefly, there are 11 full length chromosomes in each of the nuclear files. The plastid is complete and circular, and high quality. The mitochondrion is in 2 linear and 1 circular fragment and is much less certain. The unassigned contigs are 117 contigs that could not be assigned to either haplotype. Most are copies of sequence already in the haplotypes (see Stage 1).
 
 A full summary and brief QC of these data is provided (by Claude) in `notes/mm_genome_summary.md`
 
