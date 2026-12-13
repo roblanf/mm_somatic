@@ -88,7 +88,7 @@ The plan is to look for somatic mutations one branch at a time. All 48 libraries
 | Stage | What happens | Data used |
 |---|---|---|
 | 0 | Read QC: adapter trimming only, and a check that every library is the same plant | each library alone |
-| 1 | Genome step: map all the libraries to the two haplotypes together, assemble the reads that do not map and add them to the genome as decoys for DNA from other organisms, map again, correct the genome where the short reads consistently disagree with it, map again, mask repeats, and mark the regions where reads can be placed with confidence | all libraries together (the only pooled step) |
+| 1 | Genome step: check the genome against itself and against the reads (leave out contigs that repeat a chromosome, replace false second copies by N, and list the stretches that are not to be used), map all the libraries to the two haplotypes together, assemble the reads that do not map and add them to the genome as decoys for DNA from other organisms, map again, correct the genome where the short reads consistently disagree with it, map again, mask repeats, and mark the regions where reads can be placed with confidence | all libraries together (the only pooled step) |
 | 2 | Alignments for each library, and its sequencing error rates measured from its own reads | each library alone |
 | 3 | Counts of each base at every site, for each sample | each branch alone |
 | 4 | Genotype likelihoods from those counts, computed without using the genome's base at the site | each branch alone |
@@ -112,3 +112,27 @@ To reproduce, from the top folder of the repo, in the conda environment of `envi
 snakemake -s stage_00_read_qc/Snakefile --sdm conda --cores 48 mash   # identity check
 snakemake -s stage_00_read_qc/Snakefile --sdm conda --cores 48 trim   # adapter trimming
 ```
+
+# Stage 1: Genome
+
+The workflow, and a full report with figures, are in [`stage_01_genome/`](stage_01_genome/). This stage is in progress: the mapping reference is built, and the 48 libraries have not been mapped to it yet.
+
+* **Contigs outside the chromosomes: done.** 274 of the 288 contigs that are not chromosomes repeat sequence that the genome already has, and are left out of the mapping reference. Fourteen stay in. Eight of those are from a fungus that is also in the short reads of the leaves.
+* **False second copies: done.** The genome was aligned to itself, and the three libraries of one branch were mapped as a probe for read depth. 16 stretches that the genome holds twice and the tree has once are replaced by N in the mapping reference (7.1 Mbp, 0.67% of the nuclear genome). Most of it is on chromosomes 3 and 5 of the *decipiens*-like haplotype, which hold copies of the *virginea*-like chromosomes there.
+* **Stretches not to be used: done.** A further 13.6 Mbp (1.28%) stay in the mapping reference and are left out of the analysis: near-identical stretches that the tree really has twice, arrays of repeats, and stretches of odd read depth.
+* **The mapping reference** is the two haplotypes, the chloroplast, the mitochondrion, the fourteen contigs and PhiX: 41 sequences, 1,072 Mbp.
+* **Written rules decide all of this.** No rule names a sequence or a position, so the stage can be run again on a new version of the genome. The report says how.
+* **Still to come:** mapping all the libraries, decoys from the reads that do not map, correcting the genome, and masking repeats.
+
+To reproduce what has been run, from the top folder of the repo, in the conda environment of `environment.yml`, after the `trim` target of stage 0:
+
+```bash
+snakemake -s stage_01_genome/Snakefile --cores 40 contigs      # the contigs that the assembly left out
+snakemake -s stage_01_genome/Snakefile --cores 40 duplicates   # contigs that repeat a chromosome
+snakemake -s stage_01_genome/Snakefile --cores 40 unmasked     # the reference before masking
+snakemake -s stage_01_genome/Snakefile --cores 40 probe        # three libraries mapped, for read depth
+snakemake -s stage_01_genome/Snakefile --cores 40 copies       # what is masked and what is not used
+snakemake -s stage_01_genome/Snakefile --cores 40 reference    # the mapping reference
+```
+
+The report also has the BLAST searches that name the fungus, which need 319 GB of NCBI databases.

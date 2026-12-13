@@ -1,10 +1,10 @@
 # Meelup Mallee genome summary
 
-Written 2026-12-11. This describes the files in `raw_data/`, which is not in the repository; the files are identified by the checksums below.
+Written 2026-12-11. The unassigned contigs arrived on 2026-12-12 and are summarised here; their check is part of stage 1 (`stage_01_genome/`). This describes the files in `raw_data/`, which is not in the repository; the files are identified by the checksums below.
 
 ## What is there
 
-The *Eucalyptus* × *phylacis* (Meelup Mallee) genome in four FASTA files: the nuclear genome as two haplotypes, one per parental species, and the two organelle genomes.
+The *Eucalyptus* × *phylacis* (Meelup Mallee) genome in four FASTA files: the nuclear genome as two haplotypes, one per parental species, and the two organelle genomes. A fifth file holds the contigs that the assembly left out.
 
 | File | Contents | Size | md5 |
 |---|---|---|---|
@@ -12,6 +12,7 @@ The *Eucalyptus* × *phylacis* (Meelup Mallee) genome in four FASTA files: the n
 | `E_phylacis_virginea_like.scaffolds.fa` | Nuclear haplotype from *E. virginea* | 507 MB | `bfac9b6e33626bae4e13bf60076f658e` |
 | `E_phylacis.pltd.ctg.fasta` | Chloroplast genome | 159 kB | `f598db75bd7b37f3653bd6d231d3e954` |
 | `E_phylacis.mito.ctg.fasta` | Mitochondrial genome | 455 kB | `ff5004fc087c90cbb3fb17bcdc0dba5c` |
+| `E_phylacis_unassigned_contigs.fa` | The 117 contigs not assigned to a parent; see [Unassigned contigs](#unassigned-contigs) | 9.8 MB | `c99ae5659fee482620dd8e9a888ab507` |
 | `unnamed.jpg` | Map of the samples for short-read sequencing; not covered here | 110 kB | `19dd4a2ba4ce08a23f0f42c12463dc31` |
 
 Each nuclear file holds 11 chromosome scaffolds plus unplaced contigs. Both organelle genomes come from the *E. virginea* (maternal) parent. There is no annotation and no read data.
@@ -142,7 +143,9 @@ A window is called telomeric if it has ≥ 100 copies of the motif on either str
 - ***virginea*-like:** all 22 chromosome ends are telomeric, and no unplaced contig is.
 - ***decipiens*-like:** 20 of 22 ends are telomeric. Chr05 and Chr11 have no telomere at their end.
 - ***decipiens*-like Chr05 start:** the telomere array sits at 90–120 kb, not at the first base. It is preceded by 70 kb of sequence and the 20 kb gap.
-- **Unplaced *decipiens*-like contigs with a telomere array:** `h2tg000022l` (1.85 Mbp, array at its end), `h1tg000050l` (0.89 Mbp, at its start) and `h1tg000357l_RagTag` (82 kb, at its start). These are candidates for the two missing ends, but that has not been tested.
+- **Unplaced *decipiens*-like contigs with a telomere array:** `h2tg000022l` (1.85 Mbp, array at its end), `h1tg000050l` (0.89 Mbp, at its start) and `h1tg000357l_RagTag` (82 kb, at its start). These are candidates for the two missing ends. The duplicate check of stage 1 (13 December 2026, `stage_01_genome/README.md`) adds two facts, and no more than that has been tested:
+  - `h1tg000050l` lies whole inside `h2tg000022l` (bases 932,412–1,818,953, opposite strand), so the two are one end assembled twice.
+  - The first 260 kb of `h2tg000022l` repeat Chr05 at 57,688,469–57,945,128 at 99.98% identity. That stretch ends at the 100 bp gap of Chr05 (table above), about 5 Mbp before the end of the chromosome.
 - Arrays span roughly 10–80 kb per end, and all are in the expected orientation (`AAACCCT` at starts, `AGGGTTT` at ends).
 
 ### Unplaced contigs
@@ -224,6 +227,22 @@ done
 - Counts are BLAST hits, not loci: a nuclear locus matching the chloroplast inverted repeat is counted once per copy.
 - No nuclear sequence is mostly organellar. The most affected is the unplaced *virginea*-like contig `h1tg000069l_RagTag` (122.5 kb), at most a third of which is mitochondrion-like, mostly at 87–94% identity.
 
+## Unassigned contigs
+
+Added 2026-12-12. `E_phylacis_unassigned_contigs.fa` holds the 117 contigs that the manuscript could not assign to a parent: 10,123,330 bp, 30,917 bp to 593,056 bp each. They were checked as the first part of stage 1. The method, the commands and the full results are in [`stage_01_genome/`](../stage_01_genome/), and every contig is listed with its group in [`unassigned_contigs.tsv`](../stage_01_genome/report_files/unassigned_contigs.tsv).
+
+| Group | Contigs | Length (bp) | GC (%) | 21-mers also in the assembly (%) |
+|---|---|---|---|---|
+| Copy of sequence already in a haplotype file | 106 | 8,742,580 | 36.3–42.1 | 99.8–100 |
+| Copy of lower quality (`h1tg000311l`) | 1 | 217,880 | 40.8 | 97.8 |
+| rDNA array (`h1tg000095l`) | 1 | 593,056 | 54.7 | 80.9 |
+| Telomere array (`h1tg000388l`) | 1 | 35,155 | 42.9 | 100 |
+| Another organism: seven nuclear contigs and a mitochondrial genome | 8 | 534,659 | 55.0–55.5 and 30.7 | 0.1–0.7 |
+
+- **Copies:** each of the 106 is matched from its first base to its last by one stretch of one haplotype (59 *decipiens*-like, 47 *virginea*-like), with 1 to 20 differences. They are second assemblies of stretches that are already in the files.
+- **Not copies:** an array of 45S rDNA units, 35 kb of telomere repeat, and eight contigs of another organism that is also in the short reads of every library looked at. BLAST against NCBI's `core_nt` places it in the fungal order Mycosphaerellales, with no close relative in the database (best matches 70–87% identical; `stage_01_genome/README.md`).
+- **In the mapping reference:** the ten contigs that are not copies. The 107 copies are left out.
+
 ## Things to know before using these files
 
 ```bash
@@ -233,7 +252,8 @@ cat raw_data/*.fa raw_data/*.fasta | seqkit rmdup -s > /dev/null   # reports ide
 
 - **Name collision:** `Chr01_RagTag` to `Chr11_RagTag` occur in both nuclear files, so sequences must be renamed before the files are combined into one reference. All other names are unique, and no sequence is duplicated across the four files.
 - **Organelle names:** `ctg000001l` (mitochondrion) and `ctg000001c` (chloroplast) differ only in their last letter. The header lines also carry tab-separated Oatk metadata after the name.
-- **Missing sequence:** the 117 unassigned contigs (10.1 Mbp) are in none of the files, so reads from them have no correct target.
+- **Unassigned contigs:** 107 of the 117 (8.96 Mbp) are second copies of sequence that is already in the two haplotype files. Adding them to a mapping reference would give the reads from those stretches of chromosome two equally good targets. The other ten are an rDNA array, a telomere array and eight contigs from another organism (see [Unassigned contigs](#unassigned-contigs)).
+- **Unplaced contigs:** 167 of the 171 (19.06 of 27.82 Mbp) are duplicates too: at least 90% of each is matched by a chromosome or by a longer contig at 99% identity or more. 155 repeat a chromosome of their own haplotype, 11 a chromosome of the other haplotype and one another unplaced contig. The four that are not are `h2tg000013l_RagTag` (6.68 Mbp), `h2tg000022l` (1.85 Mbp) and `h1tg000357l_RagTag` (82 kb) in the *decipiens*-like file, and `h1tg000089l_RagTag` (140 kb) in the *virginea*-like file. Method and tables: `stage_01_genome/README.md`, *Duplicate contigs*.
 - **No repeat masking** of any kind.
 - **Sequence that is not unique across the files:** the two chloroplast inverted-repeat copies, the chloroplast-derived segments in the mitochondrion, and the near-identical organelle-like insertions in the nuclear haplotypes.
 - **Least reliable nuclear regions:** the last ~5 Mbp of *decipiens*-like Chr05 (three gaps totalling 1.46 Mbp, no telomere), and Chr02 at about 17–21 Mbp in both haplotypes (a cluster of gaps and 60–370 kb contigs).
