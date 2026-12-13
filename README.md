@@ -24,10 +24,11 @@ Raw short read sequencing data.
 
 * 16 branches were sampled, from 13 stems of the plant. Stems 17, 19 and 23 each have two branches (K and Q, L and R, S and T).
 * Three leaves were taken from the tip of each branch. Each leaf is one sample and one sequencing library, so there are 48 libraries.
+* One library was labelled ambiguously and is not used. Its files are named `MMB`, with no letter for the leaf, and it had been taken for the third leaf of branch B (`MMBC` in the table). Read depth after mapping shows that it is not a leaf of branch B (stage 1). That leaves 47 libraries, two of them for branch B.
 * The libraries were ordered as PCR-free and were sequenced with Illumina paired reads of 151 bp. Each library was sequenced on two runs.
 * In total there are 1,032 million read pairs (312 Gbp).
 
-In the table below a branch is named by its letter, and its three samples are numbered 1 to 3 (leaves A, B and C in the library and file names). Depth is the raw bases divided by 1,089 Mbp, the two haplotypes together, so it is the depth to expect on each haplotype before any filtering. Added over its three samples, a branch has 14.9× (branch P) to 20.4× (branches B and N).
+In the table below a branch is named by its letter, and its three samples are numbered 1 to 3 (leaves A, B and C in the library and file names). Depth is the raw bases divided by 1,089 Mbp, the two haplotypes together, so it is the depth to expect on each haplotype before any filtering. Added over its three samples, a branch has 14.9× (branch P) to 20.4× (branches B and N). Without the library that is not used, branch B has 13.6×.
 
 | Branch | Stem | Sample | Library | Read pairs (millions) | Bases (Gbp) | Depth (×) |
 |---|---|---|---|---|---|---|
@@ -36,7 +37,7 @@ In the table below a branch is named by its letter, and its three samples are nu
 | A | 2 | 3 | `MMAC` | 25.2 | 7.61 | 7.0 |
 | B | 3 | 1 | `MMBA` | 22.6 | 6.84 | 6.3 |
 | B | 3 | 2 | `MMBB` | 26.3 | 7.93 | 7.3 |
-| B | 3 | 3 | `MMBC` | 24.8 | 7.48 | 6.9 |
+| B | 3 | 3 | `MMBC` (labelled `MMB`, not used) | 24.8 | 7.48 | 6.9 |
 | D | 7 | 1 | `MMDA` | 25.6 | 7.74 | 7.1 |
 | D | 7 | 2 | `MMDB` | 24.0 | 7.26 | 6.7 |
 | D | 7 | 3 | `MMDC` | 21.8 | 6.57 | 6.0 |
@@ -84,7 +85,7 @@ A full summary and brief QC of these data is provided (by Claude) in `notes/mm_s
 
 # Analysis outline
 
-The plan is to look for somatic mutations one branch at a time. All 48 libraries are used together only once, at the start, to check and correct the genome. After that each branch is analysed on its own from its three samples, and the branches are compared only at the end.
+The plan is to look for somatic mutations one branch at a time. All libraries in use are used together only once, at the start, to check and correct the genome. After that each branch is analysed on its own from its three samples, and the branches are compared only at the end.
 
 | Stage | What happens | Data used |
 |---|---|---|
@@ -116,14 +117,19 @@ snakemake -s stage_00_read_qc/Snakefile --sdm conda --cores 48 trim   # adapter 
 
 # Stage 1: Genome
 
-The workflow, and a full report with figures, are in [`stage_01_genome/`](stage_01_genome/). This stage is in progress: the mapping reference is built, and the 48 libraries have not been mapped to it yet.
+The workflow, and a full report with figures, are in [`stage_01_genome/`](stage_01_genome/). This stage is in progress: the mapping reference is built, all 48 libraries are mapped to it, and the mapping has been checked.
 
 * **Contigs outside the chromosomes: done.** 274 of the 288 contigs that are not chromosomes repeat sequence that the genome already has, and are left out of the mapping reference. Fourteen stay in. Eight of those are from a fungus that is also in the short reads of the leaves.
 * **False second copies: done.** The genome was aligned to itself, and the three libraries of one branch were mapped as a probe for read depth. 16 stretches that the genome holds twice and the tree has once are replaced by N in the mapping reference (7.1 Mbp, 0.67% of the nuclear genome). Most of it is on chromosomes 3 and 5 of the *decipiens*-like haplotype, which hold copies of the *virginea*-like chromosomes there.
-* **Stretches not to be used: done.** A further 13.6 Mbp (1.28%) stay in the mapping reference and are left out of the analysis: near-identical stretches that the tree really has twice, arrays of repeats, and stretches of odd read depth.
+* **Stretches not to be used: done.** A further 14.7 Mbp (1.37%) stay in the mapping reference and are left out of the analysis: near-identical stretches that the tree really has twice, arrays of repeats, stretches of odd read depth, and stretches where branches differ in read depth. 13.6 Mbp of it were listed before the mapping, and 1.1 Mbp were added from the depth of all libraries.
 * **The mapping reference** is the two haplotypes, the chloroplast, the mitochondrion, the fourteen contigs and PhiX: 41 sequences, 1,072 Mbp.
 * **Written rules decide all of this.** No rule names a sequence or a position, so the stage can be run again on a new version of the genome. The report says how.
-* **Still to come:** mapping all the libraries, decoys from the reads that do not map, correcting the genome, and masking repeats.
+* **Mapping: done.** All 48 libraries are mapped to the mapping reference, and no read was lost. A median of 99.44% of a library's reads map. Depth per branch is 15.4× on each haplotype (11.8× for branch B, 13.3× to 17.7× for the others).
+* **The masking did what it was for.** The copies that stay carry the reads of both: they went from 0.55 to 1.03 of single-copy depth.
+* **Branches differ in the number of copies at seven large stretches,** and the same groups of branches come up each time: A with D; G, H and P; K with Q; L, R, S and T; N with O. One is a deletion of about 100 kb that L, R, S and T share. This is the first signal of how the stems are related.
+* **One library is not used.** At those stretches the library labelled `MMB` has the copy numbers of L, R, S and T, not of branch B.
+* **Duplicates.** 2.6% of read pairs are copies of another pair, most of them made within a sequencing run. Whether the libraries are PCR-free stays open, so no later step relies on it.
+* **Still to come:** decoys from the reads that do not map, correcting the genome, and masking repeats.
 
 To reproduce what has been run, from the top folder of the repo, in the conda environment of `environment.yml`, after the `trim` target of stage 0:
 
@@ -134,6 +140,8 @@ snakemake -s stage_01_genome/Snakefile --cores 40 unmasked     # the reference b
 snakemake -s stage_01_genome/Snakefile --cores 40 probe        # three libraries mapped, for read depth
 snakemake -s stage_01_genome/Snakefile --cores 40 copies       # what is masked and what is not used
 snakemake -s stage_01_genome/Snakefile --cores 40 reference    # the mapping reference
+snakemake -s stage_01_genome/Snakefile --cores 48 mapping --config 'threads={"bwa": 20, "sort": 4, "samtools": 8}'   # all libraries mapped
+snakemake -s stage_01_genome/Snakefile --cores 48 mapping_report   # the mapping, checked
 ```
 
 The report also has the BLAST searches that name the fungus, which need 319 GB of NCBI databases.
