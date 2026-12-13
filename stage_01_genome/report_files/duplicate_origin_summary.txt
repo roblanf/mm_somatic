@@ -1,0 +1,31 @@
+Duplicates of 48 libraries (96 units): where they come from
+  Sample: read 1 of proper pairs on the sequences of dec and vir at mapping quality 30 or more whose leftmost position is a multiple of 16; 55,250,726 pairs.
+
+1. Pairs with the same ends inside a library
+  Same strand (copies of one strand of one molecule): 1,437,959 pairs beyond the first, 2.60% of the sampled pairs (per library 1.84% to 3.34%).
+  Both strands (the two strands of one fragment; nothing copied): 143,444, 0.26% (per library 0.15% to 0.46%).
+  Marked as duplicates by samtools markdup: 2.00% to 3.72% of the sampled pairs per library.
+  Where the second cluster of a same-strand copy was:
+    other run                   133,130    9.26%
+    same run, other lane        648,371   45.09%
+    same lane, other tile       639,127   44.45%
+    same tile, further           10,487    0.73%
+    same tile, optical            6,844    0.48%
+  Of the copies within a run: other lane 49.7% (random placement gives 50.0%), other tile of the same lane 49.0% (49.2%), same tile 1.31% (0.79%). Medians over the libraries.
+  Copies in another run: 4.6% to 17.8% of a library's same-strand copies (median 8.7%).
+  Before or after the runs were loaded? Two pairs of one library that were both in the tube before its runs were loaded fall in different runs 50.0% of the time (from the share of the library's pairs in each run; median of the libraries).
+    Both-strand pairs in different runs: 50.1% (per library 38.9% to 52.7%): the two strands of a fragment reached the runs independently.
+    Same-strand copies in different runs: 8.7%. So copies that were in the tube before the runs make up 0.44% of the sampled pairs (per library 0.26% to 0.89%), and copies made within a run 2.09% (1.56% to 2.75%).
+    A library made without any copying step has no same-strand copies in the tube. See the stage report for what this does and does not show.
+
+2. Fragments shared between libraries (same ends, same strand)
+  Chance rate, from libraries that share no run: 29,412 shared in 2304 pairs of units = 0.0386 per billion pairs of pairs.
+    same run                            1104 pairs of units; shared   15,856; by chance   14,093.8; ratio 1.13
+    other run, libraries share a run    1104 pairs of units; shared   14,578; by chance   14,086.6; ratio 1.03
+    libraries share no run              2304 pairs of units; shared   29,412; by chance   29,412.0; ratio 1.00
+
+3. Read pairs in the wrong library, per run (see the top of scripts/duplicate_origin.py for the reasoning)
+  run 429: 24 of 24 libraries; within-unit copy pairs 373,337; shared between libraries 3,688 (by chance 3499.0; by the chance rate of the same pool 3264.3); misassigned 0.03% of pairs (+- 0.01), or 0.06% with the chance rate of the same pool
+  run 435: 24 of 24 libraries; within-unit copy pairs 410,046; shared between libraries 3,687 (by chance 3801.6; by the chance rate of the same pool 3546.6); misassigned -0.01% of pairs (+- 0.01), or 0.02% with the chance rate of the same pool
+  run 426: 24 of 24 libraries; within-unit copy pairs 255,699; shared between libraries 4,026 (by chance 3231.0; by the chance rate of the same pool 3697.5); misassigned 0.16% of pairs (+- 0.02), or 0.06% with the chance rate of the same pool
+  run 427: 24 of 24 libraries; within-unit copy pairs 275,047; shared between libraries 4,455 (by chance 3562.2; by the chance rate of the same pool 4076.6); misassigned 0.16% of pairs (+- 0.02), or 0.07% with the chance rate of the same pool

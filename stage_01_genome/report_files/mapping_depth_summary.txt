@@ -1,0 +1,124 @@
+Depth of 47 libraries of 16 branches on the mapping reference (results/stage_01_genome/ref/round1/ref.fa.fai)
+  Not used (see config/libraries_not_used.tsv): MMBC. Left out of the pool and of the branches in checks 1 to 4; measured in check 5.
+  Single-copy depth of the pool (median of the full 10,000 bp windows of the chromosomes): 246.46x, at mapping quality 30 or more 235.79x (95.7%).
+  Per branch: median 15.36x; lowest 11.78x (B); highest 17.68x (N).
+  A 17.3  B 11.8  D 17.6  E 17.0  G 13.7  H 16.1  J 15.3  K 15.3  L 14.4  N 17.7  O 15.0  P 13.3  Q 15.4  R 16.0  S 15.5  T 14.4
+
+1. The stretches that stay (16 masked stretches)
+  Genome-wide, depth at mapping quality 30 or more is 0.957 of the depth of all reads.
+  Verdict `one copy` (pooled relative depth below 1.3): 15 of 16.
+  Before masking (probe libraries MMAA MMAB MMAC on the unmasked reference): median relative depth 0.55, range 0.46-0.85; at mapping quality 30 or more: median 0.01, range 0.00-0.07.
+  Pooled relative depth: median 1.03, range 0.87-1.43; at mapping quality 30 or more: median 0.88, range 0.05-1.04.
+    M01 (M2) stays dec_Chr01_RagTag:29945650-29993570 (47,920 bp): before masking (probe) 0.51, mapq30 0.01; now 0.99, mapq30 0.51 (forecast 1.08); branches K 0.97 to E 1.07; relative depth on the masked stretch itself 0.0
+    M02 (M1) stays dec_Chr02_RagTag:16070100-16144805 (74,705 bp): before masking (probe) 0.54, mapq30 0.01; now 1.06, mapq30 1.01 (forecast 1.1); branches J 1.00 to L 1.12; relative depth on the masked stretch itself 0.0
+    M03 (M1) stays dec_Chr02_RagTag:16180779-16285875 (105,096 bp): before masking (probe) 0.85, mapq30 0.00; now 1.43, mapq30 0.92 (forecast 1.65); branches B 1.32 to O 1.57; relative depth on the masked stretch itself 0.0
+    M04 (M1) stays dec_Chr02_RagTag:19169683-19239094 (69,411 bp): before masking (probe) 0.60, mapq30 0.00; now 1.05, mapq30 0.39 (forecast 1.21); branches H 1.01 to L 1.13; relative depth on the masked stretch itself 0.0
+    M05 (M2) stays dec_Chr02_RagTag:51293582-51347687 (54,105 bp): before masking (probe) 0.46, mapq30 0.01; now 0.87, mapq30 0.86 (forecast 0.92); branches L 0.82 to E 0.91; relative depth on the masked stretch itself 0.0
+    M06 (M2) stays vir_Chr03_RagTag:27918511-30439098 (2,520,587 bp): before masking (probe) 0.55, mapq30 0.01; now 1.07, mapq30 1.04 (forecast 1.1); branches H 1.05 to L 1.12; relative depth on the masked stretch itself 0.0
+    M07 (M1) stays dec_h2tg000013l_RagTag:5357207-5452365 (95,158 bp): before masking (probe) 0.56, mapq30 0.01; now 1.07, mapq30 1.02 (forecast 1.1); branches G 1.05 to L 1.15; relative depth on the masked stretch itself 0.0
+    M08 (M1) stays vir_Chr05_RagTag:163410-233577 (70,167 bp): before masking (probe) 0.64, mapq30 0.01; now 1.02, mapq30 0.73 (forecast 1.26); branches S 0.95 to J 1.07; relative depth on the masked stretch itself 0.0
+    M09 (M1) stays vir_Chr05_RagTag:54309837-57297340 (2,987,503 bp): before masking (probe) 0.53, mapq30 0.00; now 1.02, mapq30 0.74 (forecast 1.05); branches J 1.00 to L 1.06; relative depth on the masked stretch itself 0.0
+    M10 (M1) stays vir_Chr05_RagTag:58391127-58804079 (412,952 bp): before masking (probe) 0.66, mapq30 0.00; now 1.03, mapq30 0.05 (forecast 1.33); branches N 0.98 to E 1.12; relative depth on the masked stretch itself 0.0
+    M11 (M1) stays vir_Chr05_RagTag:59176105-59346625 (170,520 bp): before masking (probe) 0.56, mapq30 0.00; now 1.04, mapq30 0.08 (forecast 1.11); branches G 0.96 to E 1.27; relative depth on the masked stretch itself 0.0
+    M12 (M2) stays dec_Chr03_RagTag:31336095-31405550 (69,455 bp): before masking (probe) 0.51, mapq30 0.01; now 1.01, mapq30 0.89 (forecast 1.04); branches S 0.98 to N 1.06; relative depth on the masked stretch itself 0.0
+    M13 (M2) stays dec_Chr05_RagTag:57688468-57945128 (256,660 bp): before masking (probe) 0.57, mapq30 0.00; now 1.06, mapq30 0.12 (forecast 1.13); branches E 0.97 to L 1.14; relative depth on the masked stretch itself 0.0
+    M14 (M1) stays vir_Chr02_RagTag:19281277-19347974 (66,697 bp): before masking (probe) 0.51, mapq30 0.01; now 1.00, mapq30 0.99 (forecast 1.03); branches H 0.96 to T 1.04; relative depth on the masked stretch itself 0.0
+    M15 (M1) stays dec_Chr02_RagTag:32402330-32463783 (61,453 bp): before masking (probe) 0.53, mapq30 0.01; now 1.02, mapq30 1.00 (forecast 1.02); branches A 1.00 to R 1.07; relative depth on the masked stretch itself 0.0
+    M16 (M2) stays vir_Chr08_RagTag:50004843-50053426 (48,583 bp): before masking (probe) 0.55, mapq30 0.07; now 0.97, mapq30 0.96 (forecast 1.05); branches N 0.93 to S 1.01; relative depth on the masked stretch itself 0.0
+
+2. Runs of 30,000 bp or more with odd depth, measured on the pool (thresholds of rule E3: none below 0.1, low below 0.7, high above 1.5; running median of 5 windows of 10,000 bp)
+  Measured: 37 runs, 3,943,843 bp. Forecast from the probe: 46 runs, 4,224,728 bp.
+    none  measured   3 runs    127,528 bp; forecast   3 runs    127,528 bp
+    low   measured  21 runs  1,137,704 bp; forecast  29 runs  1,538,589 bp
+    high  measured  13 runs  2,678,611 bp; forecast  14 runs  2,558,611 bp
+  Measured runs that the forecast did not have (less than half inside a forecast run): 4, 170,000 bp.
+  Measured runs that are not wholly excluded: 9; their bases outside the excluded stretches: 159,649 bp.
+    new: high  dec_Chr02_RagTag:19,980,000-20,040,000 (60,000 bp) relative depth 1.61 (mapq30 0.04); branches 1.21-1.9, 13 of 16 in this class; excluded 100.0%
+    new: low   dec_Chr10_RagTag:14,570,000-14,620,000 (50,000 bp) relative depth 0.68 (mapq30 0.0); branches 0.63-0.76, 14 of 16 in this class; excluded 100.0%
+    new: low   dec_Chr10_RagTag:38,470,000-38,500,000 (30,000 bp) relative depth 0.12 (mapq30 0.0); branches 0.09-0.16, 15 of 16 in this class; excluded 0.0%
+    new: none  vir_Chr11_RagTag:0-30,000 (30,000 bp) relative depth 0.08 (mapq30 0.0); branches 0.06-0.1, 15 of 16 in this class; excluded 0.0%
+  Forecast runs that were not measured (less than half inside a measured run): 12, 530,885 bp.
+    not measured: low   dec_Chr01_RagTag:7,010,000-7,040,000 (30,000 bp) forecast 0.56, measured 1.0
+    not measured: low   dec_Chr01_RagTag:40,970,000-41,000,000 (30,000 bp) forecast 0.47, measured 0.59
+    not measured: low   dec_Chr06_RagTag:23,540,000-23,570,000 (30,000 bp) forecast 0.45, measured 0.71
+    not measured: low   dec_Chr06_RagTag:45,220,000-45,250,000 (30,000 bp) forecast 0.56, measured 0.72
+    not measured: low   dec_Chr07_RagTag:12,420,000-12,600,000 (180,000 bp) forecast 0.55, measured 1.03
+    not measured: low   dec_h2tg000013l_RagTag:0-40,000 (40,000 bp) forecast 0.52, measured 0.81
+    not measured: none  dec_h1tg000357l_RagTag:0-30,000 (30,000 bp) forecast 0.06, measured 0.08
+    not measured: high  vir_Chr03_RagTag:27,920,000-27,950,000 (30,000 bp) forecast 1.57, measured 1.0
+    not measured: low   vir_Chr04_RagTag:4,300,000-4,340,000 (40,000 bp) forecast 0.68, measured 0.69
+    not measured: low   vir_Chr07_RagTag:45,160,000-45,190,885 (30,885 bp) forecast 0.3, measured 0.44
+    not measured: low   vir_Chr08_RagTag:0-30,000 (30,000 bp) forecast 0.1, measured 0.14
+    not measured: low   vir_Chr10_RagTag:0-30,000 (30,000 bp) forecast 0.11, measured 0.09
+
+3. Mean relative depth of the sequences (each branch against its own single-copy depth)
+  Chromosomes (22): pooled 0.969 to 1.029. A branch's value over the median of the branches: 0.981 to 1.032 over all chromosomes and branches.
+    dec_h2tg000013l_RagTag (6,681,314 bp): pooled 1.05 (mapq30 1.02); branches 1.04 (G) to 1.09 (L)
+    dec_h1tg000357l_RagTag (81,593 bp): pooled 1.19 (mapq30 0.46); branches 1.11 (J) to 1.38 (E)
+    dec_h2tg000022l (1,848,943 bp): pooled 1.09 (mapq30 0.50); branches 1.02 (N) to 1.16 (L)
+    vir_h1tg000089l_RagTag (139,552 bp): pooled 0.53 (mapq30 0.00); branches 0.51 (L) to 0.55 (O)
+    pltd_ctg000001c (160,190 bp): pooled 248.49 (mapq30 156.66); branches 151.15 (K) to 420.83 (E)
+    mito_ctg000001l (355,146 bp): pooled 32.40 (mapq30 28.11); branches 23.82 (H) to 45.98 (L)
+    mito_ctg000002l (23,355 bp): pooled 34.46 (mapq30 33.79); branches 24.95 (H) to 51.35 (S)
+    mito_ctg000003c (79,427 bp): pooled 26.08 (mapq30 24.94); branches 18.83 (H) to 37.25 (L)
+    una_h1tg000016l (56,568 bp): pooled 0.08 (mapq30 0.08); branches 0.00 (N) to 0.44 (Q)
+    una_h1tg000095l (593,056 bp): pooled 3.45 (mapq30 0.01); branches 1.98 (B) to 5.22 (O)
+    una_h1tg000197l (86,306 bp): pooled 0.08 (mapq30 0.08); branches 0.00 (N) to 0.42 (Q)
+    una_h1tg000251l (116,421 bp): pooled 0.08 (mapq30 0.08); branches 0.00 (N) to 0.43 (Q)
+    una_h1tg000257l (54,413 bp): pooled 0.09 (mapq30 0.09); branches 0.00 (E) to 0.44 (Q)
+    una_h1tg000308l (30,917 bp): pooled 0.10 (mapq30 0.10); branches 0.00 (N) to 0.47 (Q)
+    una_h1tg000343l (86,414 bp): pooled 0.08 (mapq30 0.08); branches 0.00 (N) to 0.43 (Q)
+    una_h1tg000344l (53,318 bp): pooled 0.07 (mapq30 0.07); branches 0.00 (N) to 0.38 (Q)
+    una_h1tg000388l (35,155 bp): pooled 0.74 (mapq30 0.02); branches 0.63 (R) to 0.94 (B)
+    una_h2tg000145l (50,302 bp): pooled 0.99 (mapq30 0.35); branches 0.00 (N) to 5.17 (Q)
+    phix_NC_001422.1 (5,386 bp): pooled 743.71 (mapq30 743.56); branches 460.22 (Q) to 1086.59 (L)
+
+4. Stretches where one branch differs from the others (windows of 100,000 bp; a run is 2 or more windows with a ratio to the others below 0.75 or above 1.25)
+  Full chromosome windows compared: 10,526 per branch. Ratio to the others over all branches and windows: standard deviation 0.0261; percentiles 0.01% 0.680, 0.1% 0.887, 1% 0.946, 50% 1.000, 99% 1.061, 99.9% 1.151, 99.99% 1.758.
+  Standard deviation per branch: A 0.0202  B 0.0236  D 0.0184  E 0.0346  G 0.0204  H 0.0203  J 0.0218  K 0.0277  L 0.0417  N 0.0269  O 0.0225  P 0.0195  Q 0.0324  R 0.0274  S 0.0235  T 0.0245
+  Single windows outside the thresholds, per branch: A 5  B 16  D 5  E 12  G 7  H 6  J 5  K 7  L 9  N 11  O 7  P 7  Q 7  R 8  S 7  T 7
+  Runs: 30, 8,000,000 bp, in 15 branches.
+    A low  dec_Chr07_RagTag:12,400,000-12,600,000 (200,000 bp): ratio 0.511; leaves MMAA 0.53 MMAB 0.50 MMAC 0.50; median relative depth of the branches 1.1; other branches 0.52-1.06; excluded 100.0%
+    A low  vir_Chr02_RagTag:17,100,000-17,300,000 (200,000 bp): ratio 0.686; leaves MMAA 0.71 MMAB 0.69 MMAC 0.66; median relative depth of the branches 3.34; other branches 0.65-1.88; excluded 90.0%
+    B low  dec_Chr02_RagTag:20,800,000-21,100,000 (300,000 bp): ratio 0.609; leaves MMBA 0.59 MMBB 0.63; median relative depth of the branches 3.51; other branches 0.78-1.77; excluded 100.0%
+    B low  vir_Chr02_RagTag:16,900,000-17,300,000 (400,000 bp): ratio 0.688; leaves MMBA 0.67 MMBB 0.71; median relative depth of the branches 2.98; other branches 0.74-2.09; excluded 92.5%
+    B low  vir_Chr02_RagTag:18,400,000-18,600,000 (200,000 bp): ratio 0.702; leaves MMBA 0.67 MMBB 0.73; median relative depth of the branches 3.41; other branches 0.72-1.95; excluded 95.0%
+    D low  dec_Chr07_RagTag:12,400,000-12,600,000 (200,000 bp): ratio 0.524; leaves MMDA 0.51 MMDB 0.54 MMDC 0.52; median relative depth of the branches 1.1; other branches 0.51-1.06; excluded 100.0%
+    D low  vir_Chr02_RagTag:17,100,000-17,300,000 (200,000 bp): ratio 0.684; leaves MMDA 0.69 MMDB 0.69 MMDC 0.68; median relative depth of the branches 3.34; other branches 0.65-1.88; excluded 90.0%
+    G high dec_Chr02_RagTag:20,800,000-21,100,000 (300,000 bp): ratio 1.35; leaves MMGA 1.36 MMGB 1.32 MMGC 1.36; median relative depth of the branches 3.51; other branches 0.61-1.77; excluded 100.0%
+    H high dec_Chr02_RagTag:20,900,000-21,100,000 (200,000 bp): ratio 1.267; leaves MMHA 1.28 MMHB 1.25 MMHC 1.28; median relative depth of the branches 3.53; other branches 0.61-1.79; excluded 100.0%
+    J high vir_Chr02_RagTag:16,900,000-17,200,000 (300,000 bp): ratio 1.391; leaves MMJA 1.43 MMJB 1.37 MMJC 1.38; median relative depth of the branches 2.97; other branches 0.70-2.18; excluded 93.3%
+    K high vir_Chr02_RagTag:16,900,000-17,300,000 (400,000 bp): ratio 1.961; leaves MMKA 2.02 MMKB 1.83 MMKC 2.09; median relative depth of the branches 2.98; other branches 0.69-2.09; excluded 92.5%
+    K high vir_Chr02_RagTag:18,400,000-18,600,000 (200,000 bp): ratio 1.826; leaves MMKA 1.86 MMKB 1.71 MMKC 1.96; median relative depth of the branches 3.41; other branches 0.70-1.95; excluded 95.0%
+    L low  dec_Chr05_RagTag:33,500,000-33,700,000 (200,000 bp): ratio 0.536; leaves MMLA 0.54 MMLB 0.55 MMLC 0.53; median relative depth of the branches 1.06; other branches 0.50-1.06; excluded 0.0%
+    L high vir_Chr02_RagTag:16,900,000-17,300,000 (400,000 bp): ratio 1.768; leaves MMLA 1.81 MMLB 1.81 MMLC 1.70; median relative depth of the branches 2.98; other branches 0.69-2.09; excluded 92.5%
+    L high vir_Chr02_RagTag:18,400,000-18,600,000 (200,000 bp): ratio 1.646; leaves MMLA 1.69 MMLB 1.66 MMLC 1.61; median relative depth of the branches 3.41; other branches 0.70-1.95; excluded 95.0%
+    N high dec_Chr02_RagTag:20,800,000-21,100,000 (300,000 bp): ratio 1.77; leaves MMNA 1.85 MMNB 1.82 MMNC 1.61; median relative depth of the branches 3.51; other branches 0.61-1.76; excluded 100.0%
+    N high dec_Chr04_RagTag:36,500,000-36,800,000 (300,000 bp): ratio 1.306; leaves MMNA 1.30 MMNB 1.34 MMNC 1.29; median relative depth of the branches 1.03; other branches 0.95-1.31; excluded 100.0%
+    N high vir_Chr06_RagTag:21,900,000-22,100,000 (200,000 bp): ratio 1.266; leaves MMNA 1.27 MMNB 1.26 MMNC 1.27; median relative depth of the branches 1.48; other branches 0.92-1.20; excluded 20.0%
+    O high dec_Chr02_RagTag:20,800,000-21,100,000 (300,000 bp): ratio 1.756; leaves MMOA 1.73 MMOB 1.76 MMOC 1.78; median relative depth of the branches 3.51; other branches 0.61-1.77; excluded 100.0%
+    O high dec_Chr04_RagTag:36,600,000-36,800,000 (200,000 bp): ratio 1.313; leaves MMOA 1.29 MMOB 1.32 MMOC 1.34; median relative depth of the branches 1.02; other branches 0.95-1.34; excluded 100.0%
+    P high dec_Chr02_RagTag:20,900,000-21,100,000 (200,000 bp): ratio 1.321; leaves MMPA 1.26 MMPB 1.39 MMPC 1.32; median relative depth of the branches 3.53; other branches 0.61-1.79; excluded 100.0%
+    Q high vir_Chr02_RagTag:16,900,000-17,300,000 (400,000 bp): ratio 2.092; leaves MMQA 2.12 MMQB 2.11 MMQC 2.06; median relative depth of the branches 2.98; other branches 0.69-1.96; excluded 92.5%
+    Q high vir_Chr02_RagTag:18,400,000-18,600,000 (200,000 bp): ratio 1.952; leaves MMQA 1.98 MMQB 1.95 MMQC 1.94; median relative depth of the branches 3.41; other branches 0.70-1.83; excluded 95.0%
+    R low  dec_Chr05_RagTag:33,500,000-33,700,000 (200,000 bp): ratio 0.512; leaves MMRA 0.51 MMRB 0.51 MMRC 0.52; median relative depth of the branches 1.06; other branches 0.50-1.06; excluded 0.0%
+    R high vir_Chr02_RagTag:16,900,000-17,300,000 (400,000 bp): ratio 1.698; leaves MMRA 1.65 MMRB 1.69 MMRC 1.76; median relative depth of the branches 2.98; other branches 0.69-2.09; excluded 92.5%
+    R high vir_Chr02_RagTag:18,400,000-18,600,000 (200,000 bp): ratio 1.594; leaves MMRA 1.54 MMRB 1.59 MMRC 1.66; median relative depth of the branches 3.41; other branches 0.70-1.95; excluded 95.0%
+    S low  dec_Chr05_RagTag:33,500,000-33,700,000 (200,000 bp): ratio 0.505; leaves MMSA 0.52 MMSB 0.49 MMSC 0.51; median relative depth of the branches 1.06; other branches 0.51-1.06; excluded 0.0%
+    S high vir_Chr02_RagTag:16,900,000-17,300,000 (400,000 bp): ratio 1.601; leaves MMSA 1.55 MMSB 1.57 MMSC 1.73; median relative depth of the branches 2.98; other branches 0.69-2.09; excluded 92.5%
+    T low  dec_Chr05_RagTag:33,500,000-33,700,000 (200,000 bp): ratio 0.518; leaves MMTA 0.52 MMTB 0.52 MMTC 0.51; median relative depth of the branches 1.06; other branches 0.50-1.06; excluded 0.0%
+    T high vir_Chr02_RagTag:16,900,000-17,300,000 (400,000 bp): ratio 1.586; leaves MMTA 1.63 MMTB 1.51 MMTC 1.63; median relative depth of the branches 2.98; other branches 0.69-2.09; excluded 92.5%
+
+5. Every leaf at the stretches of check 4 (7 stretches, 1,800,000 bp; a library differs at a stretch if its ratio is more than 0.25 from the median of the leaves in use of the branch on its label)
+  Libraries that agree with their branch at every stretch: 46 of 48; their largest difference: median 0.036, highest 0.211 (MMNC).
+  MMBC (branch B, not used) differs at 5 of 7 stretches: dec_Chr02_RagTag:20,800,000-21,100,000 (0.93 against 0.61) dec_Chr05_RagTag:33,500,000-33,700,000 (0.49 against 1.03) vir_Chr02_RagTag:16,900,000-17,300,000 (1.60 against 0.69) vir_Chr02_RagTag:18,400,000-18,600,000 (1.51 against 0.70) vir_Chr06_RagTag:21,900,000-22,100,000 (1.35 against 1.08). Other branches it agrees with at every stretch: L.
+  MMEA (branch E) differs at 3 of 7 stretches: dec_Chr02_RagTag:20,800,000-21,100,000 (1.29 against 0.88) vir_Chr02_RagTag:16,900,000-17,300,000 (1.20 against 0.80) vir_Chr02_RagTag:18,400,000-18,600,000 (1.16 against 0.78). Other branches it agrees with at every stretch: none.
+
+6. The stretches of check 4 in windows of 10,000 bp: bases of single-copy depth that a branch with a run has fewer (-) or more (+) than the median of the other branches
+  dec_Chr02_RagTag:20,800,000-21,100,000: B -402,104 bp; G +378,078 bp; H +302,131 bp; N +729,567 bp; O +708,886 bp; P +346,368 bp
+  dec_Chr04_RagTag:36,500,000-36,800,000: N +97,842 bp; O +90,544 bp
+  dec_Chr05_RagTag:33,500,000-33,700,000: L -98,539 bp (no reads in 9 windows, 33,570,000-33,660,000); R -103,799 bp (no reads in 9 windows, 33,570,000-33,660,000); S -105,337 bp (no reads in 9 windows, 33,570,000-33,660,000); T -102,616 bp (no reads in 9 windows, 33,570,000-33,660,000)
+  dec_Chr07_RagTag:12,400,000-12,600,000: A -108,572 bp; D -105,595 bp
+  vir_Chr02_RagTag:16,900,000-17,300,000: A -368,381 bp; B -435,527 bp; D -372,123 bp; J +441,348 bp; K +1,159,504 bp; L +890,410 bp; Q +1,323,967 bp; R +810,171 bp; S +690,926 bp; T +681,247 bp
+  vir_Chr02_RagTag:18,400,000-18,600,000: B -239,049 bp; K +538,236 bp; L +420,185 bp; Q +621,441 bp; R +386,686 bp
+  vir_Chr06_RagTag:21,900,000-22,100,000: N +81,736 bp

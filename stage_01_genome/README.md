@@ -1,6 +1,6 @@
 # Stage 1: Genome
 
-Status on 13 December 2026: every part of this stage except the mapping has been run. The contigs outside the chromosomes have been checked, and the duplicates among them left out of the reference. The three libraries of one branch have been mapped as a probe. With their depth, the stretches that the reference holds more often or less often than the tree have been found, and each has been masked or listed as not to be used. The mapping reference is built. The 48 libraries have not been mapped to it yet.
+Status on 13 December 2026: every part of this stage that is built has been run. The contigs outside the chromosomes have been checked, and the duplicates among them left out of the reference. The three libraries of one branch have been mapped as a probe. With their depth, the stretches that the reference holds more often or less often than the tree have been found, and each has been masked or listed as not to be used. The mapping reference is built, all 48 libraries are mapped to it, and the mapping has been checked. One library is no longer used.
 
 ## Summary
 
@@ -15,6 +15,12 @@ Status on 13 December 2026: every part of this stage except the mapping has been
 - **13,619,377 bp more (1.28%) are excluded from calling** and stay in the reference: near-identical stretches that the tree really has twice, arrays of repeats, and runs of odd depth.
 - **Written rules decide both,** from alignments of the reference to itself and from the read depth of one branch, mapped as a probe. No rule names a sequence or a position, so the stage can be run again on a new version of the assembly (*How to re-run with a new genome*).
 - **The mapping reference** is the 22 chromosomes, the chloroplast, the mitochondrion, these fourteen contigs and PhiX, with the masked stretches replaced by N: 41 sequences, 1,071,851,498 bp, of which 9,321,448 are N.
+- **All 48 libraries are mapped to it,** and no read was lost. A median of 99.44% of a library's reads map. Depth per branch is 15.4× on each haplotype (*Mapping all libraries*).
+- **The masking did what it was for.** The copies that stay went from 0.55 to 1.03 of single-copy depth, and from 0.01 to 0.88 for reads at mapping quality 30 or more.
+- **Branches differ in the number of copies at seven large stretches,** and the same groups of branches come up each time: A with D; G, H and P; K with Q; L, R, S and T; N with O. One is a deletion of about 100 kb that L, R, S and T share. This is the first signal of how the stems are related.
+- **One library is not used.** Its files are labelled `MMB`, without a leaf letter, and it had been taken for the third leaf of branch B. At these stretches it has the copy numbers of L, R, S and T, not of B. Branch B has two libraries.
+- **1,084,264 bp are added to the stretches that are not used,** from the depth of all libraries: 14,703,641 bp (1.37%) are now excluded from calling.
+- **Duplicates.** 2.6% of read pairs are copies of another pair. Most are made within a sequencing run. 0.44% were already in the tube, which does not settle whether the libraries are PCR-free. At most 0.16% of a library's read pairs come from another library of its run.
 
 ## What this stage does
 
@@ -26,13 +32,14 @@ Status on 13 December 2026: every part of this stage except the mapping has been
 | Probe | `probe` | Maps the three leaves of one branch to the unmasked reference, for read depth | Run, 13 December 2026 |
 | Copy number | `copies` | Finds the stretches that the reference holds more often or less often than the tree, and applies the rules that mask them or exclude them from calling | Run, 13 December 2026 |
 | Mapping reference | `reference` | Replaces the masked stretches by N, and checks the result | Run, 13 December 2026 |
-| Mapping | `mapping` | Maps the trimmed reads of stage 0 to the mapping reference with bwa-mem2, marks duplicates, and measures depth | Not run yet |
+| Mapping | `mapping` | Maps the trimmed reads of stage 0 to the mapping reference with bwa-mem2, marks duplicates, and measures depth | Run, 13 December 2026 |
+| Mapping, checked | `mapping_report` | What each library and each branch gave, depth on the masked reference, branches and leaves against each other, what is added to the stretches that are not used, and where the duplicates come from | Run, 13 December 2026 |
 | BLAST databases | `blast_db_check` | Fetches NCBI's `core_nt` and five small BLAST databases (319 GB), and compares every file with the published copy | Run, 12 December 2026 |
 | Naming the other organism | `blast_contigs` | Searches the eight contigs of the other organism against `core_nt` and against the mitochondrial reference genomes, and looks up the class, order and family of what they match | Run, 12 December 2026 |
 | Unplaced contigs | `blast_unplaced` | Searches the 171 unplaced contigs of the two haplotypes against `core_nt` in 10 kb windows, to see whether any of them is not plant | Run, 12 December 2026 |
 | Unassigned contigs | `blast_unassigned` | The same search for all 117 unassigned contigs, and one table of all 288 contigs outside the chromosomes | Run, 12 December 2026 |
 
-The first seven parts build on each other and are run in this order. The four BLAST parts describe sequence that is not the plant's, and do not change the reference.
+The first eight parts build on each other and are run in this order. The four BLAST parts describe sequence that is not the plant's, and do not change the reference.
 
 Later parts of this stage will be added here as they are built: assembling the reads that do not map into decoys for DNA of other organisms, correcting the genome where the short reads consistently disagree with it, and masking repeats.
 
@@ -65,6 +72,12 @@ snakemake -s stage_01_genome/Snakefile --cores 40 copies
 # the mapping reference: 4 jobs
 snakemake -s stage_01_genome/Snakefile --cores 40 reference
 
+# all libraries mapped to the mapping reference: 291 jobs
+snakemake -s stage_01_genome/Snakefile --cores 48 mapping --config 'threads={"bwa": 20, "sort": 4, "samtools": 8}'
+
+# the mapping, checked: 152 jobs
+snakemake -s stage_01_genome/Snakefile --cores 48 mapping_report
+
 # local BLAST databases, 319 GB: 2 jobs
 snakemake -s stage_01_genome/Snakefile --cores 8 blast_db_check
 
@@ -78,9 +91,9 @@ snakemake -s stage_01_genome/Snakefile --cores 40 blast_unplaced
 snakemake -s stage_01_genome/Snakefile --cores 40 blast_unassigned
 ```
 
-- **Job counts** are for the commands run in this order, 96 jobs in all. A command also runs any earlier step that it needs and that has not been run.
-- **The probe's thread setting** lets two mapping jobs run at once on 40 cores. The default in `config.yaml` (22 threads for bwa-mem2) is for the mapping of all libraries on 52 cores. The number of threads does not change the result. On the command line the target comes before `--config`.
-- **On our server** each command is prefixed with `numactl --physcpubind=48-87 --preferred=0`, which holds it to 40 cores of one CPU socket.
+- **Job counts** are for the commands run in this order, 539 jobs in all. A command also runs any earlier step that it needs and that has not been run.
+- **The probe's thread setting** lets two mapping jobs run at once on 40 cores. The default in `config.yaml` (22 threads for bwa-mem2) is for the mapping of all libraries on 52 cores; on 48 cores it was run with 20, which again gives two mapping jobs at once. The number of threads does not change the result. On the command line the target comes before `--config`.
+- **On our server** each command is prefixed with `numactl --physcpubind=48-87 --preferred=0`, which holds it to 40 cores of one CPU socket, and the two mapping commands with `numactl --cpunodebind=0 --preferred=0`.
 
 **Inputs**, all set in `stage_01_genome/config.yaml`:
 
@@ -91,15 +104,18 @@ snakemake -s stage_01_genome/Snakefile --cores 40 blast_unassigned
 | Unassigned contigs | `raw_data/E_phylacis_unassigned_contigs.fa` (`c99ae5659fee482620dd8e9a888ab507`) | no |
 | Trimmed reads of the eight libraries screened and of the three probe libraries | `results/stage_00_read_qc/trimmed/`, made by the `trim` target of stage 0 | no |
 | Table of libraries | `config/libraries.tsv` | yes |
+| Libraries that are not used, with the reason | `config/libraries_not_used.tsv` | yes |
+| Trimmed reads of all libraries | `results/stage_00_read_qc/trimmed/`, made by the `trim` target of stage 0 | no |
+| Two tables of stage 0: reads written per run, and k-mers that are not in the assembly | `stage_00_read_qc/report_files/fastp_summary.tsv`, `stage_00_read_qc/report_files/mash_hash_classes_per_library.tsv` | yes |
 | PhiX genome | fetched from NCBI by the workflow (accession `NC_001422.1`) | no |
 | NCBI BLAST databases | fetched by the workflow into `results/stage_01_genome/blastdb/`; their versions are in `report_files/blast_databases.tsv` | no |
 | NCBI taxonomy | fetched by the workflow: the archive of 1 December 2026, `taxdmp_2026-12-01.zip` | no |
 
 The assembly files are described in `notes/mm_genome_summary.md`.
 
-**Software:** minimap2 2.31, Mash 2.3, barrnap 0.9, tidk 0.5.0, BLAST 2.17.0, TaxonKit 0.20.0, bedtools 2.31.1, SeqKit 2.14.0, samtools 1.24, gfastats 1.3.11, bwa-mem2 2.3, mosdepth 0.3.14, Snakemake 9.27.2 and Python 3.14 with pandas, NumPy and Matplotlib, all pinned in `environment.yml`. The mapping part will also use MultiQC 1.35.
+**Software:** minimap2 2.31, Mash 2.3, barrnap 0.9, tidk 0.5.0, BLAST 2.17.0, TaxonKit 0.20.0, bedtools 2.31.1, SeqKit 2.14.0, samtools 1.24, gfastats 1.3.11, bwa-mem2 2.3, mosdepth 0.3.14, Snakemake 9.27.2 and Python 3.14 with pandas, NumPy and Matplotlib, all pinned in `environment.yml`. The mapping part also uses MultiQC 1.35.
 
-**Outputs:** alignments, sketches, the references, the mapped reads of the probe and logs go to `results/stage_01_genome/`, which is not tracked by git. The small tables and the figures used in this report go to `stage_01_genome/report_files/`, which is tracked.
+**Outputs:** alignments, sketches, the references, the mapped reads (one CRAM file per library, 91 GB) and logs go to `results/stage_01_genome/`, which is not tracked by git. The small tables and the figures used in this report go to `stage_01_genome/report_files/`, which is tracked.
 
 **Time:**
 
@@ -111,6 +127,8 @@ The assembly files are described in `notes/mm_genome_summary.md`.
 | `probe` | 32 minutes | 40 | 7 minutes for the bwa-mem2 index of the unmasked reference, 25 minutes for mapping three libraries and measuring depth |
 | `copies` | 23 minutes | 8 | The four alignments of the haplotypes to each other and to themselves. Applying the rules and drawing the figures takes 15 seconds |
 | `reference` | 16 seconds | 8 | |
+| `mapping` | 5 hours 26 minutes | 48 | 7 minutes for the bwa-mem2 index, then two mapping jobs at a time |
+| `mapping_report` | 15 minutes | 48 | The three passes over each CRAM file. The tables and figures alone take 3 minutes on 8 cores |
 
 Fetching the BLAST databases took 57 minutes in 8 streams, and checking them 1.5 minutes. The BLAST of the eight contigs of the other organism took 19 minutes on 32 threads. The searches of the contigs outside the chromosomes took:
 
@@ -951,7 +969,7 @@ Every number of this section is in [`report_files/copies_summary.txt`](report_fi
 The workflow builds two references. They have the same sequences, names and coordinates:
 
 - **The unmasked reference** (`round0`, target `unmasked`): the sequences as the assembly has them, without the duplicate contigs. Only the probe is mapped to it.
-- **The mapping reference** (`round1`, target `reference`): the unmasked reference with the 16 masked stretches replaced by N. All libraries will be mapped to it.
+- **The mapping reference** (`round1`, target `reference`): the unmasked reference with the 16 masked stretches replaced by N. All libraries are mapped to it.
 
 | Part | Prefix of sequence names | Sequences | Length (bp) | N, unmasked (bp) | N, mapping reference (bp) |
 |---|---|---|---|---|---|
@@ -969,10 +987,189 @@ The workflow builds two references. They have the same sequences, names and coor
 - **Coordinates do not change.** A position means the same in both references and in every table of this stage.
 - **Only the haplotypes and the organelles are analysed.** The `una` and `phix` sequences are decoys.
 - **PhiX** is the control DNA that is added to Illumina sequencing runs.
-- **Not indexed yet.** The `mapping` target builds the bwa-mem2 index of the mapping reference.
+- **Indexed** for bwa-mem2 by the `mapping` target.
 - **Before 13 December** the reference held all 171 unplaced contigs: 208 sequences, 1,090,915,491 bp. The 22 chromosomes, the organelles and the 14 kept contigs are the same sequences under the same names.
 
 The two tables are [`report_files/reference_round0.tsv`](report_files/reference_round0.tsv) and [`report_files/reference_round1.tsv`](report_files/reference_round1.tsv).
+
+## Mapping all libraries
+
+All 48 libraries were mapped to the mapping reference on 13 December 2026 (target `mapping`), and the result was checked (target `mapping_report`). The checks changed two things. One library is no longer used, because read depth shows that it is not a leaf of the branch it was taken for (*Every leaf against its branch*). And 1,084,264 bp were added to the stretches that are not used (*What is added to the list*).
+
+Two words from *Copy number* are used throughout. *Single-copy depth* is the median read depth of the full 10 kb windows of the chromosomes. *Relative depth* is depth divided by single-copy depth, so sequence that the tree has once on one haplotype is at 1.
+
+### Method
+
+- **Mapping.** Each run of a library is mapped on its own with `bwa-mem2 mem -K 100000000 -Y`, with a read group that records the library, the run and the flowcell. `-K` fixes the batch size, so the result does not depend on the number of threads. `-Y` keeps the whole read in a supplementary alignment.
+- **Duplicates are marked, not removed.** `samtools fixmate -m` and `samtools sort` follow the mapping. The two runs of a library are then merged, and `samtools markdup -d 100 -s` marks the duplicates. `-d 100` also labels the optical ones.
+- **One CRAM file per library:** `results/stage_01_genome/map/round1/<library>.cram`, 91 GB for the 48.
+- **Statistics per library:** `samtools flagstat`, `samtools stats` and `samtools idxstats`, and `mosdepth` for depth in windows of 1,000 bp, once for all reads and once for reads at mapping quality 30 or more. Duplicates are not counted in the depth. MultiQC puts all libraries on one page (`results/stage_01_genome/qc/multiqc_round1/multiqc_report.html`).
+- **The checks** add, for every library, the reads on each sequence that is not a haplotype, the mismatches at every read cycle (`samtools stats --ref-seq`), and a sample of one read pair in 16 with its place on the flow cell. Five scripts then write the tables and figures of this section. Each states its checks in words in its first lines.
+- **Libraries in use.** The pooled depth and every number per branch are from the 47 libraries in use. The numbers per library are from all 48.
+
+### What each library gave
+
+| Measure, per library | Median | Lowest | Highest |
+|---|---|---|---|
+| Reads | 42,855,463 | 30,606,102 (MMPB) | 54,642,886 (MMHA) |
+| Mapped | 99.44% | 95.55% (MMQB) | 99.75% (MMEA) |
+| Properly paired | 98.90% | 95.07% (MMQB) | 99.29% (MMEA) |
+| Mapping quality 0, of mapped reads | 6.09% | 5.63% (MMRC) | 7.18% (MMBC) |
+| Mapping quality below 30, of mapped reads | 9.29% | 8.78% (MMRC) | 10.41% (MMBC) |
+| Duplicates | 2.90% | 2.06% (MMSB) | 3.62% (MMHB) |
+| Optical duplicates | 0.013% | 0.011% (MMJB) | 0.026% (MMNC) |
+| Mismatches per 100 mapped bases | 0.316 | 0.267 (MMTC) | 0.354 (MMPC) |
+| Insert size, mean | 347 bp | 323 bp (MMTC) | 362 bp (MMEB) |
+| Single-copy depth | 5.26× | 3.80× (MMPB) | 6.75× (MMHA) |
+| Single-copy depth at mapping quality 30 or more | 5.02× | 3.61× (MMPB) | 6.45× (MMHA) |
+| Depth of `dec` over `vir`, chromosomes | 1.003 | 1.001 (MMBC) | 1.007 (MMOB) |
+
+- **No read was lost.** The CRAM files hold 2,059,361,538 reads, exactly the reads that stage 0 wrote, in all 48 libraries.
+- **The unmapped reads are the DNA that is not in the genome.** Over the 48 libraries the share of unmapped reads follows stage 0's share of k-mers that are not in the assembly (r = 0.94). The libraries with most are again MMQB (4.45%), MMSC (3.86%) and MMJC (2.71%). These reads are what the decoy step will assemble.
+- **The two haplotypes get the same depth** in every library, so reads are not drawn to one of them.
+- **The two pools of libraries differ a little** in insert size, mismatches, duplicates and the share of PhiX (figure). A pool is the 24 libraries that were sequenced together on two runs: runs 426 and 427, or runs 429 and 435.
+- **Depth per branch** is 15.36× on each haplotype (median), so about 31× over the two. The pool of 47 libraries is at 246.46×, and at 235.79× (95.7%) for reads at mapping quality 30 or more.
+
+| Branch | A | B | D | E | G | H | J | K | L | N | O | P | Q | R | S | T |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Libraries in use | 3 | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
+| Single-copy depth (×) | 17.3 | 11.8 | 17.6 | 17.0 | 13.7 | 16.1 | 15.3 | 15.3 | 14.4 | 17.7 | 15.0 | 13.3 | 15.4 | 16.0 | 15.5 | 14.4 |
+
+![One panel per measure, one point per library](report_files/mapping_libraries.png)
+
+*Each panel is one measure, each point one library, and the colour is the pool. The numbers are in [`report_files/mapping_libraries.tsv`](report_files/mapping_libraries.tsv), per branch in [`report_files/mapping_branches.tsv`](report_files/mapping_branches.tsv), and the summary in [`report_files/mapping_summary.txt`](report_files/mapping_summary.txt).*
+
+**Organelles and decoys.** Shares are of all alignments, and relative depth leaves out duplicates.
+
+| Part | Share of alignments | Relative depth | Reads at mapping quality 30 or more |
+|---|---|---|---|
+| Chloroplast | 3.4% (1.8% to 7.3%) | 234 (125 in MMGC to 526 in MMBC) | 63% |
+| Mitochondrion | 1.2% (0.8% to 1.9%) | 30 (19 to 48) | 89% |
+| Unassigned contigs kept as decoys | 0.15% (0.09% to 0.24%) | 1.6 (1.0 to 2.5) | 3% |
+| PhiX | 0.35% (0.20% to 0.61%) | 709 (411 to 1,240) | 100% |
+
+- **The chloroplast is at 125 to 526 times the depth of the nuclear genome,** so its depth limits have to be set on their own. A third of its reads map with low quality, as expected of a sequence that holds its inverted repeat twice.
+- **The decoys take reads.** The contigs of the other organism are near zero in most branches and present in some (branch Q most), which is what a decoy is for.
+
+**Read cycles.** Mismatches per 100 mapped reads rise along the read: 0.154 in the first ten cycles, 0.268 in the middle, 0.400 in the last ten before the last. The last cycle (151) has 3.47 (2.30 to 4.46 per library), nine times its neighbours. *Decision, 13 December 2026:* the last cycle is ignored when variants are called. The reads are not trimmed, so nothing is mapped again. The table is [`report_files/mapping_mismatches_by_cycle.tsv`](report_files/mapping_mismatches_by_cycle.tsv).
+
+### The masking, checked
+
+For each of the 16 masked stretches, one copy stays in the reference. Before masking, the reads of the two copies were split between them. After masking the copy that stays should carry all of them, at single-copy depth and with ordinary mapping quality.
+
+| | Relative depth of the copy that stays (median, range) | At mapping quality 30 or more |
+|---|---|---|
+| Before masking (probe, unmasked reference) | 0.55 (0.46 to 0.85) | 0.01 (0.00 to 0.07) |
+| After masking (47 libraries, mapping reference) | 1.03 (0.87 to 1.43) | 0.88 (0.05 to 1.04) |
+
+- **Depth is as forecast.** 15 of the 16 copies that stay are at one copy (below 1.3). The other is M03 at 1.43, where the forecast was 1.65 and rule E2 had already excluded it.
+- **Nothing maps onto a masked stretch:** the relative depth on all 16 is 0.0.
+- **No branch stands out.** The lowest and the highest branch are at most 0.31 apart (M11), and within 0.17 in 14 of the 16 stretches.
+- **Five copies still lack confident mapping.** Their depth is right, but most of their reads have a mapping quality below 30: M10 (0.05), M11 (0.08), M13 (0.12), M04 (0.39) and M01 (0.51). Another near-identical place must be left in the reference. Three of the five (M10, M11, M13) belong to the copies at the ends of the chromosomes 5 (*Chromosome 5: both ends*). Rule E5 excludes all five (below).
+
+![Depth of the copy that stays for each masked stretch, before and after masking](report_files/mapping_stays.png)
+
+*One point per branch. Open diamonds are the probe before masking. The table is [`report_files/mapping_stays.tsv`](report_files/mapping_stays.tsv), per branch [`report_files/mapping_stays_by_branch.tsv`](report_files/mapping_stays_by_branch.tsv).*
+
+### Runs of odd depth, measured
+
+Rule E3 excluded runs of odd depth from a forecast: the depth of the probe, with the reads of each masked stretch added to the copy that stays. The same rule (30 kb or more of 10 kb windows below 0.7 or above 1.5) was now applied to the measured depth of the 47 libraries.
+
+| | Runs | Bases |
+|---|---|---|
+| Forecast from the probe | 46 | 4,224,728 |
+| Measured on all libraries | 37 | 3,943,843 |
+| Measured, not in the forecast | 4 | 170,000 |
+| Measured, with bases that were not on the list | 10 | 159,753 not on the list |
+| Forecast, not measured | 12 | 530,885 |
+
+- **The forecast held.** The measured runs are nearly all on the list already. Two are wholly new: `dec_Chr10_RagTag`:38,470,000–38,500,000 (relative depth 0.12) and `vir_Chr11_RagTag`:0–30,000 (0.08).
+- **Most forecast runs that were not measured are short and at the threshold,** for example a forecast of 0.68 and a measured 0.69 in a run that no longer reaches 30 kb. They stay excluded: nothing is taken off the list.
+- **One is a real difference between branches.** `dec_Chr07_RagTag`:12,420,000–12,600,000 was at 0.55 in the probe and is at 1.03 in the pool. The probe is branch A, and branch A has fewer copies there than most of the tree (next part).
+
+![Relative depth along the 22 chromosomes, measured on the mapping reference](report_files/mapping_depth.png)
+
+*The tables are [`report_files/mapping_depth_runs.tsv`](report_files/mapping_depth_runs.tsv) (measured) and [`report_files/mapping_forecast_check.tsv`](report_files/mapping_forecast_check.tsv) (forecast). Depth of every sequence in every branch is in [`report_files/mapping_depth_by_sequence.tsv`](report_files/mapping_depth_by_sequence.tsv). No chromosome differs between branches as a whole: a branch's depth on a chromosome is 0.981 to 1.032 of the median of the branches.*
+
+### Branches differ in the number of copies
+
+**Method.** The haplotypes' sequences are cut into windows of 100 kb. A branch's *ratio* in a window is its relative depth divided by the median of the 16 branches. A *run* is two or more windows in a row in which the ratio is below 0.75 or above 1.25. Over all windows of the chromosomes the ratio has a standard deviation of 0.026, and 98% of the values are between 0.946 and 1.061.
+
+**Result.** 30 runs in 15 branches, at seven stretches (1.8 Mbp). Every run is seen in all leaves of its branch.
+
+| Stretch | What the reference has there | Branches with a run (ratio) | Single-copy depth fewer or more |
+|---|---|---|---|
+| `dec_Chr05_RagTag`:33.5–33.7 Mb | Single-copy sequence | L 0.54, R 0.51, S 0.51, T 0.52 | 99 to 105 kb fewer: no reads at all in 33,570,000–33,660,000 |
+| `dec_Chr07_RagTag`:12.4–12.6 Mb | A tandem repeat: two near-identical stretches 118 kb apart (pair P30) | A 0.51, D 0.52 | 106 to 109 kb fewer |
+| `dec_Chr04_RagTag`:36.5–36.8 Mb | A tandem repeat: two near-identical stretches 87 kb apart (pair P21) | N 1.31, O 1.31 | 91 to 98 kb more |
+| `vir_Chr06_RagTag`:21.9–22.1 Mb | Relative depth 1.48 | N 1.27 | 82 kb more |
+| `vir_Chr02_RagTag`:16.9–17.3 Mb | A collapsed array, relative depth 2.98 | A 0.69, B 0.69, D 0.68; J 1.39; S 1.60, T 1.59, R 1.70, L 1.77; K 1.96, Q 2.09 | 0.37 to 0.44 Mbp fewer; 0.44 to 1.32 Mbp more |
+| `vir_Chr02_RagTag`:18.4–18.6 Mb | A collapsed array, relative depth 3.41 | B 0.70; R 1.59, L 1.65; K 1.83, Q 1.95 | 0.24 Mbp fewer; 0.39 to 0.62 Mbp more |
+| `dec_Chr02_RagTag`:20.8–21.1 Mb | A collapsed array, relative depth 3.51 | B 0.61; H 1.27, P 1.32, G 1.35; O 1.76, N 1.77 | 0.40 Mbp fewer; 0.30 to 0.73 Mbp more |
+
+- **A deletion of about 100 kb in four branches.** L, R, S and T have no reads in 90 kb of the *decipiens*-like chromosome 5, where the other twelve branches are at single-copy depth. The matching stretch of the *virginea*-like chromosome 5 is not on the list of runs, so it has not gained what the other lost. The stretch is gone in every cell of those leaves.
+- **One unit of a tandem repeat more or less.** On chromosomes 7 and 4 the difference is close to one unit of the repeat that the reference holds: one fewer in A and D, one more in N and O. Depth alone cannot tell a loss in some branches from a gain in the others.
+- **Arrays with different numbers of units.** The last three stretches are arrays that the assembly holds in fewer units than the tree, and the branches differ by hundreds of kb. The rDNA contig `una_h1tg000095l` follows the order of the third (relative depth 1.98 in B, 5.13 in N and 5.22 in O).
+- **The same groups of branches come up again and again:** A with D; G, H and P; K with Q; L, R, S and T; N with O. B, E and J are on their own.
+- **Not an effect of the sequencing run.** Three stems were sampled twice: K and Q, L and R, S and T. Each pair agrees at every stretch. K and Q were sequenced in different pools, and so were L and R.
+- **What it means.** Each of these is a change in the number of copies that arose in one part of the tree and is carried by every branch that grew from it. Changes of this size are rare, so branches that share one are closely related. This is the first signal in the data of how the stems are related: the k-mer comparison of stage 0 saw none.
+- **Only large changes are found** by windows of 100 kb. *Decision, 13 December 2026:* a finer scan (10 kb) will be its own analysis, later.
+
+![Each branch against the others along the chromosomes](report_files/mapping_branches.png)
+
+*One row per branch, one column per 100 kb window. Blue is less depth than the median of the branches, orange more. The runs are in [`report_files/mapping_branch_runs.tsv`](report_files/mapping_branch_runs.tsv), and the seven stretches in 10 kb windows in [`report_files/mapping_branch_stretches_windows.tsv`](report_files/mapping_branch_stretches_windows.tsv).*
+
+### Every leaf against its branch
+
+The seven stretches tell groups of branches apart, so they also test whether each library is a leaf of the branch on its label. For every library, the ratio at each stretch is compared with the median of the leaves of its branch. A library *differs* at a stretch if the two are more than 0.25 apart.
+
+- **46 of the 48 libraries agree with their branch at every stretch.** Their largest difference is 0.036 (median), and at most 0.211 (MMNC).
+- **`MMBC` is not a leaf of branch B.** It differs at five of the seven stretches. It has the deletion on chromosome 5 (ratio 0.49, where MMBA and MMBB have 1.02 and 1.05), and at the three arrays it has the copy numbers of L, R, S and T and not those of B (1.60 against 0.69, 1.51 against 0.70, 0.93 against 0.61). It agrees with branch L at all seven stretches.
+- **Its label was a guess.** Its raw files are named `MMB`, with no letter for the leaf. It was taken for leaf C of branch B because leaves A and B of that branch are present under their names and leaf C is not. *Decision, 13 December 2026:* one library was labelled ambiguously and is not used. It is listed in `config/libraries_not_used.tsv`. Its files keep the name `MMBC`. It is mapped and reported as a library, and left out of the pool and of every branch. Branch B has two libraries and 11.8× of depth.
+- **`MMEA` differs from the other two leaves of branch E at the three arrays** (1.29 against 0.88, 1.20 against 0.80, 1.16 against 0.78) and agrees with no other branch at all seven stretches. The number of units in an array may change more easily than single-copy sequence, and no deletion or tandem repeat separates it from E. *Decision, 13 December 2026:* it stays in branch E, and is watched when point mutations are called.
+
+The table per library is [`report_files/mapping_leaf_check.tsv`](report_files/mapping_leaf_check.tsv), and every library at every stretch is in [`report_files/mapping_leaves_at_branch_runs.tsv`](report_files/mapping_leaves_at_branch_runs.tsv).
+
+### What is added to the list of stretches that are not used
+
+The list of *Copy number* (rules E1 to E3) was decided before the mapping, from the probe. Three rules add what the mapping of all libraries shows (`scripts/mapping_exclusions.py`). Nothing is taken off the list, and the mapping reference does not change.
+
+| Rule | What | Stretches | Bases | Not on the list before |
+|---|---|---|---|---|
+| E4 | Every run of odd depth measured on the libraries in use | 37 | 3,943,843 | 159,753 bp in 10 stretches |
+| E5 | The copy that stays of a masked stretch, if its depth at mapping quality 30 or more is below 0.7 | 5 | 957,463 | 544,511 bp in 4 stretches |
+| E6 | Every stretch where a branch differs from the others | 7 | 1,800,000 | 400,000 bp in 4 stretches |
+
+- **Before:** 13,619,377 bp in 106 stretches. **After:** 14,703,641 bp in 112 stretches, 1.37% of the mapping reference. Added: 1,084,264 bp.
+- **Why E6.** Where branches have different numbers of copies, a difference between branches in the reads is no evidence of a point mutation.
+- **The later stages use [`report_files/excluded_regions_final.bed`](report_files/excluded_regions_final.bed).** The added stretches, each with its reason, are in [`report_files/excluded_after_mapping.tsv`](report_files/excluded_after_mapping.tsv), and the numbers in [`report_files/excluded_after_mapping_summary.txt`](report_files/excluded_after_mapping_summary.txt).
+
+### Where the duplicates come from
+
+The libraries were ordered as PCR-free, and yet 2.90% of the reads are marked as duplicates, of which almost none are optical. A sample of 55,250,726 read pairs (one in 16 of the pairs on the haplotypes at mapping quality 30 or more) shows where they come from.
+
+- **Two kinds of pairs with the same ends.** *Same-strand copies* are two reads of one strand of one molecule, so something was copied: 2.60% of the pairs (1.84% to 3.34% per library). *Both-strand pairs* are the two strands of one fragment, where nothing was copied: 0.26%.
+- **Most copies are made within a run.** Of the same-strand copies, 9.26% have their two clusters in different runs, 45.09% in the two lanes of one run, 44.45% on different tiles of one lane, and 1.21% on one tile. Within a run the copies are placed as if at random (49.7% in the other lane, where random placement gives 50.0%). So they arise after the library is loaded and before the clusters settle, not by a camera seeing one cluster twice.
+- **A few were in the tube before the runs.** Two pairs that are both in the tube before a library's runs are loaded end up in different runs half of the time, and the both-strand pairs do (50.1%). Same-strand copies do so 8.7% of the time. So copies that were already in the tube are 0.44% of the pairs (0.26% to 0.89% per library), and copies made within a run 2.09% (1.56% to 2.75%).
+- **What this does not settle.** A library made without any copying step has no same-strand copies in the tube. 0.44% is small, and fits either a PCR-free library with a little copying somewhere or one to two cycles of PCR. Whether the libraries are PCR-free stays a known uncertainty (`notes/mm_analysis_ideas.md`), and no later step relies on the absence of polymerase errors.
+
+**Reads in the wrong library.** Copies made within a run that turn up in another library of the same run were assigned to the wrong library. Fragments shared by two libraries were counted against the rate expected by chance, which was measured two ways (first lines of `scripts/duplicate_origin.py`).
+
+| Run | 426 | 427 | 429 | 435 |
+|---|---|---|---|---|
+| Read pairs in the wrong library | 0.06% to 0.16% | 0.07% to 0.16% | 0.03% to 0.06% | 0.02% or less |
+
+At most about one read pair in 600 of a library comes from another library of its run. The tables are [`report_files/duplicate_origin_libraries.tsv`](report_files/duplicate_origin_libraries.tsv) and [`report_files/duplicate_origin_runs.tsv`](report_files/duplicate_origin_runs.tsv), and the numbers in [`report_files/duplicate_origin_summary.txt`](report_files/duplicate_origin_summary.txt).
+
+### What this cannot show
+
+- **Small changes in copy number.** The comparison of branches uses windows of 100 kb and runs of two windows.
+- **A swap inside a group.** The leaf check tells groups of branches apart, not the branches of one group. A leaf of L labelled as R would pass.
+- **Which state is the older one.** A stretch at half the depth in some branches is a loss there or a gain in the others.
+- **Errors smaller than a window.** Depth in 10 kb windows does not see a short collapsed repeat or a short false copy.
+- **Whether the libraries are PCR-free.**
+
+Every number of the last five parts is in [`report_files/mapping_depth_summary.txt`](report_files/mapping_depth_summary.txt) or in the tables named above.
 
 ## BLAST databases
 
@@ -994,13 +1191,16 @@ To name the other organism, and later the contigs that will be assembled from un
 
 ## What it means for the next steps
 
-1. **All libraries are mapped to the mapping reference.** The reads of each masked stretch then have one place to map. The reads of the other organism that match its eight contigs map to those, and not to the plant.
-2. **The first check after mapping is the masking itself.** The 16 stretches that stay (column `other_copy` of `report_files/masked_regions.tsv`) should be at single-copy depth, with ordinary mapping quality, in every branch. A stretch that is not shows a mask that was wrong, or a branch that differs from branch A.
-3. **The two lists are the start of the mask of callable regions.** No somatic mutation is called in a stretch of `masked_regions.bed` or of `excluded_regions.bed`. Later steps add to the mask: mapping quality, depth in all branches, and repeats.
-4. **The depth tests are repeated on all 16 branches:** the 62 pairs, the 274 stretches that a left-out duplicate repeats (columns `other_sequence`, `start` and `end` of `report_files/duplicate_contigs.tsv`), and the runs of odd depth. A stretch whose depth differs between branches is not a mistake of the assembly. It is a candidate for a large deletion or duplication in part of the tree.
-5. **More of the other organism is expected among the unmapped reads.** Eight contigs of 0.53 Mbp are a small part of a fungal genome. The planned assembly of the unmapped reads from all libraries should recover more of it, and whatever else is in MMSC and MMJC. If it recovers the fungus's rDNA, the three databases of fungal rRNA genes can name it more closely.
-6. **The 1,809 differences between the duplicate contigs and what they repeat are a test set** for the accuracy of the assembly and for the correction step.
-7. **The findings go to the next version of the assembly.** The false copies on chromosomes 3 and 5, the two contigs that belong in their place, and the smaller cases have been passed on. When the assembly changes, this stage is run again from the new files (next section).
+1. **The mask of callable regions starts from two lists:** `masked_regions.bed` and `excluded_regions_final.bed`. No somatic mutation is called in a stretch of either. Later steps add to the mask: mapping quality, depth in all branches, and repeats.
+2. **47 libraries are used from here on.** Every later stage leaves out the libraries of `config/libraries_not_used.tsv`. Branch B has two leaves and 11.8× of depth. Whether branch B is kept is decided when its calls are seen.
+3. **MMEA is watched** when point mutations are called in branch E: a leaf that does not belong shares few of the branch's mutations.
+4. **The last read cycle is ignored when variants are called.** The reads are not trimmed.
+5. **Changes in the number of copies become their own analysis:** a scan in 10 kb windows for smaller ones, and a comparison of the groups of branches that they give with the groups that point mutations give.
+6. **Not yet repeated on all branches:** the depth test of the 62 near-identical pairs and of the 274 stretches that a left-out duplicate repeats (columns `other_sequence`, `start` and `end` of `report_files/duplicate_contigs.tsv`). Both were tested on the probe only.
+7. **Whether the libraries are PCR-free stays open,** so no later step relies on the absence of polymerase errors.
+8. **More of the other organism is expected among the unmapped reads.** Eight contigs of 0.53 Mbp are a small part of a fungal genome. The planned assembly of the unmapped reads from all libraries should recover more of it, and whatever else is in MMSC and MMJC. If it recovers the fungus's rDNA, the three databases of fungal rRNA genes can name it more closely.
+9. **The 1,809 differences between the duplicate contigs and what they repeat are a test set** for the accuracy of the assembly and for the correction step.
+10. **The findings go to the next version of the assembly.** The false copies on chromosomes 3 and 5, the two contigs that belong in their place, and the smaller cases have been passed on. When the assembly changes, this stage is run again from the new files (next section).
 
 ## How to re-run with a new genome
 
@@ -1008,8 +1208,8 @@ The assembly will be improved, and this stage will then be run again from the ne
 
 - **No rule or script names a sequence or a position.** Which contigs are left out, which stretches are masked and which are excluded all follow from rules applied to the files.
 - **Every threshold is in `config.yaml`**, with a comment that says what it does.
-- **Every decision is written to a table with its reason** (`duplicate_contigs.tsv`, `masked_regions.tsv`, `excluded_regions.tsv`).
-- **The rules are written out once, in words,** at the top of the script that applies them: `scripts/find_duplicates.py` for the duplicate contigs, `scripts/copies_candidates.py` and `scripts/decide_masks.py` for what is masked and what is excluded.
+- **Every decision is written to a table with its reason** (`duplicate_contigs.tsv`, `masked_regions.tsv`, `excluded_regions.tsv`, `excluded_after_mapping.tsv`).
+- **The rules are written out once, in words,** at the top of the script that applies them: `scripts/find_duplicates.py` for the duplicate contigs, `scripts/copies_candidates.py` and `scripts/decide_masks.py` for what is masked and what is excluded, `scripts/mapping_depth_checks.py` and `scripts/mapping_exclusions.py` for the checks of the mapping and what they add to the excluded stretches.
 
 **What the workflow expects of the genome files:**
 
@@ -1026,7 +1226,7 @@ The assembly will be improved, and this stage will then be run again from the ne
 2. **Set the new files.** Put them in `raw_data/` under new names, and set them in `stage_01_genome/config.yaml` (`reference.parts` and `unassigned.fasta`) and in `stage_00_read_qc/config.yaml` (`genome`, and `genome_bp`, the summed length of the two haplotype files).
 3. **Give the two references new names** (`reference.unmasked` and `reference.name`, for example `round2` and `round3`), so that the old references and what was mapped to them are not overwritten.
 4. **Move the results that depend on the genome out of the way:** the folders `contigs/`, `unplaced/`, `duplicates/` and `copies/` of `results/stage_01_genome/`. Keep `blastdb/` and `taxdump/`, which do not depend on the genome and take 319 GB.
-5. **Run the targets in the order of *How to reproduce it*,** from `contigs` to `reference`, and look at each before starting the next. Then comes `mapping`. Stage 0 comes first only for its `mash` target, which compares the reads with the assembly. Its trimmed reads do not depend on the genome.
+5. **Run the targets in the order of *How to reproduce it*,** from `contigs` to `reference`, and look at each before starting the next. Then come `mapping` and `mapping_report`. Stage 0 comes first only for its `mash` target, which compares the reads with the assembly. Its trimmed reads do not depend on the genome.
 6. **Check each step** (table below).
 7. **Rewrite this report from the new report files.** Every number in it is in a file of `report_files/` that its section names. The sequence names and positions in the text describe the present assembly.
 
@@ -1043,6 +1243,12 @@ The assembly will be improved, and this stage will then be run again from the ne
 | | part 9 | The masked stretches do not change with the thresholds |
 | `reference` | The rule `mask_reference` | It stops with an error unless the masked reference has the same sequences and lengths, and has gained as many N as the masked stretches had other bases |
 | | `masked_in_reference_<name of the mapping reference>.tsv` | Nearly all 21-mers of every masked stretch are still in the masked reference |
+| `mapping` | `samtools quickcheck` on the CRAM files, and the MultiQC page | One CRAM file per library, none cut short |
+| `mapping_report` | `mapping_summary.txt`, part 1 | Every CRAM file holds exactly the reads that stage 0 wrote |
+| | `mapping_depth_summary.txt`, check 1, `mapping_stays.png` | The copies that stay are near 1, and nothing maps onto a masked stretch |
+| | check 2 | The measured runs of odd depth are mostly those of the forecast |
+| | check 5, `mapping_leaf_check.tsv` | Every library in use agrees with its branch. One that does not is looked at, and goes into `config/libraries_not_used.tsv` if it is not a leaf of that branch. `mapping_report` is then run again |
+| | `excluded_after_mapping_summary.txt` | The mapping adds little to the excluded stretches |
 
 **Settings that depend on the genome or on the data:**
 
@@ -1054,6 +1260,16 @@ The assembly will be improved, and this stage will then be run again from the ne
 | `probe.libraries` | The three leaves of branch A | Together about 17× on each haplotype | Any branch will do |
 | `copies.piece_max_bp` | 5,000,000 | A stretch between gaps that is longer is trusted like a contig of its own | The new assembly has fewer and longer pieces |
 | `unplaced.chromosome_pattern` | `^Chr` | The names of the chromosomes | They are named differently |
+| `mapping_report.branch_low`, `mapping_report.branch_high` | 0.75, 1.25 | Far outside the noise between branches in 100 kb windows (standard deviation 0.026) | Depth per branch is much lower |
+| `mapping_report.leaf_difference` | 0.25 | Between the largest difference of a leaf that agrees with its branch (0.21) and the smallest difference that counted against a leaf (0.27) | The leaves are shallower, or the stretches change |
+| `mapping_report.stays_min_mapq30` | 0.7 | The same number as `copies.run_low`: a copy that stays with less confident depth than this is treated like a run of low depth | |
+| `mapping_report.exclusion_rules` | E4, E5, E6 | The three rules that add to the excluded stretches after the mapping | A rule is to be switched off |
+
+**Three cautions for the mapping.**
+
+- **A change to what the masks depend on maps everything again.** Snakemake repeats a job when its script or its command has changed. `scripts/copies_lib.py`, `scripts/decide_masks.py` and the rules that map the probe lead to the masked stretches, so a change to any of them rebuilds the mapping reference and maps all libraries again (5.5 hours). That is why the rules E4 to E6 are in a script of their own. Run `snakemake -n` before any real run and read what it plans.
+- **The libraries that are not used do not follow from the genome.** `config/libraries_not_used.tsv` stays as it is. The library in it is mapped all the same, so that the check that shows why it is left out can be repeated.
+- **Mismatches per read cycle** need `samtools stats --ref-seq`, which the `mapping` target does not use. The `mapping_report` target runs it as a pass of its own. At a full re-run the two can be joined.
 
 **What to expect.** If the new assembly has put right the places that are masked here, the `copies` target will mask little or nothing in them. That is the test of the repair. A stretch that is still masked or excluded is still held more often or less often than the tree has it.
 
@@ -1069,6 +1285,12 @@ The assembly will be improved, and this stage will then be run again from the ne
 | `scripts/decide_masks.py` | The rules M1, M2, E1, E2 and E3: what is masked and what is excluded. Its first lines state the problem, the words and the rules, and describe the columns of every table it writes |
 | `scripts/copies_figures.py` | The figures of *Copy number* |
 | `scripts/copies_lib.py` | Used by the three scripts above: reading alignments and depth, and sums over intervals |
+| `scripts/mapping_library_stats.py` | What each library and each branch gave: the tables and the summary of *What each library gave*. Its first lines describe every column |
+| `scripts/mapping_depth_checks.py` | The six depth checks of *Mapping all libraries*: the copies that stay, the runs of odd depth, depth per sequence, branches against each other, every leaf against its branch, and the stretches in small windows. Its first lines state each check |
+| `scripts/mapping_exclusions.py` | The rules E4, E5 and E6: what the mapping adds to the stretches that are not used. Its first lines state the rules |
+| `scripts/duplicate_origin.py` | Where the duplicates come from, and the read pairs in the wrong library. Its first lines give the reasoning |
+| `scripts/mapping_figures.py` | The four figures of *Mapping all libraries* |
+| `scripts/depth_lib.py` | Used by the mapping scripts: windows, single-copy depth and runs. It repeats two functions of `copies_lib.py`, so that a change here does not map everything again |
 | `scripts/check_blast_db.py` | Compares the local BLAST databases with the published copy |
 | `scripts/blast_summary.py` | Summary of the BLAST searches of the other-organism contigs |
 | `scripts/unplaced_blast_summary.py` | Summary of the BLAST searches of the unplaced and of the unassigned contigs, per window and per contig. Its first lines describe the columns of its tables |
@@ -1085,7 +1307,7 @@ The assembly will be improved, and this stage will then be run again from the ne
 | `report_files/masked_regions.tsv` | One row per masked stretch: where, the rule, the copy that stays, how much the two differ, copies in the tree, and the reason in words. In all tables of *Copy number*, `start` and `end` are as in a BED file |
 | `report_files/masked_regions.bed` | The masked bases. The mapping reference is made from this file |
 | `report_files/excluded_regions.tsv` | One row per excluded stretch and rule, with the reason in words |
-| `report_files/excluded_regions.bed` | The excluded bases, merged, without what is masked |
+| `report_files/excluded_regions.bed` | The excluded bases as decided before the mapping, merged, without what is masked. `excluded_regions_final.bed` (below) is the list with what the mapping added |
 | `report_files/near_identical_pairs.tsv` | The 62 pairs: the two stretches, how much they differ, whether each touches a gap or a sequence end, depth, copies in the tree, and the decision |
 | `report_files/pieces_between_gaps.tsv` | The 12 pieces: what matches each, whether it is a duplicate, depth, and the decision |
 | `report_files/duplicate_contigs_depth.tsv` | The depth test of the 274 left-out duplicates: the stretch that each repeats, its depth, copies in the tree, and the decision |
@@ -1095,6 +1317,20 @@ The assembly will be improved, and this stage will then be run again from the ne
 | `report_files/copies_closeup_1.png`, `report_files/copies_closeup_2.png`, `report_files/copies_closeups.txt` | A close-up of every place with 1 Mbp or more of masked sequence, and the list of what each shows |
 | `report_files/reference_round0.tsv`, `report_files/reference_round1.tsv` | Sequences, bases and N in each part of the unmasked reference and of the mapping reference |
 | `report_files/masked_in_reference_round1.tsv` | One row per masked stretch: how many of its sampled 21-mers are still in the mapping reference, the least found first |
+| `report_files/mapping_libraries.tsv`, `report_files/mapping_branches.tsv` | One row per library (all 48, with a column `used`) and one row per branch (its libraries in use, summed): reads, mapping, duplicates, mismatches, insert size, depth, and the parts that are not haplotypes |
+| `report_files/mapping_mismatches_by_cycle.tsv` | Mismatches per 100 mapped reads at every read cycle, one column per library |
+| `report_files/mapping_summary.txt` | Every number quoted in *What each library gave* |
+| `report_files/mapping_stays.tsv`, `report_files/mapping_stays_by_branch.tsv` | The copy that stays of each masked stretch: relative depth before and after masking, for all reads and at mapping quality 30 or more, pooled and per branch |
+| `report_files/mapping_depth_runs.tsv`, `report_files/mapping_forecast_check.tsv` | The runs of odd depth measured on all libraries, and the forecast runs with what was measured there |
+| `report_files/mapping_depth_by_sequence.tsv` | One row per sequence of the reference: relative depth, pooled and per branch |
+| `report_files/mapping_branch_runs.tsv` | The runs where a branch differs from the others, with the values of its leaves |
+| `report_files/mapping_leaves_at_branch_runs.tsv`, `report_files/mapping_leaf_check.tsv` | The seven stretches with every library's ratio, and one row per library: whether it agrees with its branch |
+| `report_files/mapping_branch_stretches_windows.tsv` | The seven stretches and their flanks in 10 kb windows: relative depth of every branch |
+| `report_files/mapping_depth_summary.txt` | Every number quoted in the five depth parts of *Mapping all libraries* |
+| `report_files/excluded_after_mapping.tsv`, `report_files/excluded_after_mapping_summary.txt` | The stretches that rules E4 to E6 add, each with its reason, and the totals |
+| `report_files/excluded_regions_final.tsv`, `report_files/excluded_regions_final.bed` | All excluded stretches, rules E1 to E6: one row per stretch and rule, and merged. The later stages use the BED file |
+| `report_files/duplicate_origin_libraries.tsv`, `report_files/duplicate_origin_runs.tsv`, `report_files/duplicate_origin_summary.txt` | Copies per library and where their clusters were, read pairs in the wrong library per run, and every number quoted in *Where the duplicates come from* |
+| `report_files/mapping_libraries.png`, `report_files/mapping_stays.png`, `report_files/mapping_depth.png`, `report_files/mapping_branches.png` | The four figures of *Mapping all libraries* |
 | `report_files/blast_databases.tsv` | The BLAST databases: version, files, size, sequences and bases, published and found |
 | `report_files/other_organism_blast.tsv` | The ten best database sequences for each other-organism contig in each search, with organism, class, order and family |
 | `report_files/other_organism_blast_summary.txt` | Every number quoted in *Naming the other organism* |

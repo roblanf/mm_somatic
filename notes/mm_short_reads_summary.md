@@ -79,7 +79,7 @@ Read pairs are in millions per library, with its two runs added together. Depth 
 - **Balance between runs.** In runs 429 and 435, every library has 4% to 5% more reads in the second run. In runs 426 and 427, 23 libraries have the same yield in both runs to within 0.3%.
 - **`MMLC` is suspect.** It is the 24th library of runs 426 and 427, with 6.9 M pairs in the first and 18.9 M in the second, and nobody knows why. Its index is the same in both runs and its GC and base quality are alike, so nothing in the reads explains it. It may have to be dropped unless a later check can clear it.
 - **Missing prefix.** Eight libraries in runs 426 and 427 are named without `MM`: `BA`, `BB`, `GB`, `KB`, `NA`, `NB`, `SA` and `SB`.
-- **`MMB`.** This library, in runs 426 and 427, is leaf C of branch B: `MMBC` with its last letter dropped.
+- **`MMB`.** This library, in runs 426 and 427, has no letter for the leaf. It was taken for leaf C of branch B (`MMBC`), because leaves A and B of that branch are present under their names and leaf C is not. That was a guess, and read depth after mapping is evidence against it (stage 1, *Every leaf against its branch*). The library is not used (`config/libraries_not_used.tsv`). Its files keep the name `MMBC`.
 - **`NA`.** This is a library name (branch N, leaf A). R and pandas read it as a missing value unless told not to.
 
 ## Reproducing this note

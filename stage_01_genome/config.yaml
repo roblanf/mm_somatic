@@ -180,3 +180,44 @@ threads:
   bwa: 22
   sort: 4
   samtools: 8
+
+# The mapping, checked (`mapping_report` target): what each library and each branch gave, read
+# depth on the masked reference, and where the duplicates come from. The words and the checks are
+# written out at the top of scripts/mapping_library_stats.py, scripts/mapping_depth_checks.py and
+# scripts/duplicate_origin.py.
+mapping_report:
+  # tables of stage 0 that are joined in: the reads written per unit, and the k-mers that are not
+  # in the assembly
+  fastp_summary: stage_00_read_qc/report_files/fastp_summary.tsv
+  mash_classes: stage_00_read_qc/report_files/mash_hash_classes_per_library.tsv
+  # libraries that are mapped and reported, and left out of the pool and of their branch: one row
+  # per library, with the reason
+  libraries_not_used: config/libraries_not_used.tsv
+  # --- one branch against the others
+  # windows of this many bases (a multiple of depth_window)
+  branch_window: 100000
+  # a run is this many windows or more in which the branch's relative depth, divided by the median
+  # of the branches, is below branch_low or above branch_high
+  branch_min_windows: 2
+  branch_low: 0.75
+  branch_high: 1.25
+  # --- every leaf at the stretches where a branch differs: a library differs from its branch at a
+  # stretch if its ratio is more than this from the median leaf of its branch
+  leaf_difference: 0.25
+  # --- what the mapping adds to the list of stretches that are not used (rule mapping_exclusions,
+  # scripts/mapping_exclusions.py). The list of before (rules E1 to E3, decided from the probe)
+  # is kept as it is; these rules only add to it, and the mapping reference does not change.
+  #   E4  every run of odd depth measured on all libraries in use (thresholds of rule E3, above)
+  #   E5  the copy that stays of a masked stretch, if its depth at mapping quality 30 or more
+  #       is below `stays_min_mapq30` of single-copy depth
+  #   E6  every stretch where a branch differs from the others (the runs of the comparison above)
+  exclusion_rules: [E4, E5, E6]
+  stays_min_mapq30: 0.7
+  # --- where the duplicates come from: a sample of the read pairs of every library
+  # read 1 of proper pairs at this mapping quality or more ...
+  fragment_min_mapq: 30
+  # ... whose leftmost position is a multiple of this (16: one pair in 16)
+  fragment_sample_every: 16
+  # two clusters on one tile within this distance are what `samtools markdup -d` calls optical
+  # (the number that rule merge_markdup passes)
+  optical_distance: 100

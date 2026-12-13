@@ -24,7 +24,7 @@ Raw short read sequencing data.
 
 * 16 branches were sampled, from 13 stems of the plant. Stems 17, 19 and 23 each have two branches (K and Q, L and R, S and T).
 * Three leaves were taken from the tip of each branch. Each leaf is one sample and one sequencing library, so there are 48 libraries.
-* The libraries are PCR-free and were sequenced with Illumina paired reads of 151 bp. Each library was sequenced on two runs.
+* The libraries were ordered as PCR-free and were sequenced with Illumina paired reads of 151 bp. Each library was sequenced on two runs.
 * In total there are 1,032 million read pairs (312 Gbp).
 
 In the table below a branch is named by its letter, and its three samples are numbered 1 to 3 (leaves A, B and C in the library and file names). Depth is the raw bases divided by 1,089 Mbp, the two haplotypes together, so it is the depth to expect on each haplotype before any filtering. Added over its three samples, a branch has 14.9× (branch P) to 20.4× (branches B and N).

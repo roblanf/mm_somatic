@@ -6,7 +6,9 @@ Built from the manifest of raw files, notes/mm_short_read_files.tsv. Run from th
 
 Three quirks of the raw file names are resolved here (see notes/mm_short_reads_summary.md):
   - eight libraries in runs 426 and 427 lack the "MM" prefix (BA, BB, GB, KB, NA, NB, SA, SB);
-  - "MMB" is MMBC with its last letter dropped;
+  - "MMB" has no letter for the leaf. It gets the name MMBC, the one library of its runs that is
+    not present under its own name. That was a guess, and read depth has since shown that it is
+    not a leaf of branch B: the library is listed in config/libraries_not_used.tsv and not used;
   - "NA" is a library name, so the manifest is read without missing-value conversion.
 """
 import sys

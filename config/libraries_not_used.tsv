@@ -1,0 +1,2 @@
+library	label_on_raw_files	labelled_branch	reason
+MMBC	MMB	B	The raw files are labelled MMB, without a leaf letter; calling it leaf C of branch B was a guess. Read depth at the stretches where branches differ shows that it is not a leaf of branch B (stage 1: every leaf against its branch). It is mapped and reported, and not used in any branch.

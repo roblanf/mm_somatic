@@ -23,8 +23,27 @@ A running list for the somatic mutation analysis, starting with SNVs. Each entry
 - **Anything mildly suspect is excluded (2026-12-13).** The genome is large enough that there is no point in working with stretches we are even mildly suspicious of. Near-identical stretches that the tree really has twice, arrays of repeats and runs of odd depth stay in the reference, so that their reads have a place to map, but are not used for calling.
 - **Good decoys for everything (2026-12-13).** The mapping reference should give every read a good place to map, also in sequence that will not be used for calling somatic mutations. Sequence is not taken out of the reference because it is suspect: it stays as a decoy and is left out of calling by a list. A mask removes only a second copy of sequence that stays.
 - **Built to be run again on a new genome (2026-12-13).** The assembly will be improved, and the whole pipeline will then be run again from the new files. So no code names a sequence or a position, every decision is a written rule with its thresholds in a config file, and each stage report says how to run the stage again.
+- **One library is not used (2026-12-13).** The raw files of one library are labelled `MMB`, with no letter for the leaf. It had been taken for leaf C of branch B (`MMBC`), because leaves A and B of that branch are present under their names and leaf C is not. That was a guess. Read depth after mapping is evidence against it: at the stretches where branches differ in the number of copies, this library has the deletion on chromosome 5 and the array sizes of branches L, R, S and T, and not those of the other two leaves of B. So one library was labelled ambiguously and is not included. It is listed in `config/libraries_not_used.tsv`, its files keep the name `MMBC`, and it is mapped and reported so that the check can be repeated. Branch B has two leaves. Branch B may be dropped later; that is decided when its results are seen.
+- **`MMEA` stays in branch E (2026-12-13).** It differs from the other two leaves of E at three arrays of repeats and matches no other branch. Arrays may change size more easily than single-copy sequence, so this is weaker evidence than a deletion. It is kept, and watched when point mutations are called.
+- **The mapping of all libraries adds to the excluded stretches (2026-12-13).** Three rules, applied after the mapping: every run of odd depth measured on all libraries (E4), every copy that stays of a masked stretch and still lacks confident mapping (E5), and every stretch where a branch differs from the others in depth (E6). Nothing is taken off the list of before, and the mapping reference does not change.
+- **The last read cycle is ignored at calling (2026-12-13).** Cycle 151 has about nine times the mismatches of the cycles before it. The reads are not trimmed, so nothing is mapped again.
+- **Changes in copy number are a track of their own (2026-12-13).** Large deletions and changes in the size of tandem repeats and arrays are shared by groups of branches, and the groups agree between stretches. Changes this rare are hard to argue against as markers of how the stems are related. A finer scan (10 kb windows) comes later, as its own analysis, and its groups are compared with those from point mutations.
 
-The 48 libraries are PCR-free, which keeps polymerase errors made before sequencing out of the data.
+The 48 libraries were ordered as PCR-free, to keep polymerase errors made before sequencing out of the data. Whether they are is a known uncertainty (below).
+
+## Known uncertainties
+
+- **PCR-free libraries, or one to two cycles of PCR (2026-12-13).** The libraries were ordered as PCR-free and most likely are. The duplicates in the first mapped libraries leave a doubt, so this stays open, and nothing in the analysis may rely on there being no polymerase errors made before sequencing.
+  - Evidence: the three libraries of branch A (MMAA, MMAB, MMAC), a sample of one read pair in 16 on the nuclear sequences (3.8 M pairs). 3.1% of the pairs are a second copy of one strand of one molecule. Of these copies, 7% to 11% are in the library's other run. A copy that is in both runs existed before either run was loaded, and a library made without any copying step has none. Chance gives about 12 such pairs per library in the sample. There are 2,806 to 4,718.
+  - Copies that existed before the runs were loaded are 0.45% to 0.70% of a library's pairs. A lightly amplified library of one to two billion fragments would give that at this depth.
+  - The other copies, 2.5% to 2.6% of the pairs, were made within a run: they are in the same run as their partner, spread at random over both lanes and all tiles. Almost none are optical (0.4% of the copies). They say nothing about PCR.
+  - What PCR would cost: a slightly higher error rate in single reads, and the wording of the methods. Duplicates are marked per library across both runs, whatever made them. Each branch has three separately made libraries, so a polymerase error cannot be shared between the leaves of a branch.
+  - The same counts for all 48 libraries go into the stage 1 report (`stage_01_genome/scripts/duplicate_origin.py`).
+  - Questions for the sequencing centre, noted and not yet asked:
+    1. Which library kit was used, and how many PCR cycles, if any?
+    2. Was the pool denatured once and that stock used for both runs of a pair (426 and 427; 429 and 435)?
+    3. Was clustering done on the instrument, with one template tube feeding both lanes?
+    4. Was PhiX added to run 429 but not to run 435? In run 429, 0.45% to 0.53% of the reads of these three libraries are PhiX. In run 435, 4 to 14 reads are.
 
 ## Ideas
 

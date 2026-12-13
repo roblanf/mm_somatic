@@ -9,7 +9,7 @@
 # from config (reference.haplotypes). How to run the stage with another genome file is written in
 # README.md ("How to re-run with a new genome").
 #
-# Seven parts, run in this order, each with its own target so that one can be run and looked at
+# Eight parts, run in this order, each with its own target so that one can be run and looked at
 # before the next:
 #   contigs    sort the unassigned contigs into groups (copy of assembled sequence, rDNA array,
 #              telomere array, other organism), and screen some libraries' reads for them
@@ -31,6 +31,9 @@
 #              masking (N gained, and a 21-mer check of what was masked)
 #   mapping    bwa-mem2 index; per unit, mapping of the trimmed reads; per library, merge of its two
 #              runs, duplicate marking, CRAM, samtools statistics and mosdepth depth; one MultiQC report
+#   mapping_report  the mapping, checked (read-only on the CRAM files): one row per library and per
+#              branch; depth on the masked reference against what the masking forecast, and each
+#              branch against the others; where the duplicates come from; mismatches by read cycle
 # And five targets for naming sequence that is not the plant's (they feed README.md, not the reference):
 #   blast_db        local copies of NCBI BLAST databases (core_nt and some small ones), about 319 GB
 #   blast_db_check  the same, then compared with NCBI's published size and content of each database
@@ -52,6 +55,7 @@
 #   numactl --physcpubind=48-87 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 40 copies
 #   numactl --physcpubind=48-87 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 40 reference
 #   numactl --cpunodebind=0 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 52 mapping
+#   numactl --cpunodebind=0 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 48 mapping_report
 # (a target comes before --config on the command line), and for the BLAST targets (8 download
 # streams; one search uses 32 threads):
 #   numactl --physcpubind=88-95 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 8 blast_db_check
@@ -1396,3 +1400,286 @@ rule masked_in_reference:
         "&& mash screen -p {threads} {params.prefix}.msh {input.ref} > {params.prefix}.screen.tsv "
         "&& mash info -t {params.prefix}.msh | awk -F'\\t' 'NR > 1 {{print $3 \"\\t\" $2 \"\\t\" $1}}' > {params.prefix}.sketches.tsv "
         "&& awk -F'\\t' '{params.awk}' {params.prefix}.screen.tsv {params.prefix}.sketches.tsv | sort -t$'\\t' -k5,5n -k1,1 >> {output}; fi) 2> {log}"
+
+
+# --------------------------------------------------------------------------- mapping, checked
+# What the mapping of all libraries to the masked reference gave. Read-only on the CRAM files.
+#   scripts/mapping_library_stats.py   one row per library and per branch
+#   scripts/mapping_depth_checks.py    depth: the masked reference against the forecast, and each
+#                                      branch against the others
+#   scripts/duplicate_origin.py        where duplicates come from; read pairs in the wrong library
+#   scripts/mapping_figures.py         the figures
+
+MR = config["mapping_report"]
+MQC = f"{OUT}/qc/map/{REF}"
+
+MAPPING_REPORT_TARGETS = [
+    f"{REP}/mapping_libraries.tsv",
+    f"{REP}/mapping_branches.tsv",
+    f"{REP}/mapping_mismatches_by_cycle.tsv",
+    f"{REP}/mapping_summary.txt",
+    f"{REP}/mapping_stays.tsv",
+    f"{REP}/mapping_stays_by_branch.tsv",
+    f"{REP}/mapping_depth_runs.tsv",
+    f"{REP}/mapping_forecast_check.tsv",
+    f"{REP}/mapping_depth_by_sequence.tsv",
+    f"{REP}/mapping_branch_runs.tsv",
+    f"{REP}/mapping_leaves_at_branch_runs.tsv",
+    f"{REP}/mapping_leaf_check.tsv",
+    f"{REP}/mapping_branch_stretches_windows.tsv",
+    f"{REP}/mapping_depth_summary.txt",
+    f"{REP}/duplicate_origin_libraries.tsv",
+    f"{REP}/duplicate_origin_runs.tsv",
+    f"{REP}/duplicate_origin_summary.txt",
+    f"{REP}/excluded_after_mapping.tsv",
+    f"{REP}/excluded_regions_final.tsv",
+    f"{REP}/excluded_regions_final.bed",
+    f"{REP}/excluded_after_mapping_summary.txt",
+    f"{REP}/mapping_libraries.png",
+    f"{REP}/mapping_depth.png",
+    f"{REP}/mapping_stays.png",
+    f"{REP}/mapping_branches.png",
+]
+
+
+rule mapping_report:
+    input:
+        MAPPING_REPORT_TARGETS,
+
+
+rule n_bed:
+    """The runs of N of a reference: gaps and, in the masked reference, the masked stretches.
+    The check at the end: the runs hold as many bases as the reference has N."""
+    input:
+        f"{OUT}/ref/{{ref}}/ref.fa",
+    output:
+        f"{OUT}/ref/{{ref}}/n.bed",
+    log:
+        f"{OUT}/logs/ref/{{ref}}.n_bed.log",
+    shell:
+        "(gfastats -b g {input} | cut -f1-3 > {output} "
+        "&& test $(awk '{{s += $3 - $2}} END {{print s + 0}}' {output}) -eq "
+        "$(seqkit fx2tab -n -i -C N {input} | awk -F'\\t' '{{s += $2}} END {{print s + 0}}')) 2> {log}"
+
+
+rule other_parts_counts:
+    """Reads, duplicates and reads at mapping quality 30 or more on every sequence that is not of
+    a haplotype (organelles, unassigned contigs, PhiX). One row per sequence."""
+    input:
+        cram=f"{OUT}/map/{{ref}}/{{library}}.cram",
+        crai=f"{OUT}/map/{{ref}}/{{library}}.cram.crai",
+        fa=f"{OUT}/ref/{{ref}}/ref.fa",
+        fai=f"{OUT}/ref/{{ref}}/ref.fa.fai",
+    output:
+        f"{OUT}/qc/map/{{ref}}/other_parts/{{library}}.other_parts.tsv",
+    log:
+        f"{OUT}/logs/map/{{ref}}/{{library}}.other_parts.log",
+    params:
+        pattern="^(" + "|".join(HAPS) + ")_",
+        awk=r'''BEGIN {OFS = "\t"} {n[$3]++; if (and($2, 1024)) d[$3]++; if ($5 >= 30) q[$3]++} END {for (s in n) print s, n[s], d[s] + 0, q[s] + 0}''',
+    shell:
+        "(samtools view -T {input.fa} -F 0x904 {input.cram} $(awk '$1 !~ /{params.pattern}/ {{printf \"%s \", $1}}' {input.fai}) "
+        "| awk -F'\\t' '{params.awk}' | sort > {output}) 2> {log}"
+
+
+rule mismatches_by_cycle:
+    """Mismatches at every read cycle. samtools stats gives them only with --ref-seq (rule
+    map_stats passes --reference, which is for reading the CRAM file; that rule is left as it is,
+    because the probe statistics that the masks rest on come from it). Kept: the summary numbers,
+    the read lengths and the mismatches per cycle."""
+    input:
+        cram=f"{OUT}/map/{{ref}}/{{library}}.cram",
+        crai=f"{OUT}/map/{{ref}}/{{library}}.cram.crai",
+        fa=f"{OUT}/ref/{{ref}}/ref.fa",
+    output:
+        f"{OUT}/qc/map/{{ref}}/cycles/{{library}}.cycles.txt",
+    log:
+        f"{OUT}/logs/map/{{ref}}/{{library}}.cycles.log",
+    threads: 4
+    shell:
+        "(samtools stats -@ {threads} --reference {input.fa} --ref-seq {input.fa} {input.cram} "
+        "| grep -E '^(SN|RL|MPC)' > {output}) 2> {log}"
+
+
+rule fragment_sample:
+    """A sample of the read pairs of a library, for scripts/duplicate_origin.py: read 1 of every
+    proper pair on one sequence at mapping quality fragment_min_mapq or more whose leftmost
+    position is a multiple of fragment_sample_every. All pairs with the same ends are sampled
+    together. Columns: sequence, leftmost position, length, strand of read 1, marked duplicate
+    (1 or 0), unit (read group), and lane, tile, x and y from the read name."""
+    input:
+        cram=f"{OUT}/map/{{ref}}/{{library}}.cram",
+        crai=f"{OUT}/map/{{ref}}/{{library}}.cram.crai",
+        fa=f"{OUT}/ref/{{ref}}/ref.fa",
+    output:
+        f"{OUT}/qc/map/{{ref}}/fragments/{{library}}.tsv.gz",
+    log:
+        f"{OUT}/logs/map/{{ref}}/{{library}}.fragments.log",
+    params:
+        awk=r'''BEGIN {OFS = "\t"} $7 == "=" {left = ($4 < $8) ? $4 : $8; if (left % every) next; len = ($9 < 0) ? -$9 : $9; rg = ""; for (i = 12; i <= NF; i++) if (substr($i, 1, 5) == "RG:Z:") {rg = substr($i, 6); break}; n = split($1, q, ":"); print $3, left, len, (and($2, 16) ? "-" : "+"), (and($2, 1024) ? 1 : 0), rg, q[n-3], q[n-2], q[n-1], q[n]}''',
+    threads: 2
+    shell:
+        "(samtools view -@ {threads} -T {input.fa} -f 0x43 -F 0x90c -q {MR[fragment_min_mapq]} {input.cram} "
+        "| awk -F'\\t' -v every={MR[fragment_sample_every]} '{params.awk}' | gzip -c > {output}) 2> {log}"
+
+
+rule mapping_library_stats:
+    input:
+        script=f"{SCRIPTS}/mapping_library_stats.py",
+        lib=f"{SCRIPTS}/depth_lib.py",
+        libraries=config["libraries"],
+        not_used=MR["libraries_not_used"],
+        fai=f"{OUT}/ref/{REF}/ref.fa.fai",
+        n=f"{OUT}/ref/{REF}/n.bed",
+        fastp=MR["fastp_summary"],
+        mash=MR["mash_classes"],
+        stats=expand(f"{MQC}/{{library}}.{{ext}}", library=LIBRARIES, ext=["flagstat.txt", "stats.txt", "idxstats.txt", "markdup.txt"]),
+        depth=expand(f"{MQC}/depth/{{library}}.Q{{q}}.regions.bed.gz", library=LIBRARIES, q=[0, 30]),
+        other=expand(f"{MQC}/other_parts/{{library}}.other_parts.tsv", library=LIBRARIES),
+        cycles=expand(f"{MQC}/cycles/{{library}}.cycles.txt", library=LIBRARIES),
+    output:
+        libraries=f"{REP}/mapping_libraries.tsv",
+        branches=f"{REP}/mapping_branches.tsv",
+        cycles=f"{REP}/mapping_mismatches_by_cycle.tsv",
+        summary=f"{REP}/mapping_summary.txt",
+    log:
+        f"{OUT}/logs/mapping_report/library_stats.log",
+    params:
+        haps=" ".join(HAPS),
+        pattern=UNP["chromosome_pattern"],
+    shell:
+        "python {input.script} --libraries {input.libraries} --not-used {input.not_used} --qc-dir {MQC} --fai {input.fai} "
+        "--n-bed {input.n} --haplotypes {params.haps} --chromosome-pattern '{params.pattern}' --window {CP[window]} "
+        "--fastp-summary {input.fastp} --mash-classes {input.mash} --other-counts-dir {MQC}/other_parts "
+        "--cycles-dir {MQC}/cycles --cycles-table {output.cycles} --libraries-table {output.libraries} "
+        "--branches-table {output.branches} --summary {output.summary} > {log} 2>&1"
+
+
+rule mapping_depth_checks:
+    input:
+        script=f"{SCRIPTS}/mapping_depth_checks.py",
+        lib=f"{SCRIPTS}/depth_lib.py",
+        libraries=config["libraries"],
+        not_used=MR["libraries_not_used"],
+        fai=f"{OUT}/ref/{REF}/ref.fa.fai",
+        n=f"{OUT}/ref/{REF}/n.bed",
+        n0=f"{OUT}/ref/{REF0}/n.bed",
+        masked=f"{REP}/masked_regions.tsv",
+        excluded=f"{REP}/excluded_regions.bed",
+        forecast=f"{REP}/depth_runs.tsv",
+        depth=expand(f"{MQC}/depth/{{library}}.Q{{q}}.regions.bed.gz", library=LIBRARIES, q=[0, 30]),
+        before=expand(f"{OUT}/qc/map/{REF0}/depth/{{library}}.Q{{q}}.regions.bed.gz", library=PROBE, q=[0, 30]),
+    output:
+        stays=f"{REP}/mapping_stays.tsv",
+        stays_branches=f"{REP}/mapping_stays_by_branch.tsv",
+        runs=f"{REP}/mapping_depth_runs.tsv",
+        forecast=f"{REP}/mapping_forecast_check.tsv",
+        sequences=f"{REP}/mapping_depth_by_sequence.tsv",
+        branch_runs=f"{REP}/mapping_branch_runs.tsv",
+        leaf_table=f"{REP}/mapping_leaves_at_branch_runs.tsv",
+        leaf_check=f"{REP}/mapping_leaf_check.tsv",
+        stretch_windows=f"{REP}/mapping_branch_stretches_windows.tsv",
+        windows=f"{OUT}/mapping_report/depth_windows.tsv.gz",
+        branch_windows=f"{OUT}/mapping_report/branch_windows.tsv.gz",
+        summary=f"{REP}/mapping_depth_summary.txt",
+    log:
+        f"{OUT}/logs/mapping_report/depth_checks.log",
+    params:
+        haps=" ".join(HAPS),
+        pattern=UNP["chromosome_pattern"],
+        probe=" ".join(PROBE),
+    shell:
+        "python {input.script} --libraries {input.libraries} --not-used {input.not_used} --depth-dir {MQC}/depth "
+        "--fai {input.fai} --n-bed {input.n} "
+        "--haplotypes {params.haps} --chromosome-pattern '{params.pattern}' --masked-table {input.masked} "
+        "--excluded-bed {input.excluded} --forecast-runs {input.forecast} "
+        "--before-depth-dir {OUT}/qc/map/{REF0}/depth --before-libraries {params.probe} --before-n-bed {input.n0} "
+        "--window {CP[window]} --one-copy-below {CP[one_copy_below]} --run-none {CP[run_none]} --run-low {CP[run_low]} "
+        "--run-high {CP[run_high]} --run-smooth {CP[run_smooth_windows]} --run-min-bp {CP[run_min_bp]} "
+        "--branch-window {MR[branch_window]} --branch-low {MR[branch_low]} --branch-high {MR[branch_high]} "
+        "--branch-min-windows {MR[branch_min_windows]} --leaf-difference {MR[leaf_difference]} "
+        "--leaf-table {output.leaf_table} --leaf-check {output.leaf_check} --stretch-windows {output.stretch_windows} "
+        "--masked-check {output.stays} --masked-check-branches {output.stays_branches} "
+        "--runs-table {output.runs} --forecast-check {output.forecast} --sequence-table {output.sequences} "
+        "--branch-runs {output.branch_runs} --windows {output.windows} --branch-windows {output.branch_windows} "
+        "--summary {output.summary} > {log} 2>&1"
+
+
+rule duplicate_origin:
+    input:
+        script=f"{SCRIPTS}/duplicate_origin.py",
+        libraries=config["libraries"],
+        fragments=expand(f"{MQC}/fragments/{{library}}.tsv.gz", library=LIBRARIES),
+    output:
+        libraries=f"{REP}/duplicate_origin_libraries.tsv",
+        runs=f"{REP}/duplicate_origin_runs.tsv",
+        pairs=f"{OUT}/mapping_report/duplicate_origin_unit_pairs.tsv",
+        summary=f"{REP}/duplicate_origin_summary.txt",
+    log:
+        f"{OUT}/logs/mapping_report/duplicate_origin.log",
+    params:
+        haps=" ".join(HAPS),
+    shell:
+        "python {input.script} --libraries {input.libraries} --fragments-dir {MQC}/fragments --haplotypes {params.haps} "
+        "--sample-every {MR[fragment_sample_every]} --min-mapq {MR[fragment_min_mapq]} --optical-distance {MR[optical_distance]} "
+        "--libraries-table {output.libraries} --runs-table {output.runs} --pairs-table {output.pairs} "
+        "--summary {output.summary} > {log} 2>&1"
+
+
+rule mapping_exclusions:
+    """Rules E4 to E6: what the mapping of all libraries adds to the list of stretches that are
+    not used. The list of before (rule copies_decide) is an input and is not changed."""
+    input:
+        script=f"{SCRIPTS}/mapping_exclusions.py",
+        before=f"{REP}/excluded_regions.tsv",
+        runs=f"{REP}/mapping_depth_runs.tsv",
+        stays=f"{REP}/mapping_stays.tsv",
+        stretches=f"{REP}/mapping_leaves_at_branch_runs.tsv",
+        fai=f"{OUT}/ref/{REF}/ref.fa.fai",
+    output:
+        added=f"{REP}/excluded_after_mapping.tsv",
+        table=f"{REP}/excluded_regions_final.tsv",
+        bed=f"{REP}/excluded_regions_final.bed",
+        summary=f"{REP}/excluded_after_mapping_summary.txt",
+    log:
+        f"{OUT}/logs/mapping_report/exclusions.log",
+    params:
+        haps=" ".join(HAPS),
+        rules=" ".join(MR["exclusion_rules"]),
+    shell:
+        "python {input.script} --before {input.before} --measured-runs {input.runs} --stays {input.stays} "
+        "--branch-stretches {input.stretches} --fai {input.fai} --haplotypes {params.haps} --rules {params.rules} "
+        "--stays-min-mapq30 {MR[stays_min_mapq30]} --added {output.added} --final-table {output.table} "
+        "--final-bed {output.bed} --summary {output.summary} > {log} 2>&1"
+
+
+rule mapping_figures:
+    input:
+        script=f"{SCRIPTS}/mapping_figures.py",
+        fai=f"{OUT}/ref/{REF}/ref.fa.fai",
+        n=f"{OUT}/ref/{REF}/n.bed",
+        libraries=f"{REP}/mapping_libraries.tsv",
+        windows=f"{OUT}/mapping_report/depth_windows.tsv.gz",
+        masked=f"{REP}/masked_regions.tsv",
+        excluded=f"{REP}/excluded_regions.tsv",
+        runs=f"{REP}/mapping_depth_runs.tsv",
+        stays=f"{REP}/mapping_stays.tsv",
+        stays_branches=f"{REP}/mapping_stays_by_branch.tsv",
+        branch_windows=f"{OUT}/mapping_report/branch_windows.tsv.gz",
+    output:
+        libraries=f"{REP}/mapping_libraries.png",
+        depth=f"{REP}/mapping_depth.png",
+        stays=f"{REP}/mapping_stays.png",
+        branches=f"{REP}/mapping_branches.png",
+    log:
+        f"{OUT}/logs/mapping_report/figures.log",
+    params:
+        haps=" ".join(HAPS),
+        pattern=UNP["chromosome_pattern"],
+    shell:
+        "python {input.script} --fai {input.fai} --haplotypes {params.haps} --chromosome-pattern '{params.pattern}' --n-bed {input.n} "
+        "--libraries-table {input.libraries} --windows {input.windows} --masked {input.masked} --excluded {input.excluded} "
+        "--runs-table {input.runs} --masked-check {input.stays} --masked-check-branches {input.stays_branches} "
+        "--branch-windows {input.branch_windows} --branch-low {MR[branch_low]} --branch-high {MR[branch_high]} "
+        "--libraries-figure {output.libraries} --depth-figure {output.depth} --stays-figure {output.stays} "
+        "--branches-figure {output.branches} > {log} 2>&1"
