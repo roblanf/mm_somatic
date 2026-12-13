@@ -1,0 +1,3 @@
+file	masked_sequence	start	end	masked_bp	other_sequence	other_start	other_end
+copies_closeup_1.png	dec_Chr03_RagTag	28720521	31335995	2615374	vir_Chr03_RagTag	27918511	30439098
+copies_closeup_2.png	dec_Chr05_RagTag	57945228	62999077	3589313	vir_Chr05_RagTag	54309837	59346625

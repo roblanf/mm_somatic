@@ -9,3 +9,6 @@ notes_private/
 # Workflow output and Snakemake bookkeeping: never committed
 results/
 .snakemake/
+
+# Python bytecode
+__pycache__/

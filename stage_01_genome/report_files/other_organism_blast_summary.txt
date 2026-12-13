@@ -1,0 +1,142 @@
+BLAST of the other-organism contigs: summary
+============================================
+Databases (from databases.txt):
+  Database: Core nucleotide BLAST database
+  131,880,465 sequences; 1,089,667,566,791 total bases
+  Date: Oct 17, 2026  1:20 AM
+  Database: NCBI Genomic Mitochondrial Reference Sequences
+  18,018 sequences; 593,805,890 total bases
+  Date: Oct 16, 2026  5:14 PM
+  Database: Internal transcribed spacer region (ITS) from Fungi type and reference material
+  20,216 sequences; 12,018,054 total bases
+  Date: Oct 21, 2026  5:36 AM
+  Database: 18S ribosomal RNA sequences (SSU) from Fungi type and reference material
+  3,905 sequences; 5,182,299 total bases
+  Date: Oct 22, 2026  5:36 AM
+  Database: 28S ribosomal RNA sequences (LSU) from Fungi type and reference material
+  12,796 sequences; 12,263,768 total bases
+  Date: Oct 22, 2026  5:37 AM
+
+Search: mito.dc-megablast  (1,000 alignments)
+  h1tg000016l (56,568 bp): no match
+  h1tg000197l (86,306 bp): no match
+  h1tg000251l (116,421 bp): no match
+  h1tg000257l (54,413 bp): no match
+  h1tg000308l (30,917 bp): no match
+  h1tg000343l (86,414 bp): no match
+  h1tg000344l (53,318 bp): no match
+  h2tg000145l (50,302 bp): 67.7% of the contig matched by any subject; 50 subjects
+      best: Zasmidium cellare (NC_030334; Mycosphaerellaceae), 62.6% of the contig at 78.7% identity
+      the best 10 by group: ascomycete fungi 10; by family: Mycosphaerellaceae 3, Thelebolaceae 2, Arthrodermataceae 2, Dothioraceae 1, Cladosporiaceae 1, - 1
+  all contigs together: 34,040 of 534,659 bp matched by any subject (6.4%)
+  alignments by organism group: ascomycete fungi 1000
+  alignments of 1,000 bp or more: 685; highest identity 83.0%
+  alignments at 95% identity or more: 0
+  identity to the best subject of a contig: 78.7 to 78.7%; share of the contig that it matches: 62.6 to 62.6%
+  best subject of each contig, by group: ascomycete fungi 1
+  best subject of each contig, by class: Dothideomycetes 1
+  best subject of each contig, by order: Mycosphaerellales 1
+  best subject of each contig, by family: Mycosphaerellaceae 1
+  all subjects by family (subjects, contigs matched, contig bases covered, identity of the alignments):
+      Mycosphaerellaceae          4   1    31,753    78.6%
+      Aspergillaceae             14   1    29,019    75.7%
+      Thelebolaceae               4   1    28,544    76.3%
+      Dothioraceae                1   1    27,106    79.0%
+      Arthrodermataceae          10   1    27,100    74.8%
+      -                           1   1    26,890    76.1%
+      Cladosporiaceae             1   1    26,509    79.7%
+      Onygenaceae                 1   1    25,695    74.8%
+      Shiraiaceae                 1   1    25,363    74.8%
+      Mollisiaceae                1   1    25,050    77.0%
+
+Search: core_nt.megablast  (1,400 alignments)
+  h1tg000016l (56,568 bp): 15.3% of the contig matched by any subject; 50 subjects
+      best: Pseudocercospora fijiensis CIRAD86 (XM_007930426; Mycosphaerellaceae), 4.2% of the contig at 76.8% identity
+      the best 10 by group: ascomycete fungi 10; by family: Mycosphaerellaceae 4, Aspergillaceae 3, Botryosphaeriaceae 1, - 1, Glomerellaceae 1
+  h1tg000197l (86,306 bp): 4.0% of the contig matched by any subject; 50 subjects
+      best: Zasmidium cellare ATCC 36951 (XM_033818055; Mycosphaerellaceae), 1.8% of the contig at 72.7% identity
+      the best 10 by group: ascomycete fungi 10; by family: Mycosphaerellaceae 3, Saccotheciaceae 2, Glomerellaceae 2, Aspergillaceae 1, Cladosporiaceae 1, Dissoconiaceae 1
+  h1tg000251l (116,421 bp): 5.6% of the contig matched by any subject; 50 subjects
+      best: Zymoseptoria tritici (CP062561; Mycosphaerellaceae), 5.4% of the contig at 78.4% identity
+      the best 10 by group: ascomycete fungi 10; by family: Mycosphaerellaceae 4, Teratosphaeriaceae 2, Acrospermaceae 1, Herpotrichiellaceae 1, Extremaceae 1, Botryosphaeriaceae 1
+  h1tg000257l (54,413 bp): 16.9% of the contig matched by any subject; 50 subjects
+      best: Zymoseptoria tritici (CP062561; Mycosphaerellaceae), 9.1% of the contig at 77.9% identity
+      the best 10 by group: ascomycete fungi 10; by family: Mycosphaerellaceae 5, Extremaceae 2, Teratosphaeriaceae 1, Botryosphaeriaceae 1, Glomerellaceae 1
+  h1tg000308l (30,917 bp): 21.5% of the contig matched by any subject; 50 subjects
+      best: Zymoseptoria tritici (CP062569; Mycosphaerellaceae), 16.9% of the contig at 77.1% identity
+      the best 10 by group: ascomycete fungi 9, budding yeasts & allies 1; by family: Mycosphaerellaceae 3, Teratosphaeriaceae 2, Ophiocordycipitaceae 1, Dothidotthiaceae 1, Chaetomiaceae 1, Lipomycetaceae 1, Extremaceae 1
+  h1tg000343l (86,414 bp): 9.2% of the contig matched by any subject; 50 subjects
+      best: Zymoseptoria tritici (CP062560; Mycosphaerellaceae), 9.0% of the contig at 77.5% identity
+      the best 10 by group: ascomycete fungi 10; by family: Mycosphaerellaceae 10
+  h1tg000344l (53,318 bp): 3.0% of the contig matched by any subject; 50 subjects
+      best: Zymoseptoria tritici (CP062570; Mycosphaerellaceae), 2.9% of the contig at 86.5% identity
+      the best 10 by group: ascomycete fungi 10; by family: Mycosphaerellaceae 4, Didymellaceae 2, Cladosporiaceae 1, Teratosphaeriaceae 1, Dothioraceae 1, Ophiostomataceae 1
+  h2tg000145l (50,302 bp): 74.8% of the contig matched by any subject; 50 subjects
+      best: Neocatenulostroma microsporum (BK073640; Teratosphaeriaceae), 48.1% of the contig at 85.1% identity
+      the best 10 by group: ascomycete fungi 10; by family: Teratosphaeriaceae 5, Mycosphaerellaceae 3, Hyaloscyphaceae 1, Cladosporiaceae 1
+  all contigs together: 81,621 of 534,659 bp matched by any subject (15.3%)
+  alignments by organism group: ascomycete fungi 1377, fungi 20, budding yeasts & allies 2, monocots 1
+  alignments of 1,000 bp or more: 598; highest identity 90.7%
+  alignments at 95% identity or more: 44; longest 443 bp
+  identity to the best subject of a contig: 72.7 to 86.5%; share of the contig that it matches: 1.8 to 48.1%
+  best subject of each contig, by group: ascomycete fungi 8
+  best subject of each contig, by class: Dothideomycetes 8
+  best subject of each contig, by order: Mycosphaerellales 8
+  best subject of each contig, by family: Mycosphaerellaceae 7, Teratosphaeriaceae 1
+  all subjects by family (subjects, contigs matched, contig bases covered, identity of the alignments):
+      Mycosphaerellaceae         87   8    70,477    82.2%
+      Teratosphaeriaceae         35   8    56,117    83.6%
+      Cladosporiaceae            17   8    37,603    83.6%
+      -                           8   5    28,605    82.8%
+      Hyaloscyphaceae             1   1    19,051    80.4%
+      Pseudopyrenochaetaceae      1   1    17,859    83.3%
+      Xylonaceae                  1   1    16,361    80.7%
+      Zythiaceae                  1   1    15,984    81.0%
+      Geoglossaceae               2   1    15,750    81.8%
+      Pycnoraceae                 1   1    15,712    82.2%
+
+Search: core_nt.dc-megablast  (1,620 alignments)
+  h1tg000016l (56,568 bp): 18.1% of the contig matched by any subject; 50 subjects
+      best: Zymoseptoria tritici (CP062565; Mycosphaerellaceae), 18.0% of the contig at 72.0% identity
+      the best 10 by group: ascomycete fungi 10; by family: Mycosphaerellaceae 6, Teratosphaeriaceae 3, Extremaceae 1
+  h1tg000197l (86,306 bp): 8.5% of the contig matched by any subject; 50 subjects
+      best: Baudoinia panamericana UAMH 10762 (XM_007682686; Teratosphaeriaceae), 3.4% of the contig at 69.7% identity
+      the best 10 by group: ascomycete fungi 10; by family: Teratosphaeriaceae 5, Extremaceae 2, Mycosphaerellaceae 1, - 1, Dothioraceae 1
+  h1tg000251l (116,421 bp): 26.0% of the contig matched by any subject; 50 subjects
+      best: Zymoseptoria tritici (CP062561; Mycosphaerellaceae), 25.0% of the contig at 71.5% identity
+      the best 10 by group: ascomycete fungi 10; by family: Mycosphaerellaceae 4, Teratosphaeriaceae 3, Aspergillaceae 1, Extremaceae 1, Cladosporiaceae 1
+  h1tg000257l (54,413 bp): 39.7% of the contig matched by any subject; 50 subjects
+      best: Zymoseptoria tritici (CP062561; Mycosphaerellaceae), 24.4% of the contig at 73.6% identity
+      the best 10 by group: ascomycete fungi 10; by family: Mycosphaerellaceae 7, Teratosphaeriaceae 2, Extremaceae 1
+  h1tg000308l (30,917 bp): 34.8% of the contig matched by any subject; 50 subjects
+      best: Zymoseptoria tritici (CP062569; Mycosphaerellaceae), 34.8% of the contig at 75.0% identity
+      the best 10 by group: ascomycete fungi 10; by family: Mycosphaerellaceae 5, Teratosphaeriaceae 2, Apiosporaceae 1, Extremaceae 1, Cladosporiaceae 1
+  h1tg000343l (86,414 bp): 33.9% of the contig matched by any subject; 50 subjects
+      best: Zymoseptoria tritici (CP062560; Mycosphaerellaceae), 32.6% of the contig at 70.6% identity
+      the best 10 by group: ascomycete fungi 10; by family: Teratosphaeriaceae 5, Mycosphaerellaceae 4, Extremaceae 1
+  h1tg000344l (53,318 bp): 6.6% of the contig matched by any subject; 50 subjects
+      best: Zymoseptoria tritici (CP062570; Mycosphaerellaceae), 6.5% of the contig at 79.7% identity
+      the best 10 by group: ascomycete fungi 10; by family: Mycosphaerellaceae 6, Saccotheciaceae 2, Cladosporiaceae 1, Teratosphaeriaceae 1
+  h2tg000145l (50,302 bp): 74.5% of the contig matched by any subject; 50 subjects
+      best: Neocatenulostroma microsporum (BK073640; Teratosphaeriaceae), 61.6% of the contig at 82.8% identity
+      the best 10 by group: ascomycete fungi 9, fungi 1; by family: Teratosphaeriaceae 5, Cladosporiaceae 2, Mycosphaerellaceae 1, - 1, Capnodiaceae 1
+  all contigs together: 150,539 of 534,659 bp matched by any subject (28.2%)
+  alignments by organism group: ascomycete fungi 1598, fungi 20, monocots 2
+  alignments of 1,000 bp or more: 1,061; highest identity 90.5%
+  alignments at 95% identity or more: 0
+  identity to the best subject of a contig: 69.7 to 82.8%; share of the contig that it matches: 3.4 to 61.6%
+  best subject of each contig, by group: ascomycete fungi 8
+  best subject of each contig, by class: Dothideomycetes 8
+  best subject of each contig, by order: Mycosphaerellales 8
+  best subject of each contig, by family: Mycosphaerellaceae 6, Teratosphaeriaceae 2
+  all subjects by family (subjects, contigs matched, contig bases covered, identity of the alignments):
+      Mycosphaerellaceae        105   8   140,260    77.8%
+      Teratosphaeriaceae         41   8    74,069    79.4%
+      Cladosporiaceae            20   8    50,876    79.4%
+      -                           8   6    45,533    77.1%
+      Saccotheciaceae            19   6    37,205    77.5%
+      Geoglossaceae               6   1    30,329    77.4%
+      Capnodiaceae                1   1    29,626    78.3%
+      Pseudopyrenochaetaceae      1   1    28,782    79.0%
+      Extremaceae                12   7    27,942    77.0%
+      Pycnoraceae                 1   1    26,429    77.8%

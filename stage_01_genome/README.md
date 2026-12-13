@@ -1,0 +1,1103 @@
+# Stage 1: Genome
+
+Status on 13 December 2026: every part of this stage except the mapping has been run. The contigs outside the chromosomes have been checked, and the duplicates among them left out of the reference. The three libraries of one branch have been mapped as a probe. With their depth, the stretches that the reference holds more often or less often than the tree have been found, and each has been masked or listed as not to be used. The mapping reference is built. The 48 libraries have not been mapped to it yet.
+
+## Summary
+
+- **Most contigs outside the chromosomes are duplicates.** 274 of the 288 contigs that are not chromosomes (28.02 of 37.94 Mbp) repeat sequence that the reference already has. They are 107 of the 117 contigs that the assembly could not assign to a parent, and 167 of the 171 unplaced contigs inside the two haplotype files.
+- **One rule decides, for every contig alike.** A contig is a duplicate if at least 90% of it is matched by one other sequence of the reference at 99% identity or more. The answer does not hang on these two numbers: no contig is between 61% and 94% matched.
+- **The duplicates stay out of the mapping reference.** With them in, the reads from 28 Mbp would have two equally good places to map, and those stretches would be lost to the analysis for no reason.
+- **Fourteen contigs are not duplicates and stay in:** four unplaced contigs (8.75 Mbp, of which one of 6.68 Mbp and one of 1.85 Mbp), an array of rDNA units (0.59 Mbp), an array of telomere repeats (35 kb), and eight contigs of another organism (0.53 Mbp).
+- **The other organism is in the leaves, not only in the assembly.** Its contigs are found in the short reads of all eight libraries screened, at a depth of 0.2× to 1.8×, where the plant's own sequence is at about 10× on the same measure. It has a nuclear genome at 55% GC and its own mitochondrial genome.
+- **It is a fungus of the order Mycosphaerellales.** In BLAST searches against NCBI's `core_nt`, the best match of all eight contigs is a fungus of this order, which holds many leaf fungi of eucalypts. No species in the database is close (70–87% identity), so the species and even the family stay open.
+- **Nothing else outside the chromosomes is foreign.** All 288 contigs that are not in a chromosome (the 117, and the 171 unplaced contigs inside the two haplotype files) were searched against `core_nt` in 10 kb windows. The search picks out the eight fungal contigs, window by window, and nothing else. 2.6 Mbp of the unplaced contigs match nothing in the database, but share their 21-mers with the chromosomes, so they are the plant's own.
+- **16 stretches of the reference are masked: 7,132,368 bp, 0.67% of the nuclear genome.** The reference held each of them twice and the tree has it once, so their reads had two equally good places to map. Most of it is 2.6 Mbp inside the *decipiens*-like chromosome 3 and 3.7 Mbp at the two ends of the *decipiens*-like chromosome 5, which are copies of the *virginea*-like chromosomes (*Copy number*).
+- **13,619,377 bp more (1.28%) are excluded from calling** and stay in the reference: near-identical stretches that the tree really has twice, arrays of repeats, and runs of odd depth.
+- **Written rules decide both,** from alignments of the reference to itself and from the read depth of one branch, mapped as a probe. No rule names a sequence or a position, so the stage can be run again on a new version of the assembly (*How to re-run with a new genome*).
+- **The mapping reference** is the 22 chromosomes, the chloroplast, the mitochondrion, these fourteen contigs and PhiX, with the masked stretches replaced by N: 41 sequences, 1,071,851,498 bp, of which 9,321,448 are N.
+
+## What this stage does
+
+| Part | Target | What | Status |
+|---|---|---|---|
+| Left-out contigs | `contigs` | Sorts the 117 unassigned contigs into groups, and screens the short reads of eight libraries for them | Run, 12 December 2026 |
+| Duplicate contigs | `duplicates` | Aligns all 288 contigs outside the chromosomes to the chromosomes, the organelles and each other, and marks those that repeat sequence the reference already has | Run, 13 December 2026 |
+| Unmasked reference | `unmasked` | Joins the haplotypes, the organelles, the unassigned contigs and PhiX into one FASTA file, without the duplicates, and checks that the 21-mers of what was left out are still in it | Run, 13 December 2026 |
+| Probe | `probe` | Maps the three leaves of one branch to the unmasked reference, for read depth | Run, 13 December 2026 |
+| Copy number | `copies` | Finds the stretches that the reference holds more often or less often than the tree, and applies the rules that mask them or exclude them from calling | Run, 13 December 2026 |
+| Mapping reference | `reference` | Replaces the masked stretches by N, and checks the result | Run, 13 December 2026 |
+| Mapping | `mapping` | Maps the trimmed reads of stage 0 to the mapping reference with bwa-mem2, marks duplicates, and measures depth | Not run yet |
+| BLAST databases | `blast_db_check` | Fetches NCBI's `core_nt` and five small BLAST databases (319 GB), and compares every file with the published copy | Run, 12 December 2026 |
+| Naming the other organism | `blast_contigs` | Searches the eight contigs of the other organism against `core_nt` and against the mitochondrial reference genomes, and looks up the class, order and family of what they match | Run, 12 December 2026 |
+| Unplaced contigs | `blast_unplaced` | Searches the 171 unplaced contigs of the two haplotypes against `core_nt` in 10 kb windows, to see whether any of them is not plant | Run, 12 December 2026 |
+| Unassigned contigs | `blast_unassigned` | The same search for all 117 unassigned contigs, and one table of all 288 contigs outside the chromosomes | Run, 12 December 2026 |
+
+The first seven parts build on each other and are run in this order. The four BLAST parts describe sequence that is not the plant's, and do not change the reference.
+
+Later parts of this stage will be added here as they are built: assembling the reads that do not map into decoys for DNA of other organisms, correcting the genome where the short reads consistently disagree with it, and masking repeats.
+
+**Background.** The genome of the Meelup Mallee was assembled from Nanopore reads into two *haplotypes*, one from each parent species: the *decipiens*-like haplotype (`dec`) and the *virginea*-like haplotype (`vir`). Each has 11 chromosomes and some unplaced contigs. 117 contigs could not be assigned to either parent and were left out of both (*unassigned contigs*). We expected them to be sequence that is missing from the haplotypes, and planned to add them to the mapping reference as *decoys*: sequences that are not analysed, but give reads from them a correct place to map, so that those reads are not forced onto a chromosome. This stage first checks what the 117 contigs are.
+
+## How to reproduce it
+
+Everything is run from the top folder of the repository. To run the stage on a new version of the assembly, see *How to re-run with a new genome* near the end of this report.
+
+```bash
+# once: the software
+mamba env create -f environment.yml
+conda activate mm_somatic
+
+# the left-out contigs: 25 jobs
+snakemake -s stage_01_genome/Snakefile --cores 40 contigs
+
+# the duplicate contigs: 8 jobs
+snakemake -s stage_01_genome/Snakefile --cores 40 duplicates
+
+# the unmasked reference: 5 jobs
+snakemake -s stage_01_genome/Snakefile --cores 40 unmasked
+
+# the probe, three libraries mapped to the unmasked reference: 20 jobs
+snakemake -s stage_01_genome/Snakefile --cores 40 probe --config 'threads={"bwa": 16, "sort": 4, "samtools": 8}'
+
+# the copies, what is masked and what is excluded: 12 jobs
+snakemake -s stage_01_genome/Snakefile --cores 40 copies
+
+# the mapping reference: 4 jobs
+snakemake -s stage_01_genome/Snakefile --cores 40 reference
+
+# local BLAST databases, 319 GB: 2 jobs
+snakemake -s stage_01_genome/Snakefile --cores 8 blast_db_check
+
+# BLAST of the eight contigs of the other organism: 7 jobs
+snakemake -s stage_01_genome/Snakefile --cores 40 blast_contigs
+
+# BLAST of the 171 unplaced contigs of the two haplotypes: 6 jobs
+snakemake -s stage_01_genome/Snakefile --cores 40 blast_unplaced
+
+# BLAST of the 117 unassigned contigs, and the table of all 288 contigs: 7 jobs
+snakemake -s stage_01_genome/Snakefile --cores 40 blast_unassigned
+```
+
+- **Job counts** are for the commands run in this order, 96 jobs in all. A command also runs any earlier step that it needs and that has not been run.
+- **The probe's thread setting** lets two mapping jobs run at once on 40 cores. The default in `config.yaml` (22 threads for bwa-mem2) is for the mapping of all libraries on 52 cores. The number of threads does not change the result. On the command line the target comes before `--config`.
+- **On our server** each command is prefixed with `numactl --physcpubind=48-87 --preferred=0`, which holds it to 40 cores of one CPU socket.
+
+**Inputs**, all set in `stage_01_genome/config.yaml`:
+
+| Input | Where | In the repository? |
+|---|---|---|
+| The two haplotypes | `raw_data/E_phylacis_decipiens_like.scaffolds.fa` (md5 `d40d5715928737613533eafd2159267a`), `raw_data/E_phylacis_virginea_like.scaffolds.fa` (`bfac9b6e33626bae4e13bf60076f658e`) | no |
+| Chloroplast and mitochondrion | `raw_data/E_phylacis.pltd.ctg.fasta` (`f598db75bd7b37f3653bd6d231d3e954`), `raw_data/E_phylacis.mito.ctg.fasta` (`ff5004fc087c90cbb3fb17bcdc0dba5c`) | no |
+| Unassigned contigs | `raw_data/E_phylacis_unassigned_contigs.fa` (`c99ae5659fee482620dd8e9a888ab507`) | no |
+| Trimmed reads of the eight libraries screened and of the three probe libraries | `results/stage_00_read_qc/trimmed/`, made by the `trim` target of stage 0 | no |
+| Table of libraries | `config/libraries.tsv` | yes |
+| PhiX genome | fetched from NCBI by the workflow (accession `NC_001422.1`) | no |
+| NCBI BLAST databases | fetched by the workflow into `results/stage_01_genome/blastdb/`; their versions are in `report_files/blast_databases.tsv` | no |
+| NCBI taxonomy | fetched by the workflow: the archive of 1 December 2026, `taxdmp_2026-12-01.zip` | no |
+
+The assembly files are described in `notes/mm_genome_summary.md`.
+
+**Software:** minimap2 2.31, Mash 2.3, barrnap 0.9, tidk 0.5.0, BLAST 2.17.0, TaxonKit 0.20.0, bedtools 2.31.1, SeqKit 2.14.0, samtools 1.24, gfastats 1.3.11, bwa-mem2 2.3, mosdepth 0.3.14, Snakemake 9.27.2 and Python 3.14 with pandas, NumPy and Matplotlib, all pinned in `environment.yml`. The mapping part will also use MultiQC 1.35.
+
+**Outputs:** alignments, sketches, the references, the mapped reads of the probe and logs go to `results/stage_01_genome/`, which is not tracked by git. The small tables and the figures used in this report go to `stage_01_genome/report_files/`, which is tracked.
+
+**Time:**
+
+| Target | Time | Cores | Most of it is |
+|---|---|---|---|
+| `contigs` | 3 minutes 45 seconds | 40 | |
+| `duplicates` | 3.5 minutes | 40 | 75 seconds for the alignment to the chromosomes on 16 threads, 2 minutes for the alignments among the contigs left |
+| `unmasked` | 27 seconds | 40 | |
+| `probe` | 32 minutes | 40 | 7 minutes for the bwa-mem2 index of the unmasked reference, 25 minutes for mapping three libraries and measuring depth |
+| `copies` | 23 minutes | 8 | The four alignments of the haplotypes to each other and to themselves. Applying the rules and drawing the figures takes 15 seconds |
+| `reference` | 16 seconds | 8 | |
+
+Fetching the BLAST databases took 57 minutes in 8 streams, and checking them 1.5 minutes. The BLAST of the eight contigs of the other organism took 19 minutes on 32 threads. The searches of the contigs outside the chromosomes took:
+
+| Search | Windows | Bases | Threads | Time |
+|---|---|---|---|---|
+| megablast, 171 unplaced contigs | 2,865 | 27,815,395 | 32 | 26 minutes |
+| Discontiguous megablast of their windows without a match | 386 | 3,665,189 | 32 | 4 hours 21 minutes |
+| megablast, 117 unassigned contigs | 1,071 | 10,123,330 | 8 | 38 minutes |
+| Discontiguous megablast of their windows without a match | 75 | 563,463 | 8 | 54 minutes |
+
+The 21-mer check and the summaries took under 2 minutes for each set.
+
+## Left-out contigs: method
+
+| Step | Rule | Command |
+|---|---|---|
+| Length, GC content and gaps of each contig | `una_stats` | `seqkit fx2tab -n -i -l -g -C N` (GC content is counted over the bases that are not N) |
+| Nanopore adapter in the contigs | `una_stats` | `seqkit locate -i -p GTTACGTATTGCT` (the last 13 bases of the sequencing adapter, either strand) |
+| Align the contigs to each haplotype, to the two organelles, and to each other | `una_align_haplotype`, `una_align_organelles`, `una_align_self` | `minimap2 -cx asm20 --eqx <target> <contigs>` (with `-X` for the contigs against each other, which writes each pair of contigs once) |
+| 21-mers of each contig that occur anywhere in the assembly | `una_sketch`, `una_kmers_in_assembly` | `mash sketch -i -k 21 -s 5000`, then `cat <4 FASTA files> \| mash screen <sketches> -` |
+| rRNA genes | `una_rrna` | `barrnap --kingdom euk`, `barrnap --kingdom mito` |
+| Telomere repeats in 10 kb windows | `una_telomere` | `tidk search -s AAACCCT -w 10000` |
+| Group of each contig | `una_classify` | `scripts/classify_unassigned.py` |
+| Repeats inside the contigs of the other organism | `una_repeats` | `blastn -task megablast -evalue 1e-20` of each contig against itself; each pair of matching stretches is counted once |
+| Controls for the read screen | `una_flanks`, `una_screen_sketch` | `bedtools getfasta`, `mash sketch -i -k 21 -s 5000`, `mash paste` |
+| Screen the reads of a library | `una_read_screen` | `zcat <4 trimmed FASTQ files> \| mash screen -p 4 <sketches> -` |
+| Tables and figure | `una_report` | `scripts/unassigned_report.py` |
+
+**Groups.** Each contig gets the first group in this list whose rule it meets:
+
+| Group | Rule | In the reference? |
+|---|---|---|
+| `copy` | One alignment to one haplotype covers the contig from its first base to its last, with at most 0.1% of positions differing (each insertion or deletion counted once, whatever its length) | no |
+| `rdna` | At least 10 nuclear rRNA genes, partial ones included | yes |
+| `telomere` | At least half of its 10 kb windows hold 100 or more copies of the telomere repeat | yes |
+| `copy_lower_quality` | At least 95% of its length is covered by its best alignments to one haplotype, each differing at 1% of positions at most | no |
+| `other_organism` | Under 1% of its length aligns to either haplotype or to the organelles, and under 5% of its 21-mers occur in the assembly | yes |
+| `unclassified` | Anything else (no contig) | yes |
+
+"Best alignments" are the ones minimap2 marks as primary: for each part of a contig, the one place in the target that it matches best.
+
+These groups describe the 117 contigs. What is left out of the reference is decided by one rule for all 288 contigs outside the chromosomes (*Duplicate contigs*, below). For the 117 it gives the same answer as the last column of this table.
+
+**21-mers.** A 21-mer is a stretch of 21 bases. Mash keeps a fixed sample of each contig's 21-mers (a sketch, here up to 5,000) and reports how many of them occur in another data set. This compares sequences without aligning them, and it works on reads as well as on assemblies.
+
+**Read screen.** The reads of a library are searched for each contig's sampled 21-mers. This gives the share of them that is found, and the median number of times those are seen, which is the contig's *21-mer depth* in that library. It counts every place in the genome that has the 21-mer, and it is about 13% lower than the depth of reads, because a read of 151 bases holds only 131 21-mers. In one library a stretch found once in one haplotype has a 21-mer depth of about 5, and sequence shared by both haplotypes about 10. As controls, the same is done for the chromosome on each side of every clean copy, over the copy's own length (*flanks*). If a copy were a second place in the genome, and not a second assembly of the same place, its 21-mers would be seen twice as often as those of its flanks.
+
+Eight of the 48 libraries were screened: the three leaves of branch B and of branch Q, and MMSC and MMJC. Branch Q, MMSC and MMJC have the most DNA that is not in the assembly (stage 0).
+
+## Left-out contigs: results
+
+The file holds 117 contigs and 10,123,330 bp. The contigs are 30,917 bp to 593,056 bp long. One has a gap (`h1tg000095l`, 103,076 N). No contig name is used in the other assembly files. Every contig is listed with its group and measurements in [`report_files/unassigned_contigs.tsv`](report_files/unassigned_contigs.tsv), and all numbers below are in [`report_files/unassigned_contigs_summary.txt`](report_files/unassigned_contigs_summary.txt).
+
+| Group | Contigs | Length (bp) | GC (%) | 21-mers also in the assembly (%) | In the reference? |
+|---|---|---|---|---|---|
+| Copy | 106 | 8,742,580 | 36.3–42.1 | 99.8–100 | no |
+| Copy of lower quality (`h1tg000311l`) | 1 | 217,880 | 40.8 | 97.8 | no |
+| rDNA array (`h1tg000095l`) | 1 | 593,056 | 54.7 | 80.9 | yes |
+| Telomere array (`h1tg000388l`) | 1 | 35,155 | 42.9 | 100 | yes |
+| Other organism | 8 | 534,659 | 55.0–55.5, and 30.7 for its mitochondrion | 0.1–0.7 | yes |
+
+![The 117 unassigned contigs by GC content and by the share of their 21-mers that is also in the assembly, and the 21-mer depth of the other organism in eight libraries](report_files/unassigned_contigs.png)
+
+*Left: each point is one contig. Right: 21-mer depth of the other organism in the short reads of each library screened; the square is the median of its seven nuclear contigs and the line their range.*
+
+### Copies
+
+- **End to end.** Each of the 106 contigs (41,737 bp to 273,399 bp, median 68,551 bp) is matched from its first base to its last by one stretch of one haplotype. 59 match the *decipiens*-like haplotype (4,493,417 bp) and 47 the *virginea*-like (4,249,163 bp). All match a chromosome except `h1tg000363l`, which matches an unplaced contig.
+- **Nearly identical.** Each has 1 to 20 differences from its stretch of chromosome (median 6 per 100 kb). In total there are 202 mismatches, 189 insertions (493 bp that the contig has and the chromosome lacks) and 195 deletions (10,908 bp that the chromosome has and the contig lacks, of which 10,418 bp are three single deletions of 1,582 bp, 1,698 bp and 7,138 bp).
+- **The other haplotype is clearly different.** Its best alignments to the same contigs cover a median of 73% of their length, at 87.8–98.2% identity (median 93.4%, each insertion or deletion counted once). So each copy is a copy of its own haplotype, and not the other parent's version of the stretch.
+- **The reads see them once.** The 21-mers of a copy are seen as often as those of its flanks. With the three leaves of a branch added up, the ratio of a copy to the mean of its two flanks has a median of 1.03 in both branches (quartiles 0.81–1.33 in branch B and 0.84–1.32 in branch Q). Neighbouring stretches differ from each other just as much: the ratio of a copy to one of its flanks is 2 or more in 8.5% (B) and 9.9% (Q) of cases, and the ratio of one flank to the other in 9.4%.
+- **So they are second assemblies of the same place**, not second places in the genome. The reads from each stretch already have their correct target on the chromosome.
+- **`h1tg000311l`** matches the *virginea*-like chromosome 5 at 21.73–21.95 Mbp at 99.8% identity. The 21-mers that it does not share with the assembly are not in the reads either (96.1–97.5% of its 21-mers are found in each library, against a median of 98.7–99.7% for the other copies), so its differences are errors in this contig.
+
+### rDNA and telomere
+
+- **`h1tg000095l`** is an array of 45S rDNA units about 9.5 kb apart, with 51 genes for 18S rRNA, 45 for 28S and 45 for 5.8S (partial genes included). 83% of it aligns to chromosome 2 of each haplotype, so the assembly already has rDNA arrays there. In the reads its 21-mers are seen 318–525 times per library, against about 10 times for ordinary sequence.
+- **`h1tg000388l`** is 35 kb of the telomere repeat `AAACCCT` and nothing else. Its 21-mers are seen 2,400–4,900 times per library.
+- **Both go into the reference.** They are not copies of one place, and reads from such arrays cannot be placed anyway.
+
+### Another organism
+
+- **Seven contigs** of 31–116 kb with 55.0–55.5% GC share almost no 21-mers with the assembly (0.1–0.2%). They do not align to it or to each other, and they contain no rRNA genes and no repeat longer than about 200 bp.
+- **One contig is a mitochondrial genome.** `h2tg000145l` (50 kb, 30.7% GC) is a 25 kb unit present twice (the two are 97.2% identical), and each unit has a complete gene for the small rRNA of a mitochondrion and part of the gene for the large one. It does not align to the plant's mitochondrion or chloroplast.
+- **Built from single reads.** Five of the eight contigs end in the Nanopore sequencing adapter, so each ends where a read ended. The organism was rare in the Nanopore data.
+- **It is in the short reads of all eight libraries**, in amounts that differ about tenfold, while the plant's own 21-mer depth in the same libraries is 8 to 12:
+
+| Library | 21-mers of the seven contigs found (%, median and range) | 21-mer depth of the organism (×) | 21-mer depth of its mitochondrial contig (×) |
+|---|---|---|---|
+| MMBA | 16 (13–16) | 0.17 | 5 |
+| MMBB | 17 (12–21) | 0.18 | 5 |
+| MMJC | 19 (11–22) | 0.21 | 6 |
+| MMSC | 22 (17–24) | 0.25 | 7 |
+| MMBC | 48 (38–52) | 0.65 | 21 |
+| MMQC | 52 (44–62) | 0.74 | 21 |
+| MMQA | 64 (56–73) | 1.02 | 31 |
+| MMQB | 84 (76–92) | 1.82 | 72 |
+
+- **The organism's 21-mer depth** is estimated from the share of its 21-mers that is found, as −ln(1 − share). At these depths many of its 21-mers are not seen at all, so the number of times the others are seen says little. It is an underestimate, because sequencing errors in contigs built from single Nanopore reads remove 21-mers.
+- **The plant's 8 to 12** is the 21-mer depth of the flanks. It is about twice what one haplotype alone gives (these libraries have 5× to 7× of reads per haplotype, stage 0), because most 21-mers of the flanks occur in both haplotypes or more than once in the genome.
+- **One organism.** The seven contigs rise and fall together across the libraries, and the mitochondrial contig follows them (r = 0.99).
+- **A microbe with a nucleus.** A nuclear genome at 55% GC with its own small mitochondrial genome points to a fungus or a similar organism, and not to a bacterium. The BLAST searches below confirm a fungus.
+- **In two samples, years apart.** The short reads were sequenced in 2018 and the Nanopore reads in 2025, from different leaves of the tree.
+- **Not all of the foreign DNA.** Stage 0 found that MMSC and MMJC have the second and third most DNA that is not in the assembly. They have little of this organism, so there is at least one other source.
+
+### Naming the other organism
+
+The eight contigs were searched against local copies of NCBI's databases with `blastn` (rule `una_blast`), in two modes:
+
+| Mode | How it starts an alignment | What it finds | Time against `core_nt`, 32 threads |
+|---|---|---|---|
+| megablast | From 28 bases in a row that are identical | The same species, or a very close one | 1 minute 15 seconds |
+| Discontiguous megablast (`dc-megablast`) | From 11 identical bases spread over a stretch of 18, twice within 40 bases | Also more distant relatives, down to about 70% identity | 17 minutes 20 seconds |
+
+- **Searches.** Both modes against `core_nt`, and discontiguous megablast against the mitochondrial reference genomes (`mito`). Settings: `-evalue 1e-10 -max_target_seqs 50 -max_hsps 20`, so up to 50 database sequences per contig and 20 alignments for each.
+- **Adding up.** For each contig and database sequence, `scripts/blast_summary.py` counts the bases of the contig that are matched and how many of them are identical. The best match is the database sequence with most identical bases.
+- **Class, order and family** of each matched organism are looked up with TaxonKit in NCBI's taxonomy of 1 December 2026 (rules `taxdump`, `una_blast_lineage`).
+
+| Contig | Length (bp) | megablast: matched (%) | megablast: best match | dc-megablast: matched (%) | dc-megablast: best match |
+|---|---|---|---|---|---|
+| `h2tg000145l` (mitochondrial) | 50,302 | 74.8 | *Neocatenulostroma microsporum* (Teratosphaeriaceae), 48.1% at 85.1% | 74.5 | *Neocatenulostroma microsporum* (Teratosphaeriaceae), 61.6% at 82.8% |
+| `h1tg000016l` | 56,568 | 15.3 | *Pseudocercospora fijiensis* (Mycosphaerellaceae), 4.2% at 76.8% | 18.1 | *Zymoseptoria tritici* (Mycosphaerellaceae), 18.0% at 72.0% |
+| `h1tg000197l` | 86,306 | 4.0 | *Zasmidium cellare* (Mycosphaerellaceae), 1.8% at 72.7% | 8.5 | *Baudoinia panamericana* (Teratosphaeriaceae), 3.4% at 69.7% |
+| `h1tg000251l` | 116,421 | 5.6 | *Zymoseptoria tritici* (Mycosphaerellaceae), 5.4% at 78.4% | 26.0 | *Zymoseptoria tritici* (Mycosphaerellaceae), 25.0% at 71.5% |
+| `h1tg000257l` | 54,413 | 16.9 | *Zymoseptoria tritici* (Mycosphaerellaceae), 9.1% at 77.9% | 39.7 | *Zymoseptoria tritici* (Mycosphaerellaceae), 24.4% at 73.6% |
+| `h1tg000308l` | 30,917 | 21.5 | *Zymoseptoria tritici* (Mycosphaerellaceae), 16.9% at 77.1% | 34.8 | *Zymoseptoria tritici* (Mycosphaerellaceae), 34.8% at 75.0% |
+| `h1tg000343l` | 86,414 | 9.2 | *Zymoseptoria tritici* (Mycosphaerellaceae), 9.0% at 77.5% | 33.9 | *Zymoseptoria tritici* (Mycosphaerellaceae), 32.6% at 70.6% |
+| `h1tg000344l` | 53,318 | 3.0 | *Zymoseptoria tritici* (Mycosphaerellaceae), 2.9% at 86.5% | 6.6 | *Zymoseptoria tritici* (Mycosphaerellaceae), 6.5% at 79.7% |
+
+*Matched: share of the contig covered by an alignment to any of the 50 database sequences. Best match: its organism and family, the share of the contig that this one sequence covers, and the identity of its alignments.*
+
+- **A fungus, in every search.** Of the 4,020 alignments, 4,017 are to fungi. The other three are to two cDNA clones filed under rice, which the contigs match at 71% and 89%. The best match of each of the eight contigs is in the class Dothideomycetes and the order Mycosphaerellales, in both modes. Of the 80 sequences in the contigs' ten-best lists, 52 (megablast) and 67 (discontiguous megablast) are of this order.
+- **No close relative in the database.** The best matches are 70–87% identical and cover 2–35% of a nuclear contig. The same species would match at close to 100% over most of each contig. Among the best matches are genes that change slowly, such as those for the tubulins, a DNA polymerase and DNA repair proteins.
+- **The family stays open.** The nuclear contigs match *Zymoseptoria tritici* (family Mycosphaerellaceae) best, but that species has whole chromosomes in the database while most of its relatives have only their genes. The mitochondrial contig is closest to three species of the family Teratosphaeriaceae (*Neocatenulostroma microsporum* 85.1%, *Baudoinia panamericana* 83.4%, *Teratosphaeria gauchensis* 84.4%), and over all alignments the Teratosphaeriaceae are slightly more alike than the Mycosphaerellaceae (83.6% against 82.2% in megablast, 79.4% against 77.8% in discontiguous megablast). Both families hold well-known leaf fungi of eucalypts.
+- **The mitochondrial genomes alone** (`mito`) match only the mitochondrial contig, and best a species of Mycosphaerellaceae (*Zasmidium cellare*, 78.7%). This database holds five species of the order, all of them Mycosphaerellaceae, and no Teratosphaeriaceae (`blastdbcmd -db mito -entry all -outfmt %T`, then TaxonKit).
+- **What the second mode added.** Discontiguous megablast matched 150,539 bp of the eight contigs (28.2%) where megablast matched 81,621 bp (15.3%), in 14 times the time. It did not change the answer.
+- **Nothing in the database is nearly identical.** In the two searches of `core_nt`, no alignment of 1 kb or more is over 90.7% identical, and the 44 alignments at 95% or more (all found by megablast) are 443 bp long at most. So this is not one of the organisms that commonly contaminate sequencing data, whose genomes are in the database.
+
+All numbers are in [`report_files/other_organism_blast_summary.txt`](report_files/other_organism_blast_summary.txt), and the ten best matches of each contig in [`report_files/other_organism_blast.tsv`](report_files/other_organism_blast.tsv).
+
+### Are the contigs outside the chromosomes plant?
+
+The eight fungal contigs came to light only because the 117 unassigned contigs were checked. The two haplotype files also hold 171 *unplaced contigs* (sequences that are not chromosomes, 27.8 Mbp), which were to go into the mapping reference with their haplotype and had not been checked. So all 288 contigs outside the chromosomes were searched against `core_nt`.
+
+| Step | Rule | Command |
+|---|---|---|
+| The unplaced contigs of each haplotype, named with its prefix | `unplaced_fasta` | `seqkit grep -v -r -p '^Chr'`, `seqkit replace -p '^' -r 'dec_'` |
+| Windows of 10 kb (the last of a contig is shorter) | `unplaced_fasta` | `seqkit sliding -g -W 10000 -s 10000` |
+| megablast of every window | `unplaced_blast` | `blastn -task megablast -db core_nt -evalue 1e-10 -max_target_seqs 50 -max_hsps 20` |
+| Discontiguous megablast of the windows that megablast left without any alignment | `unplaced_no_match`, `unplaced_blast_second` | `blastn -task dc-megablast`, same settings |
+| 21-mers of the windows that neither search matched: how many occur in the 22 chromosomes | `no_match_kmers` | `mash sketch -i -k 21 -s 5000`, then `cat <2 haplotype files> \| seqkit grep -r -p '^Chr' \| mash screen <sketches> -` |
+| Adding up per window and per contig | `contig_blast_summary` | `scripts/unplaced_blast_summary.py` |
+| The same for the 117 unassigned contigs (prefix `una_`) | `unassigned_fasta`, `unassigned_blast`, `unassigned_no_match`, `unassigned_blast_second` | |
+| One table of all 288 contigs | `contig_blast_table` | `scripts/contig_blast_table.py` |
+
+- **Why windows.** A search keeps the 50 best database sequences for each query. For a whole contig these would all be eucalypt chromosomes, and a foreign stretch inside it could go unseen. Each 10 kb window gets its own list of 50.
+- **Best match** of a window: the database sequence with most identical bases, added up over its alignments.
+- **Plant.** A match counts as plant if BLAST's organism group for it is one of the 13 groups inside the green plants in NCBI's taxonomy of 1 December 2026 (eudicots, monocots, flowering plants and ten more, listed in `config.yaml`).
+- **Why the 21-mers.** BLAST finds only what is similar to something in the database. A window without any match could be foreign, or it could be sequence of this plant that no database sequence resembles. The chromosomes settle it: the plant's own repeats occur there too, and the fungal contigs share 0.1–0.7% of their 21-mers with the assembly (above).
+
+**Result by set.** Windows are counted by their best match after both searches.
+
+| Set | Contigs | Length (bp) | Windows | Best match a plant | Best match not a plant | No match | Bases matched only by other organisms |
+|---|---|---|---|---|---|---|---|
+| Unplaced, *decipiens*-like haplotype | 100 | 19,515,047 | 2,001 | 1,773 | 0 | 228 | 596 |
+| Unplaced, *virginea*-like haplotype | 71 | 8,300,348 | 864 | 823 | 1 | 40 | 122 |
+| Unassigned: copy | 106 | 8,742,580 | 927 | 917 | 0 | 10 | 0 |
+| Unassigned: copy of lower quality | 1 | 217,880 | 22 | 22 | 0 | 0 | 0 |
+| Unassigned: rDNA array | 1 | 593,056 | 60 | 49 | 1 | 10 | 234 |
+| Unassigned: telomere array | 1 | 35,155 | 4 | 0 | 0 | 4 | 0 |
+| Unassigned: other organism | 8 | 534,659 | 58 | 0 | 58 | 0 | 138,223 |
+
+- **The 171 unplaced contigs are eucalypt sequence.** 2,596 of their 2,865 windows have a plant as best match: *Eucalyptus grandis* in 1,985 windows, then two other Myrtaceae, *Syzygium oleosum* (286) and *Rhodamnia argentea* (85). No window has only matches that are not plants. 153 of the contigs have a plant match in every window.
+- **One window has a best match that is not a plant**, and it means nothing: in `vir_h1tg000341l_RagTag` at 20–30 kb, 322 bp are matched in all, 118 bp of them by a wasp gene at 77% and 201 bp by plants.
+- **Bases matched only by other organisms: 718 of 27.8 million**, in nine windows of six contigs. The two largest stretches (279 bp and 275 bp, in `dec_h2tg000013l_RagTag`) match one sequence filed under a fungus at 87%, in windows whose other matches are eucalypt genes. 75 alignments are to viruses. In the window of this kind that the summary lists, a plant virus with a reverse transcriptase gene matches 1.6 kb at 67%, plant chromosomes match the same stretch as well, and 9 bp are matched by the virus alone.
+- **The eight fungal contigs are found again, window by window.** All 58 of their windows have an ascomycete fungus as best match (52 by megablast, 6 more by discontiguous megablast), and none a plant. So the search does pick out a foreign contig among plant contigs, and no unplaced contig looks like these.
+- **The copies and the rDNA array are plant in every window that has a match.** The one exception is the last 3 kb of the rDNA contig, where 234 bp match a bacterial genome at 70%.
+
+**Windows without any match.** After both searches 292 windows are left, 2,729,843 bp: 268 in the unplaced contigs (2,571,870 bp, 9.2% of their bases) and 24 in the unassigned contigs.
+
+| Contig | Length (bp) | Windows | Without a match | Longest such stretch (bp) | Their 21-mers found in the chromosomes (%, lowest and median) |
+|---|---|---|---|---|---|
+| `dec_h2tg000022l` | 1,848,943 | 185 | 151 | 1,170,000 | 10.1, 62.6 |
+| `dec_h1tg000050l` | 890,562 | 90 | 57 | 240,562 | 9.8, 50.7 |
+| `vir_h1tg000013l_head` | 359,963 | 36 | 33 | 330,000 | 91.2, 100 |
+| `dec_h1tg000357l_RagTag` | 81,593 | 9 | 9 | 81,593 | 51.9, 71.7 |
+| `una_h1tg000388l` (telomere array) | 35,155 | 4 | 4 | 35,155 | 100, 100 |
+| `una_h1tg000095l` (rDNA array) | 593,056 | 60 | 10 | 100,000 | made of N: the gap |
+| 14 other unplaced contigs | | | 18 | 40,000 | 99.6 or more |
+| 10 copies | | | 10 | 10,000 | 99.9 or more |
+
+- **None of them is foreign.** Every one of these windows that has 21-mers shares at least 9.8% of them with the chromosomes. The median is 62% in the unplaced contigs and 100% in the unassigned ones. The fungal contigs share 0.1–0.7% with the assembly.
+- **Four unplaced contigs hold 250 of the 268 windows** (2,481,098 bp). They are long runs of sequence that the database does not have and the chromosomes do. A look at one window of each, outside the workflow, showed tandem repeats with units of about 180 bp, which is what satellite DNA looks like. No file here holds that number.
+- **The other 28 windows** are scattered over 24 contigs, one to four in each. 19 of them are the short last window of a contig. All share 99.6% of their 21-mers or more with the chromosomes, except one that is 14 bp long and has none.
+- **What the second search added.** Discontiguous megablast found a match for 118 of the 386 windows of the unplaced contigs that megablast had left, at a median identity of 74%: 117 to plants and the one to the wasp gene. In the unassigned contigs it found one for 51 of 75. For the unplaced contigs it took ten times as long as megablast of all their windows, and it changed no conclusion.
+
+**Organelle sequence.** One unplaced contig is largely mitochondrion-like: `vir_h1tg000069l_RagTag` (122,550 bp), where 31.2% of the bases match mitochondrial sequence of plants. `dec_h2tg000187l_RagTag` (59,148 bp) is next at 14.1%. No unplaced contig is more than 4.3% chloroplast-like. These shares come from the titles of the database sequences and are rough.
+
+All numbers are in [`report_files/unplaced_blast_summary.txt`](report_files/unplaced_blast_summary.txt) and [`report_files/unassigned_blast_summary.txt`](report_files/unassigned_blast_summary.txt). The contig tables are [`report_files/unplaced_blast.tsv`](report_files/unplaced_blast.tsv) and [`report_files/unassigned_blast.tsv`](report_files/unassigned_blast.tsv), and the window tables have the same names with `_windows`.
+
+<details>
+<summary>All 288 contigs</summary>
+
+*Set: `dec` or `vir` for an unplaced contig, the group for an unassigned one. Windows: 10 kb windows of the contig. Plant: windows with at least one alignment to a plant. Second search: windows that only discontiguous megablast matched. No match: windows without any alignment. In chromosomes: for those windows, the share of their 21-mers found in the chromosomes, lowest of the contig. Matched: bases covered by an alignment. Best match: the most common organism of the best match, with its number of windows. Identity: to the best match, median of the windows. Chloroplast, Mitochondrion, rRNA: bases matching such sequence, from database titles.*
+
+| Contig | Set | Length (bp) | GC (%) | Windows | Plant | Second search | No match | In chromosomes (%) | Matched (%) | Best match | Identity (%) | Chloroplast (%) | Mitochondrion (%) | rRNA (%) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `dec_h2tg000013l_RagTag` | dec | 6,681,314 | 39.4 | 669 | 669 | 37 | 0 |  | 24.4 | *Eucalyptus grandis* (502) | 85.6 | 0.1 | 0.3 | 0.0 |
+| `dec_h2tg000022l` | dec | 1,848,943 | 42.4 | 185 | 34 | 5 | 151 | 10.1 | 3.8 | *Eucalyptus grandis* (29) | 84.0 | 0.0 | 0.0 | 0.0 |
+| `dec_h2tg000015l_RagTag` | dec | 1,307,943 | 38.9 | 131 | 131 | 3 | 0 |  | 24.6 | *Eucalyptus grandis* (90) | 86.1 | 1.0 | 0.2 | 0.0 |
+| `dec_h1tg000050l` | dec | 890,562 | 41.5 | 90 | 33 | 5 | 57 | 9.8 | 7.9 | *Eucalyptus grandis* (29) | 84.7 | 0.0 | 0.0 | 0.0 |
+| `dec_h2tg000136l_RagTag` | dec | 523,800 | 38.5 | 53 | 53 | 0 | 0 |  | 40.2 | *Eucalyptus grandis* (43) | 89.8 | 0.0 | 2.5 | 0.0 |
+| `dec_h1tg000026l_RagTag` | dec | 373,533 | 40.1 | 38 | 38 | 0 | 0 |  | 39.7 | *Eucalyptus grandis* (37) | 84.2 | 0.6 | 0.5 | 0.0 |
+| `dec_h1tg000265l_RagTag` | dec | 216,522 | 39.9 | 22 | 22 | 1 | 0 |  | 20.0 | *Eucalyptus grandis* (20) | 96.4 | 0.0 | 0.0 | 0.0 |
+| `dec_h2tg000078l_RagTag` | dec | 195,052 | 38.1 | 20 | 20 | 0 | 0 |  | 22.9 | *Eucalyptus grandis* (16) | 89.8 | 0.0 | 0.0 | 0.0 |
+| `dec_h1tg000185l_RagTag` | dec | 184,473 | 38.2 | 19 | 19 | 0 | 0 |  | 20.7 | *Eucalyptus grandis* (13) | 86.9 | 0.0 | 0.2 | 0.0 |
+| `dec_h1tg000173l_RagTag` | dec | 181,629 | 38.7 | 19 | 19 | 0 | 0 |  | 29.8 | *Eucalyptus grandis* (16) | 93.9 | 0.8 | 0.0 | 0.0 |
+| `dec_h1tg000207l_RagTag` | dec | 167,444 | 39.9 | 17 | 17 | 1 | 0 |  | 20.1 | *Eucalyptus grandis* (16) | 89.2 | 0.2 | 0.0 | 0.0 |
+| `dec_h1tg000138l_RagTag` | dec | 162,650 | 38.7 | 17 | 16 | 2 | 1 | 100.0 | 12.0 | *Eucalyptus grandis* (11) | 84.0 | 0.0 | 0.6 | 0.0 |
+| `dec_h2tg000258l_RagTag` | dec | 157,988 | 38.7 | 16 | 16 | 2 | 0 |  | 24.0 | *Eucalyptus grandis* (10) | 84.2 | 0.2 | 0.0 | 0.0 |
+| `dec_h2tg000138l_RagTag` | dec | 153,418 | 36.4 | 16 | 12 | 1 | 4 | 99.6 | 19.4 | *Eucalyptus grandis* (11) | 84.3 | 0.0 | 0.5 | 0.0 |
+| `dec_h1tg000351l_RagTag` | dec | 152,637 | 39.4 | 16 | 16 | 0 | 0 |  | 23.9 | *Eucalyptus grandis* (15) | 87.6 | 0.0 | 0.1 | 0.0 |
+| `dec_h2tg000073l_RagTag` | dec | 147,000 | 37.2 | 15 | 15 | 0 | 0 |  | 19.6 | *Eucalyptus grandis* (12) | 86.7 | 0.0 | 0.0 | 0.0 |
+| `dec_h2tg000027l_RagTag` | dec | 144,589 | 37.7 | 15 | 15 | 2 | 0 |  | 25.7 | *Eucalyptus grandis* (8) | 88.7 | 0.3 | 0.6 | 0.0 |
+| `dec_h2tg000090l_RagTag` | dec | 121,867 | 37.6 | 13 | 13 | 1 | 0 |  | 21.7 | *Eucalyptus grandis* (13) | 94.0 | 0.0 | 0.0 | 0.0 |
+| `dec_h1tg000057l_RagTag` | dec | 117,344 | 38.4 | 12 | 12 | 0 | 0 |  | 48.1 | *Eucalyptus grandis* (9) | 92.8 | 0.0 | 0.0 | 0.0 |
+| `dec_h1tg000180l_RagTag` | dec | 115,049 | 40.3 | 12 | 12 | 0 | 0 |  | 14.7 | *Eucalyptus grandis* (9) | 93.8 | 0.0 | 0.0 | 0.0 |
+| `dec_h2tg000292l_RagTag` | dec | 109,400 | 38.6 | 11 | 11 | 0 | 0 |  | 33.2 | *Eucalyptus grandis* (8) | 90.2 | 2.9 | 0.0 | 0.0 |
+| `dec_h1tg000077l_RagTag` | dec | 103,763 | 37.9 | 11 | 11 | 0 | 0 |  | 17.5 | *Eucalyptus grandis* (9) | 88.2 | 0.0 | 0.0 | 0.0 |
+| `dec_h2tg000270l_RagTag` | dec | 96,783 | 39.1 | 10 | 10 | 0 | 0 |  | 36.2 | *Eucalyptus grandis* (8) | 87.4 | 0.0 | 0.6 | 0.0 |
+| `dec_h2tg000126l_RagTag` | dec | 94,967 | 39.4 | 10 | 10 | 0 | 0 |  | 37.6 | *Eucalyptus grandis* (7) | 88.4 | 0.0 | 0.6 | 0.0 |
+| `dec_h2tg000337l_RagTag` | dec | 94,551 | 39.6 | 10 | 10 | 0 | 0 |  | 33.1 | *Eucalyptus grandis* (6) | 81.5 | 0.0 | 0.0 | 0.0 |
+| `dec_h2tg000322l_RagTag` | dec | 94,335 | 39.3 | 10 | 10 | 0 | 0 |  | 15.4 | *Eucalyptus grandis* (8) | 92.8 | 0.0 | 1.3 | 0.0 |
+| `dec_h1tg000148l_RagTag` | dec | 93,358 | 38.9 | 10 | 10 | 0 | 0 |  | 21.2 | *Eucalyptus grandis* (7) | 89.8 | 0.0 | 0.5 | 0.0 |
+| `dec_h1tg000124l_RagTag` | dec | 92,350 | 40.4 | 10 | 10 | 0 | 0 |  | 22.7 | *Eucalyptus grandis* (10) | 96.8 | 0.0 | 0.0 | 0.0 |
+| `dec_h2tg000113l_RagTag` | dec | 91,863 | 39.0 | 10 | 10 | 1 | 0 |  | 20.3 | *Eucalyptus grandis* (6) | 87.3 | 0.2 | 0.0 | 0.0 |
+| `dec_h2tg000241l_RagTag` | dec | 90,463 | 40.6 | 10 | 9 | 0 | 1 | 100.0 | 23.7 | *Syzygium oleosum* (3) | 82.1 | 1.0 | 0.0 | 0.0 |
+| `dec_h2tg000063l_RagTag` | dec | 88,651 | 39.7 | 9 | 9 | 0 | 0 |  | 40.6 | *Eucalyptus grandis* (7) | 88.2 | 0.1 | 0.0 | 0.0 |
+| `dec_h2tg000019l_RagTag` | dec | 87,119 | 38.7 | 9 | 9 | 1 | 0 |  | 21.8 | *Eucalyptus grandis* (6) | 81.4 | 0.0 | 0.5 | 0.0 |
+| `dec_h2tg000143l_RagTag` | dec | 86,261 | 38.5 | 9 | 9 | 0 | 0 |  | 25.8 | *Eucalyptus grandis* (4) | 81.7 | 0.0 | 0.6 | 0.0 |
+| `dec_h1tg000145l_RagTag` | dec | 84,040 | 38.0 | 9 | 9 | 1 | 0 |  | 21.5 | *Eucalyptus grandis* (8) | 91.8 | 0.0 | 0.0 | 0.0 |
+| `dec_h2tg000278l_RagTag` | dec | 83,888 | 38.7 | 9 | 9 | 1 | 0 |  | 23.5 | *Eucalyptus grandis* (7) | 86.0 | 4.3 | 0.0 | 0.0 |
+| `dec_h2tg000018l_RagTag` | dec | 81,993 | 39.7 | 9 | 8 | 0 | 1 | 100.0 | 15.5 | *Eucalyptus grandis* (8) | 93.8 | 0.0 | 0.1 | 0.0 |
+| `dec_h1tg000160l_RagTag` | dec | 81,907 | 39.7 | 9 | 8 | 0 | 1 | 100.0 | 30.5 | *Syzygium oleosum* (4) | 86.8 | 0.0 | 0.3 | 0.0 |
+| `dec_h1tg000357l_RagTag` | dec | 81,593 | 42.8 | 9 | 0 | 0 | 9 | 51.9 | 0.0 |  |  | 0.0 | 0.0 | 0.0 |
+| `dec_h1tg000241l_RagTag` | dec | 80,624 | 39.3 | 9 | 9 | 0 | 0 |  | 20.3 | *Eucalyptus grandis* (8) | 85.9 | 0.0 | 0.5 | 0.0 |
+| `dec_h2tg000329l_RagTag` | dec | 79,093 | 37.8 | 8 | 8 | 1 | 0 |  | 23.0 | *Eucalyptus grandis* (7) | 86.2 | 1.6 | 0.0 | 0.0 |
+| `dec_h2tg000321l_RagTag` | dec | 78,648 | 37.0 | 8 | 8 | 1 | 0 |  | 26.2 | *Eucalyptus grandis* (2) | 85.1 | 0.6 | 1.7 | 0.0 |
+| `dec_h2tg000044l_RagTag` | dec | 77,393 | 40.1 | 8 | 8 | 0 | 0 |  | 35.6 | *Eucalyptus grandis* (7) | 86.0 | 0.1 | 0.0 | 0.0 |
+| `dec_h1tg000296l_RagTag` | dec | 77,262 | 38.0 | 8 | 8 | 1 | 0 |  | 19.5 | *Eucalyptus grandis* (6) | 86.6 | 0.0 | 0.5 | 0.0 |
+| `dec_h1tg000236l_RagTag` | dec | 76,810 | 37.5 | 8 | 8 | 0 | 0 |  | 25.9 | *Eucalyptus grandis* (5) | 89.0 | 0.1 | 0.6 | 0.0 |
+| `dec_h1tg000332l_RagTag` | dec | 75,770 | 39.5 | 8 | 8 | 0 | 0 |  | 34.8 | *Eucalyptus grandis* (5) | 82.6 | 0.0 | 1.6 | 0.0 |
+| `dec_h1tg000342l_RagTag` | dec | 75,628 | 39.6 | 8 | 8 | 0 | 0 |  | 21.4 | *Eucalyptus grandis* (7) | 89.6 | 0.2 | 0.0 | 0.0 |
+| `dec_h1tg000152l_RagTag` | dec | 75,613 | 40.7 | 8 | 8 | 1 | 0 |  | 19.7 | *Eucalyptus grandis* (6) | 96.8 | 0.4 | 0.5 | 0.0 |
+| `dec_h1tg000034l_RagTag` | dec | 75,285 | 36.3 | 8 | 8 | 1 | 0 |  | 22.4 | *Eucalyptus grandis* (6) | 84.2 | 0.1 | 0.4 | 0.0 |
+| `dec_h1tg000164l_RagTag` | dec | 75,200 | 39.7 | 8 | 8 | 0 | 0 |  | 26.4 | *Syzygium oleosum* (3) | 86.6 | 0.0 | 0.0 | 0.0 |
+| `dec_h2tg000196l_RagTag` | dec | 74,906 | 40.1 | 8 | 8 | 0 | 0 |  | 24.9 | *Eucalyptus grandis* (8) | 85.4 | 0.0 | 0.0 | 0.0 |
+| `dec_h2tg000173l_RagTag` | dec | 74,901 | 41.1 | 8 | 8 | 0 | 0 |  | 40.8 | *Eucalyptus grandis* (8) | 91.9 | 0.0 | 0.0 | 0.0 |
+| `dec_h2tg000216l_RagTag` | dec | 74,715 | 37.6 | 8 | 8 | 2 | 0 |  | 25.7 | *Syzygium oleosum* (3) | 82.9 | 0.0 | 4.3 | 0.0 |
+| `dec_h1tg000150l_RagTag` | dec | 74,368 | 39.3 | 8 | 8 | 0 | 0 |  | 39.4 | *Eucalyptus grandis* (7) | 85.7 | 1.1 | 0.0 | 0.0 |
+| `dec_h2tg000261l_RagTag` | dec | 74,029 | 36.6 | 8 | 8 | 2 | 0 |  | 40.6 | *Eucalyptus grandis* (5) | 89.6 | 0.0 | 0.0 | 0.0 |
+| `dec_h2tg000160l_RagTag` | dec | 74,003 | 38.1 | 8 | 8 | 1 | 0 |  | 7.0 | *Eucalyptus grandis* (8) | 85.0 | 0.0 | 0.5 | 0.0 |
+| `dec_h1tg000133l_RagTag` | dec | 73,679 | 40.2 | 8 | 8 | 0 | 0 |  | 27.0 | *Eucalyptus grandis* (5) | 86.6 | 0.1 | 0.0 | 0.1 |
+| `dec_h1tg000220l_RagTag` | dec | 73,195 | 39.7 | 8 | 8 | 0 | 0 |  | 20.1 | *Eucalyptus grandis* (7) | 89.1 | 0.0 | 0.0 | 0.0 |
+| `dec_h2tg000327l_RagTag` | dec | 72,560 | 39.8 | 8 | 8 | 0 | 0 |  | 27.7 | *Eucalyptus grandis* (8) | 79.3 | 0.0 | 0.1 | 0.0 |
+| `dec_h2tg000290l_RagTag` | dec | 72,462 | 40.5 | 8 | 8 | 0 | 0 |  | 19.7 | *Eucalyptus grandis* (6) | 90.8 | 0.0 | 0.0 | 0.0 |
+| `dec_h1tg000233l_RagTag` | dec | 71,970 | 38.5 | 8 | 8 | 1 | 0 |  | 12.5 | *Eucalyptus grandis* (8) | 84.8 | 0.0 | 0.0 | 0.0 |
+| `dec_h2tg000325l_RagTag` | dec | 71,623 | 38.2 | 8 | 8 | 0 | 0 |  | 30.5 | *Eucalyptus grandis* (7) | 89.2 | 0.9 | 0.1 | 0.0 |
+| `dec_h2tg000179l_RagTag` | dec | 71,242 | 39.8 | 8 | 8 | 0 | 0 |  | 34.2 | *Eucalyptus grandis* (8) | 89.9 | 0.0 | 0.0 | 0.0 |
+| `dec_h2tg000263l_RagTag` | dec | 69,200 | 39.7 | 7 | 7 | 0 | 0 |  | 16.2 | *Eucalyptus grandis* (3) | 82.0 | 0.0 | 0.5 | 0.0 |
+| `dec_h2tg000028l_RagTag` | dec | 68,513 | 38.2 | 7 | 7 | 0 | 0 |  | 33.9 | *Eucalyptus grandis* (6) | 93.3 | 0.6 | 0.7 | 0.0 |
+| `dec_h2tg000132l_RagTag` | dec | 68,423 | 37.9 | 7 | 7 | 1 | 0 |  | 41.6 | *Eucalyptus grandis* (6) | 83.4 | 0.3 | 0.0 | 0.0 |
+| `dec_h1tg000294l_RagTag` | dec | 68,091 | 40.1 | 7 | 7 | 0 | 0 |  | 26.4 | *Eucalyptus grandis* (3) | 76.6 | 0.0 | 0.3 | 0.0 |
+| `dec_h2tg000106l_RagTag` | dec | 67,149 | 37.9 | 7 | 7 | 0 | 0 |  | 15.4 | *Eucalyptus grandis* (5) | 96.5 | 0.2 | 0.3 | 0.0 |
+| `dec_h1tg000140l_RagTag` | dec | 65,540 | 40.3 | 7 | 7 | 0 | 0 |  | 32.7 | *Eucalyptus grandis* (6) | 94.6 | 0.0 | 0.0 | 0.0 |
+| `dec_h2tg000233l_RagTag` | dec | 64,728 | 39.9 | 7 | 7 | 0 | 0 |  | 25.5 | *Eucalyptus grandis* (6) | 93.8 | 0.0 | 0.0 | 0.0 |
+| `dec_h2tg000238l_RagTag` | dec | 64,242 | 39.0 | 7 | 7 | 0 | 0 |  | 32.2 | *Eucalyptus grandis* (7) | 82.2 | 0.0 | 0.0 | 0.0 |
+| `dec_h2tg000089l_RagTag` | dec | 64,130 | 39.8 | 7 | 7 | 0 | 0 |  | 30.0 | *Eucalyptus grandis* (7) | 90.6 | 0.0 | 0.0 | 0.0 |
+| `dec_h2tg000137l_RagTag` | dec | 63,646 | 40.2 | 7 | 7 | 0 | 0 |  | 21.3 | *Eucalyptus grandis* (5) | 91.5 | 0.0 | 0.0 | 0.0 |
+| `dec_h1tg000389l_RagTag` | dec | 63,558 | 39.4 | 7 | 7 | 1 | 0 |  | 36.7 | *Eucalyptus grandis* (5) | 83.1 | 1.9 | 0.0 | 0.0 |
+| `dec_h2tg000280l_RagTag` | dec | 63,114 | 40.8 | 7 | 7 | 0 | 0 |  | 42.8 | *Eucalyptus grandis* (5) | 85.7 | 0.0 | 0.0 | 0.0 |
+| `dec_h2tg000330l_RagTag` | dec | 62,850 | 37.8 | 7 | 7 | 0 | 0 |  | 48.2 | *Eucalyptus grandis* (5) | 89.5 | 0.0 | 0.0 | 0.0 |
+| `dec_h2tg000153l_RagTag` | dec | 62,457 | 34.7 | 7 | 7 | 0 | 0 |  | 17.0 | *Syzygium oleosum* (6) | 81.3 | 0.0 | 0.0 | 0.0 |
+| `dec_h1tg000313l_RagTag` | dec | 61,957 | 40.5 | 7 | 5 | 0 | 2 | 99.8 | 21.4 | *Eucalyptus grandis* (4) | 87.9 | 0.3 | 2.2 | 0.0 |
+| `dec_h2tg000285l_RagTag` | dec | 61,704 | 39.2 | 7 | 7 | 0 | 0 |  | 35.1 | *Eucalyptus grandis* (6) | 89.3 | 0.0 | 0.0 | 0.0 |
+| `dec_h2tg000228l_RagTag` | dec | 60,961 | 35.7 | 7 | 7 | 1 | 0 |  | 18.5 | *Eucalyptus grandis* (6) | 89.2 | 0.0 | 0.0 | 0.0 |
+| `dec_h2tg000209l_RagTag` | dec | 59,907 | 39.4 | 6 | 6 | 0 | 0 |  | 38.4 | *Eucalyptus grandis* (6) | 91.6 | 2.2 | 0.0 | 0.0 |
+| `dec_h1tg000371l_RagTag` | dec | 59,624 | 40.2 | 6 | 6 | 0 | 0 |  | 33.4 | *Eucalyptus grandis* (5) | 83.0 | 0.2 | 0.0 | 0.0 |
+| `dec_h1tg000280l_RagTag` | dec | 59,294 | 37.8 | 6 | 6 | 0 | 0 |  | 47.2 | *Eucalyptus grandis* (6) | 84.6 | 0.0 | 0.0 | 0.0 |
+| `dec_h2tg000187l_RagTag` | dec | 59,148 | 39.4 | 6 | 6 | 0 | 0 |  | 30.3 | *Eucalyptus grandis* (3) | 93.5 | 3.5 | 14.1 | 0.0 |
+| `dec_h2tg000230l_RagTag` | dec | 58,922 | 39.4 | 6 | 6 | 0 | 0 |  | 41.2 | *Eucalyptus grandis* (6) | 86.5 | 0.0 | 0.0 | 0.0 |
+| `dec_h2tg000170l_RagTag` | dec | 58,776 | 37.2 | 6 | 6 | 0 | 0 |  | 40.3 | *Eucalyptus grandis* (5) | 86.0 | 0.0 | 0.0 | 0.0 |
+| `dec_h2tg000158l_RagTag` | dec | 58,740 | 40.2 | 6 | 6 | 1 | 0 |  | 20.6 | *Eucalyptus grandis* (5) | 83.8 | 0.0 | 0.0 | 0.0 |
+| `dec_h1tg000359l_RagTag` | dec | 58,099 | 38.2 | 6 | 6 | 0 | 0 |  | 12.8 | *Eucalyptus grandis* (5) | 98.1 | 2.4 | 0.0 | 0.0 |
+| `dec_h1tg000326l_RagTag` | dec | 57,717 | 40.4 | 6 | 6 | 0 | 0 |  | 22.2 | *Eucalyptus grandis* (3) | 87.8 | 0.0 | 0.0 | 0.0 |
+| `dec_h1tg000346l_RagTag` | dec | 57,448 | 37.4 | 6 | 6 | 0 | 0 |  | 13.2 | *Eucalyptus grandis* (5) | 92.4 | 0.2 | 0.0 | 0.0 |
+| `dec_h2tg000049l_RagTag` | dec | 57,024 | 38.2 | 6 | 6 | 0 | 0 |  | 27.7 | *Eucalyptus grandis* (3) | 82.8 | 0.0 | 0.0 | 0.0 |
+| `dec_h1tg000120l_RagTag` | dec | 54,777 | 37.5 | 6 | 6 | 0 | 0 |  | 22.4 | *Eucalyptus grandis* (4) | 89.6 | 0.0 | 0.0 | 0.0 |
+| `dec_h1tg000234l_RagTag` | dec | 54,620 | 35.5 | 6 | 6 | 0 | 0 |  | 30.3 | *Eucalyptus grandis* (3) | 85.0 | 0.6 | 0.0 | 0.0 |
+| `dec_h1tg000068l_RagTag` | dec | 53,211 | 39.9 | 6 | 6 | 0 | 0 |  | 26.2 | *Eucalyptus grandis* (4) | 92.5 | 0.0 | 2.3 | 0.0 |
+| `dec_h1tg000252l_RagTag` | dec | 52,582 | 40.1 | 6 | 6 | 1 | 0 |  | 12.9 | *Eucalyptus grandis* (4) | 82.1 | 0.0 | 0.4 | 0.0 |
+| `dec_h2tg000175l_RagTag` | dec | 50,361 | 38.5 | 6 | 6 | 0 | 0 |  | 47.1 | *Eucalyptus grandis* (4) | 86.3 | 0.0 | 0.0 | 0.0 |
+| `dec_h2tg000215l_RagTag` | dec | 50,026 | 36.6 | 6 | 5 | 0 | 1 | 100.0 | 21.9 | *Eucalyptus grandis* (3) | 84.0 | 0.0 | 0.0 | 0.0 |
+| `dec_h1tg000041l_RagTag` | dec | 49,453 | 39.6 | 5 | 5 | 0 | 0 |  | 33.0 | *Eucalyptus grandis* (5) | 96.7 | 0.0 | 2.6 | 0.0 |
+| `dec_h1tg000159l_RagTag` | dec | 49,192 | 39.5 | 5 | 5 | 0 | 0 |  | 17.9 | *Eucalyptus grandis* (5) | 85.6 | 0.0 | 0.0 | 0.0 |
+| `dec_h2tg000229l_RagTag` | dec | 49,033 | 40.4 | 5 | 5 | 0 | 0 |  | 49.6 | *Eucalyptus grandis* (4) | 91.4 | 0.0 | 0.0 | 0.0 |
+| `dec_h1tg000283l_RagTag` | dec | 24,809 | 39.4 | 3 | 3 | 0 | 0 |  | 18.5 | *Eucalyptus grandis* (3) | 94.8 | 0.0 | 0.0 | 0.0 |
+| `vir_h1tg000005l_RagTag` | vir | 732,536 | 39.3 | 74 | 74 | 1 | 0 |  | 28.0 | *Eucalyptus grandis* (55) | 93.4 | 0.7 | 0.8 | 0.0 |
+| `vir_h2tg000057l_RagTag` | vir | 674,550 | 39.4 | 68 | 68 | 3 | 0 |  | 28.5 | *Eucalyptus grandis* (58) | 85.4 | 0.0 | 0.1 | 0.0 |
+| `vir_h1tg000048l_RagTag` | vir | 576,070 | 39.7 | 58 | 58 | 3 | 0 |  | 26.9 | *Eucalyptus grandis* (41) | 84.8 | 0.1 | 0.0 | 0.0 |
+| `vir_h1tg000037l_RagTag` | vir | 365,422 | 38.3 | 37 | 36 | 1 | 1 | 100.0 | 26.2 | *Eucalyptus grandis* (33) | 88.0 | 0.3 | 0.0 | 0.0 |
+| `vir_h1tg000013l_head` | vir | 359,963 | 41.7 | 36 | 3 | 0 | 33 | 91.2 | 2.6 | *Eucalyptus grandis* (2) | 81.2 | 0.0 | 0.0 | 0.0 |
+| `vir_h2tg000075l_RagTag` | vir | 234,310 | 39.1 | 24 | 24 | 2 | 0 |  | 27.6 | *Eucalyptus grandis* (20) | 91.3 | 0.6 | 0.3 | 0.0 |
+| `vir_h1tg000277l_RagTag` | vir | 224,856 | 38.6 | 23 | 23 | 0 | 0 |  | 13.4 | *Eucalyptus grandis* (16) | 93.8 | 0.6 | 0.0 | 0.0 |
+| `vir_h1tg000088l_RagTag` | vir | 166,648 | 39.6 | 17 | 17 | 0 | 0 |  | 25.4 | *Eucalyptus grandis* (12) | 86.7 | 0.9 | 0.3 | 0.0 |
+| `vir_h1tg000268l_RagTag` | vir | 159,337 | 40.5 | 16 | 16 | 0 | 0 |  | 49.4 | *Eucalyptus grandis* (14) | 87.3 | 0.0 | 0.0 | 0.0 |
+| `vir_h1tg000055l_RagTag` | vir | 150,044 | 40.6 | 16 | 15 | 3 | 1 | 100.0 | 21.9 | *Eucalyptus grandis* (13) | 94.7 | 0.1 | 0.4 | 0.0 |
+| `vir_h1tg000345l_RagTag` | vir | 143,362 | 37.6 | 15 | 15 | 0 | 0 |  | 23.7 | *Eucalyptus grandis* (14) | 93.5 | 0.1 | 0.0 | 0.0 |
+| `vir_h1tg000089l_RagTag` | vir | 139,552 | 39.4 | 14 | 14 | 1 | 0 |  | 20.5 | *Eucalyptus grandis* (9) | 88.8 | 0.0 | 0.0 | 0.0 |
+| `vir_h2tg000157l_RagTag` | vir | 129,770 | 38.5 | 13 | 13 | 0 | 0 |  | 20.2 | *Eucalyptus grandis* (9) | 91.5 | 0.0 | 0.3 | 0.0 |
+| `vir_h1tg000069l_RagTag` | vir | 122,550 | 41.0 | 13 | 12 | 0 | 1 | 100.0 | 43.8 | *Eucalyptus grandis* (3) | 92.2 | 1.0 | 31.2 | 0.0 |
+| `vir_h2tg000184l_RagTag` | vir | 118,498 | 36.8 | 12 | 12 | 1 | 0 |  | 18.2 | *Eucalyptus grandis* (11) | 89.4 | 0.0 | 0.0 | 0.0 |
+| `vir_h2tg000064l_RagTag` | vir | 115,206 | 39.3 | 12 | 12 | 0 | 0 |  | 26.4 | *Eucalyptus grandis* (10) | 89.2 | 0.2 | 0.0 | 0.0 |
+| `vir_h1tg000110l_RagTag` | vir | 108,286 | 39.9 | 11 | 11 | 0 | 0 |  | 21.9 | *Eucalyptus grandis* (8) | 85.6 | 0.1 | 0.0 | 0.0 |
+| `vir_h2tg000227l_RagTag` | vir | 106,878 | 36.8 | 11 | 11 | 1 | 0 |  | 21.6 | *Eucalyptus grandis* (7) | 82.3 | 0.6 | 0.0 | 0.0 |
+| `vir_h1tg000112l_RagTag` | vir | 105,571 | 42.2 | 11 | 11 | 0 | 0 |  | 32.1 | *Eucalyptus grandis* (10) | 96.3 | 0.5 | 0.0 | 0.0 |
+| `vir_h1tg000302l_RagTag` | vir | 101,233 | 40.2 | 11 | 10 | 1 | 1 | 100.0 | 17.3 | *Eucalyptus grandis* (9) | 83.6 | 0.0 | 0.1 | 0.0 |
+| `vir_h2tg000248l_RagTag` | vir | 94,561 | 39.5 | 10 | 10 | 0 | 0 |  | 34.8 | *Eucalyptus grandis* (8) | 85.4 | 0.8 | 0.0 | 0.0 |
+| `vir_h1tg000027l_RagTag` | vir | 93,280 | 38.8 | 10 | 10 | 1 | 0 |  | 39.6 | *Eucalyptus grandis* (7) | 88.6 | 0.0 | 0.0 | 0.0 |
+| `vir_h1tg000215l_RagTag` | vir | 92,011 | 43.9 | 10 | 10 | 1 | 0 |  | 34.5 | *Eucalyptus grandis* (7) | 91.2 | 0.0 | 1.2 | 0.0 |
+| `vir_h2tg000122l_RagTag` | vir | 91,669 | 37.5 | 10 | 10 | 2 | 0 |  | 20.5 | *Eucalyptus grandis* (8) | 95.8 | 0.2 | 1.4 | 0.0 |
+| `vir_h2tg000021l_RagTag` | vir | 91,315 | 40.0 | 10 | 10 | 2 | 0 |  | 13.9 | *Eucalyptus grandis* (9) | 88.4 | 0.0 | 0.9 | 0.0 |
+| `vir_h1tg000167l_RagTag` | vir | 86,517 | 40.7 | 9 | 9 | 0 | 0 |  | 14.5 | *Eucalyptus grandis* (9) | 88.4 | 0.0 | 1.5 | 0.0 |
+| `vir_h1tg000169l_RagTag` | vir | 86,328 | 40.6 | 9 | 9 | 0 | 0 |  | 18.1 | *Eucalyptus grandis* (7) | 96.3 | 0.3 | 0.1 | 0.0 |
+| `vir_h2tg000025l_RagTag` | vir | 85,740 | 39.6 | 9 | 9 | 0 | 0 |  | 34.5 | *Eucalyptus grandis* (4) | 87.1 | 0.0 | 0.3 | 0.0 |
+| `vir_h2tg000323l_RagTag` | vir | 84,528 | 39.3 | 9 | 9 | 1 | 0 |  | 19.1 | *Eucalyptus grandis* (7) | 84.0 | 0.0 | 0.5 | 0.0 |
+| `vir_h1tg000125l_RagTag` | vir | 83,151 | 37.5 | 9 | 9 | 0 | 0 |  | 12.4 | *Eucalyptus grandis* (4) | 87.2 | 0.0 | 0.0 | 0.0 |
+| `vir_h2tg000099l_RagTag` | vir | 83,090 | 40.1 | 9 | 9 | 0 | 0 |  | 37.4 | *Eucalyptus grandis* (8) | 96.1 | 0.7 | 0.0 | 0.0 |
+| `vir_h2tg000076l_RagTag` | vir | 81,443 | 39.5 | 9 | 9 | 1 | 0 |  | 25.5 | *Eucalyptus grandis* (7) | 87.7 | 0.0 | 0.9 | 0.0 |
+| `vir_h1tg000278l_RagTag` | vir | 80,803 | 40.3 | 9 | 8 | 0 | 1 | 100.0 | 28.8 | *Eucalyptus grandis* (6) | 93.8 | 0.0 | 0.0 | 0.0 |
+| `vir_h1tg000189l_RagTag` | vir | 79,356 | 40.0 | 8 | 8 | 0 | 0 |  | 34.7 | *Eucalyptus grandis* (5) | 84.0 | 3.1 | 0.0 | 0.0 |
+| `vir_h2tg000035l_RagTag` | vir | 78,921 | 40.0 | 8 | 8 | 0 | 0 |  | 34.6 | *Eucalyptus grandis* (7) | 92.4 | 0.0 | 0.0 | 0.0 |
+| `vir_h1tg000341l_RagTag` | vir | 75,927 | 38.9 | 8 | 8 | 2 | 0 |  | 23.0 | *Eucalyptus grandis* (7) | 86.1 | 0.0 | 0.6 | 0.0 |
+| `vir_h1tg000151l_RagTag` | vir | 75,139 | 37.2 | 8 | 8 | 0 | 0 |  | 64.7 | *Eucalyptus grandis* (6) | 89.1 | 0.0 | 4.6 | 0.0 |
+| `vir_h2tg000052l_RagTag` | vir | 73,890 | 38.1 | 8 | 8 | 0 | 0 |  | 20.3 | *Eucalyptus grandis* (7) | 90.0 | 0.0 | 1.7 | 0.0 |
+| `vir_h2tg000255l_RagTag` | vir | 73,031 | 39.1 | 8 | 8 | 0 | 0 |  | 30.7 | *Eucalyptus grandis* (6) | 89.6 | 0.0 | 0.0 | 0.0 |
+| `vir_h1tg000142l_RagTag` | vir | 72,868 | 39.1 | 8 | 8 | 1 | 0 |  | 22.6 | *Eucalyptus grandis* (6) | 93.2 | 0.0 | 0.0 | 0.0 |
+| `vir_h2tg000287l_RagTag` | vir | 71,082 | 39.8 | 8 | 7 | 0 | 1 | 100.0 | 26.1 | *Eucalyptus grandis* (5) | 88.5 | 0.3 | 0.5 | 0.0 |
+| `vir_h1tg000390l_RagTag` | vir | 69,858 | 39.8 | 7 | 7 | 0 | 0 |  | 52.1 | *Eucalyptus grandis* (4) | 85.2 | 0.0 | 0.0 | 0.0 |
+| `vir_h1tg000114l_RagTag` | vir | 69,559 | 41.0 | 7 | 7 | 0 | 0 |  | 35.0 | *Eucalyptus grandis* (6) | 94.4 | 0.0 | 0.2 | 0.0 |
+| `vir_h1tg000202l_RagTag` | vir | 67,619 | 38.4 | 7 | 7 | 1 | 0 |  | 39.3 | *Eucalyptus grandis* (5) | 86.4 | 0.2 | 0.0 | 0.0 |
+| `vir_h2tg000254l_RagTag` | vir | 67,032 | 39.1 | 7 | 7 | 0 | 0 |  | 16.7 | *Eucalyptus grandis* (7) | 94.9 | 0.0 | 0.0 | 0.0 |
+| `vir_h1tg000216l_RagTag` | vir | 64,257 | 40.2 | 7 | 7 | 0 | 0 |  | 39.3 | *Eucalyptus grandis* (7) | 86.3 | 0.0 | 0.5 | 0.0 |
+| `vir_h1tg000301l_RagTag` | vir | 63,721 | 39.4 | 7 | 7 | 0 | 0 |  | 14.9 | *Eucalyptus grandis* (6) | 82.9 | 0.2 | 0.2 | 0.0 |
+| `vir_h1tg000325l_RagTag` | vir | 61,340 | 37.9 | 7 | 7 | 0 | 0 |  | 60.6 | *Eucalyptus grandis* (6) | 90.6 | 0.0 | 0.0 | 0.0 |
+| `vir_h2tg000222l_RagTag` | vir | 60,808 | 39.6 | 7 | 7 | 1 | 0 |  | 27.8 | *Eucalyptus grandis* (4) | 81.3 | 0.2 | 0.0 | 0.0 |
+| `vir_h2tg000085l_RagTag` | vir | 60,254 | 40.8 | 7 | 7 | 0 | 0 |  | 26.7 | *Eucalyptus grandis* (7) | 95.7 | 0.0 | 0.0 | 0.0 |
+| `vir_h2tg000231l_RagTag` | vir | 60,014 | 39.2 | 7 | 6 | 0 | 1 |  | 16.0 | *Eucalyptus grandis* (4) | 80.6 | 0.0 | 0.0 | 0.0 |
+| `vir_h1tg000391l_RagTag` | vir | 59,526 | 39.3 | 6 | 6 | 0 | 0 |  | 22.7 | *Eucalyptus grandis* (6) | 93.9 | 0.0 | 0.0 | 0.0 |
+| `vir_h1tg000222l_RagTag` | vir | 59,041 | 38.7 | 6 | 6 | 0 | 0 |  | 30.6 | *Eucalyptus grandis* (4) | 91.0 | 0.2 | 0.3 | 0.0 |
+| `vir_h1tg000315l_RagTag` | vir | 58,950 | 39.5 | 6 | 6 | 0 | 0 |  | 33.5 | *Eucalyptus grandis* (5) | 92.4 | 0.0 | 0.0 | 0.0 |
+| `vir_h1tg000239l_RagTag` | vir | 58,513 | 42.4 | 6 | 6 | 0 | 0 |  | 45.4 | *Eucalyptus grandis* (6) | 85.2 | 2.1 | 0.0 | 0.0 |
+| `vir_h1tg000281l_RagTag` | vir | 58,112 | 42.6 | 6 | 6 | 0 | 0 |  | 27.9 | *Eucalyptus grandis* (5) | 91.7 | 0.5 | 0.1 | 0.0 |
+| `vir_h2tg000276l_RagTag` | vir | 57,809 | 37.0 | 6 | 6 | 3 | 0 |  | 12.4 | *Syzygium oleosum* (3) | 81.8 | 0.3 | 0.0 | 0.0 |
+| `vir_h1tg000247l_RagTag` | vir | 57,797 | 39.1 | 6 | 6 | 0 | 0 |  | 25.7 | *Eucalyptus grandis* (3) | 88.8 | 0.0 | 0.0 | 0.0 |
+| `vir_h1tg000135l_RagTag` | vir | 57,292 | 41.3 | 6 | 6 | 0 | 0 |  | 29.8 | *Eucalyptus grandis* (5) | 90.6 | 0.0 | 0.0 | 0.0 |
+| `vir_h1tg000191l_RagTag` | vir | 57,290 | 41.9 | 6 | 6 | 0 | 0 |  | 30.8 | *Eucalyptus grandis* (4) | 93.8 | 0.0 | 0.0 | 0.0 |
+| `vir_h1tg000061l_RagTag` | vir | 56,644 | 39.3 | 6 | 6 | 1 | 0 |  | 33.6 | *Eucalyptus grandis* (5) | 81.1 | 0.0 | 0.6 | 0.0 |
+| `vir_h1tg000070l_RagTag` | vir | 56,479 | 37.9 | 6 | 6 | 0 | 0 |  | 40.0 | *Eucalyptus grandis* (6) | 90.5 | 0.4 | 0.0 | 0.0 |
+| `vir_h1tg000235l_RagTag` | vir | 56,037 | 40.9 | 6 | 6 | 0 | 0 |  | 14.4 | *Eucalyptus grandis* (5) | 90.2 | 0.0 | 0.0 | 0.0 |
+| `vir_h2tg000332l_RagTag` | vir | 55,516 | 40.1 | 6 | 6 | 1 | 0 |  | 25.8 | *Eucalyptus grandis* (6) | 97.6 | 0.0 | 0.0 | 0.0 |
+| `vir_h1tg000045l_RagTag` | vir | 51,925 | 35.4 | 6 | 6 | 0 | 0 |  | 16.5 | *Eucalyptus grandis* (3) | 89.6 | 0.0 | 0.0 | 0.0 |
+| `vir_h1tg000162l_RagTag` | vir | 51,597 | 38.4 | 6 | 6 | 2 | 0 |  | 13.6 | *Eucalyptus grandis* (3) | 87.2 | 0.6 | 2.3 | 0.0 |
+| `vir_h1tg000373l_RagTag` | vir | 51,358 | 39.6 | 6 | 6 | 0 | 0 |  | 19.4 | *Eucalyptus grandis* (4) | 95.9 | 0.0 | 0.0 | 0.0 |
+| `vir_h2tg000279l_RagTag` | vir | 46,953 | 40.2 | 5 | 5 | 0 | 0 |  | 48.1 | *Eucalyptus grandis* (3) | 91.3 | 0.0 | 0.7 | 0.0 |
+| `vir_h1tg000024l_RagTag` | vir | 46,767 | 39.5 | 5 | 5 | 0 | 0 |  | 29.1 | *Eucalyptus grandis* (3) | 84.5 | 0.0 | 0.0 | 0.0 |
+| `vir_h1tg000203l_RagTag` | vir | 44,949 | 37.7 | 5 | 5 | 1 | 0 |  | 10.4 | *Eucalyptus grandis* (3) | 80.3 | 0.0 | 0.0 | 0.0 |
+| `vir_h1tg000192l_RagTag` | vir | 44,039 | 39.1 | 5 | 5 | 0 | 0 |  | 34.4 | *Eucalyptus grandis* (4) | 90.1 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000182l` | copy | 273,399 | 40.6 | 28 | 28 | 2 | 0 |  | 30.5 | *Eucalyptus grandis* (23) | 86.7 | 0.0 | 0.1 | 0.0 |
+| `una_h1tg000093l` | copy | 257,791 | 38.5 | 26 | 26 | 0 | 0 |  | 25.4 | *Eucalyptus grandis* (17) | 85.2 | 0.4 | 0.0 | 0.0 |
+| `una_h1tg000043l` | copy | 252,734 | 39.4 | 26 | 26 | 2 | 0 |  | 35.1 | *Eucalyptus grandis* (20) | 90.2 | 0.1 | 0.0 | 0.0 |
+| `una_h1tg000119l` | copy | 194,925 | 39.8 | 20 | 19 | 1 | 1 | 100.0 | 30.4 | *Eucalyptus grandis* (16) | 86.3 | 0.4 | 0.6 | 0.0 |
+| `una_h2tg000095l` | copy | 186,095 | 38.5 | 19 | 19 | 0 | 0 |  | 34.9 | *Eucalyptus grandis* (17) | 91.7 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000022l` | copy | 170,643 | 38.1 | 18 | 18 | 2 | 0 |  | 32.2 | *Eucalyptus grandis* (15) | 86.8 | 0.2 | 0.0 | 0.0 |
+| `una_h1tg000163l` | copy | 156,792 | 38.5 | 16 | 16 | 1 | 0 |  | 34.8 | *Eucalyptus grandis* (10) | 81.8 | 0.0 | 0.3 | 0.0 |
+| `una_h1tg000106l` | copy | 154,828 | 39.0 | 16 | 16 | 0 | 0 |  | 23.1 | *Eucalyptus grandis* (12) | 83.7 | 0.4 | 0.0 | 0.0 |
+| `una_h2tg000127l` | copy | 153,569 | 38.9 | 16 | 16 | 1 | 0 |  | 34.5 | *Eucalyptus grandis* (12) | 89.1 | 0.0 | 0.6 | 0.0 |
+| `una_h2tg000247l` | copy | 147,587 | 40.0 | 15 | 15 | 0 | 0 |  | 13.4 | *Eucalyptus grandis* (14) | 88.3 | 0.5 | 0.9 | 0.0 |
+| `una_h1tg000297l` | copy | 143,285 | 38.9 | 15 | 15 | 2 | 0 |  | 21.3 | *Eucalyptus grandis* (12) | 85.0 | 0.7 | 0.1 | 0.0 |
+| `una_h1tg000329l` | copy | 135,646 | 39.9 | 14 | 14 | 0 | 0 |  | 21.7 | *Eucalyptus grandis* (11) | 90.0 | 0.1 | 0.2 | 1.1 |
+| `una_h1tg000223l` | copy | 133,362 | 40.0 | 14 | 14 | 0 | 0 |  | 28.6 | *Eucalyptus grandis* (6) | 88.2 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000046l` | copy | 124,889 | 37.9 | 13 | 13 | 1 | 0 |  | 18.2 | *Eucalyptus grandis* (11) | 90.3 | 0.0 | 0.0 | 0.0 |
+| `una_h2tg000265l` | copy | 114,851 | 38.6 | 12 | 11 | 0 | 1 | 99.9 | 31.0 | *Eucalyptus grandis* (8) | 90.4 | 0.1 | 0.0 | 0.0 |
+| `una_h1tg000254l` | copy | 110,551 | 41.3 | 12 | 12 | 0 | 0 |  | 34.6 | *Eucalyptus grandis* (10) | 89.2 | 0.1 | 1.2 | 0.0 |
+| `una_h2tg000163l` | copy | 109,509 | 37.5 | 11 | 11 | 0 | 0 |  | 17.0 | *Eucalyptus grandis* (9) | 89.5 | 0.0 | 0.0 | 0.0 |
+| `una_h2tg000220l` | copy | 102,889 | 40.8 | 11 | 11 | 0 | 0 |  | 36.4 | *Eucalyptus grandis* (11) | 87.8 | 0.4 | 0.3 | 0.0 |
+| `una_h2tg000336l` | copy | 100,469 | 39.9 | 11 | 10 | 2 | 1 | 100.0 | 13.0 | *Eucalyptus grandis* (7) | 86.6 | 0.0 | 0.3 | 0.0 |
+| `una_h2tg000296l` | copy | 99,918 | 39.4 | 10 | 10 | 0 | 0 |  | 34.7 | *Eucalyptus grandis* (10) | 93.8 | 0.0 | 0.3 | 0.0 |
+| `una_h2tg000207l` | copy | 98,194 | 39.6 | 10 | 10 | 0 | 0 |  | 27.7 | *Eucalyptus grandis* (9) | 84.8 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000337l` | copy | 95,037 | 40.0 | 10 | 10 | 1 | 0 |  | 25.0 | *Eucalyptus grandis* (5) | 82.6 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000190l` | copy | 93,932 | 42.1 | 10 | 10 | 0 | 0 |  | 24.9 | *Eucalyptus grandis* (4) | 90.8 | 0.1 | 0.0 | 0.0 |
+| `una_h2tg000062l` | copy | 93,832 | 39.2 | 10 | 10 | 0 | 0 |  | 23.2 | *Eucalyptus grandis* (7) | 95.5 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000109l` | copy | 93,134 | 37.1 | 10 | 10 | 3 | 0 |  | 14.1 | *Eucalyptus grandis* (7) | 84.2 | 0.0 | 0.1 | 0.0 |
+| `una_h1tg000245l` | copy | 89,582 | 39.4 | 9 | 9 | 0 | 0 |  | 24.9 | *Eucalyptus grandis* (8) | 91.6 | 0.0 | 0.5 | 0.0 |
+| `una_h2tg000283l` | copy | 88,118 | 38.8 | 9 | 9 | 0 | 0 |  | 27.8 | *Eucalyptus grandis* (6) | 81.2 | 0.0 | 0.2 | 0.0 |
+| `una_h1tg000370l` | copy | 84,247 | 38.3 | 9 | 9 | 1 | 0 |  | 25.6 | *Eucalyptus grandis* (6) | 83.6 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000117l` | copy | 84,200 | 39.9 | 9 | 9 | 0 | 0 |  | 30.6 | *Eucalyptus grandis* (8) | 88.7 | 0.0 | 0.2 | 0.0 |
+| `una_h2tg000181l` | copy | 81,907 | 38.8 | 9 | 9 | 2 | 0 |  | 24.6 | *Eucalyptus grandis* (8) | 84.0 | 0.5 | 0.0 | 0.1 |
+| `una_h2tg000169l` | copy | 81,253 | 37.7 | 9 | 8 | 0 | 1 | 100.0 | 34.6 | *Eucalyptus grandis* (7) | 84.2 | 1.5 | 0.3 | 0.0 |
+| `una_h1tg000136l` | copy | 80,047 | 37.5 | 9 | 8 | 0 | 1 | 100.0 | 32.4 | *Eucalyptus grandis* (7) | 85.4 | 1.2 | 0.4 | 0.3 |
+| `una_h1tg000226l` | copy | 79,777 | 39.0 | 8 | 8 | 0 | 0 |  | 44.3 | *Eucalyptus grandis* (7) | 89.3 | 6.3 | 0.3 | 0.0 |
+| `una_h1tg000017l` | copy | 79,237 | 39.4 | 8 | 8 | 1 | 0 |  | 25.0 | *Eucalyptus grandis* (4) | 85.6 | 0.6 | 0.5 | 0.2 |
+| `una_h1tg000170l` | copy | 79,175 | 38.9 | 8 | 8 | 1 | 0 |  | 22.5 | *Eucalyptus grandis* (5) | 80.1 | 0.0 | 0.0 | 0.0 |
+| `una_h2tg000087l` | copy | 77,838 | 42.1 | 8 | 8 | 0 | 0 |  | 17.7 | *Syzygium oleosum* (4) | 84.1 | 0.0 | 0.0 | 0.0 |
+| `una_h2tg000069l` | copy | 77,812 | 37.6 | 8 | 8 | 0 | 0 |  | 37.0 | *Eucalyptus grandis* (7) | 89.2 | 1.2 | 0.0 | 0.0 |
+| `una_h2tg000101l` | copy | 77,681 | 40.5 | 8 | 8 | 0 | 0 |  | 46.7 | *Eucalyptus grandis* (6) | 86.6 | 0.2 | 0.0 | 0.0 |
+| `una_h1tg000349l` | copy | 77,156 | 39.6 | 8 | 8 | 0 | 0 |  | 26.2 | *Eucalyptus grandis* (6) | 90.0 | 0.0 | 0.1 | 0.0 |
+| `una_h1tg000232l` | copy | 76,432 | 41.1 | 8 | 8 | 0 | 0 |  | 37.2 | *Eucalyptus grandis* (7) | 84.4 | 0.0 | 7.8 | 0.0 |
+| `una_h2tg000264l` | copy | 75,405 | 40.0 | 8 | 8 | 0 | 0 |  | 43.2 | *Eucalyptus grandis* (7) | 93.6 | 0.0 | 0.0 | 0.0 |
+| `una_h2tg000149l` | copy | 74,212 | 38.4 | 8 | 8 | 0 | 0 |  | 22.2 | *Eucalyptus grandis* (5) | 89.5 | 0.3 | 0.0 | 0.0 |
+| `una_h1tg000358l` | copy | 73,921 | 40.8 | 8 | 8 | 0 | 0 |  | 28.7 | *Eucalyptus grandis* (8) | 81.2 | 0.6 | 0.4 | 0.0 |
+| `una_h2tg000155l` | copy | 73,670 | 39.5 | 8 | 8 | 0 | 0 |  | 20.4 | *Eucalyptus grandis* (8) | 83.3 | 0.5 | 0.3 | 0.0 |
+| `una_h2tg000103l` | copy | 73,074 | 37.2 | 8 | 8 | 0 | 0 |  | 32.1 | *Eucalyptus grandis* (6) | 86.2 | 12.2 | 0.0 | 0.0 |
+| `una_h2tg000226l` | copy | 72,915 | 40.3 | 8 | 8 | 1 | 0 |  | 19.1 | *Eucalyptus grandis* (5) | 94.6 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000208l` | copy | 72,343 | 39.0 | 8 | 8 | 0 | 0 |  | 33.7 | *Eucalyptus grandis* (6) | 83.9 | 0.0 | 0.0 | 0.0 |
+| `una_h2tg000016l` | copy | 70,843 | 40.8 | 8 | 8 | 0 | 0 |  | 37.7 | *Eucalyptus grandis* (4) | 90.1 | 0.0 | 0.0 | 0.0 |
+| `una_h2tg000260l` | copy | 70,683 | 38.1 | 8 | 7 | 0 | 1 | 100.0 | 31.0 | *Eucalyptus grandis* (5) | 83.8 | 0.0 | 2.0 | 0.0 |
+| `una_h1tg000316l` | copy | 69,760 | 39.3 | 7 | 7 | 1 | 0 |  | 39.7 | *Eucalyptus grandis* (6) | 83.2 | 0.0 | 0.0 | 0.0 |
+| `una_h2tg000147l` | copy | 69,354 | 39.8 | 7 | 7 | 0 | 0 |  | 37.9 | *Eucalyptus grandis* (7) | 89.6 | 0.9 | 0.0 | 0.0 |
+| `una_h2tg000202l` | copy | 69,170 | 39.1 | 7 | 7 | 1 | 0 |  | 15.1 | *Eucalyptus grandis* (6) | 88.7 | 0.0 | 0.3 | 0.0 |
+| `una_h1tg000310l` | copy | 69,103 | 39.5 | 7 | 7 | 0 | 0 |  | 24.9 | *Eucalyptus grandis* (3) | 86.5 | 0.0 | 0.0 | 0.0 |
+| `una_h2tg000174l` | copy | 68,000 | 37.9 | 7 | 7 | 1 | 0 |  | 32.6 | *Eucalyptus grandis* (3) | 80.1 | 2.4 | 0.0 | 0.0 |
+| `una_h1tg000195l` | copy | 67,725 | 37.8 | 7 | 7 | 0 | 0 |  | 45.5 | *Eucalyptus grandis* (7) | 88.8 | 0.1 | 6.8 | 0.0 |
+| `una_h1tg000395l` | copy | 67,276 | 38.9 | 7 | 7 | 0 | 0 |  | 47.1 | *Eucalyptus grandis* (6) | 82.9 | 1.9 | 0.0 | 0.0 |
+| `una_h2tg000192l` | copy | 66,744 | 38.0 | 7 | 7 | 1 | 0 |  | 34.4 | *Eucalyptus grandis* (5) | 87.9 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000103l` | copy | 66,274 | 41.1 | 7 | 7 | 0 | 0 |  | 21.1 | *Eucalyptus grandis* (7) | 79.6 | 0.0 | 0.0 | 0.0 |
+| `una_h2tg000309l` | copy | 65,049 | 38.9 | 7 | 7 | 0 | 0 |  | 29.9 | *Eucalyptus grandis* (5) | 87.8 | 1.1 | 0.0 | 0.0 |
+| `una_h1tg000092l` | copy | 64,595 | 36.3 | 7 | 7 | 0 | 0 |  | 35.5 | *Syzygium oleosum* (5) | 82.9 | 0.0 | 0.0 | 0.0 |
+| `una_h2tg000088l` | copy | 64,153 | 39.6 | 7 | 7 | 0 | 0 |  | 25.9 | *Eucalyptus grandis* (7) | 95.2 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000214l` | copy | 63,721 | 39.6 | 7 | 7 | 1 | 0 |  | 29.6 | *Eucalyptus grandis* (5) | 82.7 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000242l` | copy | 63,177 | 39.8 | 7 | 7 | 0 | 0 |  | 18.3 | *Eucalyptus grandis* (3) | 78.3 | 0.0 | 0.0 | 0.0 |
+| `una_h2tg000201l` | copy | 63,097 | 37.3 | 7 | 7 | 0 | 0 |  | 17.6 | *Eucalyptus grandis* (6) | 92.2 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000139l` | copy | 62,942 | 40.0 | 7 | 7 | 0 | 0 |  | 34.9 | *Eucalyptus grandis* (3) | 85.1 | 0.0 | 0.0 | 0.0 |
+| `una_h2tg000193l` | copy | 62,360 | 39.4 | 7 | 7 | 0 | 0 |  | 49.1 | *Eucalyptus grandis* (7) | 89.2 | 0.0 | 1.1 | 0.0 |
+| `una_h1tg000307l` | copy | 62,345 | 40.0 | 7 | 7 | 2 | 0 |  | 28.7 | *Eucalyptus grandis* (6) | 83.2 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000143l` | copy | 62,248 | 40.9 | 7 | 7 | 1 | 0 |  | 30.2 | *Eucalyptus grandis* (7) | 86.6 | 0.0 | 0.1 | 0.0 |
+| `una_h2tg000107l` | copy | 61,942 | 40.2 | 7 | 7 | 0 | 0 |  | 39.7 | *Eucalyptus grandis* (6) | 88.3 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000087l` | copy | 61,585 | 40.0 | 7 | 7 | 0 | 0 |  | 34.9 | *Eucalyptus grandis* (7) | 88.8 | 0.0 | 0.0 | 0.0 |
+| `una_h2tg000281l` | copy | 60,273 | 37.1 | 7 | 6 | 0 | 1 | 100.0 | 41.0 | *Eucalyptus grandis* (4) | 86.4 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000082l` | copy | 59,854 | 37.2 | 6 | 6 | 0 | 0 |  | 14.9 | *Eucalyptus grandis* (6) | 89.8 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000104l` | copy | 59,622 | 40.8 | 6 | 6 | 0 | 0 |  | 29.4 | *Eucalyptus grandis* (4) | 84.6 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000078l` | copy | 59,515 | 39.8 | 6 | 6 | 1 | 0 |  | 26.8 | *Psidium guajava* (2) | 86.7 | 0.0 | 0.0 | 0.0 |
+| `una_h2tg000274l` | copy | 58,353 | 38.2 | 6 | 6 | 0 | 0 |  | 48.9 | *Eucalyptus grandis* (3) | 86.5 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000256l` | copy | 57,093 | 38.0 | 6 | 6 | 0 | 0 |  | 19.8 | *Eucalyptus grandis* (5) | 93.9 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000059l` | copy | 56,707 | 38.3 | 6 | 6 | 0 | 0 |  | 11.8 | *Eucalyptus grandis* (4) | 85.6 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000314l` | copy | 56,387 | 39.0 | 6 | 6 | 0 | 0 |  | 49.2 | *Eucalyptus grandis* (4) | 87.9 | 0.0 | 4.5 | 0.0 |
+| `una_h1tg000132l` | copy | 56,225 | 39.9 | 6 | 6 | 1 | 0 |  | 24.6 | *Eucalyptus grandis* (2) | 83.5 | 0.0 | 0.8 | 0.0 |
+| `una_h2tg000024l` | copy | 56,188 | 39.4 | 6 | 6 | 1 | 0 |  | 24.3 | *Eucalyptus grandis* (4) | 87.8 | 0.0 | 0.0 | 0.0 |
+| `una_h2tg000133l` | copy | 54,989 | 38.8 | 6 | 6 | 1 | 0 |  | 23.7 | *Eucalyptus grandis* (3) | 83.3 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000328l` | copy | 54,911 | 40.4 | 6 | 6 | 0 | 0 |  | 31.2 | *Eucalyptus grandis* (4) | 97.2 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000086l` | copy | 54,417 | 39.9 | 6 | 6 | 1 | 0 |  | 46.3 | *Eucalyptus grandis* (4) | 81.9 | 2.2 | 0.0 | 0.0 |
+| `una_h2tg000268l` | copy | 53,866 | 39.4 | 6 | 6 | 0 | 0 |  | 34.7 | *Eucalyptus grandis* (5) | 83.2 | 0.0 | 0.0 | 0.0 |
+| `una_h2tg000306l` | copy | 53,844 | 38.3 | 6 | 6 | 1 | 0 |  | 19.0 | *Rhodamnia argentea* (3) | 87.2 | 0.0 | 0.0 | 0.0 |
+| `una_h2tg000068l` | copy | 53,717 | 41.1 | 6 | 6 | 0 | 0 |  | 19.3 | *Eucalyptus grandis* (4) | 94.6 | 0.0 | 0.7 | 0.0 |
+| `una_h1tg000131l` | copy | 53,652 | 39.9 | 6 | 6 | 1 | 0 |  | 33.7 | *Eucalyptus grandis* (4) | 92.1 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000392l` | copy | 53,423 | 41.9 | 6 | 6 | 0 | 0 |  | 31.2 | *Eucalyptus grandis* (6) | 89.8 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000381l` | copy | 53,386 | 40.5 | 6 | 6 | 0 | 0 |  | 33.6 | *Eucalyptus grandis* (6) | 94.0 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000348l` | copy | 53,329 | 38.4 | 6 | 6 | 0 | 0 |  | 37.5 | *Eucalyptus grandis* (6) | 89.0 | 2.4 | 0.0 | 0.0 |
+| `una_h1tg000210l` | copy | 53,228 | 39.1 | 6 | 6 | 0 | 0 |  | 23.0 | *Eucalyptus grandis* (4) | 91.5 | 0.0 | 0.0 | 0.0 |
+| `una_h2tg000139l` | copy | 53,218 | 40.0 | 6 | 6 | 0 | 0 |  | 31.5 | *Eucalyptus grandis* (6) | 92.1 | 0.0 | 2.6 | 0.0 |
+| `una_h1tg000385l` | copy | 52,839 | 39.8 | 6 | 6 | 1 | 0 |  | 28.1 | *Eucalyptus grandis* (4) | 85.9 | 0.5 | 0.0 | 0.0 |
+| `una_h1tg000356l` | copy | 51,892 | 39.9 | 6 | 5 | 0 | 1 | 100.0 | 24.8 | *Eucalyptus grandis* (2) | 81.6 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000188l` | copy | 51,613 | 39.4 | 6 | 5 | 0 | 1 | 100.0 | 19.7 | *Eucalyptus grandis* (4) | 91.4 | 0.0 | 0.0 | 0.0 |
+| `una_h2tg000148l` | copy | 51,224 | 39.9 | 6 | 6 | 1 | 0 |  | 38.9 | *Eucalyptus grandis* (4) | 82.4 | 0.0 | 1.2 | 0.0 |
+| `una_h1tg000350l` | copy | 51,001 | 39.0 | 6 | 6 | 0 | 0 |  | 33.5 | *Eucalyptus grandis* (5) | 93.9 | 0.0 | 0.0 | 0.0 |
+| `una_h2tg000275l` | copy | 49,650 | 38.9 | 5 | 5 | 1 | 0 |  | 13.2 | *Syzygium oleosum* (2) | 79.8 | 0.0 | 0.4 | 0.3 |
+| `una_h1tg000353l` | copy | 49,002 | 38.2 | 5 | 5 | 0 | 0 |  | 38.2 | *Eucalyptus grandis* (2) | 82.3 | 0.0 | 0.5 | 0.0 |
+| `una_h2tg000119l` | copy | 48,777 | 37.8 | 5 | 5 | 0 | 0 |  | 54.3 | *Eucalyptus grandis* (5) | 90.6 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000393l` | copy | 47,224 | 40.3 | 5 | 5 | 0 | 0 |  | 41.2 | *Eucalyptus grandis* (5) | 86.2 | 2.7 | 0.0 | 0.0 |
+| `una_h2tg000295l` | copy | 46,929 | 38.6 | 5 | 5 | 0 | 0 |  | 20.8 | *Eucalyptus grandis* (4) | 85.2 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000021l` | copy | 46,544 | 40.2 | 5 | 5 | 0 | 0 |  | 47.2 | *Eucalyptus grandis* (4) | 85.0 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000363l` | copy | 44,597 | 40.8 | 5 | 5 | 1 | 0 |  | 17.6 | *Eucalyptus grandis* (5) | 79.4 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000230l` | copy | 43,345 | 40.0 | 5 | 5 | 0 | 0 |  | 35.4 | *Eucalyptus grandis* (3) | 86.5 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000317l` | copy | 41,737 | 38.0 | 5 | 4 | 0 | 1 | 100.0 | 16.3 | *Eucalyptus grandis* (3) | 96.1 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000311l` | copy_lower_quality | 217,880 | 40.8 | 22 | 22 | 1 | 0 |  | 24.5 | *Eucalyptus grandis* (17) | 81.5 | 0.0 | 0.2 | 0.0 |
+| `una_h1tg000095l` | rdna | 593,056 | 54.7 | 60 | 50 | 1 | 10 |  | 43.8 | *Lagerstroemia indica* (38) | 94.3 | 0.0 | 0.0 | 43.4 |
+| `una_h1tg000388l` | telomere | 35,155 | 42.9 | 4 | 0 | 0 | 4 | 100.0 | 0.0 |  |  | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000251l` | other_organism | 116,421 | 55.1 | 12 | 2 | 2 | 0 |  | 25.6 | *Recurvomyces mirabilis* (3) | 74.6 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000343l` | other_organism | 86,414 | 55.4 | 9 | 2 | 1 | 0 |  | 21.0 | *Baudoinia panamericana UAMH 10762* (3) | 76.0 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000197l` | other_organism | 86,306 | 55.4 | 9 | 0 | 1 | 0 |  | 13.4 | *Zasmidium cellare ATCC 36951* (2) | 74.3 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000016l` | other_organism | 56,568 | 55.0 | 6 | 0 | 1 | 0 |  | 20.7 | *Trichophyton verrucosum HKI 0517* (1) | 74.8 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000257l` | other_organism | 54,413 | 55.1 | 6 | 0 | 0 | 0 |  | 26.6 | *Cladosporium halotolerans* (1) | 76.2 | 0.0 | 0.0 | 0.0 |
+| `una_h1tg000344l` | other_organism | 53,318 | 55.5 | 6 | 0 | 0 | 0 |  | 12.1 | *Zasmidium cellare ATCC 36951* (1) | 77.6 | 0.0 | 0.0 | 0.0 |
+| `una_h2tg000145l` | other_organism | 50,302 | 30.7 | 6 | 0 | 0 | 0 |  | 77.1 | *Neocatenulostroma microsporum* (3) | 85.4 | 0.0 | 77.1 | 0.0 |
+| `una_h1tg000308l` | other_organism | 30,917 | 55.3 | 4 | 0 | 1 | 0 |  | 32.7 | *Recurvomyces mirabilis* (1) | 75.3 | 0.0 | 0.0 | 0.0 |
+
+</details>
+
+### What this check cannot show
+
+- **The organism's species.** BLAST places it in an order of fungi, but no close relative is in the database, and the eight contigs hold none of the rRNA genes by which fungi are usually named (see *Naming the other organism*).
+- **Whether an unplaced contig is a copy.** BLAST shows that the 171 unplaced contigs are eucalypt sequence. It does not show whether any of them repeats sequence that is already in a chromosome. The next section does: 167 of them do.
+- **Foreign sequence that is in no database and in no contig.** The BLAST check covers what was assembled. DNA of other organisms that is only in the reads comes later, from the reads that do not map.
+- **The other 40 libraries.** The read screen covered eight. Mapping will show the rest.
+- **Each copy on its own.** The comparison of 21-mer depth between a copy and its flanks is sound for the 106 together but coarse for any one of them. Depth on the stretch of chromosome that a copy repeats is the better test: ordinary depth for a second assembly of one place, double depth for a real duplication. The probe has since given it for one branch (*Copy number*, *What is excluded*), and the mapping of all libraries will repeat it.
+- **Which assembly is wrong.** The 106 copies and their chromosomes are two assemblies of the same 8.74 Mbp, and they differ at 586 places (67 per Mbp, two-thirds of them insertions or deletions). At each place one of the two is wrong, and these data do not say which. The pooled short reads will.
+
+## Duplicate contigs
+
+The check of the 117 unassigned contigs found that 107 of them are second copies of chromosome sequence. The 171 unplaced contigs inside the two haplotype files had not been tested for that. A reference should hold each stretch of the genome once per haplotype: where it holds one twice, the reads from it have two equally good places to map and the stretch is lost to the analysis. So one rule is applied to all 288 contigs outside the chromosomes, and every contig that it marks is left out of the reference.
+
+**The rule.** A contig is a duplicate if at least 90% of it is matched by one other sequence of the reference, in alignments that each differ at 1% of their positions at most. Both numbers are set in `config.yaml`.
+
+- **Other sequence, step 1:** a chromosome of either haplotype, or an organelle genome.
+- **Other sequence, step 2:** a longer contig that is itself kept. The contigs that step 1 leaves are tested from the longest to the shortest, so of two contigs that repeat each other the longer one stays.
+- **Alignments:** the ones minimap2 marks as primary. For each part of the contig that is the one place it matches best.
+- **Differing positions:** mismatches and gaps over the columns of an alignment, each gap counted once whatever its length.
+- **Matched:** the bases of the contig that these alignments cover, or the bases that they cover in the other sequence if that is fewer. So a long array of repeats that aligns piece by piece onto a shorter array is matched only as far as the shorter one goes. It is a percentage of the contig's bases that are not N.
+- **Whole contigs.** A contig is left out whole or kept whole. Nothing is trimmed.
+
+| Step | Rule | Command |
+|---|---|---|
+| The 288 contigs, named as in the reference, and the 22 chromosomes and organelle genomes | `dup_sequences` | `seqkit grep -r -p '^Chr'`, `seqkit replace` |
+| Step 1: align every contig to the chromosomes and organelles, all in one target file | `dup_align_chromosomes` | `minimap2 -cx asm20 --eqx <chromosomes and organelles> <contigs>` |
+| The contigs that step 1 leaves | `dup_left` | `scripts/find_duplicates.py --left` |
+| Step 2: align those contigs to each other, one target contig at a time | `dup_align_contigs` | `minimap2 -cx asm20 --eqx <one contig> <the other contigs>` |
+| Apply the rule; table and summary | `dup_table` | `scripts/find_duplicates.py` |
+| Leave the duplicates out of the reference | `build_reference` | `seqkit grep -v -f <names of the duplicates>` |
+| 21-mers of each left-out contig that are in the reference built without it | `duplicates_in_reference` | `mash sketch -i -k 21 -s 5000`, then `mash screen <sketches> <reference>` |
+
+Step 2 uses one run per target contig because minimap2's mode for aligning a set of sequences to itself (`-X`) keeps every chain it finds. On the contigs that are long arrays of repeats it had not finished after 13 minutes.
+
+**Result.** 274 of the 288 contigs are duplicates.
+
+| Set | Contigs | Length (bp) | Duplicates | Their length (bp) | Kept | Their length (bp) |
+|---|---|---|---|---|---|---|
+| Unplaced, *decipiens*-like haplotype | 100 | 19,515,047 | 97 | 10,903,197 | 3 | 8,611,850 |
+| Unplaced, *virginea*-like haplotype | 71 | 8,300,348 | 70 | 8,160,796 | 1 | 139,552 |
+| Unassigned: copy | 106 | 8,742,580 | 106 | 8,742,580 | 0 | 0 |
+| Unassigned: copy of lower quality | 1 | 217,880 | 1 | 217,880 | 0 | 0 |
+| Unassigned: rDNA array | 1 | 593,056 | 0 | 0 | 1 | 593,056 |
+| Unassigned: telomere array | 1 | 35,155 | 0 | 0 | 1 | 35,155 |
+| Unassigned: other organism | 8 | 534,659 | 0 | 0 | 8 | 534,659 |
+| All | 288 | 37,938,725 | 274 | 28,024,453 | 14 | 9,914,272 |
+
+- **167 of the 171 unplaced contigs are duplicates** (19.06 of 27.82 Mbp). 155 repeat a chromosome of their own haplotype, 11 a chromosome of the other haplotype, and one repeats another unplaced contig.
+- **The 117 unassigned contigs come out as before.** The rule marks the 107 that the earlier check had grouped as copies, and none of the other ten.
+- **Nearly all are clean copies.** 270 of the 274 are covered from their first base to their last by one alignment. 267 are matched at 99.9% or more, and 270 are 99.9% identical or more to what they repeat (median 99.99%).
+- **One copy of one place.** The stretch of the other sequence that matches a duplicate is 0.946 to 1.048 times as long as the contig, and within 1% of its length for 264 of them.
+- **Two duplicates repeat a kept contig, not a chromosome.** `dec_h1tg000050l` (890,562 bp) lies whole inside `dec_h2tg000022l`, at bases 932,412–1,818,953. `una_h1tg000363l` (44,597 bp) lies inside `dec_h2tg000013l_RagTag`.
+- **The reads had already shown the symptom.** In the test mapping of branch A to both haplotypes with all unplaced contigs in (12 December, `notes/mm_analysis_ideas.md`), the unplaced *virginea*-like contigs had a depth of 9.8× from all reads and 0.1× from reads that map to one place only. The unplaced *decipiens*-like contigs fell from 14.0× to 6.6×.
+- **The reference keeps what was left out.** After the reference was built, each left-out contig's 21-mers were looked for in it. 272 of the 274 contigs have 99.6% of them or more in the reference. The two others are `una_h1tg000311l` (97.8%, whose missing 21-mers are errors in the contig, see *Copies*) and `vir_h1tg000013l_head` (98.6%).
+
+**The seven duplicates that are matched at less than 99.9%:**
+
+| Contig | Length (bp) | Matched (%) | By | Identity (%) | What is not matched |
+|---|---|---|---|---|---|
+| `dec_h2tg000153l_RagTag` | 62,457 | 94.56 | `dec_Chr07_RagTag` | 99.89 | Its last 3.4 kb do not align. 99.7% of its 21-mers are in the reference |
+| `vir_h1tg000268l_RagTag` | 159,337 | 94.71 | `dec_Chr02_RagTag` | 99.27 | Its last 8.4 kb align, but differ at more than 1% of positions. 99.96% of its 21-mers are in the reference |
+| `vir_h1tg000013l_head` | 359,963 | 94.81 | `dec_Chr04_RagTag` | 99.93 | Aligned end to end. The contig is 18.7 kb longer than its stretch of the chromosome |
+| `dec_h2tg000258l_RagTag` | 157,988 | 96.09 | `dec_Chr07_RagTag` | 100.00 | Aligned end to end. The contig has one stretch of 6,172 bp that the chromosome lacks |
+| `una_h1tg000311l` | 217,880 | 98.76 | `vir_Chr05_RagTag` | 99.81 | Two alignments with 2.7 kb between them |
+| `dec_h1tg000050l` | 890,562 | 99.55 | `dec_h2tg000022l` | 100.00 | Aligned end to end. The contig is 4.0 kb longer than its stretch of the other contig |
+| `una_h2tg000192l` | 66,744 | 99.75 | `dec_Chr02_RagTag` | 99.98 | Aligned end to end. The contig is 0.2 kb longer |
+
+**The contigs that are kept:**
+
+| Contig | Length (bp) | Matched (%) | By | What it is |
+|---|---|---|---|---|
+| `dec_h2tg000013l_RagTag` | 6,681,314 | 1.82 | `dec_Chr03_RagTag` | Not in the chromosomes at 99% identity, apart from 122 kb. 57% of it aligns to a chromosome, nearly all of that differing at more than 1% of positions |
+| `dec_h2tg000022l` | 1,848,943 | 13.88 | `dec_Chr05_RagTag` | Its first 260 kb repeat chromosome 5 at 57.69–57.95 Mbp. Nothing matches the rest within 1%, and most of it is the sequence without a match in `core_nt` (above) |
+| `una_h1tg000095l` | 593,056 | 60.21 | `dec_Chr02_RagTag` | The rDNA array. 93% of it aligns to the array on chromosome 2 at 99.5%, but onto a stretch of only 295 kb |
+| `vir_h1tg000089l_RagTag` | 139,552 | 34.78 | `vir_Chr08_RagTag` | Its first 49 kb repeat chromosome 8 at 99.6%. 95.6% of the contig aligns to a chromosome, but most of that differs at more than 1% of positions |
+| `dec_h1tg000357l_RagTag` | 81,593 | 0 | | No alignment that counts. Without a match in `core_nt` in every window (above) |
+| `una_h1tg000388l` | 35,155 | 40.84 | `dec_Chr08_RagTag` | The telomere array. Its last 14 kb align to the start of chromosome 8 (bases 8,726–23,085) |
+| Eight contigs of the other organism | 534,659 | 0 | | No alignment to a chromosome at all |
+
+**How much the answer depends on the two numbers.**
+
+- **Matched.** The least matched duplicate is at 94.56% and the most matched contig that is kept at 60.21% (the rDNA array). Any threshold between those gives the same list.
+- **Differing positions.** The least identical duplicate is at 99.27%.
+- **Step 1 was repeated with other settings.** It gives the same 272 contigs for every tested pair from 70% to 90% matched and from 0.75% to 2% of positions differing. Asking for 95% matched drops three contigs of the table above. Allowing 3% of positions to differ adds one contig, and allowing only 0.5% drops one.
+
+**What the rule cannot show.**
+
+- **Whether the tree has the stretch once or twice.** The rule finds sequence that the reference holds twice. It does not show whether one place was assembled twice, or whether the tree has two places and the reference now lacks one. Read depth does. For the 106 unassigned copies the 21-mers of the reads had shown one place assembled twice (*Copies*, under *Left-out contigs*). The depth of the probe now gives the answer for all 274 duplicates: the tree has the stretch once for 268 of them and twice for 2, and for 4 the answer is unclear (*Copy number*, *What is excluded*). The six stretches that are not clearly one copy are excluded from calling. The mapping of all libraries will repeat the test on every branch.
+- **Which haplotype an unplaced contig belongs to.** 11 unplaced contigs (1.15 Mbp) are matched by a chromosome of the other haplotype. Either they sit in the wrong haplotype file, or the two haplotypes are alike there and the contig's own chromosome lacks the stretch. They are left out either way, and in the second case the reads of both haplotypes will map to the one copy.
+- **Shared parts of kept contigs.** A kept contig can still repeat a chromosome over part of its length: 260 kb of `dec_h2tg000022l`, 122 kb of `dec_h2tg000013l_RagTag` and 49 kb of `vir_h1tg000089l_RagTag`. Reads from those parts have two places to map. The `copies` target deals with them. The 260 kb, the 49 kb and 69 kb of the 122 kb are now masked in the contig, and the other 52 kb are excluded. It also found 95 kb in the middle of `dec_h2tg000013l_RagTag` that a piece of chromosome 3 repeats, which the alignment of whole contigs had missed, and it showed what the two large contigs are: the real sequence of two places where the chromosome holds a copy of the other haplotype.
+- **Sequence that the chromosomes themselves hold twice.** The rule looks only at the contigs outside the chromosomes. The `copies` target searches the chromosomes as well.
+- **Which assembly is right.** The 270 duplicates that one alignment covers end to end differ from what they repeat at 1,809 places in 27.06 Mbp (67 per Mbp): 785 mismatches, 504 insertions (47,364 bp) and 520 deletions (62,144 bp). Eight of them hold a single insertion or deletion of 1 kb or more, the largest 30,769 bp.
+
+Every contig is listed in [`report_files/duplicate_contigs.tsv`](report_files/duplicate_contigs.tsv) with what matches it, where, and how well. All numbers above are in [`report_files/duplicate_contigs_summary.txt`](report_files/duplicate_contigs_summary.txt), and the 21-mer check is in [`report_files/duplicates_in_reference_round0.tsv`](report_files/duplicates_in_reference_round0.tsv).
+
+## Copy number: where the reference and the tree disagree
+
+A read is placed where it matches the reference best. That is safe only where the reference holds each stretch of the tree's genome once. It goes wrong in two ways:
+
+- **Too many.** The reference holds twice what the tree has once, because one place was assembled twice. The reads have two equally good places. Each copy gets half of them, at mapping quality 0, and neither copy can be called.
+- **Too few.** The reference holds once what the tree has twice. The reads of two places pile up on one, and the differences between the two places look like variants.
+
+The duplicate rule deals with the first kind for whole contigs outside the chromosomes. The `copies` target looks for both kinds in all nuclear sequences of the reference, the chromosomes included. Written rules then decide what happens to each stretch:
+
+- **Masked:** replaced by N in the mapping reference. Every coordinate stays as it is, and the reads go to the copy that stays.
+- **Excluded:** left in the reference, so that its reads have a place to map, but listed as not to be used for calling.
+
+**In short.**
+
+- **16 stretches are masked: 7,132,368 bp, 0.67% of the nuclear bases that are not N.** The reference held each of them twice, and depth says that the tree has it once. Ten are small pieces between gaps (4,131,997 bp) and six are one stretch of a near-identical pair (3,000,371 bp).
+- **Most of it is on two chromosomes.** 2,615,374 bp of `dec_Chr03_RagTag` and 3,659,479 bp of `dec_Chr05_RagTag` are masked. Nearly all of that is copies of the *virginea*-like chromosomes.
+- **13,619,377 bp (1.28%) are excluded from calling,** in 106 stretches. They stay in the reference.
+- **Masked and excluded together are 20,751,745 bp, 1.94% of the nuclear genome.**
+- **The masked stretches do not hang on the thresholds.** They are the same 16 for pairs of at least 20, 30 or 40 kb, and for every threshold of copies in the tree that was tried (*How much the answer depends on the numbers*).
+- **Two lists come out,** with positions as in a BED file: [`report_files/masked_regions.bed`](report_files/masked_regions.bed) and [`report_files/excluded_regions.bed`](report_files/excluded_regions.bed). The tables of the same names give the reason for every row.
+
+![Read depth along the chromosomes](report_files/copies_depth.png)
+
+*Read depth of the probe on the unmasked reference, relative to single-copy depth. Blue: masked. Orange: excluded. Grey: gap. A triangle marks every masked or excluded stretch, also those too short to see.*
+
+### Method
+
+| Step | Rule | Command |
+|---|---|---|
+| Map the probe to the unmasked reference: the three leaves of branch A | `map_unit`, `merge_markdup` | The mapping rules of this stage: `bwa-mem2 mem -K 100000000 -Y`, `samtools fixmate -m`, `samtools sort`, `samtools merge`, `samtools markdup -d 100` |
+| Depth of each probe library in 1 kb windows, from all reads and from reads at mapping quality 30 or more | `depth` | `mosdepth -n -Q 0 --by 1000`, `mosdepth -n -Q 30 --by 1000` |
+| The nuclear sequences: those whose names carry the prefix of a haplotype | `copies_sequences` | `seqkit grep -r -p '^dec_'`, `seqkit grep -r -p '^vir_'` |
+| Align each haplotype to the other and to itself | `copies_align` | `minimap2 -cx asm20 --eqx <target> <query>`, with `-D` for a haplotype against itself, which drops the alignment of every sequence to its own position |
+| Gaps: every run of N | `copies_gaps` | `gfastats -b g`, `bedtools sort` |
+| Pieces: every stretch between two gaps, or between a gap and a sequence end, of 5 Mbp or less | `copies_pieces` | `bedtools complement -L`, `bedtools getfasta` |
+| Align every piece to all nuclear sequences | `copies_align_pieces` | `minimap2 -cx asm20 --eqx -N 20 <nuclear sequences> <pieces>` |
+| Pair candidates, duplicate pieces, and the divergence between the haplotypes | `copies_candidates` | `scripts/copies_candidates.py` |
+| Apply the rules; tables and summary | `copies_decide` | `scripts/decide_masks.py` |
+| Figures | `copies_figures` | `scripts/copies_figures.py` |
+| The mapping reference: the masked stretches replaced by N | `mask_reference` | `bedtools maskfasta`, then the two checks with `cmp`, `seqkit fx2tab -C N` and `bedtools nuc` |
+| 21-mers of each masked stretch that are still in the masked reference | `masked_in_reference` | `bedtools getfasta`, `mash sketch -i -k 21 -s 5000`, `mash screen <sketches> <masked reference>` |
+
+**The evidence.**
+
+- **Pairs.** A pair is two stretches joined by one alignment of 20 kb or more that differs at 0.5% of its positions at most. An alignment of a sequence to itself that is shifted by less than 20 kb is not a pair: it is the echo of an array of short repeats.
+- **Pieces.** A piece is a stretch between two gaps, or between a gap and a sequence end, of 5 Mbp or less. A piece this small was put into its chromosome by scaffolding, so it is tested like a contig outside the chromosomes: it is a *duplicate* if at least 90% of it is matched by one other sequence, in alignments that each differ at 1% of their positions at most.
+- **Duplicate contigs.** The contigs that the duplicate rule left out, each with the stretch of the reference that it repeats (`duplicate_contigs.tsv`).
+- **Depth of the probe.** The three leaves of branch A, mapped to the unmasked reference. One branch is enough for this, and the mapping of all libraries will repeat the test.
+
+**The words.**
+
+- **Single-copy depth:** the median depth of the 10 kb windows of the chromosomes, from all reads, with the three probe libraries added up. Bases that are N do not count.
+- **Relative depth:** depth divided by single-copy depth.
+- **Copies in the tree:** for a stretch that the reference holds *k* times, *k* × the mean depth over the *k* copies together / single-copy depth. A pair has *k* = 2. The stretch that a left-out duplicate repeats has *k* = 1. Below 1.3 is *one copy*, 1.6 or more is *two copies*, and between them is *unclear*.
+- **Touches a gap or a sequence end:** the stretch starts or ends within 1 kb of one.
+- **Divergence** is the share of aligned positions that differ, with each insertion or deletion counted once. **Differing bases** are mismatches plus every inserted and deleted base.
+
+**The rules.** They are applied in this order. All numbers are set in the `copies` part of `config.yaml`, and the rules are written out in full in the first lines of `scripts/decide_masks.py`, with the same names.
+
+| Rule | What happens | When |
+|---|---|---|
+| M1 | A duplicate piece is masked | By alignment alone, as for the contigs outside the chromosomes. Pieces are taken from the shortest to the longest, and a piece is not masked if more than 10% of the stretch it repeats is already masked. So of two pieces that repeat each other the longer one stays |
+| M2 | One stretch of a pair is masked | If all of these hold: (a) the two stretches are a pair as defined above; (b) depth gives one copy in the tree for the two stretches together; (c) the two stretches do not overlap each other; (d) the reference holds the sequence exactly twice, which means that no other pair has a stretch that covers half or more of either stretch; (e) at least one of the two stretches touches a gap or a sequence end; (f) no part of the copy that stays is already masked. Pairs are taken from the longest to the shortest. A pair of which one stretch is already masked is settled |
+| E1 | Both stretches of a pair are excluded | Every pair that masking did not settle, whatever the reason |
+| E2 | A stretch where the reference has fewer copies than the tree is excluded | The stretch that a left-out duplicate contig or a masked piece repeats, if depth does not give one copy there |
+| E3 | A run of odd depth is excluded | 30 kb or more at a relative depth below 0.7 or above 1.5 (running median of five 10 kb windows). The depth used is the one expected after masking: the reads of every masked stretch are added to the stretch that stays |
+
+**Which copy M2 masks:**
+
+1. The one that touches a gap or a sequence end, if only one of them does.
+2. If both do, the one on an unplaced contig, if only one of them is. Chromosomes stay whole.
+3. Otherwise the one that comes later in the reference.
+
+**Why the rules are as they are:**
+
+- **M1 does not ask depth, M2 does.** A small piece that scaffolding put into a chromosome is treated like a contig outside the chromosomes: if the reference already has its sequence, it goes. The stretches of a pair lie inside long contigs, which are trusted until the reads say otherwise.
+- **M2 asks for a join.** A copy that the assembly made by mistake starts or ends where two contigs were joined, or at the end of a contig. Where neither stretch does, nothing says which of the two is the mistake, and both are excluded.
+- **M2 asks for exactly two places.** With three or more, two stretches cannot say how many the tree has.
+- **M2 does not mask one of two overlapping stretches.** They are an array of repeats, and taking one copy away does not leave one clean place.
+- **When in doubt, exclude.** The genome is large enough to leave out every stretch that is even mildly suspect.
+- **Masking is better than excluding where it is safe.** Excluding a pair loses both copies. Masking the false copy gives the reads back to the real one, which can then be called.
+- **E3 is the net for what the alignments miss:** copies shorter or less alike than a pair, sequence that the assembly lacks, and sequence that the tree lacks.
+
+**The probe on this reference.** The three libraries have 45.8, 44.7 and 50.2 million reads, and 98.93% to 99.53% of them map. Single-copy depth is 17.30×, and 16.58× from reads at mapping quality 30 or more. Of the 105,894 full 10 kb windows of the chromosomes, 98.20% are at a relative depth of 0.7 to 1.5.
+
+**The two haplotypes are far less alike than a pair.** The alignments of the *decipiens*-like sequences to the *virginea*-like ones differ at 4.5% of their positions on average (median 4.12%). Only 1.68% of the aligned bases are in alignments that differ at 0.1% or less, and nearly all of those are the copies masked here.
+
+### What is masked
+
+*Divergence and differing bases: between the masked stretch and the copy that stays. Copies in the tree: for the two together, from depth.*
+
+| Mask | Stretch | Length (bp) | Rule | The copy that stays | Divergence | Differing bases | Copies in the tree | Why this one |
+|---|---|---|---|---|---|---|---|---|
+| M01 | `dec_Chr01_RagTag`:29,852,819–29,900,735 | 47,916 | M2 | `dec_Chr01_RagTag`:29,945,650–29,993,570 | 0.07% | 41 | 1.08 | Only this copy touches a gap |
+| M02 | `dec_Chr02_RagTag`:20,390,689–20,465,396 | 74,707 | M1 | `dec_Chr02_RagTag`:16,070,100–16,144,805 | 0.00% | 3 | 1.10 | A duplicate piece |
+| M03 | `dec_Chr02_RagTag`:20,465,496–20,570,593 | 105,097 | M1 | `dec_Chr02_RagTag`:16,180,779–16,285,875 | 0.00% | 2 | 1.65 | A duplicate piece |
+| M04 | `dec_Chr02_RagTag`:20,570,693–20,640,104 | 69,411 | M1 | `dec_Chr02_RagTag`:19,169,683–19,239,094 | 0.00% | 1 | 1.21 | A duplicate piece |
+| M05 | `dec_Chr02_RagTag`:51,347,787–51,401,891 | 54,104 | M2 | `dec_Chr02_RagTag`:51,293,582–51,347,687 | 0.01% | 8 | 0.92 | Both touch a gap; this is the later one |
+| M06 | `dec_Chr03_RagTag`:28,720,521–31,240,739 | 2,520,218 | M2 | `vir_Chr03_RagTag`:27,918,511–30,439,098 | 0.04% | 4,408 | 1.10 | Only this copy touches a gap |
+| M07 | `dec_Chr03_RagTag`:31,240,839–31,335,995 | 95,156 | M1 | `dec_h2tg000013l_RagTag`:5,357,207–5,452,365 | 0.00% | 3 | 1.10 | A duplicate piece |
+| M08 | `dec_Chr05_RagTag`:0–70,166 | 70,166 | M1 | `vir_Chr05_RagTag`:163,410–233,577 | 0.00% | 3 | 1.26 | A duplicate piece |
+| M09 | `dec_Chr05_RagTag`:57,945,228–60,943,432 | 2,998,204 | M1 | `vir_Chr05_RagTag`:54,309,837–57,297,340 | 0.00% | 14,784 | 1.05 | A duplicate piece |
+| M10 | `dec_Chr05_RagTag`:62,033,945–62,452,533 | 418,588 | M1 | `vir_Chr05_RagTag`:58,391,127–58,804,079 | 0.03% | 22,839 | 1.33 | A duplicate piece |
+| M11 | `dec_Chr05_RagTag`:62,826,556–62,999,077 | 172,521 | M1 | `vir_Chr05_RagTag`:59,176,105–59,346,625 | 0.01% | 2,016 | 1.11 | A duplicate piece |
+| M12 | `dec_h2tg000013l_RagTag`:6,611,858–6,681,314 | 69,456 | M2 | `dec_Chr03_RagTag`:31,336,095–31,405,550 | 0.00% | 4 | 1.04 | Both touch a gap or an end; this one is on an unplaced contig |
+| M13 | `dec_h2tg000022l`:0–260,135 | 260,135 | M2 | `dec_Chr05_RagTag`:57,688,468–57,945,128 | 0.03% | 17,456 | 1.13 | Both touch a gap or an end; this one is on an unplaced contig |
+| M14 | `vir_Chr02_RagTag`:18,263,828–18,330,524 | 66,696 | M1 | `vir_Chr02_RagTag`:19,281,277–19,347,974 | 0.00% | 2 | 1.03 | A duplicate piece |
+| M15 | `vir_Chr02_RagTag`:18,330,624–18,392,075 | 61,451 | M1 | `dec_Chr02_RagTag`:32,402,330–32,463,783 | 0.00% | 3 | 1.02 | A duplicate piece |
+| M16 | `vir_h1tg000089l_RagTag`:0–48,542 | 48,542 | M2 | `vir_Chr08_RagTag`:50,004,843–50,053,426 | 0.44% | 264 | 1.05 | Only this copy touches a sequence end |
+
+- **By haplotype:** 6,955,679 bp of the *decipiens*-like sequences (6,626,088 bp in chromosomes and 329,591 bp in unplaced contigs) and 176,689 bp of the *virginea*-like ones.
+- **The pieces.** The nuclear sequences have 16 gaps and 12 pieces between them. Ten pieces are duplicates and all ten are masked. The two others match no other sequence: the last 3,499,031 bp of `dec_Chr02_RagTag`, and 369,319 bp of `vir_Chr02_RagTag` at twice the single-copy depth.
+- **Two pieces are masked although depth does not give one copy** (M03 at 1.65 and M10 at 1.33). Rule M1 does not ask depth. Rule E2 then excludes the stretch that stays.
+- **The pairs.** Of the 62 pairs, six had one stretch masked by M2. Seven more are a masked piece and the stretch it repeats, so M1 had settled them.
+- **The full reason of each row,** in words, is in [`report_files/masked_regions.tsv`](report_files/masked_regions.tsv).
+
+### Chromosome 3: a copy of the other haplotype (M06, M07, M12)
+
+![Chromosome 3](report_files/copies_closeup_1.png)
+
+*Main panel: the alignments between the two chromosomes. Right and below: read depth of the probe along each, on the unmasked reference. Both copies are at half the single-copy depth, because each gets half of the reads.*
+
+- **The block (M06)** is 2,520,218 bp of `dec_Chr03_RagTag` that differ from the *virginea*-like chromosome at 4,408 bases. Both copies are at a relative depth of 0.55, and the reads at mapping quality 30 or more give 0.01 copies.
+- **It ends at a gap,** and the small piece M07 lies between that gap and the next one.
+- **The real *decipiens*-like sequence of this place is the unplaced contig `dec_h2tg000013l_RagTag`** (6,681,314 bp), which is in the reference. Its two ends match the chromosome on either side of the block (pairs P17 and P20), and the piece M07 is a copy of its middle (P19). The exploration that led to this step found that between those places the contig runs along the *virginea*-like chromosome at the divergence of a second haplotype.
+- **Reading.** The chromosome follows the *decipiens*-like haplotype up to the block and the *virginea*-like one inside it. The *decipiens*-like sequence that belongs there was assembled as a contig of its own and left unplaced.
+- **After masking,** the *virginea*-like copy has the block's reads to itself.
+- **The chromosome and the contig held three stretches in common.** Two are now held once: the piece M07 is masked in the chromosome, and the last 69,456 bp of the contig are masked in the contig (M12), so that the chromosome stays whole. The third, the first 52 kb of the contig, is excluded (P17, below).
+- **The rest of the contig can be called like a chromosome.** Its positions are its own, not those of chromosome 3.
+- **The mask starts about 30 kb too early.** The alignment that defines the block starts at 28,720,521, but the first 30 kb of the *virginea*-like stretch are at full depth from reads that map to one place (a relative depth of 1.01 at mapping quality 30 or more). There the chromosome is *decipiens*-like sequence that is near-identical to the start of the contig (P17), and not a copy of the other haplotype. Nothing is called wrongly because of this: the reads of those 30 kb go to the contig, and P17 is excluded (E1). The forecast of depth takes those reads for the *virginea*-like stretch, so that stretch shows as a run of high depth and is excluded too (E3, `vir_Chr03_RagTag`:27,920,000–27,950,000).
+
+### Chromosome 5: both ends (M08 to M11, M13)
+
+![The end of chromosome 5](report_files/copies_closeup_2.png)
+
+*As for chromosome 3. The grey bands are the gaps of the* decipiens*-like chromosome.*
+
+- **The end.** From 57,945,228 to its end at 62,999,077, `dec_Chr05_RagTag` is three pieces that copy the *virginea*-like chromosome (M09 to M11, 3,589,313 bp), with two long gaps between them. Nothing there is *decipiens*-like.
+- **The 257 kb before that** are held twice as well (P24): in the chromosome and as the first 260,135 bp of the unplaced contig `dec_h2tg000022l`. This is real *decipiens*-like sequence and only the doubling is false. Both copies touch a gap or a sequence end, so the one on the contig is masked (M13) and the chromosome stays whole. The two differ at 17,456 bases but at only 0.03% of positions, so nearly all of the differing bases are inside insertions and deletions.
+- **The contig is the likely real end of the chromosome.** The exploration found that it ends in a telomere array.
+- **The start (M08).** The first 70,166 bp of the chromosome are the same as `vir_Chr05_RagTag`:163,410–233,577, within 3 bases, and a gap follows. The exploration found a telomere array right after that gap. A telomere array inside a chromosome marks a false join: the chromosome most likely starts there.
+- **M10 is the least clear of the three pieces.** Depth gives 1.33 copies in the tree for it and its *virginea*-like copy. The copy that stays (`vir_Chr05_RagTag`:58,391,127–58,804,079) is excluded (E2).
+- **The tree has these 5 Mbp once.** Either the *decipiens*-like haplotype lacks them and the tree is hemizygous there, or its version is too different to have been recognised, or branch A has lost one copy. The other branches will tell the last from the first two.
+
+### The other masked stretches
+
+- **Five pieces on chromosome 2** (M02 to M04 on `dec_Chr02_RagTag`, M14 and M15 on `vir_Chr02_RagTag`), of 61 to 105 kb. Each is within 3 differing bases of another place. On both haplotypes they lie between the gaps of the region of high depth that holds the rDNA array (*What is excluded*).
+- **Two pairs at a gap inside a chromosome.** M01 ends at a gap of `dec_Chr01_RagTag`. 40 kb without reads follow (excluded, E3), and then the copy that stays. M05 and its copy lie on either side of one gap of `dec_Chr02_RagTag`. Nothing tells those two apart, so the later one is masked.
+- **The start of `vir_h1tg000089l_RagTag`** (M16) repeats `vir_Chr08_RagTag` at 0.44% divergence. The rest of the contig is at a relative depth of 0.54 with no reads at mapping quality 30 or more, and is excluded (E3). So of its 139,552 bp, 48,542 are masked and 89,552 excluded.
+- **That contig looks like a second assembly of one place on chromosome 8, mixed from both haplotypes.** Its last 81 kb align to the stretch of `vir_Chr08_RagTag` that follows the masked copy, at 2.4% divergence, and 41 kb in its middle align to `dec_Chr08_RagTag` at 0.59%, just over the threshold for a pair (from the alignment files of the `copies` target in `results/`, not from a report table). Parts of both chromosome stretches are at half depth without reads at mapping quality 30 or more, and are excluded (E3: `vir_Chr08_RagTag`:50,100,000–50,160,000 and `dec_Chr08_RagTag`:52,570,000–52,600,000). The duplicate rule keeps the contig, because no single sequence matches 90% of it within 1%. It is a candidate to be left out of the next version of the assembly.
+
+### What is excluded
+
+| Rule | Rows | Bases | What |
+|---|---|---|---|
+| E1 | 98 | 9,320,895 | Both stretches of the 49 pairs that masking did not settle |
+| E2 | 8 | 1,440,429 | Stretches where the reference has fewer copies than the tree |
+| E3 | 46 | 4,221,814 | Runs of odd depth. 2,858,053 bp of them are in no stretch of E1 or E2 |
+| All, merged | 106 stretches | 13,619,377 | 7,121,089 bp *decipiens*-like, 6,498,288 bp *virginea*-like |
+
+31 of the 106 stretches are 100 kb or longer and hold 10,563,984 bp. The longest is `dec_Chr11_RagTag`:12,624,406–14,504,957 (1,880,551 bp). The two chromosomes with the largest share excluded are `vir_Chr02_RagTag` (5.26%) and `dec_Chr11_RagTag` (4.72%).
+
+**E1: the pairs.**
+
+![The two depth tests](report_files/copies_tests.png)
+
+*Left: copies in the tree for the stretch that each left-out duplicate contig repeats (rule E2). Right: copies in the tree for each near-identical pair, by kind of pair and by decision. The dashed lines are the two thresholds, 1.3 and 1.6.*
+
+| Decision | Pairs | Length (bp) | What happens |
+|---|---|---|---|
+| One stretch masked by M2 | 6 | 2,996,937 | Settled |
+| One stretch is a masked piece (M1) | 7 | 3,885,499 | Settled |
+| Depth gives two copies | 24 | 1,543,609 | Both excluded |
+| The two stretches overlap | 20 | 4,525,396 | Both excluded |
+| The reference holds the sequence in more than two places | 4 | 113,536 | Both excluded |
+| Depth is unclear | 1 | 27,957 | Both excluded |
+| All | 62 | 13,092,934 | |
+
+- **Real second copies (24 pairs).** Depth gives two copies, so both stretches are real. They are excluded because reads cannot be told apart between two near-identical places.
+- **Arrays of repeats (20 pairs).** The two stretches overlap: a unit of tens to hundreds of kb, repeated one after the other. The longest excluded stretch is one of them. For 16 of the 20, depth gives two copies. For three it gives one copy (P30, P54, P55), so there the reference seems to hold more units than the tree. One is unclear (P36).
+- **More than two places (4 pairs).** Three of them are one stretch of 20 kb that the reference holds three times, on `dec_Chr01_RagTag` and twice on `dec_Chr08_RagTag` (P07, P08, P31). Each place is at about a third of the single-copy depth, so the tree has it once. The fourth is the first 52 kb of the contig of chromosome 3 and their copy on the chromosome (P17), which overlaps the block.
+- **Unclear (1 pair).** P48: one stretch at a relative depth of 0.30 and the other at 1.26.
+
+**E2: fewer copies in the reference than in the tree.** Eight stretches: the six of the depth test below, and the two that stay for the pieces M03 and M10.
+
+The depth test of the duplicate contigs is the test that *Duplicate contigs* asked for. For each of the 274 contigs that the duplicate rule left out, the stretch of the reference that it repeats now gets the reads of both. Its depth says how often the tree has it:
+
+| Verdict | Contigs | Their length (bp) |
+|---|---|---|
+| One copy | 268 | 27,077,390 |
+| Unclear | 4 | 263,926 |
+| Two copies | 2 | 683,137 |
+
+- **The median is 1.05 copies,** and the range 0.89 to 2.03.
+- **Two contigs were a real second copy:** `dec_h2tg000136l_RagTag` (523,800 bp, 2.03 copies on `dec_Chr05_RagTag`:45,251,343–45,798,760) and `vir_h1tg000268l_RagTag` (159,337 bp, 1.81 copies on `dec_Chr02_RagTag`:36,487,092–36,643,161).
+- **The contigs stay out of the reference.** The six stretches that are not clearly one copy are excluded. All 274 are in [`report_files/duplicate_contigs_depth.tsv`](report_files/duplicate_contigs_depth.tsv).
+
+**E3: runs of odd depth.** 46 runs: 3 nearly without reads (127,528 bp), 29 of low depth (1,538,589 bp) and 14 of high depth (2,558,611 bp).
+
+- **The rDNA region of chromosome 2** is the largest part: two runs of high depth on `dec_Chr02_RagTag` (270,000 and 470,000 bp, the second holding the stretch that the rDNA contig matches) and four on `vir_Chr02_RagTag` (230,000, 140,000, 370,000 and 200,000 bp).
+- **Chromosome ends.** 13 runs (523,583 bp) reach to within 100 kb of an end of a chromosome. 11 of them are of low depth, one is nearly without reads, and one is of high depth.
+- **The small unplaced contigs.** `dec_h1tg000357l_RagTag` has no reads on its first 30 kb and more than twice the single-copy depth on its last 31,593 bp. That leaves 20 kb of it to call, and 1.5 kb of `vir_h1tg000089l_RagTag` (above).
+- **The rest** are single runs of 30 to 60 kb. They are listed in [`report_files/depth_runs.tsv`](report_files/depth_runs.tsv).
+
+### How much the answer depends on the numbers
+
+The rules M1 and M2 were applied again with other thresholds:
+
+| Changed | Value | Pairs | Masked stretches | Masked (bp) |
+|---|---|---|---|---|
+| As configured | 20 kb, 0.5%, one copy below 1.3 | 62 | 16 | 7,132,368 |
+| Pairs of at least | 10 kb | 159 | 17 | 7,148,804 |
+| | 30 kb | 43 | 16 | 7,132,368 |
+| | 40 kb | 40 | 16 | 7,132,368 |
+| | 50 kb | 37 | 14 | 7,035,910 |
+| Pair divergence at most | 0.25% | 36 | 15 | 7,083,826 |
+| | 1% | 132 | 16 | 7,132,368 |
+| One copy below | 1.2, 1.4 or 1.5 | 62 | 16 | 7,132,368 |
+
+- **Stable from 20 to 40 kb.** At 50 kb the two shortest pairs drop out (M01 and M16, both under 50 kb). At 10 kb one more stretch of 16 kb is masked.
+- **Divergence.** At 0.25% only M16 drops out, the one masked pair that differs by more (0.44%). Allowing 1% adds 70 pairs and no masked stretch.
+- **Depth.** The masked pairs are at 0.92 to 1.13 copies, far from every threshold tried.
+- **The ten pieces** do not depend on these numbers. They are matched at 98.65% or more, against a threshold of 90%.
+
+### Checks
+
+- **The masked reference has what it should.** It has the same sequences and lengths as the unmasked one, and 7,132,368 more N, which is the number of bases in the masked stretches (*The mapping reference*). The workflow stops if either does not hold.
+- **The masked sequence is still in the reference.** For each masked stretch, 5,000 of its 21-mers (4,138 for one) were looked for in the masked reference. 13 of the 16 stretches have 99.80% of them or more there. The three others are M10 (97.18%), M11 (97.68%) and M13 (98.92%), the stretches with the most differing bases for their length ([`report_files/masked_in_reference_round1.tsv`](report_files/masked_in_reference_round1.tsv)).
+- **The rules find what a search by hand had found.** These regions were first seen on 13 December 2026 in an exploration outside the workflow (`exploration/genome_deep_dive/`, not in the repository). It had picked the ten pieces, the block of chromosome 3, M01 and M05 to be masked. The rules give the same thirteen. They add the three stretches on unplaced contigs (M12, M13, M16), which the exploration had listed as shared and left as they were.
+
+### What this cannot show
+
+- **One branch only.** The probe is branch A. A stretch that branch A has lost or gained would look like a mistake of the assembly. The mapping of all libraries repeats the depth test on 16 branches.
+- **Depth after masking is a forecast.** Rule E3 adds the reads of each masked stretch to the stretch that stays, spread evenly. The start of the block of chromosome 3 shows where that goes wrong. The mapping to the masked reference measures it: the stretches that stay should be at single-copy depth, with ordinary mapping quality.
+- **Which of two copies is the mistake** is decided by position, not by evidence about the join. The joins have not been checked against the long reads. For M05 the choice is arbitrary.
+- **Short copies.** Pairs under 20 kb are not looked at. Repeats of that size are left to the mask of callable regions, which will use mapping quality.
+- **Pairs that differ at 0.5% to 1%** are neither masked nor excluded. There are 70 of them.
+- **The start of a masked stretch is the start of an alignment,** not of the shared reads. For the block of chromosome 3 the two are about 30 kb apart.
+
+Every number of this section is in [`report_files/copies_summary.txt`](report_files/copies_summary.txt) or in the tables named above.
+
+## The mapping reference
+
+The workflow builds two references. They have the same sequences, names and coordinates:
+
+- **The unmasked reference** (`round0`, target `unmasked`): the sequences as the assembly has them, without the duplicate contigs. Only the probe is mapped to it.
+- **The mapping reference** (`round1`, target `reference`): the unmasked reference with the 16 masked stretches replaced by N. All libraries will be mapped to it.
+
+| Part | Prefix of sequence names | Sequences | Length (bp) | N, unmasked (bp) | N, mapping reference (bp) |
+|---|---|---|---|---|---|
+| The *decipiens*-like haplotype: 11 chromosomes and 3 unplaced contigs | `dec_` | 14 | 556,033,901 | 1,485,495 | 8,441,174 |
+| The *virginea*-like haplotype: 11 chromosomes and 1 unplaced contig | `vir_` | 12 | 514,031,223 | 600,509 | 777,198 |
+| Chloroplast | `pltd_` | 1 | 160,190 | 0 | 0 |
+| Mitochondrion | `mito_` | 3 | 457,928 | 0 | 0 |
+| Unassigned contigs that are not duplicates | `una_` | 10 | 1,162,870 | 103,076 | 103,076 |
+| PhiX | `phix_` | 1 | 5,386 | 0 | 0 |
+| Total | | 41 | 1,071,851,498 | 2,189,080 | 9,321,448 |
+
+- **Names.** Each sequence keeps its name with the prefix of its part in front, for example `dec_Chr01_RagTag` and `vir_Chr01_RagTag` for the two versions of chromosome 1.
+- **Duplicates.** The workflow leaves out the contigs marked `duplicate` in `report_files/duplicate_contigs.tsv`, so the reference follows from the rule of *Duplicate contigs*. It then checks that no duplicate is in the file and that every other sequence of the parts is.
+- **Masking.** `bedtools maskfasta` replaces the stretches of `report_files/masked_regions.bed` by N, so the mapping reference follows from the rules of *Copy number*. The workflow then checks that the two references have the same sequences and lengths, and that the N gained (7,132,368) are as many as the bases of the masked stretches that were not N. It stops if either check fails.
+- **Coordinates do not change.** A position means the same in both references and in every table of this stage.
+- **Only the haplotypes and the organelles are analysed.** The `una` and `phix` sequences are decoys.
+- **PhiX** is the control DNA that is added to Illumina sequencing runs.
+- **Not indexed yet.** The `mapping` target builds the bwa-mem2 index of the mapping reference.
+- **Before 13 December** the reference held all 171 unplaced contigs: 208 sequences, 1,090,915,491 bp. The 22 chromosomes, the organelles and the 14 kept contigs are the same sequences under the same names.
+
+The two tables are [`report_files/reference_round0.tsv`](report_files/reference_round0.tsv) and [`report_files/reference_round1.tsv`](report_files/reference_round1.tsv).
+
+## BLAST databases
+
+To name the other organism, and later the contigs that will be assembled from unmapped reads, the workflow keeps local copies of NCBI's ready-made BLAST databases. A search sent to NCBI's own servers (`blastn -remote`) was tried first: one 50 kb contig against `nt` gave no answer in 15 minutes.
+
+| Database | What | Sequences | Bases | Date |
+|---|---|---|---|---|
+| `core_nt` | NCBI's core nucleotide database, a version of `nt` at about a quarter of its size | 131,880,465 | 1,089,667,566,791 | 17 October 2026 |
+| `mito` | Mitochondrial reference genomes | 18,018 | 593,805,890 | 16 October 2026 |
+| `ITS_RefSeq_Fungi` | ITS region of fungi, type and reference material | 20,216 | 12,018,054 | 21 October 2026 |
+| `18S_fungal_sequences` | 18S rRNA genes of fungi, type and reference material | 3,905 | 5,182,299 | 22 October 2026 |
+| `28S_fungal_sequences` | 28S rRNA genes of fungi, type and reference material | 12,796 | 12,263,768 | 22 October 2026 |
+| `taxdb` | Names of organisms, which give each match its species | | | |
+
+- **Fetched** by rule `blast_db` with `update_blastdb.pl --source aws --decompress --num_threads 8`, from the copy that NCBI keeps at Amazon (folder `2026-10-22-01-05-01`). NCBI's own server sent one file at a time at 2 to 10 MB per second. The Amazon copy came in 8 streams at about 90 MB per second.
+- **Checked** by rule `blast_db_check` (`scripts/check_blast_db.py`), because `update_blastdb.pl` does not check what it fetches from a cloud copy, and `blastdbcmd -info` does not notice a file that was cut short (tested on a small database). Every one of the 882 files is present and has the size of the published file, and each database has the published numbers of sequences and bases. The result is in [`report_files/blast_databases.tsv`](report_files/blast_databases.tsv).
+- **Size.** The folder takes 319 GB, nearly all of it `core_nt`. NCBI's description of `core_nt` gives 306 GB, which is not the sum of its files.
+- **Not searched yet.** The three databases of fungal rRNA genes are for the contigs from unmapped reads. The other-organism contigs here have no rRNA genes.
+
+## What it means for the next steps
+
+1. **All libraries are mapped to the mapping reference.** The reads of each masked stretch then have one place to map. The reads of the other organism that match its eight contigs map to those, and not to the plant.
+2. **The first check after mapping is the masking itself.** The 16 stretches that stay (column `other_copy` of `report_files/masked_regions.tsv`) should be at single-copy depth, with ordinary mapping quality, in every branch. A stretch that is not shows a mask that was wrong, or a branch that differs from branch A.
+3. **The two lists are the start of the mask of callable regions.** No somatic mutation is called in a stretch of `masked_regions.bed` or of `excluded_regions.bed`. Later steps add to the mask: mapping quality, depth in all branches, and repeats.
+4. **The depth tests are repeated on all 16 branches:** the 62 pairs, the 274 stretches that a left-out duplicate repeats (columns `other_sequence`, `start` and `end` of `report_files/duplicate_contigs.tsv`), and the runs of odd depth. A stretch whose depth differs between branches is not a mistake of the assembly. It is a candidate for a large deletion or duplication in part of the tree.
+5. **More of the other organism is expected among the unmapped reads.** Eight contigs of 0.53 Mbp are a small part of a fungal genome. The planned assembly of the unmapped reads from all libraries should recover more of it, and whatever else is in MMSC and MMJC. If it recovers the fungus's rDNA, the three databases of fungal rRNA genes can name it more closely.
+6. **The 1,809 differences between the duplicate contigs and what they repeat are a test set** for the accuracy of the assembly and for the correction step.
+7. **The findings go to the next version of the assembly.** The false copies on chromosomes 3 and 5, the two contigs that belong in their place, and the smaller cases have been passed on. When the assembly changes, this stage is run again from the new files (next section).
+
+## How to re-run with a new genome
+
+The assembly will be improved, and this stage will then be run again from the new files. The workflow is built for that:
+
+- **No rule or script names a sequence or a position.** Which contigs are left out, which stretches are masked and which are excluded all follow from rules applied to the files.
+- **Every threshold is in `config.yaml`**, with a comment that says what it does.
+- **Every decision is written to a table with its reason** (`duplicate_contigs.tsv`, `masked_regions.tsv`, `excluded_regions.tsv`).
+- **The rules are written out once, in words,** at the top of the script that applies them: `scripts/find_duplicates.py` for the duplicate contigs, `scripts/copies_candidates.py` and `scripts/decide_masks.py` for what is masked and what is excluded.
+
+**What the workflow expects of the genome files:**
+
+- **Five FASTA files:** the two haplotypes, the chloroplast, the mitochondrion, and the contigs that were not assigned to a haplotype.
+- **Chromosome names** match `unplaced.chromosome_pattern` (now `^Chr`), and a chromosome has the same name in both haplotype files. Every other sequence in a haplotype file is taken as an unplaced contig.
+- **Gaps** are runs of N.
+- **The part names `dec` and `vir` are fixed** in the rules and scripts of the `contigs`, `duplicates` and BLAST targets (`classify_unassigned.py`, `find_duplicates.py`, `unplaced_blast_summary.py`, `contig_blast_table.py`). The files behind the names can change. The names cannot, without editing those. The `copies` target reads the haplotype names from `reference.haplotypes`.
+
+**Read first:** the first lines of the `Snakefile`, which list the parts in order, then `config.yaml`, then the first lines of `scripts/find_duplicates.py` and `scripts/decide_masks.py`.
+
+**Steps:**
+
+1. **Keep the old state.** Commit, and tag the commit (for example `genome-v1`), so that the old report and its tables can be found again. The new run overwrites the files of `report_files/`.
+2. **Set the new files.** Put them in `raw_data/` under new names, and set them in `stage_01_genome/config.yaml` (`reference.parts` and `unassigned.fasta`) and in `stage_00_read_qc/config.yaml` (`genome`, and `genome_bp`, the summed length of the two haplotype files).
+3. **Give the two references new names** (`reference.unmasked` and `reference.name`, for example `round2` and `round3`), so that the old references and what was mapped to them are not overwritten.
+4. **Move the results that depend on the genome out of the way:** the folders `contigs/`, `unplaced/`, `duplicates/` and `copies/` of `results/stage_01_genome/`. Keep `blastdb/` and `taxdump/`, which do not depend on the genome and take 319 GB.
+5. **Run the targets in the order of *How to reproduce it*,** from `contigs` to `reference`, and look at each before starting the next. Then comes `mapping`. Stage 0 comes first only for its `mash` target, which compares the reads with the assembly. Its trimmed reads do not depend on the genome.
+6. **Check each step** (table below).
+7. **Rewrite this report from the new report files.** Every number in it is in a file of `report_files/` that its section names. The sequence names and positions in the text describe the present assembly.
+
+| After | Look at | What should hold |
+|---|---|---|
+| `contigs` | `unassigned_contigs_summary.txt` | No contig in the group `unclassified` |
+| `duplicates` | `duplicate_contigs_summary.txt` | A clear distance between the least matched duplicate and the most matched contig that is kept, and the same list under the other settings tried |
+| `unmasked` | `duplicates_in_reference_<name of the unmasked reference>.tsv` | Nearly all 21-mers of every left-out contig are in the reference built without it |
+| `probe` | `results/stage_01_genome/qc/map/<name of the unmasked reference>/*.flagstat.txt` | Nearly all reads map |
+| `copies` | `copies_summary.txt`, part 1 | Single-copy depth of 15× or more, and nearly all windows at a relative depth of 0.7 to 1.5 |
+| | part 2 | The haplotypes differ far more than `pair_max_divergence_pct` |
+| | parts 3 to 5, `masked_regions.tsv`, the close-ups | Read the reason of every masked stretch. There should be few |
+| | parts 6 to 8, `copies_depth.png` | The excluded stretches are a small share of the genome, and no chromosome stands out |
+| | part 9 | The masked stretches do not change with the thresholds |
+| `reference` | The rule `mask_reference` | It stops with an error unless the masked reference has the same sequences and lengths, and has gained as many N as the masked stretches had other bases |
+| | `masked_in_reference_<name of the mapping reference>.tsv` | Nearly all 21-mers of every masked stretch are still in the masked reference |
+
+**Settings that depend on the genome or on the data:**
+
+| Setting | Now | Why | Change it if |
+|---|---|---|---|
+| `copies.pair_max_divergence_pct` | 0.5 | Far below the divergence between the haplotypes (part 2 of the summary), so a pair this alike is not two haplotypes | The haplotypes of the new assembly are much more alike |
+| `copies.pair_min_bp` | 20,000 | Longer than a transposable element, whose copies can be near-identical and real | Part 9 of the summary shows that masked stretches depend on it |
+| `copies.one_copy_below`, `copies.two_copies_from` | 1.3, 1.6 | One copy gives about 1 and two copies about 2. The values between are left unclear | The probe is shallow and depth is noisy |
+| `probe.libraries` | The three leaves of branch A | Together about 17× on each haplotype | Any branch will do |
+| `copies.piece_max_bp` | 5,000,000 | A stretch between gaps that is longer is trusted like a contig of its own | The new assembly has fewer and longer pieces |
+| `unplaced.chromosome_pattern` | `^Chr` | The names of the chromosomes | They are named differently |
+
+**What to expect.** If the new assembly has put right the places that are masked here, the `copies` target will mask little or nothing in them. That is the test of the repair. A stretch that is still masked or excluded is still held more often or less often than the tree has it.
+
+## Files in this folder
+
+| File | What |
+|---|---|
+| `Snakefile`, `config.yaml` | The workflow and its settings. The first lines of the `Snakefile` list the parts in order. Every threshold is in `config.yaml` with a comment |
+| `scripts/classify_unassigned.py` | Group of each unassigned contig, and the flanks used as controls. Its first lines describe the columns of the contig table |
+| `scripts/unassigned_report.py` | Summary, tables and figure of the check |
+| `scripts/find_duplicates.py` | The duplicate rule: which of the contigs outside the chromosomes repeat sequence the reference already has. Its first lines define the rule and describe the columns of its table |
+| `scripts/copies_candidates.py` | The evidence from alignments alone: near-identical pairs, the pieces between gaps and whether each is a duplicate, and the divergence between the haplotypes. Its first lines define a pair and a piece |
+| `scripts/decide_masks.py` | The rules M1, M2, E1, E2 and E3: what is masked and what is excluded. Its first lines state the problem, the words and the rules, and describe the columns of every table it writes |
+| `scripts/copies_figures.py` | The figures of *Copy number* |
+| `scripts/copies_lib.py` | Used by the three scripts above: reading alignments and depth, and sums over intervals |
+| `scripts/check_blast_db.py` | Compares the local BLAST databases with the published copy |
+| `scripts/blast_summary.py` | Summary of the BLAST searches of the other-organism contigs |
+| `scripts/unplaced_blast_summary.py` | Summary of the BLAST searches of the unplaced and of the unassigned contigs, per window and per contig. Its first lines describe the columns of its tables |
+| `scripts/contig_blast_table.py` | Writes the table of all contigs outside the chromosomes shown in this report |
+| `scripts/blast_tools.py` | Used by both summaries: reads BLAST's output and adds up the alignments of a contig per database sequence. Its first lines define the measures |
+| `report_files/unassigned_contigs.tsv` | One row per contig: length, GC, group, whether it is in the reference (the same answer as the duplicate rule gives), the stretch of chromosome it copies and its differences from it, and the other measurements. `start` and `end` are as in a BED file: start counted from 0, end not included |
+| `report_files/unassigned_contigs_summary.txt` | Every number quoted in *Left-out contigs* |
+| `report_files/unassigned_read_screen.tsv` | One row per contig: share of 21-mers found and 21-mer depth in each library screened |
+| `report_files/other_organism_by_library.tsv` | The other organism in each library screened |
+| `report_files/unassigned_contigs.png` | The figure of *Left-out contigs* |
+| `report_files/duplicate_contigs.tsv` | One row per contig outside the chromosomes: whether it is a duplicate, the sequence that matches most of it and where, how much is matched and at what identity, and for a contig aligned end to end its differences. `start` and `end` are as in a BED file |
+| `report_files/duplicate_contigs_summary.txt` | Every number quoted in *Duplicate contigs*, with the result of step 1 under other settings |
+| `report_files/duplicates_in_reference_round0.tsv` | One row per left-out contig: how many of its sampled 21-mers are in the unmasked reference, which was built without it, the least found first |
+| `report_files/masked_regions.tsv` | One row per masked stretch: where, the rule, the copy that stays, how much the two differ, copies in the tree, and the reason in words. In all tables of *Copy number*, `start` and `end` are as in a BED file |
+| `report_files/masked_regions.bed` | The masked bases. The mapping reference is made from this file |
+| `report_files/excluded_regions.tsv` | One row per excluded stretch and rule, with the reason in words |
+| `report_files/excluded_regions.bed` | The excluded bases, merged, without what is masked |
+| `report_files/near_identical_pairs.tsv` | The 62 pairs: the two stretches, how much they differ, whether each touches a gap or a sequence end, depth, copies in the tree, and the decision |
+| `report_files/pieces_between_gaps.tsv` | The 12 pieces: what matches each, whether it is a duplicate, depth, and the decision |
+| `report_files/duplicate_contigs_depth.tsv` | The depth test of the 274 left-out duplicates: the stretch that each repeats, its depth, copies in the tree, and the decision |
+| `report_files/depth_runs.tsv` | The 46 runs of odd depth |
+| `report_files/copies_summary.txt` | Every number quoted in *Copy number*, the settings used, and what other thresholds would give |
+| `report_files/copies_depth.png`, `report_files/copies_tests.png` | Depth along the chromosomes, and the two depth tests |
+| `report_files/copies_closeup_1.png`, `report_files/copies_closeup_2.png`, `report_files/copies_closeups.txt` | A close-up of every place with 1 Mbp or more of masked sequence, and the list of what each shows |
+| `report_files/reference_round0.tsv`, `report_files/reference_round1.tsv` | Sequences, bases and N in each part of the unmasked reference and of the mapping reference |
+| `report_files/masked_in_reference_round1.tsv` | One row per masked stretch: how many of its sampled 21-mers are still in the mapping reference, the least found first |
+| `report_files/blast_databases.tsv` | The BLAST databases: version, files, size, sequences and bases, published and found |
+| `report_files/other_organism_blast.tsv` | The ten best database sequences for each other-organism contig in each search, with organism, class, order and family |
+| `report_files/other_organism_blast_summary.txt` | Every number quoted in *Naming the other organism* |
+| `report_files/unplaced_blast.tsv`, `report_files/unassigned_blast.tsv` | One row per contig: windows matched by each search, bases matched by plants and by other organisms, organelle and rRNA sequence, best matches, and for windows without a match the share of their 21-mers found in the chromosomes. The second file also has each contig's group |
+| `report_files/unplaced_blast_windows.tsv`, `report_files/unassigned_blast_windows.tsv` | The same per 10 kb window, with the best match and the best match that is not a plant |
+| `report_files/unplaced_blast_summary.txt`, `report_files/unassigned_blast_summary.txt` | Every number quoted in *Are the contigs outside the chromosomes plant?* |
+| `report_files/contig_blast_table.md` | The table of all 288 contigs shown in that section |

@@ -1,0 +1,88 @@
+Unassigned contigs: summary
+===========================
+contigs 117, bp 10,123,330, shortest 30,917, longest 593,056
+with a gap: h1tg000095l (103,076 N)
+
+Groups
+                    contigs       bp  gc_min  gc_max  kmers_min  kmers_max in_reference
+group                                                                                  
+copy                    106  8742580   36.28   42.14       99.8      100.0           no
+copy_lower_quality        1   217880   40.79   40.79       97.8       97.8           no
+rdna                      1   593056   54.70   54.70       80.9       80.9          yes
+telomere                  1    35155   42.86   42.86      100.0      100.0          yes
+other_organism            8   534659   30.72   55.54        0.1        0.7          yes
+in the reference: 10 contigs, 1,162,870 bp; left out: 107 contigs, 8,960,460 bp
+21-mers of the file not in the assembly, estimated: 0.65 Mbp
+
+Copies
+  dec: 59 contigs, 4,493,417 bp
+  vir: 47 contigs, 4,249,163 bp
+  length: 41,737 to 273,399, median 68,551
+  not on a chromosome: h1tg000363l on h2tg000013l_RagTag
+  differences per contig (mismatches + insertions + deletions): 1 to 20, median 6.0 per 100 kb
+  in total: 202 mismatches, 189 insertions (493 bp), 195 deletions (10,908 bp); 586 differences in 8.74 Mbp = 67 per Mbp; 66% insertions or deletions
+  single insertions or deletions of 1 kb or more: h1tg000245l (largest insertion 1, largest deletion 1,582), h2tg000201l (largest insertion 0, largest deletion 1,698), h2tg000247l (largest insertion 3, largest deletion 7,138); together 10,418 bp
+  identity to their stretch of chromosome: 99.98-100.00%
+  other haplotype, primary alignments: aligned over 73% of the contig (median; range 28-100), identity 93.4% (median; range 87.8-98.2)
+  lower quality: h1tg000311l, 217,880 bp, vir Chr05_RagTag bases 21,727,788-21,945,717, identity 99.81%, 97.8% of 21-mers in the assembly
+
+Other groups
+  h1tg000095l: rdna, 593,056 bp, GC 54.7, 21-mers in assembly 80.9%, aligned dec/vir/organelles/other contigs 82.6/82.6/0.0/6.9%, rRNA genes 141, mito rRNA genes complete/partial 0/87, telomere windows 0 of 60, adapter ends 0
+      rRNA genes by kind: 18S 51, 28S 45, 5.8S 45; median distance between 18S genes 9,473 bp
+      aligned mostly to Chr02_RagTag in dec (82.6% of the contig) and Chr02_RagTag in vir (82.6%)
+  h1tg000388l: telomere, 35,155 bp, GC 42.86, 21-mers in assembly 100.0%, aligned dec/vir/organelles/other contigs 40.8/0.0/0.0/0.0%, rRNA genes 0, mito rRNA genes complete/partial 0/0, telomere windows 4 of 4, adapter ends 0
+  h1tg000016l: other_organism, 56,568 bp, GC 55.01, 21-mers in assembly 0.1%, aligned dec/vir/organelles/other contigs 0.0/0.0/0.0/0.0%, rRNA genes 0, mito rRNA genes complete/partial 0/0, telomere windows 0 of 6, adapter ends 1
+  h1tg000197l: other_organism, 86,306 bp, GC 55.35, 21-mers in assembly 0.1%, aligned dec/vir/organelles/other contigs 0.0/0.0/0.0/0.0%, rRNA genes 0, mito rRNA genes complete/partial 0/0, telomere windows 0 of 9, adapter ends 2
+  h1tg000251l: other_organism, 116,421 bp, GC 55.11, 21-mers in assembly 0.1%, aligned dec/vir/organelles/other contigs 0.0/0.0/0.0/0.0%, rRNA genes 0, mito rRNA genes complete/partial 0/0, telomere windows 0 of 12, adapter ends 1
+  h1tg000257l: other_organism, 54,413 bp, GC 55.1, 21-mers in assembly 0.1%, aligned dec/vir/organelles/other contigs 0.0/0.0/0.0/0.0%, rRNA genes 0, mito rRNA genes complete/partial 0/0, telomere windows 0 of 6, adapter ends 1
+  h1tg000308l: other_organism, 30,917 bp, GC 55.26, 21-mers in assembly 0.1%, aligned dec/vir/organelles/other contigs 0.0/0.0/0.0/0.0%, rRNA genes 0, mito rRNA genes complete/partial 0/0, telomere windows 0 of 4, adapter ends 0
+  h1tg000343l: other_organism, 86,414 bp, GC 55.36, 21-mers in assembly 0.2%, aligned dec/vir/organelles/other contigs 0.0/0.0/0.0/0.0%, rRNA genes 0, mito rRNA genes complete/partial 0/0, telomere windows 0 of 9, adapter ends 0
+  h1tg000344l: other_organism, 53,318 bp, GC 55.54, 21-mers in assembly 0.1%, aligned dec/vir/organelles/other contigs 0.0/0.0/0.0/0.0%, rRNA genes 0, mito rRNA genes complete/partial 0/0, telomere windows 0 of 6, adapter ends 0
+  h2tg000145l: other_organism, 50,302 bp, GC 30.72, 21-mers in assembly 0.7%, aligned dec/vir/organelles/other contigs 0.0/0.0/0.0/0.0%, rRNA genes 2, mito rRNA genes complete/partial 2/2, telomere windows 0 of 6, adapter ends 1
+      rRNA genes by kind: 18S 2
+  contigs with a Nanopore adapter at an end, all groups: h1tg000016l, h1tg000197l, h1tg000251l, h1tg000257l, h2tg000145l
+  repeats within the other-organism contigs (megablast of each against itself; pairs of matching stretches):
+    h1tg000016l: 0 pairs
+    h1tg000197l: 1 pairs, longest 214 bp at 81.3% identity
+    h1tg000251l: 0 pairs
+    h1tg000257l: 0 pairs
+    h1tg000308l: 0 pairs
+    h1tg000343l: 0 pairs
+    h1tg000344l: 0 pairs
+    h2tg000145l: 2 pairs, longest 25,364 bp at 97.2% identity
+
+Read screen (8 libraries: MMBA, MMBB, MMBC, MMJC, MMQA, MMQB, MMQC, MMSC)
+  controls: 212 flanks of 106 copies
+  share of 21-mers found in the reads (%), and 21-mer depth; medians over contigs:
+    MMBA: controls 99.5%, depth 11; copies 99.5% (range 98.1-99.9), depth 12
+    MMBB: controls 99.7%, depth 12; copies 99.7% (range 98.7-99.9), depth 13
+    MMBC: controls 99.6%, depth 11; copies 99.5% (range 98.1-99.9), depth 12
+    MMJC: controls 99.5%, depth 10; copies 99.4% (range 98.2-99.9), depth 12
+    MMQA: controls 99.4%, depth 10; copies 99.4% (range 98.0-100.0), depth 11
+    MMQB: controls 99.5%, depth 11; copies 99.6% (range 98.6-100.0), depth 12
+    MMQC: controls 99.2%, depth 9; copies 99.2% (range 97.6-99.9), depth 10
+    MMSC: controls 98.8%, depth 8; copies 98.7% (range 96.8-99.9), depth 9
+  h1tg000311l (copy_lower_quality): share 96.1-97.5%, 21-mer depth 6-9
+  h1tg000095l (rdna): share 83.3-84.6%, 21-mer depth 318-525
+  h1tg000388l (telomere): share 100.0-100.0%, 21-mer depth 2447-4926
+  21-mer depth of each copy against that of its flanks, the leaves of a branch added up:
+    branch B (MMBA, MMBB, MMBC):
+      copy / mean of its flanks: median 1.03, quartiles 0.81-1.33, 2 or more in 8 of 106 copies (7.5%)
+      copy / one flank (212 ratios): median 1.04, quartiles 0.84-1.36, 2 or more in 8.5%
+      one flank / the other (212 ratios, each pair both ways): median 1.00, quartiles 0.74-1.34, 2 or more in 9.4%; pairs of flanks that differ twofold or more: 20 of 106 (18.9%)
+    branch Q (MMQA, MMQB, MMQC):
+      copy / mean of its flanks: median 1.03, quartiles 0.84-1.32, 2 or more in 8 of 106 copies (7.5%)
+      copy / one flank (212 ratios): median 1.07, quartiles 0.84-1.39, 2 or more in 9.9%
+      one flank / the other (212 ratios, each pair both ways): median 1.00, quartiles 0.76-1.32, 2 or more in 9.4%; pairs of flanks that differ twofold or more: 20 of 106 (18.9%)
+
+Other organism in each library (21-mer depth; the plant's flanks for comparison)
+library branch  nuclear_contigs  share_found_pct_median  share_found_pct_min  share_found_pct_max  kmer_depth_median  kmer_depth_min  kmer_depth_max  mito_contig_kmer_depth  plant_flanks_kmer_depth
+   MMBA      B                7                    15.8                 13.4                 16.3               0.17            0.14            0.18                       5                       11
+   MMBB      B                7                    16.6                 12.0                 21.1               0.18            0.13            0.24                       5                       12
+   MMJC      J                7                    18.6                 11.2                 21.6               0.21            0.12            0.24                       6                       10
+   MMSC      S                7                    22.2                 17.2                 23.6               0.25            0.19            0.27                       7                        8
+   MMBC      B                7                    47.6                 38.0                 51.8               0.65            0.48            0.73                      21                       11
+   MMQC      Q                7                    52.4                 43.8                 61.9               0.74            0.58            0.97                      21                        9
+   MMQA      Q                7                    64.1                 55.8                 72.9               1.02            0.82            1.31                      31                       10
+   MMQB      Q                7                    83.9                 76.5                 91.6               1.82            1.45            2.48                      72                       11
+  21-mer depth of the nuclear contigs against that of the mitochondrial contig: r = 0.990

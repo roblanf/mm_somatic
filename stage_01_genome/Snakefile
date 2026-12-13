@@ -1,21 +1,67 @@
-# Stage 1: genome. Map the trimmed reads of stage 0 to the assembly and measure the result.
+# Stage 1: genome. Check the contigs that the assembly left out, find the stretches that the
+# assembly holds more often or less often than the tree does, build the mapping reference, map the
+# trimmed reads of stage 0 to it and measure the result.
 # (Polishing and repeat masking will be added to this stage once the mapping has been looked at.)
 #
+# No rule or script names a sequence or a position of the genome. The genome files, and every
+# threshold, are in config.yaml. The part names of the two haplotypes (dec, vir) are fixed in the
+# rules and scripts of `contigs`, `duplicates` and the BLAST targets; the later parts read them
+# from config (reference.haplotypes). How to run the stage with another genome file is written in
+# README.md ("How to re-run with a new genome").
+#
+# Seven parts, run in this order, each with its own target so that one can be run and looked at
+# before the next:
+#   contigs    sort the unassigned contigs into groups (copy of assembled sequence, rDNA array,
+#              telomere array, other organism), and screen some libraries' reads for them
+#   duplicates find the contigs outside the chromosomes (unplaced and unassigned alike) that repeat
+#              sequence the reference already has: one rule, by alignment (scripts/find_duplicates.py)
+#   unmasked   the unmasked reference (config: reference.unmasked): the two haplotypes, the
+#              organelles, the unassigned contigs and PhiX, joined into one FASTA without the
+#              duplicates; then a 21-mer check of what was left out
+#   probe      the libraries of one branch (config: probe.libraries) mapped to the unmasked
+#              reference, for read depth; the rules are those of `mapping`
+#   copies     where the reference holds a stretch more often, or less often, than the tree does.
+#              Evidence: alignments of the nuclear sequences to themselves and to each other, the
+#              pieces between gaps, the duplicate contigs, and the depth of the probe. The rules at
+#              the top of scripts/decide_masks.py then write two lists: the stretches to mask
+#              (report_files/masked_regions.bed) and the stretches that stay in the reference but
+#              are not to be used for calling (report_files/excluded_regions.bed)
+#   reference  the mapping reference (config: reference.name): the unmasked reference with the
+#              masked stretches replaced by N, every coordinate unchanged; then two checks of the
+#              masking (N gained, and a 21-mer check of what was masked)
+#   mapping    bwa-mem2 index; per unit, mapping of the trimmed reads; per library, merge of its two
+#              runs, duplicate marking, CRAM, samtools statistics and mosdepth depth; one MultiQC report
+# And five targets for naming sequence that is not the plant's (they feed README.md, not the reference):
+#   blast_db        local copies of NCBI BLAST databases (core_nt and some small ones), about 319 GB
+#   blast_db_check  the same, then compared with NCBI's published size and content of each database
+#   blast_contigs   BLAST of the unassigned contigs of the other organism against those databases
+#   blast_unplaced  BLAST of the unplaced contigs inside the two haplotype files (those that are
+#                   not chromosomes), in windows, to see whether any of them is not plant: megablast
+#                   of every window, then discontiguous megablast of the windows it did not match,
+#                   then a count of the 21-mers that the windows still unmatched share with the
+#                   chromosomes
+#   blast_unassigned  the same two searches for all unassigned contigs, and one table of all
+#                   contigs outside the chromosomes (needs blast_unplaced)
+#
 # Run from the repository root, in the mm_somatic conda environment (environment.yml), after the
-# `trim` target of stage 0. On nova, keep to socket 0:
-#   numactl --cpunodebind=0 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 52
+# `trim` target of stage 0. On nova, keep to socket 0 (here 40 of its cores):
+#   numactl --physcpubind=48-87 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 40 contigs
+#   numactl --physcpubind=48-87 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 40 duplicates
+#   numactl --physcpubind=48-87 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 40 unmasked
+#   numactl --physcpubind=48-87 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 40 probe --config 'threads={"bwa": 16, "sort": 4, "samtools": 8}'
+#   numactl --physcpubind=48-87 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 40 copies
+#   numactl --physcpubind=48-87 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 40 reference
+#   numactl --cpunodebind=0 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 52 mapping
+# (a target comes before --config on the command line), and for the BLAST targets (8 download
+# streams; one search uses 32 threads):
+#   numactl --physcpubind=88-95 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 8 blast_db_check
+#   numactl --physcpubind=48-87 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 40 blast_contigs
+#   numactl --physcpubind=48-87 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 40 blast_unplaced
+#   numactl --physcpubind=48-87 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 40 blast_unassigned
 #
 # A "unit" is one library on one sequencing run, e.g. MMAA.429. Each library has two units.
-#
-# Once:
-#   reference    the two haplotypes, the organelles and PhiX joined into one FASTA; bwa-mem2 index
-# Per unit:
-#   bwa-mem2     mapping of the trimmed reads to the joined reference
-# Per library (e.g. MMAA):
-#   samtools     merge of its two runs, duplicate marking, CRAM
-#   statistics   samtools flagstat/stats/idxstats, mosdepth depth in windows
-# Once:
-#   multiqc      one report over the fastp reports of stage 0 and all of the above
+# Large output goes to results/stage_01_genome/. The small tables and figures used by README.md
+# go to stage_01_genome/report_files/.
 
 import os
 
@@ -30,25 +76,862 @@ LIBRARIES = sorted(LIBS["library"].unique())
 TRIMMED = config["trimmed_dir"]
 FASTP = config["fastp_dir"]
 OUT = config["results"]
-REF = config["reference"]["name"]
+REP = config["report_files"]
+SCRIPTS = "stage_01_genome/scripts"
+REF = config["reference"]["name"]          # the masked reference: all libraries are mapped to it
+REF0 = config["reference"]["unmasked"]     # the same sequences before masking: only the probe is mapped to it
+HAPS = config["reference"]["haplotypes"]
 PARTS = config["reference"]["parts"]
-T = config["threads"]
+PROBE = config["probe"]["libraries"]
+UNA = config["unassigned"]
+BLAST = config["blast"]
+BLAST_COLUMNS = ("6 qseqid sacc pident length mismatch gapopen qstart qend sstart send evalue bitscore "
+                 "staxids sscinames sblastnames sskingdoms stitle")
+CON = f"{OUT}/contigs"
+UNP = config["unplaced"]
+TAX = config["taxonomy"]
+UNPD = f"{OUT}/unplaced"
+DUP = f"{OUT}/duplicates"
+DUP_SETTINGS = (f"--min-matched {config['duplicates']['min_matched_pct']} "
+                f"--max-divergence {config['duplicates']['max_divergence_pct']}")
+COP = f"{OUT}/copies"
+CP = config["copies"]
+T = {k: int(v) for k, v in config["threads"].items()}   # int(): values given with --config arrive as text
 
 wildcard_constraints:
     library=r"[A-Za-z0-9]+",
     unit=r"[A-Za-z0-9]+\.[0-9]+",
     ref=r"[A-Za-z0-9_]+",
     q=r"[0-9]+",
+    hap="|".join(HAPS),
+    hap2="|".join(HAPS),
+    kingdom=r"euk|mito",
+    db=r"[A-Za-z0-9_]+",
+    task=r"megablast|dc-megablast",
+    which=r"unplaced|unassigned",
 
 
 def units_of(library):
     return sorted(LIBS.loc[LIBS["library"] == library, "unit"])
 
 
+CONTIG_TARGETS = [
+    f"{REP}/unassigned_contigs.tsv",
+    f"{REP}/unassigned_contigs_summary.txt",
+    f"{REP}/unassigned_read_screen.tsv",
+    f"{REP}/other_organism_by_library.tsv",
+    f"{REP}/unassigned_contigs.png",
+]
+UNMASKED_TARGETS = [
+    f"{OUT}/ref/{REF0}/ref.fa",
+    f"{REP}/reference_{REF0}.tsv",
+    f"{REP}/duplicates_in_reference_{REF0}.tsv",
+]
+PROBE_TARGETS = [
+    expand(f"{OUT}/qc/map/{REF0}/depth/{{library}}.Q{{q}}.regions.bed.gz", library=PROBE, q=[0, 30]),
+    expand(f"{OUT}/qc/map/{REF0}/{{library}}.{{ext}}", library=PROBE, ext=["flagstat.txt", "stats.txt", "idxstats.txt"]),
+]
+COPIES_TARGETS = [
+    f"{REP}/masked_regions.tsv",
+    f"{REP}/masked_regions.bed",
+    f"{REP}/excluded_regions.tsv",
+    f"{REP}/excluded_regions.bed",
+    f"{REP}/near_identical_pairs.tsv",
+    f"{REP}/pieces_between_gaps.tsv",
+    f"{REP}/duplicate_contigs_depth.tsv",
+    f"{REP}/depth_runs.tsv",
+    f"{REP}/copies_summary.txt",
+    f"{REP}/copies_depth.png",
+    f"{REP}/copies_tests.png",
+    f"{REP}/copies_closeups.txt",
+]
+REFERENCE_TARGETS = [
+    f"{OUT}/ref/{REF}/ref.fa",
+    f"{REP}/reference_{REF}.tsv",
+    f"{REP}/masked_in_reference_{REF}.tsv",
+]
+BLAST_TARGETS = [
+    f"{REP}/other_organism_blast.tsv",
+    f"{REP}/other_organism_blast_summary.txt",
+]
+UNPLACED_TARGETS = [
+    f"{REP}/unplaced_blast.tsv",
+    f"{REP}/unplaced_blast_windows.tsv",
+    f"{REP}/unplaced_blast_summary.txt",
+]
+UNASSIGNED_BLAST_TARGETS = [
+    f"{REP}/unassigned_blast.tsv",
+    f"{REP}/unassigned_blast_windows.tsv",
+    f"{REP}/unassigned_blast_summary.txt",
+    f"{REP}/contig_blast_table.md",
+]
+DUPLICATE_TARGETS = [
+    f"{REP}/duplicate_contigs.tsv",
+    f"{REP}/duplicate_contigs_summary.txt",
+]
+MAPPING_TARGETS = [
+    f"{OUT}/qc/multiqc_{REF}/multiqc_report.html",
+    expand(f"{OUT}/map/{REF}/{{library}}.cram.crai", library=LIBRARIES),
+]
+
+
 rule all:
     input:
-        f"{OUT}/qc/multiqc_{REF}/multiqc_report.html",
-        expand(f"{OUT}/map/{REF}/{{library}}.cram.crai", library=LIBRARIES),
+        CONTIG_TARGETS,
+        BLAST_TARGETS,
+        UNPLACED_TARGETS,
+        UNASSIGNED_BLAST_TARGETS,
+        DUPLICATE_TARGETS,
+        UNMASKED_TARGETS,
+        PROBE_TARGETS,
+        COPIES_TARGETS,
+        REFERENCE_TARGETS,
+        MAPPING_TARGETS,
+
+
+rule duplicates:
+    input:
+        DUPLICATE_TARGETS,
+
+
+rule blast_contigs:
+    input:
+        BLAST_TARGETS,
+
+
+rule blast_unplaced:
+    input:
+        UNPLACED_TARGETS,
+
+
+rule blast_unassigned:
+    input:
+        UNASSIGNED_BLAST_TARGETS,
+
+
+rule contigs:
+    input:
+        CONTIG_TARGETS,
+
+
+rule unmasked:
+    input:
+        UNMASKED_TARGETS,
+
+
+rule probe:
+    input:
+        PROBE_TARGETS,
+
+
+rule copies:
+    input:
+        COPIES_TARGETS,
+
+
+rule reference:
+    input:
+        REFERENCE_TARGETS,
+
+
+rule mapping:
+    input:
+        MAPPING_TARGETS,
+
+
+# ------------------------------------------------------------------------------ BLAST databases
+
+rule blast_db:
+    """Local copies of NCBI's ready-made BLAST databases, fetched by update_blastdb.pl in as many
+    parallel streams as the rule has threads. databases.txt records what was fetched: title,
+    number of sequences and bases, and date of each database. This does not show that the files
+    are complete: blastdbcmd reads those numbers from the index files alone. Rule blast_db_check does."""
+    output:
+        f"{BLAST['db_dir']}/databases.txt",
+    log:
+        f"{OUT}/logs/blast_db.log",
+    params:
+        dbs=" ".join(BLAST["databases"]),
+        outdir=BLAST["db_dir"],
+        source=BLAST["source"],
+    threads: 8
+    shell:
+        "(mkdir -p {params.outdir} && cd {params.outdir} "
+        "&& update_blastdb.pl --source {params.source} --decompress --num_threads {threads} {params.dbs} "
+        "&& for d in {params.dbs}; do if [ $d != taxdb ]; then blastdbcmd -db $d -info; echo; fi; done > databases.txt) > {log} 2>&1"
+
+
+rule blast_db_check:
+    """Compare the local databases with the copy that NCBI publishes: every file present and of
+    the published size, and the numbers of sequences and bases. update_blastdb.pl does not check
+    what it fetched from a cloud copy, and a file cut short would otherwise go unnoticed. The table
+    is also the record of which version of each database was used."""
+    input:
+        script=f"{SCRIPTS}/check_blast_db.py",
+        databases=f"{BLAST['db_dir']}/databases.txt",
+    output:
+        f"{REP}/blast_databases.tsv",
+    log:
+        f"{OUT}/logs/blast_db_check.log",
+    params:
+        dbs=" ".join(BLAST["databases"]),
+        dbdir=BLAST["db_dir"],
+        source=BLAST["source"],
+    shell:
+        "python {input.script} --db-dir {params.dbdir} --source {params.source} --databases {params.dbs} "
+        "--out {output} > {log} 2>&1"
+
+
+# -------------------------------------------------------------------------- unassigned contigs
+
+rule una_stats:
+    """Length, GC and N of each contig, and every place where the end of the Nanopore sequencing
+    adapter occurs (either strand). An adapter at a contig end means the contig ends where a read ends."""
+    input:
+        UNA["fasta"],
+    output:
+        stats=f"{CON}/una_contigs.tsv",
+        adapter=f"{CON}/una_adapter.tsv",
+    log:
+        f"{OUT}/logs/contigs/una_stats.log",
+    shell:
+        "(seqkit fx2tab -n -i -l -g -C N {input} > {output.stats} "
+        "&& seqkit locate -i -p {UNA[nanopore_adapter_end]} {input} > {output.adapter}) 2> {log}"
+
+
+rule una_align_haplotype:
+    """Each contig against one haplotype. --eqx writes matches and mismatches separately."""
+    input:
+        target=lambda w: PARTS[w.hap],
+        query=UNA["fasta"],
+    output:
+        f"{CON}/una_vs_{{hap}}.paf",
+    log:
+        f"{OUT}/logs/contigs/una_vs_{{hap}}.log",
+    threads: 16
+    shell:
+        "minimap2 -cx asm20 --eqx -t {threads} {input.target} {input.query} > {output} 2> {log}"
+
+
+rule una_align_organelles:
+    input:
+        targets=[PARTS["pltd"], PARTS["mito"]],
+        query=UNA["fasta"],
+    output:
+        fa=temp(f"{CON}/organelles.fa"),
+        paf=f"{CON}/una_vs_org.paf",
+    log:
+        f"{OUT}/logs/contigs/una_vs_org.log",
+    threads: 4
+    shell:
+        "(cat {input.targets} > {output.fa} "
+        "&& minimap2 -cx asm20 --eqx -t {threads} {output.fa} {input.query} > {output.paf}) 2> {log}"
+
+
+rule una_align_self:
+    """The contigs against each other. With -X minimap2 writes each pair of contigs once, with the
+    contig whose name sorts first as the query, so the script counts a contig's matches whether it
+    is the query or the target of a row. (Without -X a contig's perfect match to itself would be its
+    best alignment, and minimap2 would drop most of its weaker matches to other contigs.) Matches
+    between two places of one contig are still written; the script leaves them out."""
+    input:
+        UNA["fasta"],
+    output:
+        f"{CON}/una_vs_self.paf",
+    log:
+        f"{OUT}/logs/contigs/una_vs_self.log",
+    threads: 16
+    shell:
+        "minimap2 -cx asm20 --eqx -X -t {threads} {input} {input} > {output} 2> {log}"
+
+
+rule una_sketch:
+    """One Mash sketch per contig."""
+    input:
+        UNA["fasta"],
+    output:
+        f"{CON}/una_each.msh",
+    log:
+        f"{OUT}/logs/contigs/una_sketch.log",
+    params:
+        prefix=lambda w, output: output[0][:-4],
+    shell:
+        "mash sketch -i -k {UNA[kmer]} -s {UNA[sketch_size]} -o {params.prefix} {input} 2> {log}"
+
+
+rule una_kmers_in_assembly:
+    """How many of each contig's sketched 21-mers occur anywhere in the assembly."""
+    input:
+        sketch=f"{CON}/una_each.msh",
+        parts=[PARTS[p] for p in PARTS],
+    output:
+        f"{CON}/una_kmers_in_assembly.tsv",
+    log:
+        f"{OUT}/logs/contigs/una_kmers_in_assembly.log",
+    threads: 8
+    shell:
+        "(cat {input.parts} | mash screen -p {threads} {input.sketch} - > {output}) 2> {log}"
+
+
+rule una_rrna:
+    """rRNA genes: nuclear (euk) and mitochondrial (mito) models."""
+    input:
+        UNA["fasta"],
+    output:
+        f"{CON}/una_barrnap_{{kingdom}}.gff",
+    log:
+        f"{OUT}/logs/contigs/una_barrnap_{{kingdom}}.log",
+    threads: 4
+    shell:
+        "barrnap --kingdom {wildcards.kingdom} --threads {threads} {input} > {output} 2> {log}"
+
+
+rule una_telomere:
+    """Copies of the plant telomere repeat in 10 kb windows."""
+    input:
+        UNA["fasta"],
+    output:
+        f"{CON}/una_telomeric_repeat_windows.tsv",
+    log:
+        f"{OUT}/logs/contigs/una_telomere.log",
+    params:
+        outdir=CON,
+    shell:
+        "tidk search -s {UNA[telomere_repeat]} -w 10000 -o una -d {params.outdir} {input} > {log} 2>&1"
+
+
+rule una_classify:
+    """The group of every contig, and whether it joins the reference. The rules are in the script."""
+    input:
+        script=f"{SCRIPTS}/classify_unassigned.py",
+        stats=f"{CON}/una_contigs.tsv",
+        adapter=f"{CON}/una_adapter.tsv",
+        dec=f"{CON}/una_vs_dec.paf",
+        vir=f"{CON}/una_vs_vir.paf",
+        org=f"{CON}/una_vs_org.paf",
+        others=f"{CON}/una_vs_self.paf",
+        kmers=f"{CON}/una_kmers_in_assembly.tsv",
+        rrna=f"{CON}/una_barrnap_euk.gff",
+        rrna_mito=f"{CON}/una_barrnap_mito.gff",
+        telomere=f"{CON}/una_telomeric_repeat_windows.tsv",
+    output:
+        table=f"{REP}/unassigned_contigs.tsv",
+        flanks_dec=f"{CON}/flanks_dec.bed",
+        flanks_vir=f"{CON}/flanks_vir.bed",
+    log:
+        f"{OUT}/logs/contigs/una_classify.log",
+    shell:
+        "python {input.script} --stats {input.stats} --adapter {input.adapter} --paf-dec {input.dec} "
+        "--paf-vir {input.vir} --paf-org {input.org} --paf-self {input.others} --kmers {input.kmers} "
+        "--rrna {input.rrna} --rrna-mito {input.rrna_mito} --telomere {input.telomere} "
+        "--table {output.table} --flanks-dec {output.flanks_dec} --flanks-vir {output.flanks_vir} > {log} 2>&1"
+
+
+rule una_repeats:
+    """Repeats inside each other-organism contig: megablast of the contig against itself, without
+    the hit of the whole contig on itself. BLAST reports a pair of repeats twice (first copy against
+    second, and second against first); only the row whose query lies first in the contig is kept."""
+    input:
+        table=f"{REP}/unassigned_contigs.tsv",
+        fa=UNA["fasta"],
+    output:
+        f"{CON}/una_other_organism_repeats.tsv",
+    log:
+        f"{OUT}/logs/contigs/una_repeats.log",
+    params:
+        names=r'''NR == 1 {for (i = 1; i <= NF; i++) if ($i == "group") c = i; if (!c) exit 3; next} $c == "other_organism" {print $1}''',
+        keep=r'''!($2 == $4 && $3 == $5) && $2 <= ($4 < $5 ? $4 : $5)''',
+        tmp=f"{CON}/una_repeats_tmp.fa",
+    shell:
+        "(awk -F'\\t' '{params.names}' {input.table} > {params.tmp}.names "
+        "&& for c in $(cat {params.tmp}.names); do "
+        "seqkit grep -p $c {input.fa} > {params.tmp} "
+        "&& blastn -task megablast -query {params.tmp} -subject {params.tmp} -evalue 1e-20 "
+        "-outfmt '6 qseqid qstart qend sstart send pident length' | awk '{params.keep}' || exit 1; "
+        "done > {output} && rm -f {params.tmp} {params.tmp}.names) 2> {log}"
+
+
+rule una_flanks:
+    """Controls for the read screen: the chromosome on each side of every clean copy.
+    The haplotype is linked into the results folder so that the index is not written next to the raw data."""
+    input:
+        fa=lambda w: PARTS[w.hap],
+        bed=f"{CON}/flanks_{{hap}}.bed",
+    output:
+        fa=f"{CON}/flanks_{{hap}}.fa",
+        link=temp(f"{CON}/{{hap}}.fa"),
+        fai=temp(f"{CON}/{{hap}}.fa.fai"),
+    log:
+        f"{OUT}/logs/contigs/una_flanks_{{hap}}.log",
+    shell:
+        "(ln -sf $(realpath {input.fa}) {output.link} "
+        "&& bedtools getfasta -fi {output.link} -bed {input.bed} -nameOnly > {output.fa}) 2> {log}"
+
+
+rule una_screen_sketch:
+    """One sketch per contig and per flank, in one file."""
+    input:
+        contigs=f"{CON}/una_each.msh",
+        flanks=expand(f"{CON}/flanks_{{hap}}.fa", hap=["dec", "vir"]),
+    output:
+        flanks=f"{CON}/flanks_each.msh",
+        both=f"{CON}/una_and_flanks.msh",
+    log:
+        f"{OUT}/logs/contigs/una_screen_sketch.log",
+    params:
+        flanks=lambda w, output: output.flanks[:-4],
+        both=lambda w, output: output.both[:-4],
+    shell:
+        "(cat {input.flanks} | mash sketch -i -k {UNA[kmer]} -s {UNA[sketch_size]} -o {params.flanks} - "
+        "&& mash paste {params.both} {input.contigs} {output.flanks}) 2> {log}"
+
+
+rule una_read_screen:
+    """The trimmed reads of one library (both runs, both reads of the pair) screened for the
+    21-mers of every contig and flank: how many are found, and how often each is seen."""
+    input:
+        reads=lambda w: [f"{TRIMMED}/{u}_R{r}.fastq.gz" for u in units_of(w.library) for r in (1, 2)],
+        sketch=f"{CON}/una_and_flanks.msh",
+    output:
+        f"{CON}/read_screen/{{library}}.tsv",
+    log:
+        f"{OUT}/logs/contigs/read_screen_{{library}}.log",
+    params:
+        mash_threads=4,
+    threads: 5
+    shell:
+        "(zcat {input.reads} | mash screen -p {params.mash_threads} {input.sketch} - > {output}) 2> {log}"
+
+
+rule una_report:
+    input:
+        script=f"{SCRIPTS}/unassigned_report.py",
+        table=f"{REP}/unassigned_contigs.tsv",
+        libraries=config["libraries"],
+        repeats=f"{CON}/una_other_organism_repeats.tsv",
+        screens=expand(f"{CON}/read_screen/{{library}}.tsv", library=UNA["screen_libraries"]),
+    output:
+        f"{REP}/unassigned_contigs_summary.txt",
+        f"{REP}/unassigned_read_screen.tsv",
+        f"{REP}/other_organism_by_library.tsv",
+        f"{REP}/unassigned_contigs.png",
+    log:
+        f"{OUT}/logs/contigs/una_report.log",
+    shell:
+        "python {input.script} --table {input.table} --libraries {input.libraries} --repeats {input.repeats} "
+        "--screens {input.screens} --out-dir {REP} > {log} 2>&1"
+
+
+# ------------------------------------------------------------------- naming the other organism
+
+rule una_blast:
+    """The contigs of the other organism against one local BLAST database. BLASTDB points blastn at
+    the folder, which also holds the taxonomy files that give each match its organism."""
+    input:
+        table=f"{REP}/unassigned_contigs.tsv",
+        fa=UNA["fasta"],
+        db=f"{REP}/blast_databases.tsv",
+    output:
+        f"{CON}/blast/other_organism_vs_{{db}}.{{task}}.tsv",
+    log:
+        f"{OUT}/logs/contigs/blast_{{db}}.{{task}}.log",
+    params:
+        names=r'''NR == 1 {for (i = 1; i <= NF; i++) if ($i == "group") c = i; if (!c) exit 3; next} $c == "other_organism" {print $1}''',
+        dbdir=BLAST["db_dir"],
+        fmt=BLAST_COLUMNS,
+    threads: 32
+    shell:
+        "(awk -F'\\t' '{params.names}' {input.table} > {output}.names && test -s {output}.names "
+        "&& seqkit grep -f {output}.names {input.fa} "
+        "| BLASTDB={params.dbdir} blastn -task {wildcards.task} -db {wildcards.db} -evalue 1e-10 "
+        "-max_target_seqs 50 -max_hsps 20 -num_threads {threads} -outfmt '{params.fmt}' > {output} "
+        "&& rm {output}.names) 2> {log}"
+
+
+rule taxdump:
+    """NCBI's taxonomy as it was on the first day of one month (a dated archive, so that a rerun gives
+    the same names): the four files that TaxonKit reads. unzip -t checks the archive first."""
+    output:
+        multiext(f"{TAX['dir']}/{TAX['snapshot']}/", "names.dmp", "nodes.dmp", "delnodes.dmp", "merged.dmp"),
+    log:
+        f"{OUT}/logs/taxdump.log",
+    params:
+        url=f"{TAX['url']}/{TAX['snapshot']}.zip",
+        zip=f"{TAX['dir']}/{TAX['snapshot']}.zip",
+        outdir=f"{TAX['dir']}/{TAX['snapshot']}",
+    shell:
+        "(mkdir -p {params.outdir} && curl -sS --fail --retry 3 -o {params.zip} {params.url} "
+        "&& unzip -tq {params.zip} "
+        "&& unzip -o -q {params.zip} names.dmp nodes.dmp delnodes.dmp merged.dmp -d {params.outdir} "
+        "&& rm {params.zip}) > {log} 2>&1"
+
+
+rule una_blast_lineage:
+    """Class, order, family, genus and species of every organism that the searches matched, looked up
+    by TaxonKit in the taxonomy snapshot. The taxids are the 13th column of the searches' output
+    (staxids in BLAST_COLUMNS); a subject that stands for several organisms lists them all."""
+    input:
+        searches=[f"{CON}/blast/other_organism_vs_{s['db']}.{s['task']}.tsv" for s in BLAST["searches"]],
+        tax=rules.taxdump.output,
+    output:
+        f"{CON}/blast/other_organism_lineage.tsv",
+    log:
+        f"{OUT}/logs/contigs/blast_lineage.log",
+    params:
+        column=BLAST_COLUMNS.split().index("staxids"),
+        taxdir=f"{TAX['dir']}/{TAX['snapshot']}",
+    shell:
+        "(cut -f{params.column} {input.searches} | tr ';' '\\n' | sort -un "
+        "| taxonkit reformat2 --data-dir {params.taxdir} -I 1 -r - "
+        "-f '{{class}}\\t{{order}}\\t{{family}}\\t{{genus}}\\t{{species}}' > {output}) 2> {log}"
+
+
+rule una_blast_summary:
+    input:
+        script=f"{SCRIPTS}/blast_summary.py",
+        tools=f"{SCRIPTS}/blast_tools.py",
+        table=f"{REP}/unassigned_contigs.tsv",
+        databases=f"{BLAST['db_dir']}/databases.txt",
+        check=f"{REP}/blast_databases.tsv",
+        lineage=f"{CON}/blast/other_organism_lineage.tsv",
+        searches=[f"{CON}/blast/other_organism_vs_{s['db']}.{s['task']}.tsv" for s in BLAST["searches"]],
+    output:
+        f"{REP}/other_organism_blast.tsv",
+        f"{REP}/other_organism_blast_summary.txt",
+    log:
+        f"{OUT}/logs/contigs/blast_summary.log",
+    shell:
+        "python {input.script} --table {input.table} --databases {input.databases} --searches {input.searches} "
+        "--columns '{BLAST_COLUMNS}' --lineage {input.lineage} --out-dir {REP} > {log} 2>&1"
+
+
+# ---------------------------------------------------- unplaced contigs of the two haplotypes
+
+rule unplaced_fasta:
+    """The sequences of the two haplotype files that are not chromosomes, each name given its
+    haplotype's prefix as in the mapping reference; a table of their length, GC and N; the same
+    contigs cut into windows; and a table of the windows' length and GC. seqkit names a window
+    <contig>_sliding:<start>-<end>, and -g keeps the last, shorter window of a contig."""
+    input:
+        dec=PARTS["dec"],
+        vir=PARTS["vir"],
+    output:
+        fa=f"{UNPD}/unplaced.fa",
+        stats=f"{UNPD}/unplaced.tsv",
+        windows=f"{UNPD}/unplaced_windows.fa",
+        windows_tsv=f"{UNPD}/unplaced_windows.tsv",
+    log:
+        f"{OUT}/logs/unplaced/unplaced_fasta.log",
+    params:
+        cmds=" && ".join(f"seqkit grep -v -r -p '{UNP['chromosome_pattern']}' {PARTS[h]} | seqkit seq -i "
+                         f"| seqkit replace -p '^' -r '{h}_'" for h in ("dec", "vir")),
+        window=UNP["window"],
+    shell:
+        "( ( {params.cmds} ) > {output.fa} "
+        "&& seqkit fx2tab -n -i -l -g -C N {output.fa} > {output.stats} "
+        "&& seqkit sliding -g -W {params.window} -s {params.window} {output.fa} > {output.windows} "
+        "&& seqkit fx2tab -n -i -l -g {output.windows} > {output.windows_tsv} ) 2> {log}"
+
+
+rule unplaced_blast:
+    """Every window against one local BLAST database, with the settings of rule una_blast."""
+    input:
+        fa=f"{UNPD}/unplaced_windows.fa",
+        db=f"{REP}/blast_databases.tsv",
+    output:
+        f"{UNPD}/windows_vs_{{db}}.{{task}}.tsv",
+    log:
+        f"{OUT}/logs/unplaced/blast_{{db}}.{{task}}.log",
+    params:
+        dbdir=BLAST["db_dir"],
+        fmt=BLAST_COLUMNS,
+    threads: 32
+    shell:
+        "BLASTDB={params.dbdir} blastn -task {wildcards.task} -db {wildcards.db} -query {input.fa} -evalue 1e-10 "
+        "-max_target_seqs 50 -max_hsps 20 -num_threads {threads} -outfmt '{params.fmt}' > {output} 2> {log}"
+
+
+rule unplaced_no_match:
+    """The windows that the first search left without any alignment, for the second search."""
+    input:
+        fa=f"{UNPD}/unplaced_windows.fa",
+        hits=f"{UNPD}/windows_vs_{UNP['search']['db']}.{UNP['search']['task']}.tsv",
+    output:
+        f"{UNPD}/unplaced_windows_no_match.fa",
+    log:
+        f"{OUT}/logs/unplaced/no_match.log",
+    shell:
+        "(cut -f1 {input.hits} | sort -u > {output}.matched && test -s {output}.matched "
+        "&& seqkit grep -v -f {output}.matched {input.fa} > {output} && rm {output}.matched) 2> {log}"
+
+
+rule unplaced_blast_second:
+    """The windows without an alignment against one local BLAST database, with a more sensitive
+    kind of search and otherwise the same settings."""
+    input:
+        fa=f"{UNPD}/unplaced_windows_no_match.fa",
+        db=f"{REP}/blast_databases.tsv",
+    output:
+        f"{UNPD}/windows_no_match_vs_{{db}}.{{task}}.tsv",
+    log:
+        f"{OUT}/logs/unplaced/blast_no_match_{{db}}.{{task}}.log",
+    params:
+        dbdir=BLAST["db_dir"],
+        fmt=BLAST_COLUMNS,
+    threads: 32
+    shell:
+        "BLASTDB={params.dbdir} blastn -task {wildcards.task} -db {wildcards.db} -query {input.fa} -evalue 1e-10 "
+        "-max_target_seqs 50 -max_hsps 20 -num_threads {threads} -outfmt '{params.fmt}' > {output} 2> {log}"
+
+
+# ------------------------------------------------- the same searches for the unassigned contigs
+# All of them, whatever their group: the rules of the unplaced contigs are used again with other files.
+# Contig names get the prefix una_, as in the mapping reference.
+
+use rule unplaced_fasta as unassigned_fasta with:
+    input:
+        una=UNA["fasta"],
+    output:
+        fa=f"{UNPD}/unassigned.fa",
+        stats=f"{UNPD}/unassigned.tsv",
+        windows=f"{UNPD}/unassigned_windows.fa",
+        windows_tsv=f"{UNPD}/unassigned_windows.tsv",
+    log:
+        f"{OUT}/logs/unplaced/unassigned_fasta.log",
+    params:
+        cmds=f"seqkit seq -i {UNA['fasta']} | seqkit replace -p '^' -r 'una_'",
+        window=UNP["window"],
+
+
+use rule unplaced_blast as unassigned_blast with:
+    input:
+        fa=f"{UNPD}/unassigned_windows.fa",
+        db=f"{REP}/blast_databases.tsv",
+    output:
+        f"{UNPD}/unassigned_windows_vs_{{db}}.{{task}}.tsv",
+    log:
+        f"{OUT}/logs/unplaced/unassigned_blast_{{db}}.{{task}}.log",
+
+
+use rule unplaced_no_match as unassigned_no_match with:
+    input:
+        fa=f"{UNPD}/unassigned_windows.fa",
+        hits=f"{UNPD}/unassigned_windows_vs_{UNP['search']['db']}.{UNP['search']['task']}.tsv",
+    output:
+        f"{UNPD}/unassigned_windows_no_match.fa",
+    log:
+        f"{OUT}/logs/unplaced/unassigned_no_match.log",
+
+
+use rule unplaced_blast_second as unassigned_blast_second with:
+    input:
+        fa=f"{UNPD}/unassigned_windows_no_match.fa",
+        db=f"{REP}/blast_databases.tsv",
+    output:
+        f"{UNPD}/unassigned_windows_no_match_vs_{{db}}.{{task}}.tsv",
+    log:
+        f"{OUT}/logs/unplaced/unassigned_blast_no_match_{{db}}.{{task}}.log",
+
+
+# ------------------------------------------- both sets: the unmatched windows, and the summaries
+S1 = f"{UNP['search']['db']}.{UNP['search']['task']}"
+S2 = f"{UNP['second_search']['db']}.{UNP['second_search']['task']}"
+OUTSIDE = {   # per set of contigs outside the chromosomes: the files of its searches, and options of its summary
+    "unplaced": dict(
+        hits=f"{UNPD}/windows_vs_{S1}.tsv",
+        no_match=f"{UNPD}/unplaced_windows_no_match.fa",
+        second=f"{UNPD}/windows_no_match_vs_{S2}.tsv",
+        known=[],
+        options="--title 'BLAST of the unplaced contigs of the two haplotypes: summary'",
+    ),
+    "unassigned": dict(
+        hits=f"{UNPD}/unassigned_windows_vs_{S1}.tsv",
+        no_match=f"{UNPD}/unassigned_windows_no_match.fa",
+        second=f"{UNPD}/unassigned_windows_no_match_vs_{S2}.tsv",
+        known=[f"{REP}/unassigned_contigs.tsv"],      # what the `contigs` target found about each contig
+        options=f"--groups {REP}/unassigned_contigs.tsv --title 'BLAST of the unassigned contigs: summary'",
+    ),
+}
+
+
+rule no_match_kmers:
+    """The windows that neither search matched: how many of their 21-mers occur in the chromosomes?
+
+    Sequence of the plant that is too particular to this genome for the database, such as a satellite
+    repeat, shares 21-mers with the 22 chromosomes; sequence of another organism shares almost none.
+    """
+    input:
+        fa=lambda w: OUTSIDE[w.which]["no_match"],
+        hits=lambda w: OUTSIDE[w.which]["second"],
+        haps=[PARTS["dec"], PARTS["vir"]],
+    output:
+        fa=f"{UNPD}/{{which}}_windows_no_match_both.fa",
+        sketches=f"{UNPD}/{{which}}_no_match_sketches.tsv",
+        screen=f"{UNPD}/{{which}}_no_match_kmers.tsv",
+    log:
+        f"{OUT}/logs/unplaced/{{which}}_no_match_kmers.log",
+    threads: 8
+    params:
+        prefix=lambda w, output: output.fa[:-3],
+        pattern=UNP["chromosome_pattern"],
+    shell:
+        "(cut -f1 {input.hits} | sort -u > {output.fa}.matched && "
+        "if [ -s {output.fa}.matched ]; then seqkit grep -v -f {output.fa}.matched {input.fa} > {output.fa}; "
+        "else cp {input.fa} {output.fa}; fi && rm {output.fa}.matched && "
+        "if [ -s {output.fa} ]; then "
+        "mash sketch -i -k {UNA[kmer]} -s {UNA[sketch_size]} -o {params.prefix} {output.fa} && "
+        "mash info -t {params.prefix}.msh > {output.sketches} && "
+        "cat {input.haps} | seqkit grep -r -p '{params.pattern}' | "
+        "mash screen -p {threads} {params.prefix}.msh - > {output.screen}; "
+        "else : > {output.screen}; : > {output.sketches}; fi) 2> {log}"
+
+
+rule contig_blast_summary:
+    input:
+        script=f"{SCRIPTS}/unplaced_blast_summary.py",
+        tools=f"{SCRIPTS}/blast_tools.py",
+        contigs=f"{UNPD}/{{which}}.tsv",
+        windows=f"{UNPD}/{{which}}_windows.tsv",
+        hits=lambda w: OUTSIDE[w.which]["hits"],
+        second=lambda w: OUTSIDE[w.which]["second"],
+        kmers=f"{UNPD}/{{which}}_no_match_kmers.tsv",
+        sketches=f"{UNPD}/{{which}}_no_match_sketches.tsv",
+        check=f"{REP}/blast_databases.tsv",
+        known=lambda w: OUTSIDE[w.which]["known"],
+    output:
+        f"{REP}/{{which}}_blast.tsv",
+        f"{REP}/{{which}}_blast_windows.tsv",
+        f"{REP}/{{which}}_blast_summary.txt",
+    log:
+        f"{OUT}/logs/unplaced/{{which}}_blast_summary.log",
+    params:
+        groups=" ".join(f"'{g}'" for g in UNP["plant_groups"]),
+        options=lambda w: OUTSIDE[w.which]["options"],
+    shell:
+        "python {input.script} --contigs {input.contigs} --windows {input.windows} --hits {input.hits} "
+        "--columns '{BLAST_COLUMNS}' --search {S1} --hits-second {input.second} --search-second {S2} "
+        "--plant-groups {params.groups} --db-check {input.check} --kmers {input.kmers} --sketches {input.sketches} "
+        "--kmer-length {UNA[kmer]} --prefix {wildcards.which}_blast {params.options} "
+        "--out-dir {REP} > {log} 2>&1"
+
+
+rule contig_blast_table:
+    # the table of README.md with every contig outside the chromosomes
+    input:
+        script=f"{SCRIPTS}/contig_blast_table.py",
+        tables=[f"{REP}/unplaced_blast.tsv", f"{REP}/unassigned_blast.tsv"],
+    output:
+        f"{REP}/contig_blast_table.md",
+    log:
+        f"{OUT}/logs/unplaced/contig_blast_table.log",
+    shell:
+        "python {input.script} --tables {input.tables} --out {output} > {log} 2>&1"
+
+
+# ------------------------------------------------------------------------- duplicate contigs
+# Which of the contigs outside the chromosomes repeat sequence that the reference already has.
+# One rule for all of them, in scripts/find_duplicates.py. The reference is built without them.
+
+rule dup_sequences:
+    """The contigs that are tested (the unplaced and the unassigned ones, named as in the mapping
+    reference), and the sequences they are compared with first: the chromosomes of both haplotypes
+    and the organelle genomes, also named as in the reference."""
+    input:
+        unplaced=f"{UNPD}/unplaced.fa",
+        unassigned=f"{UNPD}/unassigned.fa",
+        parts=[PARTS[p] for p in PARTS],
+    output:
+        contigs=f"{DUP}/contigs.fa",
+        stats=f"{DUP}/contigs.tsv",
+        targets=temp(f"{DUP}/chromosomes_and_organelles.fa"),
+    log:
+        f"{OUT}/logs/duplicates/dup_sequences.log",
+    params:
+        cmds=" && ".join(
+            [f"seqkit grep -r -p '{UNP['chromosome_pattern']}' {PARTS[h]} | seqkit seq -i "
+             f"| seqkit replace -p '^' -r '{h}_'" for h in ("dec", "vir")]
+            + [f"seqkit seq -i {PARTS[p]} | seqkit replace -p '^' -r '{p}_'" for p in PARTS if p not in ("dec", "vir")]),
+    shell:
+        "( cat {input.unplaced} {input.unassigned} > {output.contigs} "
+        "&& seqkit fx2tab -n -i -l -g -C N {output.contigs} > {output.stats} "
+        "&& ( {params.cmds} ) > {output.targets} ) 2> {log}"
+
+
+rule dup_align_chromosomes:
+    """Every contig against the chromosomes and organelles, all in one target file, so that the
+    best place of each part of a contig is the best in all of them. --eqx writes matches and
+    mismatches separately."""
+    input:
+        target=f"{DUP}/chromosomes_and_organelles.fa",
+        query=f"{DUP}/contigs.fa",
+    output:
+        f"{DUP}/contigs_vs_chromosomes.paf",
+    log:
+        f"{OUT}/logs/duplicates/contigs_vs_chromosomes.log",
+    threads: 16
+    shell:
+        "minimap2 -cx asm20 --eqx -t {threads} {input.target} {input.query} > {output} 2> {log}"
+
+
+rule dup_left:
+    """Step 1 of the rule: the contigs that no chromosome or organelle matches. They are the ones
+    that step 2 compares with each other."""
+    input:
+        script=f"{SCRIPTS}/find_duplicates.py",
+        stats=f"{DUP}/contigs.tsv",
+        paf=f"{DUP}/contigs_vs_chromosomes.paf",
+        fa=f"{DUP}/contigs.fa",
+    output:
+        names=f"{DUP}/left_after_step1.txt",
+        fa=f"{DUP}/left_after_step1.fa",
+    log:
+        f"{OUT}/logs/duplicates/dup_left.log",
+    shell:
+        "(python {input.script} --stats {input.stats} --paf-chromosomes {input.paf} {DUP_SETTINGS} --left {output.names} "
+        "&& if [ -s {output.names} ]; then seqkit grep -f {output.names} {input.fa} > {output.fa}; else : > {output.fa}; fi) > {log} 2>&1"
+
+
+rule dup_align_contigs:
+    """Step 2: the contigs left, against each other. One minimap2 run per target contig, with all
+    the others as queries, so that the best alignments of a contig to another one do not depend on
+    which other contigs there are, and no contig is aligned to itself. (minimap2's all-against-all
+    mode, -X, keeps every chain; on the contigs that are long arrays of repeats it had not finished
+    after 13 minutes, where this takes under a minute.)"""
+    input:
+        names=f"{DUP}/left_after_step1.txt",
+        fa=f"{DUP}/left_after_step1.fa",
+    output:
+        f"{DUP}/contigs_vs_contigs.paf",
+    log:
+        f"{OUT}/logs/duplicates/contigs_vs_contigs.log",
+    params:
+        target=f"{DUP}/contigs_vs_contigs.target.fa",
+    threads: 16
+    shell:
+        "(: > {output} && for t in $(cat {input.names}); do "
+        "seqkit grep -p $t {input.fa} > {params.target} "
+        "&& seqkit grep -v -p $t {input.fa} | minimap2 -cx asm20 --eqx -t {threads} {params.target} - >> {output} || exit 1; "
+        "done && rm -f {params.target}) 2> {log}"
+
+
+rule dup_table:
+    """Both steps of the rule: the table of all contigs, and the summary."""
+    input:
+        script=f"{SCRIPTS}/find_duplicates.py",
+        stats=f"{DUP}/contigs.tsv",
+        chromosomes=f"{DUP}/contigs_vs_chromosomes.paf",
+        contigs=f"{DUP}/contigs_vs_contigs.paf",
+        left=f"{DUP}/left_after_step1.txt",
+        groups=f"{REP}/unassigned_contigs.tsv",
+    output:
+        table=f"{REP}/duplicate_contigs.tsv",
+        summary=f"{REP}/duplicate_contigs_summary.txt",
+    log:
+        f"{OUT}/logs/duplicates/dup_table.log",
+    shell:
+        "python {input.script} --stats {input.stats} --paf-chromosomes {input.chromosomes} --paf-contigs {input.contigs} "
+        "--left-names {input.left} --groups {input.groups} {DUP_SETTINGS} "
+        "--table {output.table} --summary {output.summary} > {log} 2>&1"
 
 
 # ----------------------------------------------------------------------------------- reference
@@ -67,20 +950,78 @@ rule get_phix:
 
 
 rule build_reference:
-    """Join the parts into one FASTA, each sequence name given its part's prefix, PhiX last."""
+    """Join the parts into one FASTA, each sequence name given its part's prefix: the haplotypes
+    and organelles, then the unassigned contigs, then PhiX. The contigs that the duplicates table
+    marks `duplicate` are left out, whichever part they are in. The parts are chained with && so
+    that a part that fails stops the rule. Three checks follow: no sequence name occurs twice, no
+    duplicate is in the reference, and the reference holds every other sequence of its parts (as
+    many sequences as the parts have, less the duplicates)."""
     input:
         parts=[PARTS[p] for p in PARTS],
+        una=UNA["fasta"],
+        table=f"{REP}/duplicate_contigs.tsv",
         phix=f"{OUT}/ref/phix.fa",
     output:
-        fa=f"{OUT}/ref/{{ref}}/ref.fa",
-        fai=f"{OUT}/ref/{{ref}}/ref.fa.fai",
+        fa=f"{OUT}/ref/{REF0}/ref.fa",
+        fai=f"{OUT}/ref/{REF0}/ref.fa.fai",
+        left_out=f"{OUT}/ref/{REF0}/duplicates_left_out.txt",
     log:
-        f"{OUT}/logs/ref/{{ref}}.build.log",
+        f"{OUT}/logs/ref/{REF0}.build.log",
     params:
-        cmds=" ; ".join(f"seqkit seq -i {fa} | seqkit replace -p '^' -r '{p}_'" for p, fa in PARTS.items()),
+        cmds=" && ".join(f"seqkit seq -i {fa} | seqkit replace -p '^' -r '{p}_'" for p, fa in PARTS.items()),
+        names=r'''NR == 1 {for (i = 1; i <= NF; i++) if ($i == "duplicate") c = i; if (!c) exit 3; next} $c == "yes" {print $1}''',
     shell:
-        "(( {params.cmds} ; seqkit seq -i {input.phix} | seqkit replace -p '^' -r 'phix_' ) > {output.fa} "
-        "&& samtools faidx {output.fa}) 2> {log}"
+        "( awk -F'\\t' '{params.names}' {input.table} > {output.left_out} "
+        "&& ( {params.cmds} "
+        "&& seqkit seq -i {input.una} | seqkit replace -p '^' -r 'una_' "
+        "&& seqkit seq -i {input.phix} | seqkit replace -p '^' -r 'phix_' ) "
+        "| if [ -s {output.left_out} ]; then seqkit grep -v -f {output.left_out}; else cat; fi > {output.fa} "
+        "&& samtools faidx {output.fa} "
+        "&& test $(cut -f1 {output.fai} | sort | uniq -d | wc -l) -eq 0 "
+        "&& test $(cut -f1 {output.fai} | grep -c -x -F -f {output.left_out} || true) -eq 0 "
+        "&& test $(wc -l < {output.fai}) -eq $(( $(cat {input.parts} {input.una} {input.phix} | grep -c '>') - $(wc -l < {output.left_out}) )) "
+        ") 2> {log}"
+
+
+rule duplicates_in_reference:
+    """A check of the duplicate rule that does not rest on alignments: how many of the 21-mers of
+    each contig that was left out occur in the reference that was built without it, and the median
+    number of times those occur there (mash screen). One row per contig, the least found first.
+    A contig that Mash does not list shares no 21-mer with the reference and gets 0."""
+    input:
+        contigs=f"{DUP}/contigs.fa",
+        left_out=f"{OUT}/ref/{REF0}/duplicates_left_out.txt",
+        ref=f"{OUT}/ref/{REF0}/ref.fa",
+    output:
+        f"{REP}/duplicates_in_reference_{REF0}.tsv",
+    log:
+        f"{OUT}/logs/ref/{REF0}.duplicates_in_reference.log",
+    params:
+        prefix=f"{OUT}/ref/{REF0}/duplicates_left_out",
+        awk=r'''BEGIN {OFS = "\t"} FILENAME == ARGV[1] {split($2, k, "/"); found[$5] = k[1]; copies[$5] = $3; next} {n = ($1 in found) ? found[$1] : 0; print $1, $2, $3, n, sprintf("%.2f", $3 ? 100 * n / $3 : 0), ($1 in copies) ? copies[$1] : 0}''',
+    threads: 8
+    shell:
+        "(echo 'contig\tlength_bp\tkmers_sampled\tkmers_in_reference\tkmers_in_reference_pct\tmedian_copies_in_reference' > {output} "
+        "&& if [ -s {input.left_out} ]; then "
+        "seqkit grep -f {input.left_out} {input.contigs} | mash sketch -i -k {UNA[kmer]} -s {UNA[sketch_size]} -o {params.prefix} - "
+        "&& mash screen -p {threads} {params.prefix}.msh {input.ref} > {params.prefix}.screen.tsv "
+        "&& mash info -t {params.prefix}.msh | awk -F'\\t' 'NR > 1 {{print $3 \"\\t\" $2 \"\\t\" $1}}' > {params.prefix}.sketches.tsv "
+        "&& awk -F'\\t' '{params.awk}' {params.prefix}.screen.tsv {params.prefix}.sketches.tsv | sort -t$'\\t' -k5,5n -k1,1 >> {output}; fi) 2> {log}"
+
+
+rule reference_table:
+    """Sequences, bases and bases that are N in each part of a reference, in order. The masked
+    reference has the same sequences and lengths as the unmasked one, and more N."""
+    input:
+        f"{OUT}/ref/{{ref}}/ref.fa",
+    output:
+        f"{REP}/reference_{{ref}}.tsv",
+    log:
+        f"{OUT}/logs/ref/{{ref}}.table.log",
+    params:
+        awk=r'''BEGIN {OFS = "\t"; print "part", "sequences", "length_bp", "n_bp"} {p = $1; sub(/_.*/, "", p); if (!(p in n)) order[++k] = p; n[p]++; l[p] += $2; x[p] += $3; t += $2; u += $3} END {for (i = 1; i <= k; i++) print order[i], n[order[i]], l[order[i]], x[order[i]]; print "total", NR, t, u}''',
+    shell:
+        "(seqkit fx2tab -n -i -l -C N {input} | awk -F'\\t' '{params.awk}' > {output}) 2> {log}"
 
 
 rule bwa_index:
@@ -99,7 +1040,9 @@ rule bwa_index:
 rule map_unit:
     """Map one unit. The read group records library (SM, LB), run and flowcell (ID, PU).
     -K fixes the batch size so the output does not depend on the number of threads;
-    -Y keeps the full read in supplementary alignments (soft clipping)."""
+    -Y keeps the full read in supplementary alignments (soft clipping).
+    The thread counts are resources and not params, so that another thread setting does not make
+    Snakemake map everything again (it repeats a job whose params have changed)."""
     input:
         r1=f"{TRIMMED}/{{unit}}_R1.fastq.gz",
         r2=f"{TRIMMED}/{{unit}}_R2.fastq.gz",
@@ -109,18 +1052,20 @@ rule map_unit:
         temp(f"{OUT}/map/{{ref}}/units/{{unit}}.bam"),
     log:
         bwa=f"{OUT}/logs/map/{{ref}}/{{unit}}.bwa.log",
+        fixmate=f"{OUT}/logs/map/{{ref}}/{{unit}}.fixmate.log",
         sort=f"{OUT}/logs/map/{{ref}}/{{unit}}.sort.log",
     params:
         rg=lambda w: r"@RG\tID:{u}\tSM:{lib}\tLB:{lib}\tPL:ILLUMINA\tPU:{fc}.{u}".format(
             u=w.unit, lib=UNITS.loc[w.unit, "library"], fc=UNITS.loc[w.unit, "flowcell"]),
-        bwa_threads=T["bwa"],
-        sort_threads=T["sort"],
         tmp=lambda w, output: output[0] + ".tmp",
     threads: T["bwa"] + T["sort"]
+    resources:
+        bwa_threads=T["bwa"],
+        sort_threads=T["sort"],
     shell:
-        "bwa-mem2 mem -t {params.bwa_threads} -K 100000000 -Y -R '{params.rg}' {input.fa} {input.r1} {input.r2} 2> {log.bwa} "
-        "| samtools fixmate -m -u - - "
-        "| samtools sort -@ {params.sort_threads} -m 2G -T {params.tmp} -o {output} - 2> {log.sort}"
+        "bwa-mem2 mem -t {resources.bwa_threads} -K 100000000 -Y -R '{params.rg}' {input.fa} {input.r1} {input.r2} 2> {log.bwa} "
+        "| samtools fixmate -m -u - - 2> {log.fixmate} "
+        "| samtools sort -@ {resources.sort_threads} -m 2G -T {params.tmp} -o {output} - 2> {log.sort}"
 
 
 rule merge_markdup:
@@ -199,3 +1144,255 @@ rule multiqc:
         dirs=f"{FASTP} {OUT}/qc/map/{REF}",
     shell:
         "multiqc --force --outdir {params.outdir} {params.dirs} > {log} 2>&1"
+
+
+# -------------------------------------------------------------------------------------- copies
+# Where the reference holds a stretch more often, or less often, than the tree does. Evidence from
+# alignments of the reference to itself (scripts/copies_candidates.py) and from the depth of the
+# probe libraries on the unmasked reference. scripts/decide_masks.py holds the rules: what is
+# masked (replaced by N in the mapping reference) and what is excluded from calling.
+
+rule copies_sequences:
+    """The nuclear sequences of the unmasked reference (those whose names carry a haplotype's
+    prefix), in one file per haplotype and in one file together."""
+    input:
+        f"{OUT}/ref/{REF0}/ref.fa",
+    output:
+        haps=expand(f"{COP}/{{hap}}.fa", hap=HAPS),
+        fa=f"{COP}/nuclear.fa",
+        fai=f"{COP}/nuclear.fa.fai",
+    log:
+        f"{OUT}/logs/copies/sequences.log",
+    params:
+        cmds=" && ".join(f"seqkit grep -r -p '^{h}_' {OUT}/ref/{REF0}/ref.fa > {COP}/{h}.fa" for h in HAPS),
+    shell:
+        "( {params.cmds} && cat {output.haps} > {output.fa} && samtools faidx {output.fa} ) 2> {log}"
+
+
+rule copies_align:
+    """The nuclear sequences of one haplotype against those of another, or against themselves.
+    Against themselves, -D drops the alignment of every sequence to its own position. --eqx
+    writes matches and mismatches separately."""
+    input:
+        query=f"{COP}/{{hap}}.fa",
+        target=f"{COP}/{{hap2}}.fa",
+    output:
+        f"{COP}/{{hap}}_vs_{{hap2}}.paf",
+    log:
+        f"{OUT}/logs/copies/{{hap}}_vs_{{hap2}}.log",
+    params:
+        own=lambda w: "-D" if w.hap == w.hap2 else "",
+    threads: 12
+    shell:
+        "minimap2 -cx asm20 --eqx {params.own} -t {threads} {input.target} {input.query} > {output} 2> {log}"
+
+
+rule copies_gaps:
+    """The gaps: every run of N in the nuclear sequences, in the order of the reference. The check
+    at the end: the gaps hold as many bases as the sequences have N."""
+    input:
+        fa=f"{COP}/nuclear.fa",
+        fai=f"{COP}/nuclear.fa.fai",
+    output:
+        f"{COP}/gaps.bed",
+    log:
+        f"{OUT}/logs/copies/gaps.log",
+    shell:
+        "(gfastats -b g {input.fa} | cut -f1-3 | bedtools sort -g {input.fai} -i - > {output} "
+        "&& test $(awk '{{s += $3 - $2}} END {{print s + 0}}' {output}) -eq "
+        "$(seqkit fx2tab -n -i -C N {input.fa} | awk -F'\\t' '{{s += $2}} END {{print s + 0}}')) 2> {log}"
+
+
+rule copies_pieces:
+    """The pieces: the stretches of a sequence between two gaps, or between a gap and an end of
+    the sequence, of copies.piece_max_bp or less. -L leaves out the sequences without a gap."""
+    input:
+        gaps=f"{COP}/gaps.bed",
+        fa=f"{COP}/nuclear.fa",
+        fai=f"{COP}/nuclear.fa.fai",
+    output:
+        bed=f"{COP}/pieces.bed",
+        fa=f"{COP}/pieces.fa",
+    log:
+        f"{OUT}/logs/copies/pieces.log",
+    params:
+        max_bp=CP["piece_max_bp"],
+    shell:
+        "(bedtools complement -L -i {input.gaps} -g {input.fai} | awk '$3 - $2 <= {params.max_bp}' > {output.bed} "
+        "&& if [ -s {output.bed} ]; then bedtools getfasta -fi {input.fa} -bed {output.bed} -fo {output.fa}; "
+        "else : > {output.fa}; fi) 2> {log}"
+
+
+rule copies_align_pieces:
+    """Every piece against all nuclear sequences. -N 20 keeps up to 20 places per piece besides the
+    best one, which is the piece's own place."""
+    input:
+        target=f"{COP}/nuclear.fa",
+        query=f"{COP}/pieces.fa",
+    output:
+        f"{COP}/pieces_vs_nuclear.paf",
+    log:
+        f"{OUT}/logs/copies/pieces_vs_nuclear.log",
+    threads: 8
+    shell:
+        "if [ -s {input.query} ]; then minimap2 -cx asm20 --eqx -N 20 -t {threads} {input.target} {input.query} > {output} 2> {log}; "
+        "else : > {output}; fi"
+
+
+rule copies_candidates:
+    """The evidence from alignments alone: pair candidates, pieces with the duplicate rule applied,
+    and the divergence between the haplotypes."""
+    input:
+        script=f"{SCRIPTS}/copies_candidates.py",
+        lib=f"{SCRIPTS}/copies_lib.py",
+        fai=f"{COP}/nuclear.fa.fai",
+        pafs=expand(f"{COP}/{{hap}}_vs_{{hap2}}.paf", hap=HAPS, hap2=HAPS),
+        pieces_bed=f"{COP}/pieces.bed",
+        pieces_paf=f"{COP}/pieces_vs_nuclear.paf",
+    output:
+        pairs=f"{COP}/pair_candidates.tsv",
+        pieces=f"{COP}/pieces.tsv",
+        divergence=f"{COP}/haplotype_divergence.tsv",
+    log:
+        f"{OUT}/logs/copies/candidates.log",
+    shell:
+        "python {input.script} --fai {input.fai} --paf {input.pafs} --pieces-bed {input.pieces_bed} --pieces-paf {input.pieces_paf} "
+        "--candidate-min-bp {CP[candidate_min_bp]} --candidate-max-divergence {CP[candidate_max_divergence_pct]} "
+        "--tandem-min-shift {CP[tandem_min_shift_bp]} "
+        "--piece-min-matched {CP[piece_min_matched_pct]} --piece-max-divergence {CP[piece_max_divergence_pct]} "
+        "--pairs {output.pairs} --pieces {output.pieces} --divergence {output.divergence} > {log} 2>&1"
+
+
+rule copies_decide:
+    """The rules (first lines of scripts/decide_masks.py): what is masked, what is excluded, and
+    the tables and the summary that say why. Depth is that of the probe libraries on the unmasked
+    reference, in the windows of rule depth."""
+    input:
+        script=f"{SCRIPTS}/decide_masks.py",
+        lib=f"{SCRIPTS}/copies_lib.py",
+        fai=f"{COP}/nuclear.fa.fai",
+        gaps=f"{COP}/gaps.bed",
+        pairs=f"{COP}/pair_candidates.tsv",
+        pieces=f"{COP}/pieces.tsv",
+        divergence=f"{COP}/haplotype_divergence.tsv",
+        dups=f"{REP}/duplicate_contigs.tsv",
+        q0=expand(f"{OUT}/qc/map/{REF0}/depth/{{library}}.Q0.regions.bed.gz", library=PROBE),
+        q30=expand(f"{OUT}/qc/map/{REF0}/depth/{{library}}.Q30.regions.bed.gz", library=PROBE),
+        flagstat=expand(f"{OUT}/qc/map/{REF0}/{{library}}.flagstat.txt", library=PROBE),
+    output:
+        masked_table=f"{REP}/masked_regions.tsv",
+        masked_bed=f"{REP}/masked_regions.bed",
+        excluded_table=f"{REP}/excluded_regions.tsv",
+        excluded_bed=f"{REP}/excluded_regions.bed",
+        pairs=f"{REP}/near_identical_pairs.tsv",
+        pieces=f"{REP}/pieces_between_gaps.tsv",
+        dups=f"{REP}/duplicate_contigs_depth.tsv",
+        runs=f"{REP}/depth_runs.tsv",
+        windows=f"{COP}/depth_windows.tsv.gz",
+        summary=f"{REP}/copies_summary.txt",
+    log:
+        f"{OUT}/logs/copies/decide.log",
+    params:
+        probe=" ".join(PROBE),
+        pattern=UNP["chromosome_pattern"],
+    shell:
+        "python {input.script} --fai {input.fai} --chromosome-pattern '{params.pattern}' --gaps {input.gaps} "
+        "--pairs {input.pairs} --pieces {input.pieces} --divergence {input.divergence} --duplicate-contigs {input.dups} "
+        "--depth-q0 {input.q0} --depth-q30 {input.q30} --probe {params.probe} --flagstat {input.flagstat} --window {CP[window]} "
+        "--pair-min-bp {CP[pair_min_bp]} --pair-max-divergence {CP[pair_max_divergence_pct]} --gap-touch-bp {CP[gap_touch_bp]} "
+        "--max-other-masked-pct {CP[max_other_masked_pct]} --one-copy-below {CP[one_copy_below]} --two-copies-from {CP[two_copies_from]} "
+        "--run-none {CP[run_none]} --run-low {CP[run_low]} --run-high {CP[run_high]} --run-smooth {CP[run_smooth_windows]} "
+        "--run-min-bp {CP[run_min_bp]} "
+        "--masked-table {output.masked_table} --masked-bed {output.masked_bed} --excluded-table {output.excluded_table} "
+        "--excluded-bed {output.excluded_bed} --pairs-table {output.pairs} --pieces-table {output.pieces} "
+        "--duplicates-table {output.dups} --runs-table {output.runs} --windows {output.windows} --summary {output.summary} > {log} 2>&1"
+
+
+rule copies_figures:
+    """Depth along every chromosome with the masked and the excluded stretches, the depth tests,
+    and one close-up for every large group of masked stretches. The close-ups are listed in
+    copies_closeups.txt, because how many there are depends on the genome."""
+    input:
+        script=f"{SCRIPTS}/copies_figures.py",
+        lib=f"{SCRIPTS}/copies_lib.py",
+        fai=f"{COP}/nuclear.fa.fai",
+        gaps=f"{COP}/gaps.bed",
+        windows=f"{COP}/depth_windows.tsv.gz",
+        masked=f"{REP}/masked_regions.tsv",
+        excluded=f"{REP}/excluded_regions.tsv",
+        pairs=f"{REP}/near_identical_pairs.tsv",
+        dups=f"{REP}/duplicate_contigs_depth.tsv",
+        pafs=expand(f"{COP}/{{hap}}_vs_{{hap2}}.paf", hap=HAPS, hap2=HAPS),
+    output:
+        depth=f"{REP}/copies_depth.png",
+        tests=f"{REP}/copies_tests.png",
+        closeups=f"{REP}/copies_closeups.txt",
+    log:
+        f"{OUT}/logs/copies/figures.log",
+    params:
+        pattern=UNP["chromosome_pattern"],
+        probe=" ".join(PROBE),
+    shell:
+        "python {input.script} --fai {input.fai} --chromosome-pattern '{params.pattern}' --gaps {input.gaps} --windows {input.windows} "
+        "--masked {input.masked} --excluded {input.excluded} --pairs {input.pairs} --duplicates {input.dups} --paf {input.pafs} "
+        "--probe {params.probe} --one-copy-below {CP[one_copy_below]} --two-copies-from {CP[two_copies_from]} "
+        "--pair-max-divergence {CP[pair_max_divergence_pct]} --closeup-min-bp {CP[closeup_min_bp]} --closeup-join-bp {CP[closeup_join_bp]} "
+        "--depth-figure {output.depth} --tests-figure {output.tests} --closeups {output.closeups} > {log} 2>&1"
+
+
+# ---------------------------------------------------------------------------- reference, masked
+
+rule mask_reference:
+    """The mapping reference: the unmasked reference with the stretches of masked_regions.bed
+    replaced by N. Two checks follow, and the rule fails if either does not hold: the sequences
+    and their lengths are those of the unmasked reference, and the reference has gained exactly as
+    many N as the masked stretches had bases that were not N. The numbers are written to the log."""
+    input:
+        fa=f"{OUT}/ref/{REF0}/ref.fa",
+        fai=f"{OUT}/ref/{REF0}/ref.fa.fai",
+        bed=f"{REP}/masked_regions.bed",
+    output:
+        fa=f"{OUT}/ref/{REF}/ref.fa",
+        fai=f"{OUT}/ref/{REF}/ref.fa.fai",
+    log:
+        f"{OUT}/logs/ref/{REF}.mask.log",
+    params:
+        total=r"""awk -F'\t' '{s += $2} END {print s + 0}'""",
+        masked_acgt=r"""awk -F'\t' '!/^#/ {s += $3 - $2 - $10} END {print s + 0}'""",
+    shell:
+        "(if [ -s {input.bed} ]; then bedtools maskfasta -fi {input.fa} -bed {input.bed} -fo {output.fa}; else cp {input.fa} {output.fa}; fi "
+        "&& samtools faidx {output.fa} "
+        "&& cmp <(cut -f1,2 {input.fai}) <(cut -f1,2 {output.fai}) "
+        "&& before=$(seqkit fx2tab -n -i -C N {input.fa} | {params.total}) "
+        "&& after=$(seqkit fx2tab -n -i -C N {output.fa} | {params.total}) "
+        "&& masked=$(if [ -s {input.bed} ]; then cut -f1-3 {input.bed} | bedtools nuc -fi {input.fa} -bed - | {params.masked_acgt}; else echo 0; fi) "
+        "&& echo \"same sequences and lengths as the unmasked reference: yes. N before: $before; N after: $after; "
+        "gained: $((after - before)); bases of the masked stretches that were not N: $masked\" >&2 "
+        "&& test $((after - before)) -eq $masked) 2> {log}"
+
+
+rule masked_in_reference:
+    """A check of the masking that does not rest on alignments: how many of the 21-mers of each
+    masked stretch still occur in the masked reference, and the median number of times those
+    occur there (mash screen, as in rule duplicates_in_reference). One row per masked stretch,
+    the least found first. A stretch was masked because the reference holds its sequence a
+    second time, so nearly all of its 21-mers should still be found."""
+    input:
+        unmasked=f"{OUT}/ref/{REF0}/ref.fa",
+        bed=f"{REP}/masked_regions.bed",
+        ref=f"{OUT}/ref/{REF}/ref.fa",
+    output:
+        f"{REP}/masked_in_reference_{REF}.tsv",
+    log:
+        f"{OUT}/logs/ref/{REF}.masked_in_reference.log",
+    params:
+        prefix=f"{OUT}/ref/{REF}/masked_stretches",
+        awk=r'''BEGIN {OFS = "\t"} FILENAME == ARGV[1] {split($2, k, "/"); found[$5] = k[1]; copies[$5] = $3; next} {n = ($1 in found) ? found[$1] : 0; print $1, $2, $3, n, sprintf("%.2f", $3 ? 100 * n / $3 : 0), ($1 in copies) ? copies[$1] : 0}''',
+    threads: 8
+    shell:
+        "(echo 'masked_stretch\tlength_bp\tkmers_sampled\tkmers_in_reference\tkmers_in_reference_pct\tmedian_copies_in_reference' > {output} "
+        "&& if [ -s {input.bed} ]; then "
+        "cut -f1-3 {input.bed} | bedtools getfasta -fi {input.unmasked} -bed - | mash sketch -i -k {UNA[kmer]} -s {UNA[sketch_size]} -o {params.prefix} - "
+        "&& mash screen -p {threads} {params.prefix}.msh {input.ref} > {params.prefix}.screen.tsv "
+        "&& mash info -t {params.prefix}.msh | awk -F'\\t' 'NR > 1 {{print $3 \"\\t\" $2 \"\\t\" $1}}' > {params.prefix}.sketches.tsv "
+        "&& awk -F'\\t' '{params.awk}' {params.prefix}.screen.tsv {params.prefix}.sketches.tsv | sort -t$'\\t' -k5,5n -k1,1 >> {output}; fi) 2> {log}"

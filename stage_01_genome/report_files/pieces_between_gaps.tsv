@@ -1,0 +1,13 @@
+piece_seq	piece_start	piece_end	length_bp	lies_between	other_sequence	other_start	other_end	strand	matched_pct	divergence_pct	differing_bases	alignments	stretch_ratio	duplicate	relative_depth	copies_in_tree	verdict	decision
+dec_Chr02_RagTag	20390689	20465396	74707	gap and gap	dec_Chr02_RagTag	16070100	16144805	+	100.0	0.0	3	1	1.0	yes	0.56	1.1	one copy	masked (M1)
+dec_Chr02_RagTag	20465496	20570593	105097	gap and gap	dec_Chr02_RagTag	16180779	16285875	+	100.0	0.0	2	1	1.0	yes	0.81	1.65	two copies	masked (M1)
+dec_Chr02_RagTag	20570693	20640104	69411	gap and gap	dec_Chr02_RagTag	19169683	19239094	-	100.0	0.0	1	1	1.0	yes	0.61	1.21	one copy	masked (M1)
+dec_Chr02_RagTag	51347787	54846818	3499031	gap and sequence end					0.0					no	0.94			
+dec_Chr03_RagTag	31240839	31335995	95156	gap and gap	dec_h2tg000013l_RagTag	5357207	5452365	+	100.0	0.0	3	1	1.0	yes	0.54	1.1	one copy	masked (M1)
+dec_Chr05_RagTag	0	70166	70166	sequence start and gap	vir_Chr05_RagTag	163410	233577	+	100.0	0.0	3	1	1.0	yes	0.63	1.26	one copy	masked (M1)
+dec_Chr05_RagTag	57945228	60943432	2998204	gap and gap	vir_Chr05_RagTag	54309837	57297340	+	99.64	0.0	14784	1	0.996	yes	0.53	1.05	one copy	masked (M1)
+dec_Chr05_RagTag	62033945	62452533	418588	gap and gap	vir_Chr05_RagTag	58391127	58804079	+	98.65	0.03	22839	1	0.987	yes	0.67	1.33	unclear	masked (M1)
+dec_Chr05_RagTag	62826556	62999077	172521	gap and sequence end	vir_Chr05_RagTag	59176105	59346625	+	98.84	0.01	2016	1	0.988	yes	0.55	1.11	one copy	masked (M1)
+vir_Chr02_RagTag	17894409	18263728	369319	gap and gap					0.0					no	2.0			
+vir_Chr02_RagTag	18263828	18330524	66696	gap and gap	vir_Chr02_RagTag	19281277	19347974	+	100.0	0.0	2	1	1.0	yes	0.52	1.03	one copy	masked (M1)
+vir_Chr02_RagTag	18330624	18392075	61451	gap and gap	dec_Chr02_RagTag	32402330	32463783	+	100.0	0.0	3	1	1.0	yes	0.5	1.02	one copy	masked (M1)

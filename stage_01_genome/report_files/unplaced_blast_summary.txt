@@ -1,0 +1,148 @@
+BLAST of the unplaced contigs of the two haplotypes: summary
+============================================================
+Search: core_nt.megablast. Database core_nt: snapshot 2026-10-22-01-05-01, 131,880,465 sequences, 1,089,667,566,791 bases
+Organism groups that count as plant (BLAST's names): clubmosses, eudicots, ferns, flowering plants, green algae, green plants, hornworts, land plants, liverworts, monocots, mosses, seed plants, vascular plants
+
+Contigs
+  dec: 100 contigs, 19,515,047 bp (shortest 24,809, median 74,903, longest 6,681,314); GC 34.7 to 42.8%
+  vir: 71 contigs, 8,300,348 bp (shortest 44,039, median 75,927, longest 732,536); GC 35.4 to 43.9%
+  together: 171 contigs, 27,815,395 bp, 0 N
+  windows: 2865, of which 2694 of 10,000 bp and 171 shorter (the last of each contig; shortest 14 bp)
+  GC content of the full-length windows: lowest 30.0%, median 39.5%, highest 48.8%; outside 30 to 50%: 1
+
+Matches
+  alignments: 117,987, to 27,146 database sequences
+  alignments by organism group: eudicots 114,419, monocots 2,575, flowering plants 832, viruses 75, seed plants 26, bacteria 9, turtles 9, spirochetes 7, mycoplasmas 6, cyanobacteria 6, ferns 4, basidiomycete fungi 3, eukaryotes 3, crustaceans 2, wasps, ants & bees 2, lizards & snakes 1, g-proteobacteria 1, clubmosses 1, a-proteobacteria 1, downy mildews 1, green plants 1, green algae 1, red algae 1, rodents 1
+  megablast: 2865 windows searched; 2479 have at least one alignment; they hold 24,150,206 bp (86.8% of all bases)
+      111,953 alignments; windows at the limit of 50 database sequences: 688; share of a window covered by its alignments: median 23.3%
+      identity to the best subject: median 87.7%, lowest 69.9%, highest 100.0%
+      organism group of the best subject (windows): eudicots 2470, monocots 7, flowering plants 2
+  dc-megablast: 386 windows searched (those that megablast left without an alignment); 118 have at least one alignment; they hold 1,093,319 bp (3.9% of all bases)
+      6,034 alignments; windows at the limit of 50 database sequences: 33; share of a window covered by its alignments: median 14.2%
+      identity to the best subject: median 74.0%, lowest 65.1%, highest 93.9%
+      organism group of the best subject (windows): eudicots 116, monocots 1, wasps, ants & bees 1
+  windows with at least one alignment to a plant: 2597 of 2865; they hold 25,243,525 bp (90.8% of the bases)
+  windows whose alignments are all to organisms that are not plants: 0
+  windows without any alignment: 268; they hold 2,571,870 bp (9.2% of the bases)
+  contigs with an alignment to a plant in every window: 153 of 171; in no window: 1
+  bases covered by an alignment: 6,674,613 (24.0%)
+  bases covered by an alignment to a plant: 6,673,895 (24.0%)
+  bases covered only by alignments to organisms that are not plants: 718 (0.003%), in 9 windows of 6 contigs
+  bases covered by an alignment to chloroplast sequence: 67,020 (0.2%), in 145 windows of 61 contigs
+  bases covered by an alignment to mitochondrion sequence: 125,940 (0.5%), in 165 windows of 65 contigs
+  bases covered by an alignment to rrna sequence: 1,933 (0.0%), in 8 windows of 1 contigs
+
+By haplotype
+  A window is 'plant' if the organism group of its best subject is a plant group, 'not plant' if it is another group.
+                       contigs          bp  windows  plant  not plant  no match  matched bp  by a plant  only others
+  dec                      100  19,515,047     2001   1773          0       228   4,480,393   4,479,797          596
+  vir                       71   8,300,348      864    823          1        40   2,194,220   2,194,098          122
+  organism group of the best subject, dec (windows): eudicots 1766, monocots 6, flowering plants 1
+  organism group of the best subject, vir (windows): eudicots 820, monocots 2, wasps, ants & bees 1, flowering plants 1
+
+Most common organisms of the best subject (windows)
+  Eucalyptus grandis                            1985
+  Syzygium oleosum                               286
+  Rhodamnia argentea                              85
+  Rutidosis leptorrhynchoides                     31
+  Turnera subulata                                25
+  Vitis vinifera                                  15
+  Cannabis sativa                                 12
+  Psidium guajava                                 11
+  Gongronemopsis tenacissima                       7
+  Lycium barbarum                                  7
+  Glycine max                                      6
+  Cucumis melo                                     6
+  Eucalyptus camaldulensis                         6
+  Ziziphus jujuba                                  5
+  Malus domestica                                  4
+
+Windows without any alignment
+  268 windows, 2,571,870 bp, in 18 contigs; of full length: 255
+  GC content of those of full length: lowest 30.0%, median 42.5%, highest 44.4%
+  longest stretch of a contig without any alignment: 1,170,000 bp (dec_h2tg000022l)
+  stretches of consecutive windows without any alignment: one window 14, two 1, three to five 2, more than five 8
+  share of a window's sampled 21-mers that occur in the chromosomes of the assembly (267 windows; 1 have no 21-mers, being shorter than that or made of N):
+      lowest 9.8%, median 62.3%, highest 100.0%; under 5%: 0 windows, 5 to 50%: 62, 50 to 90%: 123, 90% or more: 82
+      windows under 5%, which match neither the database nor the chromosomes: 0
+
+Contigs by the share of their windows that have an alignment to a plant
+  all             153 contigs    23,000,772 bp
+  90% or more       6 contigs       992,362 bp
+  50 to 90%         8 contigs       641,200 bp
+  under 50%         3 contigs     3,099,468 bp
+  none              1 contigs        81,593 bp
+
+Contigs that are mostly organelle or rDNA sequence (share of their bases matching such sequence)
+  chloroplast: 0 contigs at 20% or more
+  mitochondrion: 1 contigs at 20% or more:
+      vir_h1tg000069l_RagTag  122,550 bp  GC 41.03%  31.2%
+  rrna: 0 contigs at 20% or more
+
+Contigs without any alignment: 1
+  dec_h1tg000357l_RagTag  81,593 bp  GC 42.75%
+
+Bases covered only by organisms that are not plants, by the group of the window's best subject that is not a plant (windows, bases)
+  basidiomycete fungi              2           554
+  wasps, ants & bees               1           121
+  mycoplasmas                      1            20
+  viruses                          1             9
+  cyanobacteria                    1             7
+  crustaceans                      2             6
+  eukaryotes                       1             1
+
+Windows to look at: best subject not a plant, or bases covered only by organisms that are not plants: 9
+  dec_h2tg000013l_RagTag:2,700,001-2,710,000 (10,000 bp, GC 35.86%): 1,009 bp matched, 989 by a plant, 20 only by others; best subjects:
+      1. Glycine max [eudicots] AC235281: 759 bp at 71.7% identity; Glycine max strain Williams 82 clone GM_WBb0050D02, complete sequence
+      2. Glycine max [eudicots] AC235394: 759 bp at 71.7% identity; Glycine max strain Williams 82 clone GM_WBb0118C23, complete sequence
+      3. Glycine max [eudicots] AC235046: 759 bp at 71.0% identity; Glycine max strain Williams 82 clone GM_WBb0017A04, complete sequence
+      4. Glycine max [eudicots] AC235050: 759 bp at 71.0% identity; Glycine max strain Williams 82 clone GM_WBb0070L10, complete sequence
+      5. Glycine max [eudicots] AC235452: 759 bp at 71.0% identity; Glycine max strain Williams 82 clone GM_WBb0166E13, complete sequence
+  dec_h2tg000013l_RagTag:5,070,001-5,080,000 (10,000 bp, GC 41.97%): 1,443 bp matched, 1,164 by a plant, 279 only by others; best subjects:
+      1. Syzygium oleosum [eudicots] XM_056315786: 551 bp at 80.2% identity; PREDICTED: Syzygium oleosum uncharacterized LOC115666279 (LOC115666279
+      2. Eucalyptus grandis [eudicots] XR_005546782: 298 bp at 86.2% identity; PREDICTED: Eucalyptus grandis uncharacterized LOC120288660 (LOC1202886
+      3. Pisolithus tinctorius [basidiomycete fungi] L38783: 279 bp at 87.3% identity; Pisolithus tinctorius (F00049) mRNA, EST0079
+      4. Eucalyptus grandis [eudicots] XM_039299890: 241 bp at 88.4% identity; PREDICTED: Eucalyptus grandis uncharacterized PE-PGRS family protein P
+      5. Eucalyptus grandis [eudicots] XM_010070554: 104 bp at 88.5% identity; PREDICTED: Eucalyptus grandis spidroin-1-like (LOC104455830), mRNA
+  dec_h2tg000013l_RagTag:5,110,001-5,120,000 (10,000 bp, GC 42.42%): 1,592 bp matched, 1,317 by a plant, 275 only by others; best subjects:
+      1. Eucalyptus grandis [eudicots] XM_039313425: 431 bp at 81.5% identity; PREDICTED: Eucalyptus grandis uncharacterized LOC120293706 (LOC1202937
+      2. Eucalyptus grandis [eudicots] XM_039309773: 431 bp at 76.6% identity; PREDICTED: Eucalyptus grandis uncharacterized mitochondrial protein At
+      3. Pisolithus tinctorius [basidiomycete fungi] L38783: 275 bp at 86.5% identity; Pisolithus tinctorius (F00049) mRNA, EST0079
+      4. Syzygium oleosum [eudicots] XM_056315786: 256 bp at 83.8% identity; PREDICTED: Syzygium oleosum uncharacterized LOC115666279 (LOC115666279
+      5. Peperomia caperata [flowering plants] AY959245: 241 bp at 76.2% identity; Peperomia caperata clone 9 ty3/gypsy-like retrotransposon reverse tran
+  dec_h2tg000241l_RagTag:10,001-20,000 (10,000 bp, GC 41.16%): 2,646 bp matched, 2,643 by a plant, 3 only by others; best subjects:
+      1. Syzygium oleosum [eudicots] XM_056317967: 2,043 bp at 82.1% identity; PREDICTED: Syzygium oleosum disease resistance protein RPM1-like (LOC1
+      2. Eucalyptus grandis [eudicots] XM_010057908: 585 bp at 87.8% identity; PREDICTED: Eucalyptus grandis SKP1-like protein 1B (LOC104444261), mRN
+      3. Rhodamnia argentea [eudicots] XM_030671362: 463 bp at 82.8% identity; PREDICTED: Rhodamnia argentea SKP1-like protein 1B (LOC115738666), mRN
+      4. Eucalyptus grandis [eudicots] XM_039313341: 303 bp at 82.5% identity; PREDICTED: Eucalyptus grandis disease resistance RPP8-like protein 3 (
+      5. Rhodamnia argentea [eudicots] XM_030671363: 280 bp at 77.8% identity; PREDICTED: Rhodamnia argentea SKP1-like protein 1B (LOC115738667), mRN
+  dec_h2tg000241l_RagTag:40,001-50,000 (10,000 bp, GC 41.04%): 2,330 bp matched, 2,327 by a plant, 3 only by others; best subjects:
+      1. Syzygium oleosum [eudicots] XM_056317967: 2,043 bp at 82.2% identity; PREDICTED: Syzygium oleosum disease resistance protein RPM1-like (LOC1
+      2. Eucalyptus grandis [eudicots] XM_010057908: 280 bp at 90.0% identity; PREDICTED: Eucalyptus grandis SKP1-like protein 1B (LOC104444261), mRN
+      3. Eucalyptus grandis [eudicots] XM_039313341: 303 bp at 82.8% identity; PREDICTED: Eucalyptus grandis disease resistance RPP8-like protein 3 (
+      4. Rhodamnia argentea [eudicots] XM_030671362: 148 bp at 89.9% identity; PREDICTED: Rhodamnia argentea SKP1-like protein 1B (LOC115738666), mRN
+      5. Rhodamnia argentea [eudicots] XM_030679990: 135 bp at 82.5% identity; PREDICTED: Rhodamnia argentea SKP1-like protein 1B (LOC115744676), mRN
+  dec_h2tg000027l_RagTag:10,001-20,000 (10,000 bp, GC 37.51%): 2,626 bp matched, 2,617 by a plant, 9 only by others; best subjects:
+      1. Gongronemopsis tenacissima [eudicots] CP140457: 1,656 bp at 69.0% identity; Gongronemopsis tenacissima chromosome B7
+      2. Aristotelia chilensis virus 1 [viruses] KJ094314: 1,628 bp at 67.1% identity; Aristotelia chilensis virus 1 isolate AcPLV-1 movement protein and rev
+      3. Gongronemopsis tenacissima [eudicots] CP140453: 1,656 bp at 68.8% identity; Gongronemopsis tenacissima chromosome A7
+      4. Gongronemopsis tenacissima [eudicots] CP140455: 1,448 bp at 68.1% identity; Gongronemopsis tenacissima chromosome B5
+      5. Gongronemopsis tenacissima [eudicots] CP140444: 1,448 bp at 68.0% identity; Gongronemopsis tenacissima chromosome A5
+  dec_h1tg000133l_RagTag:30,001-40,000 (10,000 bp, GC 39.28%): 2,485 bp matched, 2,478 by a plant, 7 only by others; best subjects:
+      1. Eucalyptus grandis [eudicots] XR_005550395: 977 bp at 89.3% identity; PREDICTED: Eucalyptus grandis uncharacterized LOC120292787 (LOC1202927
+      2. Eucalyptus grandis [eudicots] XM_010035697: 846 bp at 94.1% identity; PREDICTED: Eucalyptus grandis protein RAE1 (LOC104423208), mRNA
+      3. Syzygium oleosum [eudicots] XM_030615097: 817 bp at 92.2% identity; PREDICTED: Syzygium oleosum protein RAE1 (LOC115689120), mRNA
+      4. Rhodamnia argentea [eudicots] XM_030670441: 446 bp at 94.2% identity; PREDICTED: Rhodamnia argentea protein RAE1 (LOC115737977), transcript 
+      5. Rhodamnia argentea [eudicots] XM_030670442: 310 bp at 93.9% identity; PREDICTED: Rhodamnia argentea protein RAE1 (LOC115737977), transcript 
+  vir_h1tg000341l_RagTag:20,001-30,000 (10,000 bp, GC 36.94%): 322 bp matched, 201 by a plant, 121 only by others; best subjects:
+      1. Vespa velutina [wasps, ants & bees] XM_047500663: 118 bp at 77.0% identity; PREDICTED: Vespa velutina voltage-dependent calcium channel subunit al
+      2. Vespa velutina [wasps, ants & bees] XM_047500664: 118 bp at 77.0% identity; PREDICTED: Vespa velutina voltage-dependent calcium channel subunit al
+      3. Mus musculus [rodents] AC135081: 107 bp at 80.6% identity; Mus musculus BAC clone RP24-131A24 from chromosome 7, complete sequenc
+      4. Syzygium oleosum [eudicots] XM_030618603: 98 bp at 84.7% identity; PREDICTED: Syzygium oleosum putative pectinesterase/pectinesterase inh
+      5. Syzygium oleosum [eudicots] XM_056319405: 99 bp at 82.8% identity; PREDICTED: Syzygium oleosum uncharacterized LOC115675634 (LOC115675634
+  vir_h1tg000005l_RagTag:490,001-500,000 (10,000 bp, GC 43.82%): 3,111 bp matched, 3,110 by a plant, 1 only by others; best subjects:
+      1. Eucalyptus grandis [eudicots] XM_010031572: 1,427 bp at 92.4% identity; PREDICTED: Eucalyptus grandis cyclin-B1-3 (LOC104419797), transcript v
+      2. Eucalyptus grandis [eudicots] XM_039317150: 1,188 bp at 90.9% identity; PREDICTED: Eucalyptus grandis zinc finger BED domain-containing protei
+      3. Eucalyptus grandis [eudicots] XR_005546824: 574 bp at 92.9% identity; PREDICTED: Eucalyptus grandis uncharacterized LOC104424255 (LOC1044242
+      4. Eucalyptus grandis [eudicots] XR_005546602: 528 bp at 96.8% identity; PREDICTED: Eucalyptus grandis uncharacterized LOC104419547 (LOC1044195
+      5. Eucalyptus grandis [eudicots] XR_005546603: 528 bp at 96.8% identity; PREDICTED: Eucalyptus grandis uncharacterized LOC104419547 (LOC1044195

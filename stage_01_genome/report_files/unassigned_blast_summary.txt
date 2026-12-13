@@ -1,0 +1,445 @@
+BLAST of the unassigned contigs: summary
+========================================
+Search: core_nt.megablast. Database core_nt: snapshot 2026-10-22-01-05-01, 131,880,465 sequences, 1,089,667,566,791 bases
+Organism groups that count as plant (BLAST's names): clubmosses, eudicots, ferns, flowering plants, green algae, green plants, hornworts, land plants, liverworts, monocots, mosses, seed plants, vascular plants
+
+Contigs
+  unassigned: 117 contigs, 10,123,330 bp (shortest 30,917, median 68,000, longest 593,056); GC 30.7 to 55.5%
+  together: 117 contigs, 10,123,330 bp, 103,076 N
+  windows: 1071, of which 954 of 10,000 bp and 117 shorter (the last of each contig; shortest 47 bp)
+  full-length windows made of N (a gap): 10; they are left out of the GC numbers
+  GC content of the full-length windows: lowest 29.3%, median 39.6%, highest 56.6%; outside 30 to 50%: 93
+
+Matches
+  alignments: 56,228, to 14,031 database sequences
+  alignments by organism group: eudicots 51,677, ascomycete fungi 3,443, monocots 698, flowering plants 242, liverworts 39, fungi 36, bacteria 33, ferns 9, budding yeasts & allies 8, seed plants 8, basidiomycete fungi 6, mycoplasmas 6, a-proteobacteria 5, mosquitos 3, eukaryotes 2, high G+C Gram-positive bacteria 2, clubmosses 2, b-proteobacteria 2, haptophytes 2, enterobacteria 1, flies 1, cyanobacteria 1, smut fungi & allies 1, walking sticks 1
+  megablast: 1071 windows searched; 996 have at least one alignment; they hold 9,559,867 bp (94.4% of all bases)
+      54,602 alignments; windows at the limit of 50 database sequences: 367; share of a window covered by its alignments: median 27.1%
+      identity to the best subject: median 87.5%, lowest 69.8%, highest 100.0%
+      organism group of the best subject (windows): eudicots 944, ascomycete fungi 52
+  dc-megablast: 75 windows searched (those that megablast left without an alignment); 51 have at least one alignment; they hold 405,490 bp (4.0% of all bases)
+      1,626 alignments; windows at the limit of 50 database sequences: 10; share of a window covered by its alignments: median 17.8%
+      identity to the best subject: median 73.4%, lowest 65.1%, highest 92.0%
+      organism group of the best subject (windows): eudicots 44, ascomycete fungi 6, bacteria 1
+  windows with at least one alignment to a plant: 993 of 1071; they hold 9,470,698 bp (93.6% of the bases)
+  windows whose alignments are all to organisms that are not plants: 54
+  windows without any alignment: 24; they hold 157,973 bp (1.6% of the bases)
+  contigs with an alignment to a plant in every window: 97 of 117; in no window: 7
+  bases covered by an alignment: 3,018,515 (29.8%)
+  bases covered by an alignment to a plant: 2,880,058 (28.4%)
+  bases covered only by alignments to organisms that are not plants: 138,457 (1.368%), in 59 windows of 9 contigs
+  bases covered by an alignment to chloroplast sequence: 32,984 (0.3%), in 43 windows of 32 contigs
+  bases covered by an alignment to mitochondrion sequence: 67,513 (0.7%), in 51 windows of 37 contigs
+  bases covered by an alignment to rrna sequence: 259,655 (2.6%), in 54 windows of 6 contigs
+
+By haplotype, and for the unassigned contigs by their group in stage 1
+  A window is 'plant' if the organism group of its best subject is a plant group, 'not plant' if it is another group.
+                       contigs          bp  windows  plant  not plant  no match  matched bp  by a plant  only others
+  copy                     106   8,742,580      927    917          0        10   2,564,182   2,564,182            0
+  copy_lower_quality         1     217,880       22     22          0         0      53,414      53,414            0
+  rdna                       1     593,056       60     49          1        10     259,946     259,712          234
+  telomere                   1      35,155        4      0          0         4           0           0            0
+  other_organism             8     534,659       58      0         58         0     140,973       2,750      138,223
+  organism group of the best subject, copy (windows): eudicots 917
+  organism group of the best subject, copy_lower_quality (windows): eudicots 22
+  organism group of the best subject, rdna (windows): eudicots 49, bacteria 1
+  organism group of the best subject, telomere (windows): none
+  organism group of the best subject, other_organism (windows): ascomycete fungi 58
+
+Most common organisms of the best subject (windows)
+  Eucalyptus grandis                             708
+  Syzygium oleosum                               134
+  Lagerstroemia indica                            38
+  Rhodamnia argentea                              25
+  Rutidosis leptorrhynchoides                     19
+  Turnera subulata                                 8
+  Baudoinia panamericana UAMH 10762                7
+  Vitis vinifera                                   7
+  Recurvomyces mirabilis                           7
+  Zymoseptoria tritici                             7
+  Psidium guajava                                  5
+  Sphaerulina musiva SO2202                        4
+  Lycium barbarum                                  4
+  Ziziphus jujuba                                  4
+  Pseudocercospora fijiensis CIRAD86               3
+
+Windows without any alignment
+  24 windows, 157,973 bp, in 12 contigs; of full length: 14
+  GC content of those of full length: lowest 36.6%, median 42.8%, highest 42.9%
+  longest stretch of a contig without any alignment: 100,000 bp (una_h1tg000095l)
+  stretches of consecutive windows without any alignment: one window 10, two 0, three to five 1, more than five 1
+  share of a window's sampled 21-mers that occur in the chromosomes of the assembly (14 windows; 10 have no 21-mers, being shorter than that or made of N):
+      lowest 99.9%, median 100.0%, highest 100.0%; under 5%: 0 windows, 5 to 50%: 0, 50 to 90%: 0, 90% or more: 14
+      windows under 5%, which match neither the database nor the chromosomes: 0
+      una_h1tg000095l:330,001-340,000  10,000 bp  made of N
+      una_h1tg000095l:340,001-350,000  10,000 bp  made of N
+      una_h1tg000095l:350,001-360,000  10,000 bp  made of N
+      una_h1tg000095l:360,001-370,000  10,000 bp  made of N
+      una_h1tg000095l:370,001-380,000  10,000 bp  made of N
+      una_h1tg000095l:380,001-390,000  10,000 bp  made of N
+      una_h1tg000095l:390,001-400,000  10,000 bp  made of N
+      una_h1tg000095l:400,001-410,000  10,000 bp  made of N
+      una_h1tg000095l:410,001-420,000  10,000 bp  made of N
+      una_h1tg000095l:420,001-430,000  10,000 bp  made of N
+      una_h1tg000119l:170,001-180,000  10,000 bp  GC 36.58%  21-mers in the chromosomes 100.0%
+      una_h1tg000136l:80,001-80,047  47 bp  GC 27.66%  21-mers in the chromosomes 100.0%
+      una_h1tg000188l:50,001-51,613  1,613 bp  GC 31.68%  21-mers in the chromosomes 100.0%
+      una_h1tg000317l:40,001-41,737  1,737 bp  GC 36.04%  21-mers in the chromosomes 100.0%
+      una_h1tg000356l:50,001-51,892  1,892 bp  GC 38.0%  21-mers in the chromosomes 100.0%
+      una_h1tg000388l:1-10,000  10,000 bp  GC 42.85%  21-mers in the chromosomes 100.0%
+      una_h1tg000388l:10,001-20,000  10,000 bp  GC 42.88%  21-mers in the chromosomes 100.0%
+      una_h1tg000388l:20,001-30,000  10,000 bp  GC 42.84%  21-mers in the chromosomes 100.0%
+      una_h1tg000388l:30,001-35,155  5,155 bp  GC 42.89%  21-mers in the chromosomes 100.0%
+      una_h2tg000169l:80,001-81,253  1,253 bp  GC 35.99%  21-mers in the chromosomes 100.0%
+      una_h2tg000260l:70,001-70,683  683 bp  GC 34.41%  21-mers in the chromosomes 100.0%
+      una_h2tg000265l:110,001-114,851  4,851 bp  GC 36.84%  21-mers in the chromosomes 99.9%
+      una_h2tg000281l:60,001-60,273  273 bp  GC 29.3%  21-mers in the chromosomes 100.0%
+      una_h2tg000336l:100,001-100,469  469 bp  GC 49.25%  21-mers in the chromosomes 100.0%
+
+Contigs by the share of their windows that have an alignment to a plant
+  all              97 contigs     8,112,717 bp
+  90% or more       3 contigs       410,245 bp
+  50 to 90%         8 contigs     1,030,554 bp
+  under 50%         2 contigs       202,835 bp
+  none              7 contigs       366,979 bp
+
+Contigs that are mostly organelle or rDNA sequence (share of their bases matching such sequence)
+  chloroplast: 0 contigs at 20% or more
+  mitochondrion: 1 contigs at 20% or more:
+      una_h2tg000145l  50,302 bp  GC 30.72%  77.1%
+  rrna: 1 contigs at 20% or more:
+      una_h1tg000095l  593,056 bp  GC 54.7%  43.4%
+
+Contigs without any alignment: 1
+  una_h1tg000388l  35,155 bp  GC 42.86%
+
+Bases covered only by organisms that are not plants, by the group of the window's best subject that is not a plant (windows, bases)
+  ascomycete fungi                58       138,223
+  bacteria                         1           234
+
+Windows to look at: best subject not a plant, or bases covered only by organisms that are not plants: 59
+  una_h1tg000016l:1-10,000 (10,000 bp, GC 55.22%): 107 bp matched, 0 by a plant, 107 only by others; best subjects:
+      1. Trichophyton verrucosum HKI 0517 [ascomycete fungi] XM_003022787: 106 bp at 85.8% identity; Trichophyton verrucosum HKI 0517 uncharacterized protein (TRV_03057), 
+      2. Arthroderma uncinatum [ascomycete fungi] XM_033548971: 106 bp at 84.9% identity; Arthroderma uncinatum pre-mRNA-splicing factor srp1 (GIQ15_01554), par
+      3. Annulohypoxylon truncatum [ascomycete fungi] XM_047997369: 100 bp at 89.0% identity; Annulohypoxylon truncatum RNA-binding domain-containing protein (F4807
+      4. Fusarium oxysporum Fo47 [ascomycete fungi] XM_059612166: 107 bp at 81.8% identity; Fusarium oxysporum Fo47 splicing factor SR family protein (FOBCDRAFT_3
+      5. Colletotrichum higginsianum IMI 349063 [ascomycete fungi] XM_018304426: 99 bp at 87.9% identity; Colletotrichum higginsianum IMI 349063 Pre-mRNA splicing factor (CH63R
+  una_h1tg000016l:10,001-20,000 (10,000 bp, GC 56.4%): 1,362 bp matched, 0 by a plant, 1,362 only by others; best subjects:
+      1. Ramularia collo-cygni [ascomycete fungi] XM_023765614: 1,322 bp at 72.7% identity; Ramularia collo-cygni probable endosomal integral membrane protein (P2
+      2. Recurvomyces mirabilis [ascomycete fungi] XM_064841014: 1,119 bp at 79.2% identity; Recurvomyces mirabilis Transmembrane 9 superfamily member 2 (TMN2), pa
+      3. Baudoinia panamericana UAMH 10762 [ascomycete fungi] XM_007678891: 1,119 bp at 78.2% identity; Baudoinia panamericana UAMH 10762 uncharacterized protein (BAUCODRAFT_
+      4. Zasmidium cellare ATCC 36951 [ascomycete fungi] XM_033814902: 1,104 bp at 77.9% identity; Zasmidium cellare ATCC 36951 uncharacterized protein (M409DRAFT_61840)
+      5. Neohortaea acidophila [ascomycete fungi] XM_033731975: 1,101 bp at 75.5% identity; Neohortaea acidophila uncharacterized protein (BDY17DRAFT_274047), par
+  una_h1tg000016l:20,001-30,000 (10,000 bp, GC 54.87%): 3,738 bp matched, 0 by a plant, 3,738 only by others; best subjects:
+      1. Pseudocercospora fijiensis CIRAD86 [ascomycete fungi] XM_007930426: 2,395 bp at 76.8% identity; Pseudocercospora fijiensis CIRAD86 uncharacterized protein (MYCFIDRAFT
+      2. Cercospora beticola [ascomycete fungi] XM_023603565: 2,387 bp at 76.4% identity; Cercospora beticola DNA-dependent ATPase RAD54 (RAD54), partial mRNA
+      3. Lasiodiplodia theobromae [ascomycete fungi] XM_035510929: 2,391 bp at 73.7% identity; Lasiodiplodia theobromae DNA repair and recombination protein Rad54 (L
+      4. Fulvia fulva [ascomycete fungi] XM_047908448: 1,895 bp at 77.6% identity; Fulvia fulva DNA repair protein rhp54 (CLAFUR5_09300), partial mRNA
+      5. Ramularia collo-cygni [ascomycete fungi] XM_023776600: 1,902 bp at 77.4% identity; Ramularia collo-cygni probable MUS-25 Rad54 homolog MUS-25 (RCC_11379)
+  una_h1tg000016l:30,001-40,000 (10,000 bp, GC 55.38%): 3,908 bp matched, 0 by a plant, 3,908 only by others; best subjects:
+      1. Sphaerulina musiva SO2202 [ascomycete fungi] XM_016907665: 1,555 bp at 72.9% identity; Sphaerulina musiva SO2202 WD40 repeat-like protein (SEPMUDRAFT_156254)
+      2. Baudoinia panamericana UAMH 10762 [ascomycete fungi] XM_007678892: 1,342 bp at 79.0% identity; Baudoinia panamericana UAMH 10762 uncharacterized protein (BAUCODRAFT_
+      3. Saxophila tyrrhenica [ascomycete fungi] XM_064803544: 1,306 bp at 79.8% identity; Saxophila tyrrhenica Protein sof1 (sof1), partial mRNA
+      4. Neohortaea acidophila [ascomycete fungi] XM_033731976: 1,342 bp at 77.6% identity; Neohortaea acidophila WD40-repeat-containing domain protein (BDY17DRAF
+      5. Diplodia seriata [ascomycete fungi] XM_066778339: 1,341 bp at 73.4% identity; Diplodia seriata Protein sof1 (sof1), partial mRNA
+  una_h1tg000016l:40,001-50,000 (10,000 bp, GC 53.99%): 2,159 bp matched, 0 by a plant, 2,159 only by others; best subjects:
+      1. Baudoinia panamericana UAMH 10762 [ascomycete fungi] XM_007678541: 802 bp at 68.1% identity; Baudoinia panamericana UAMH 10762 uncharacterized protein (BAUCODRAFT_
+      2. Zasmidium cellare ATCC 36951 [ascomycete fungi] XM_033803299: 648 bp at 72.2% identity; Zasmidium cellare ATCC 36951 uncharacterized protein (M409DRAFT_15687)
+      3. Baudoinia panamericana UAMH 10762 [ascomycete fungi] XM_007678623: 587 bp at 72.9% identity; Baudoinia panamericana UAMH 10762 uncharacterized protein (BAUCODRAFT_
+      4. Saxophila tyrrhenica [ascomycete fungi] XM_064803541: 506 bp at 74.6% identity; Saxophila tyrrhenica uncharacterized protein (LTR77_006299), partial m
+      5. Zymoseptoria tritici [ascomycete fungi] CP062565: 551 bp at 67.9% identity; Zymoseptoria tritici isolate M4_8 chromosome 6_12.03
+  una_h1tg000016l:50,001-56,568 (6,568 bp, GC 53.76%): 415 bp matched, 0 by a plant, 415 only by others; best subjects:
+      1. Dissoconium aciculare CBS 342.82 [ascomycete fungi] XM_033601206: 415 bp at 76.7% identity; Dissoconium aciculare CBS 342.82 Ureohydrolase (K489DRAFT_316988), par
+      2. Uncinocarpus reesii 1704 [ascomycete fungi] XM_002582623: 369 bp at 77.7% identity; Uncinocarpus reesii 1704 arginase (UREG_07442), partial mRNA
+      3. Penicillium cinerascens [ascomycete fungi] XM_058450327: 267 bp at 77.7% identity; Penicillium cinerascens arginase (N7498_003265), partial mRNA
+      4. Cucurbitaria berberidis CBS 394.84 [ascomycete fungi] XM_040932975: 256 bp at 74.1% identity; Cucurbitaria berberidis CBS 394.84 Ureohydrolase (K460DRAFT_364268), m
+  una_h1tg000095l:590,001-593,056 (3,056 bp, GC 56.94%): 387 bp matched, 153 by a plant, 234 only by others; best subjects:
+      1. Sorangium cellulosum [bacteria] CP012672: 234 bp at 70.0% identity; Sorangium cellulosum strain So ce836 chromosome, complete genome
+      2. Sorangium sp. So ce836 [bacteria] CP102233: 234 bp at 70.0% identity; Sorangium sp. So ce836 strain Soce836 chromosome, complete genome
+      3. Sorangium sp. So ce834 [bacteria] CP150351: 208 bp at 71.6% identity; Sorangium sp. So ce834 chromosome, complete genome
+      4. Sorangium sp. So ce1871 [bacteria] CP150370: 208 bp at 69.2% identity; Sorangium sp. So ce1871 chromosome, complete genome
+      5. Sorangium sp. So ce385 [bacteria] CP150337: 207 bp at 69.5% identity; Sorangium sp. So ce385 chromosome, complete genome
+  una_h1tg000197l:1-10,000 (10,000 bp, GC 54.51%): 868 bp matched, 0 by a plant, 868 only by others; best subjects:
+      1. Fulvia fulva [ascomycete fungi] XM_047911970: 811 bp at 85.7% identity; Fulvia fulva putative tetrahydroxynaphthalene reductase (CLAFUR5_12822
+      2. Cladosporium halotolerans [ascomycete fungi] XM_069372946: 793 bp at 85.5% identity; Cladosporium halotolerans putative tetrahydroxynaphthalene reductase (
+      3. Dissoconium aciculare CBS 342.82 [ascomycete fungi] XM_033604186: 849 bp at 79.4% identity; Dissoconium aciculare CBS 342.82 NAD(P)-binding protein (K489DRAFT_377
+      4. Aureobasidium melanogenum [ascomycete fungi] MT007949: 793 bp at 83.6% identity; Aureobasidium melanogenum isolate P16 1,3,8-trihydroxylaph mRNA, compl
+      5. Aureobasidium pullulans EXF-150 [ascomycete fungi] XM_029900900: 792 bp at 83.2% identity; Aureobasidium pullulans EXF-150 ESC reductase (M438DRAFT_277099), part
+  una_h1tg000197l:10,001-20,000 (10,000 bp, GC 56.15%): 467 bp matched, 0 by a plant, 467 only by others; best subjects:
+      1. Sphaerulina musiva SO2202 [ascomycete fungi] XM_016909969: 467 bp at 73.3% identity; Sphaerulina musiva SO2202 glycoside hydrolase family 13 protein (SEPMU
+  una_h1tg000197l:20,001-30,000 (10,000 bp, GC 55.55%): 693 bp matched, 0 by a plant, 693 only by others; best subjects:
+      1. Cercospora beticola [ascomycete fungi] XM_023599658: 693 bp at 73.6% identity; Cercospora beticola ubiquitin carboxyl-terminal hydrolase (RHO25_00747
+      2. Saxophila tyrrhenica [ascomycete fungi] XM_064806364: 552 bp at 76.7% identity; Saxophila tyrrhenica ubiquitinyl hydrolase 1 (YUH1), partial mRNA
+      3. Didymella exigua CBS 183.55 [ascomycete fungi] XM_033592787: 234 bp at 77.9% identity; Didymella exigua CBS 183.55 cysteine proteinase (M421DRAFT_421302), mR
+      4. Hyaloscypha bicolor E [ascomycete fungi] XM_024878589: 89 bp at 86.5% identity; Hyaloscypha bicolor E cysteine proteinase (K444DRAFT_599741), mRNA
+  una_h1tg000197l:30,001-40,000 (10,000 bp, GC 54.76%): 848 bp matched, 0 by a plant, 848 only by others; best subjects:
+      1. Baudoinia panamericana UAMH 10762 [ascomycete fungi] XM_007682806: 848 bp at 74.7% identity; Baudoinia panamericana UAMH 10762 uncharacterized protein (BAUCODRAFT_
+      2. Mycothermus thermophilus [ascomycete fungi] XM_069366961: 255 bp at 73.2% identity; Mycothermus thermophilus uncharacterized protein (VTJ04DRAFT_8515), pa
+      3. Verticillium dahliae VdLs.17 [ascomycete fungi] XM_009656594: 232 bp at 74.7% identity; Verticillium dahliae VdLs.17 inositol hexakisphosphate kinase (VDAG_07
+  una_h1tg000197l:40,001-50,000 (10,000 bp, GC 56.29%): 1,471 bp matched, 0 by a plant, 1,471 only by others; best subjects:
+      1. Aspergillus saccharolyticus JOP 1030-1 [ascomycete fungi] XM_025579002: 1,028 bp at 75.0% identity; Aspergillus saccharolyticus JOP 1030-1 MRX complex nuclease subunit (B
+      2. Zymoseptoria tritici IPO323 [ascomycete fungi] XM_003849608: 815 bp at 76.9% identity; Zymoseptoria tritici IPO323 uncharacterized protein (MYCGRDRAFT_75707)
+      3. Penicillium diatomitis [ascomycete fungi] XM_056933017: 809 bp at 75.3% identity; Penicillium diatomitis MRX complex nuclease subunit (N7539_003415), pa
+      4. Sodiomyces alcalophilus JCM 7366 [ascomycete fungi] XM_071018566: 813 bp at 73.8% identity; Sodiomyces alcalophilus JCM 7366 uncharacterized protein (ACRALDRAFT_1
+      5. Scedosporium apiospermum [ascomycete fungi] XM_016784511: 792 bp at 75.4% identity; Scedosporium apiospermum uncharacterized protein (SAPIO_CDS1169), part
+  una_h1tg000197l:50,001-60,000 (10,000 bp, GC 55.88%): 547 bp matched, 0 by a plant, 547 only by others; best subjects:
+      1. Aureobasidium subglaciale EXF-2481 [ascomycete fungi] XM_013493628: 547 bp at 74.3% identity; Aureobasidium subglaciale EXF-2481 uncharacterized protein (AUEXF2481D
+  una_h1tg000197l:60,001-70,000 (10,000 bp, GC 54.63%): 3,845 bp matched, 0 by a plant, 3,845 only by others; best subjects:
+      1. Zasmidium cellare ATCC 36951 [ascomycete fungi] XM_033813811: 1,278 bp at 70.7% identity; Zasmidium cellare ATCC 36951 uncharacterized protein (M409DRAFT_58074)
+      2. Recurvomyces mirabilis [ascomycete fungi] XM_064834179: 1,177 bp at 72.0% identity; Recurvomyces mirabilis uncharacterized protein (LTS14_001470), partial
+      3. Dissoconium aciculare CBS 342.82 [ascomycete fungi] XM_033602268: 1,232 bp at 67.6% identity; Dissoconium aciculare CBS 342.82 phosphoesterase-domain-containing pro
+      4. Neohortaea acidophila [ascomycete fungi] XM_033731142: 1,139 bp at 71.8% identity; Neohortaea acidophila putative non-hemolytic phospholipase C precursor
+      5. Neohortaea acidophila [ascomycete fungi] XM_033737062: 1,136 bp at 67.8% identity; Neohortaea acidophila putative laccase (BDY17DRAFT_323669), partial mR
+  una_h1tg000197l:70,001-80,000 (10,000 bp, GC 54.79%): 2,497 bp matched, 0 by a plant, 2,497 only by others; best subjects:
+      1. Zasmidium cellare ATCC 36951 [ascomycete fungi] XM_033818055: 1,176 bp at 73.1% identity; Zasmidium cellare ATCC 36951 uncharacterized protein (M409DRAFT_68939)
+      2. Zymoseptoria tritici [ascomycete fungi] CP062569: 913 bp at 73.6% identity; Zymoseptoria tritici isolate M4_8 chromosome 9
+      3. Zymoseptoria tritici IPO323 [ascomycete fungi] XM_003849418: 913 bp at 73.6% identity; Zymoseptoria tritici IPO323 uncharacterized protein (MYCGRDRAFT_47599)
+      4. Cercospora kikuchii [ascomycete fungi] XM_044800278: 713 bp at 73.4% identity; Cercospora kikuchii uncharacterized protein (CKM354_000502200), partia
+      5. Zymoseptoria tritici IPO323 [ascomycete fungi] XM_003849516: 608 bp at 73.2% identity; Zymoseptoria tritici IPO323 uncharacterized protein (MYCGRDRAFT_75949)
+  una_h1tg000197l:80,001-86,306 (6,306 bp, GC 55.69%): 293 bp matched, 0 by a plant, 293 only by others; best subjects:
+      1. Pseudocercospora fijiensis CIRAD86 [ascomycete fungi] XM_007932667: 293 bp at 77.2% identity; Pseudocercospora fijiensis CIRAD86 uncharacterized protein (MYCFIDRAFT
+      2. Colletotrichum destructivum [ascomycete fungi] XM_062927050: 174 bp at 78.3% identity; Colletotrichum destructivum Putative DNA-directed RNA polymerase, phag
+  una_h1tg000251l:1-10,000 (10,000 bp, GC 54.07%): 3,124 bp matched, 0 by a plant, 3,124 only by others; best subjects:
+      1. Recurvomyces mirabilis [ascomycete fungi] XM_064833408: 2,980 bp at 74.2% identity; Recurvomyces mirabilis DNA helicase rad5 (RAD5), partial mRNA
+      2. Cladosporium halotolerans [ascomycete fungi] XM_069369723: 2,942 bp at 72.6% identity; Cladosporium halotolerans uncharacterized protein (WHR41_01117), parti
+      3. Baudoinia panamericana UAMH 10762 [ascomycete fungi] XM_007676454: 2,810 bp at 74.6% identity; Baudoinia panamericana UAMH 10762 uncharacterized protein (BAUCODRAFT_
+      4. Fulvia fulva [ascomycete fungi] XM_047901505: 2,137 bp at 74.5% identity; Fulvia fulva DNA repair protein RAD5 (CLAFUR5_02357), partial mRNA
+      5. Trematosphaeria pertusa [ascomycete fungi] XM_033824872: 1,065 bp at 71.1% identity; Trematosphaeria pertusa uncharacterized protein (BU26DRAFT_454772), pa
+  una_h1tg000251l:10,001-20,000 (10,000 bp, GC 55.12%): 658 bp matched, 0 by a plant, 658 only by others; best subjects:
+      1. Recurvomyces mirabilis [ascomycete fungi] XM_064833228: 658 bp at 72.9% identity; Recurvomyces mirabilis Serine/threonine-protein kinase tel1 (TEL1), pa
+      2. Lasiodiplodia theobromae [ascomycete fungi] XM_035519325: 390 bp at 78.0% identity; Lasiodiplodia theobromae Phosphatidylinositol 3-/4-kinase catalytic (L
+      3. Aureobasidium melanogenum CBS 110374 [ascomycete fungi] XM_041022688: 398 bp at 76.2% identity; Aureobasidium melanogenum CBS 110374 uncharacterized protein (M437DRAF
+      4. Chaetomium globosum CBS 148.51 [ascomycete fungi] XM_001229772: 335 bp at 77.1% identity; Chaetomium globosum CBS 148.51 uncharacterized protein (CHGG_03257), p
+      5. Chaetomium tenue [ascomycete fungi] XM_066782610: 335 bp at 77.0% identity; Chaetomium tenue uncharacterized protein (F5144DRAFT_170020), mRNA
+  una_h1tg000251l:20,001-30,000 (10,000 bp, GC 55.78%): 3,511 bp matched, 0 by a plant, 3,511 only by others; best subjects:
+      1. Recurvomyces mirabilis [ascomycete fungi] XM_064833227: 2,623 bp at 68.1% identity; Recurvomyces mirabilis uncharacterized protein (LTS14_000514), partial
+      2. Baudoinia panamericana UAMH 10762 [ascomycete fungi] XM_007676551: 2,713 bp at 65.7% identity; Baudoinia panamericana UAMH 10762 uncharacterized protein (BAUCODRAFT_
+      3. Neohortaea acidophila [ascomycete fungi] XM_033732646: 2,074 bp at 67.3% identity; Neohortaea acidophila nucleoporin Nup186/Nup192/Nup205 (BDY17DRAFT_291
+      4. Saxophila tyrrhenica [ascomycete fungi] XM_064804515: 1,172 bp at 67.4% identity; Saxophila tyrrhenica uncharacterized protein (LTR77_007278), partial m
+      5. Cladosporium halotolerans [ascomycete fungi] XM_069369692: 1,128 bp at 65.8% identity; Cladosporium halotolerans uncharacterized protein (WHR41_01086), parti
+  una_h1tg000251l:30,001-40,000 (10,000 bp, GC 55.78%): 1,890 bp matched, 165 by a plant, 1,725 only by others; best subjects:
+      1. Plenodomus lingam [ascomycete fungi] XM_003842135: 850 bp at 74.9% identity; Leptosphaeria maculans uncharacterized protein (IAQ61_007675), partial
+      2. Sphaerulina musiva SO2202 [ascomycete fungi] XM_016904297: 780 bp at 79.3% identity; Sphaerulina musiva SO2202 Cyclin_N-domain-containing protein (SEPMUDRA
+      3. Saxophila tyrrhenica [ascomycete fungi] XM_064804428: 764 bp at 79.9% identity; Saxophila tyrrhenica B-type cyclin (CLB4), partial mRNA
+      4. Paecilomyces variotii [ascomycete fungi] XM_028627247: 756 bp at 75.1% identity; Byssochlamys spectabilis G2/mitotic-specific cyclin cdc13 (C8Q69DRAFT_
+      5. Plenodomus biglobosus/Leptosphaeria biglobosa 'brassicae' group [ascomycete fungi] FO905644: 676 bp at 78.6% identity; Leptosphaeria biglobosa brassicae b35_scaffold00020 complete sequence
+  una_h1tg000251l:40,001-50,000 (10,000 bp, GC 55.23%): 2,051 bp matched, 649 by a plant, 1,402 only by others; best subjects:
+      1. Penicillium cataractarum [ascomycete fungi] XM_056701381: 843 bp at 72.3% identity; Penicillium cataractarum aminophospholipid-translocating P4-type ATPas
+      2. Recurvomyces mirabilis [ascomycete fungi] XM_064833297: 649 bp at 87.2% identity; Recurvomyces mirabilis uncharacterized protein (LTS14_000584), partial
+      3. Aureobasidium pullulans EXF-150 [ascomycete fungi] XM_029902130: 649 bp at 83.9% identity; Aureobasidium pullulans EXF-150 NAD(P)-binding protein (M438DRAFT_3022
+      4. Oryza sativa Japonica Group [monocots] AK119939: 649 bp at 83.1% identity; Oryza sativa Japonica Group cDNA clone:002-184-B05, full insert sequen
+      5. Zasmidium cellare ATCC 36951 [ascomycete fungi] XM_033812389: 649 bp at 83.0% identity; Zasmidium cellare ATCC 36951 uncharacterized protein (M409DRAFT_53509)
+  una_h1tg000251l:50,001-60,000 (10,000 bp, GC 53.76%): 5,829 bp matched, 0 by a plant, 5,829 only by others; best subjects:
+      1. Zymoseptoria tritici [ascomycete fungi] CP062561: 3,562 bp at 66.8% identity; Zymoseptoria tritici isolate M4_8 chromosome 2
+      2. Sphaerulina musiva SO2202 [ascomycete fungi] XM_016904466: 1,978 bp at 68.0% identity; Sphaerulina musiva SO2202 Amidohydro_1-domain-containing protein (SEPM
+      3. Sphaerulina musiva SO2202 [ascomycete fungi] XM_016904467: 1,978 bp at 66.7% identity; Sphaerulina musiva SO2202 uncharacterized protein (SEPMUDRAFT_147692),
+      4. Ramularia collo-cygni [ascomycete fungi] XM_023770166: 1,773 bp at 66.8% identity; Ramularia collo-cygni related to alcohol oxidase (RCC_04890), partial 
+      5. Zymoseptoria tritici IPO323 [ascomycete fungi] XM_003855510: 1,315 bp at 69.4% identity; Zymoseptoria tritici IPO323 uncharacterized protein (MYCGRDRAFT_68348)
+  una_h1tg000251l:60,001-70,000 (10,000 bp, GC 55.65%): 1,886 bp matched, 0 by a plant, 1,886 only by others; best subjects:
+      1. Diplodia seriata [ascomycete fungi] XM_066782007: 1,636 bp at 73.6% identity; Diplodia seriata DNA ligase (ATP) (LIG4), partial mRNA
+      2. Coniosporium apollinis CBS 100218 [ascomycete fungi] XM_007781272: 1,611 bp at 71.8% identity; Coniosporium apollinis CBS 100218 DNA ligase 4 (W97_03375), partial mR
+      3. Madurella fahalii [ascomycete fungi] XM_071066336: 222 bp at 74.2% identity; Madurella fahalii uncharacterized protein (MFIFM68171_10917), partial 
+  una_h1tg000251l:70,001-80,000 (10,000 bp, GC 55.76%): 607 bp matched, 0 by a plant, 607 only by others; best subjects:
+      1. Saxophila tyrrhenica [ascomycete fungi] XM_064804549: 277 bp at 84.9% identity; Saxophila tyrrhenica uncharacterized protein (LTR77_007312), partial m
+      2. Baudoinia panamericana UAMH 10762 [ascomycete fungi] XM_007676183: 273 bp at 83.2% identity; Baudoinia panamericana UAMH 10762 uncharacterized protein (BAUCODRAFT_
+      3. Aspergillus undulatus [ascomycete fungi] XM_073755736: 244 bp at 78.7% identity; Aspergillus undulatus Mpv17/PMP22 family protein (BDV17DRAFT_228643), 
+      4. Lasiodiplodia theobromae [ascomycete fungi] XM_035515838: 225 bp at 78.5% identity; Lasiodiplodia theobromae Integral membrane protein (LTHEOB_6568), part
+      5. Glarea lozoyensis ATCC 20868 [ascomycete fungi] XM_008081441: 185 bp at 77.5% identity; Glarea lozoyensis ATCC 20868 uncharacterized protein (GLAREA_06027), p
+  una_h1tg000251l:80,001-90,000 (10,000 bp, GC 56.0%): 2,269 bp matched, 0 by a plant, 2,269 only by others; best subjects:
+      1. Baudoinia panamericana UAMH 10762 [ascomycete fungi] XM_007676871: 662 bp at 79.9% identity; Baudoinia panamericana UAMH 10762 uncharacterized protein (BAUCODRAFT_
+      2. Zymoseptoria tritici [ascomycete fungi] CP062561: 455 bp at 82.3% identity; Zymoseptoria tritici isolate M4_8 chromosome 2
+      3. Zymoseptoria tritici IPO323 [ascomycete fungi] XM_003854841: 455 bp at 82.3% identity; Zymoseptoria tritici IPO323 uncharacterized protein (MYCGRDRAFT_68176)
+      4. Cercospora beticola [ascomycete fungi] XM_023595479: 458 bp at 81.3% identity; Cercospora beticola zinc finger MYND domain-containing protein (RHO25_
+      5. Baudoinia panamericana UAMH 10762 [ascomycete fungi] XM_007676474: 455 bp at 77.7% identity; Baudoinia panamericana UAMH 10762 uncharacterized protein (BAUCODRAFT_
+  una_h1tg000251l:90,001-100,000 (10,000 bp, GC 54.37%): 1,043 bp matched, 0 by a plant, 1,043 only by others; best subjects:
+      1. Sphaerulina musiva SO2202 [ascomycete fungi] XM_016904290: 845 bp at 75.5% identity; Sphaerulina musiva SO2202 uncharacterized protein (SEPMUDRAFT_147420),
+      2. Saxophila tyrrhenica [ascomycete fungi] XM_064804455: 696 bp at 78.2% identity; Saxophila tyrrhenica uncharacterized protein (LTR77_007218), partial m
+      3. Fonsecaea pedrosoi CBS 271.37 [ascomycete fungi] XM_013434591: 419 bp at 75.3% identity; Fonsecaea pedrosoi CBS 271.37 uncharacterized protein (Z517_01632), pa
+      4. Fonsecaea nubica [ascomycete fungi] XM_022641872: 419 bp at 75.3% identity; Fonsecaea nubica hypothetical protein (AYO20_03570), partial mRNA
+      5. Fonsecaea monophora [ascomycete fungi] XM_022658443: 419 bp at 75.3% identity; Fonsecaea monophora hypothetical protein (AYO21_08500), partial mRNA
+  una_h1tg000251l:100,001-110,000 (10,000 bp, GC 54.4%): 5,231 bp matched, 0 by a plant, 5,231 only by others; best subjects:
+      1. Baudoinia panamericana UAMH 10762 [ascomycete fungi] XM_007676176: 3,204 bp at 77.3% identity; Baudoinia panamericana UAMH 10762 uncharacterized protein (BAUCODRAFT_
+      2. Zymoseptoria tritici [ascomycete fungi] CP062561: 3,161 bp at 76.0% identity; Zymoseptoria tritici isolate M4_8 chromosome 2
+      3. Neohortaea acidophila [ascomycete fungi] XM_033732575: 3,091 bp at 77.5% identity; Neohortaea acidophila DNA polymerase delta catalytic subunit (BDY17DRA
+      4. Pseudogymnoascus verrucosus [ascomycete fungi] XM_018272817: 3,123 bp at 72.5% identity; Pseudogymnoascus verrucosus DNA-directed DNA polymerase delta (POL3), 
+      5. Fulvia fulva [ascomycete fungi] XM_047902658: 2,406 bp at 75.8% identity; Fulvia fulva DNA polymerase delta catalytic subunit (CLAFUR5_03510), p
+  una_h1tg000251l:110,001-116,421 (6,421 bp, GC 55.54%): 1,717 bp matched, 0 by a plant, 1,717 only by others; best subjects:
+      1. Zymoseptoria tritici [ascomycete fungi] CP062561: 1,717 bp at 80.8% identity; Zymoseptoria tritici isolate M4_8 chromosome 2
+      2. Ramularia collo-cygni [ascomycete fungi] XM_023769858: 1,654 bp at 81.2% identity; Ramularia collo-cygni probable karyopherin alpha subunit (RCC_04580), 
+      3. Saxophila tyrrhenica [ascomycete fungi] XM_064804752: 1,623 bp at 81.3% identity; Saxophila tyrrhenica Importin subunit alpha-1 (cut15), partial mRNA
+      4. Lasiodiplodia theobromae [ascomycete fungi] XM_035515860: 1,553 bp at 80.6% identity; Lasiodiplodia theobromae Importin alpha subunit protein (LTHEOB_6588),
+      5. Sphaerulina musiva SO2202 [ascomycete fungi] XM_016904162: 1,543 bp at 79.8% identity; Sphaerulina musiva SO2202 ARM repeat-containing protein (SEPMUDRAFT_14
+  una_h1tg000257l:1-10,000 (10,000 bp, GC 55.11%): 1,263 bp matched, 0 by a plant, 1,263 only by others; best subjects:
+      1. Cladosporium halotolerans [ascomycete fungi] XM_069370931: 1,263 bp at 73.0% identity; Cladosporium halotolerans uncharacterized protein (WHR41_02325), parti
+      2. Recurvomyces mirabilis [ascomycete fungi] XM_064835878: 1,146 bp at 72.3% identity; Recurvomyces mirabilis alpha,alpha-trehalase ath1 (ATH1), partial mRNA
+      3. Saxophila tyrrhenica [ascomycete fungi] XM_064803016: 1,101 bp at 72.6% identity; Saxophila tyrrhenica alpha,alpha-trehalase ath1 (ATH1), partial mRNA
+      4. Baudoinia panamericana UAMH 10762 [ascomycete fungi] XM_007681753: 1,072 bp at 73.2% identity; Baudoinia panamericana UAMH 10762 carbohydrate-binding module family 3
+  una_h1tg000257l:10,001-20,000 (10,000 bp, GC 55.17%): 4,035 bp matched, 0 by a plant, 4,035 only by others; best subjects:
+      1. Zymoseptoria tritici [ascomycete fungi] CP062561: 1,519 bp at 75.4% identity; Zymoseptoria tritici isolate M4_8 chromosome 2
+      2. Aspergillus ochraceoroseus IBT 24754 [ascomycete fungi] XM_040896982: 980 bp at 77.3% identity; Aspergillus ochraceoroseus IBT 24754 vacuolar protein sorting-associat
+      3. Penicillium griseofulvum [ascomycete fungi] XM_040790517: 975 bp at 76.7% identity; Penicillium griseofulvum vacuolar protein sorting-associated protein 3
+      4. Alternaria burnsii [ascomycete fungi] XM_038925743: 946 bp at 78.0% identity; Alternaria burnsii vacuolar protein sorting-associated protein 35 (GT0
+      5. Alternaria arborescens [ascomycete fungi] XM_028647554: 946 bp at 77.4% identity; Alternaria arborescens hypothetical protein (AA0111_g185), partial mRN
+  una_h1tg000257l:20,001-30,000 (10,000 bp, GC 55.02%): 3,754 bp matched, 0 by a plant, 3,754 only by others; best subjects:
+      1. Pseudocercospora fijiensis CIRAD86 [ascomycete fungi] XM_007933911: 2,595 bp at 76.6% identity; Pseudocercospora fijiensis CIRAD86 uncharacterized protein (MYCFIDRAFT
+      2. Baudoinia panamericana UAMH 10762 [ascomycete fungi] XM_007682052: 2,600 bp at 75.7% identity; Baudoinia panamericana UAMH 10762 uncharacterized protein (BAUCODRAFT_
+      3. Zasmidium cellare ATCC 36951 [ascomycete fungi] XM_033812435: 2,387 bp at 77.3% identity; Zasmidium cellare ATCC 36951 uncharacterized protein (M409DRAFT_53667)
+      4. Saxophila tyrrhenica [ascomycete fungi] XM_064802636: 2,358 bp at 78.1% identity; Saxophila tyrrhenica Translation initiation factor 3 subunit c (NIP1),
+      5. Zymoseptoria tritici IPO323 [ascomycete fungi] XM_003854277: 2,381 bp at 76.3% identity; Zymoseptoria tritici IPO323 uncharacterized protein (MYCGRDRAFT_108717
+  una_h1tg000257l:30,001-40,000 (10,000 bp, GC 54.93%): 1,466 bp matched, 0 by a plant, 1,466 only by others; best subjects:
+      1. Diplodia corticola [ascomycete fungi] XM_020270150: 1,256 bp at 81.6% identity; Diplodia corticola atp-dependent rna helicase dbp2 (BKCO1_1020002), pa
+      2. Recurvomyces mirabilis [ascomycete fungi] XM_064835682: 1,210 bp at 81.6% identity; Recurvomyces mirabilis ATP-dependent RNA helicase dbp2 (DBP2), partial
+      3. Colletotrichum higginsianum IMI 349063 [ascomycete fungi] XM_018296966: 1,212 bp at 81.1% identity; Colletotrichum higginsianum IMI 349063 DEAD/DEAH box helicase (CH63R_0
+      4. Cercospora kikuchii [ascomycete fungi] XM_044796119: 1,226 bp at 79.9% identity; Cercospora kikuchii uncharacterized protein (CKM354_000101100), partia
+      5. Cercospora kikuchii [ascomycete fungi] XM_044796120: 1,226 bp at 79.9% identity; Cercospora kikuchii uncharacterized protein (CKM354_000101100), partia
+  una_h1tg000257l:40,001-50,000 (10,000 bp, GC 54.89%): 884 bp matched, 0 by a plant, 884 only by others; best subjects:
+      1. Recurvomyces mirabilis [ascomycete fungi] XM_064835683: 868 bp at 75.8% identity; Recurvomyces mirabilis uncharacterized protein (LTS14_002978), partial
+      2. Saxophila tyrrhenica [ascomycete fungi] XM_064802803: 839 bp at 78.3% identity; Saxophila tyrrhenica uncharacterized protein (LTR77_005559), partial m
+      3. Sphaerulina musiva SO2202 [ascomycete fungi] XM_016902097: 598 bp at 75.6% identity; Sphaerulina musiva SO2202 uncharacterized protein (SEPMUDRAFT_126710),
+      4. Cladosporium halotolerans [ascomycete fungi] XM_069370348: 207 bp at 83.3% identity; Cladosporium halotolerans uncharacterized protein (WHR41_01742), mRNA
+      5. Neohortaea acidophila [ascomycete fungi] XM_033736433: 183 bp at 85.8% identity; Neohortaea acidophila uncharacterized protein (BDY17DRAFT_320348), par
+  una_h1tg000257l:50,001-54,413 (4,413 bp, GC 55.97%): 3,068 bp matched, 0 by a plant, 3,068 only by others; best subjects:
+      1. Westerdykella ornata [ascomycete fungi] XM_033796234: 1,497 bp at 79.3% identity; Westerdykella ornata uncharacterized protein (EI97DRAFT_391110), mRNA
+      2. Zymoseptoria tritici [ascomycete fungi] CP062562: 1,457 bp at 79.8% identity; Zymoseptoria tritici isolate M4_8 chromosome 3
+      3. Saxophila tyrrhenica [ascomycete fungi] XM_064802985: 1,418 bp at 81.3% identity; Saxophila tyrrhenica uncharacterized protein (LTR77_005742), partial m
+      4. Zymoseptoria tritici [ascomycete fungi] CP062561: 1,461 bp at 78.6% identity; Zymoseptoria tritici isolate M4_8 chromosome 2
+      5. Alternaria conjuncta [ascomycete fungi] XM_051472680: 1,371 bp at 77.9% identity; Alternaria conjuncta uncharacterized protein (J4E85_008455), partial m
+  una_h1tg000308l:1-10,000 (10,000 bp, GC 55.97%): 1,399 bp matched, 0 by a plant, 1,399 only by others; best subjects:
+      1. Recurvomyces mirabilis [ascomycete fungi] XM_064834114: 1,106 bp at 75.2% identity; Recurvomyces mirabilis uncharacterized protein (LTS14_001405), partial
+      2. Cladosporium halotolerans [ascomycete fungi] XM_069371858: 1,015 bp at 71.5% identity; Cladosporium halotolerans uncharacterized protein (WHR41_03252), mRNA
+      3. Chaetomium fimeti [ascomycete fungi] XM_062801862: 185 bp at 78.4% identity; Chaetomium fimeti Pex12 amino terminal region-domain-containing protei
+      4. Westerdykella ornata [ascomycete fungi] XM_033798979: 157 bp at 78.3% identity; Westerdykella ornata peroxisome assembly protein 12 (EI97DRAFT_435926)
+      5. Didymosphaeria variabile [ascomycete fungi] XM_056215077: 139 bp at 78.6% identity; Didymosphaeria variabile uncharacterized protein (N0V89_006307), parti
+  una_h1tg000308l:10,001-20,000 (10,000 bp, GC 55.82%): 2,757 bp matched, 0 by a plant, 2,757 only by others; best subjects:
+      1. Saxophila tyrrhenica [ascomycete fungi] XM_064806229: 1,799 bp at 75.4% identity; Saxophila tyrrhenica Serine/threonine kinase (PKC1_2), partial mRNA
+      2. Thyridium curvatum [ascomycete fungi] XM_031138891: 945 bp at 82.3% identity; Thyridium curvatum uncharacterized protein (E0L32_000447), partial mRN
+      3. Lasiodiplodia theobromae [ascomycete fungi] XM_035511914: 953 bp at 80.9% identity; Lasiodiplodia theobromae C2 calcium-dependent membrane targeting prote
+      4. Diplodia corticola [ascomycete fungi] XM_020275707: 945 bp at 81.5% identity; Diplodia corticola agc pkc protein kinase (BKCO1_400044), partial mRNA
+      5. Colletotrichum scovillei [ascomycete fungi] XM_035472703: 949 bp at 80.4% identity; Colletotrichum scovillei calcium-independent protein kinase C (HER10_E
+  una_h1tg000308l:20,001-30,000 (10,000 bp, GC 54.13%): 5,694 bp matched, 0 by a plant, 5,694 only by others; best subjects:
+      1. Zymoseptoria tritici [ascomycete fungi] CP062569: 5,224 bp at 77.1% identity; Zymoseptoria tritici isolate M4_8 chromosome 9
+      2. Zymoseptoria tritici IPO323 [ascomycete fungi] XM_003849613: 4,777 bp at 77.6% identity; Zymoseptoria tritici IPO323 bifunctional carbamoylphosphate synthetase
+      3. Purpureocillium takamizusanense [ascomycete fungi] XM_047989341: 3,826 bp at 75.0% identity; Purpureocillium takamizusanense Carbamoyl-phosphate synthase (URA2), m
+      4. Colletotrichum spaethianum [ascomycete fungi] XM_049271993: 3,819 bp at 75.0% identity; Colletotrichum spaethianum protein pyrABCN (ColSpa_05781), partial mRN
+      5. Didymella exigua CBS 183.55 [ascomycete fungi] XM_033586628: 3,793 bp at 74.9% identity; Didymella exigua CBS 183.55 aspartate carbamoyltransferase (M421DRAFT_
+  una_h1tg000308l:30,001-30,917 (917 bp, GC 53.87%): 270 bp matched, 0 by a plant, 270 only by others; best subjects:
+      1. Cercospora beticola [ascomycete fungi] XM_023599675: 270 bp at 67.8% identity; Cercospora beticola uncharacterized protein (RHO25_007489), partial mR
+  una_h1tg000343l:1-10,000 (10,000 bp, GC 55.23%): 259 bp matched, 0 by a plant, 259 only by others; best subjects:
+      1. Sporothrix brasiliensis 5110 [ascomycete fungi] XM_040760609: 253 bp at 76.5% identity; Sporothrix brasiliensis 5110 brct domain containing protein (SPBR_0230
+      2. Sodiomyces alkalinus F11 [ascomycete fungi] XM_028609275: 259 bp at 73.2% identity; Sodiomyces alkalinus F11 BRCT domain-containing protein (SODALDRAFT_31
+      3. Mycothermus thermophilus [ascomycete fungi] XM_069364436: 253 bp at 74.6% identity; Mycothermus thermophilus uncharacterized protein (VTJ04DRAFT_6236), pa
+  una_h1tg000343l:10,001-20,000 (10,000 bp, GC 55.89%): 2,797 bp matched, 0 by a plant, 2,797 only by others; best subjects:
+      1. Fulvia fulva [ascomycete fungi] XM_047899344: 2,790 bp at 76.0% identity; Fulvia fulva Exosome complex exonuclease dis3 (CLAFUR5_00196), partial
+      2. Saxophila tyrrhenica [ascomycete fungi] XM_064806856: 2,720 bp at 76.9% identity; Saxophila tyrrhenica exosome catalytic subunit dis3 (DIS3), partial mR
+      3. Zymoseptoria tritici [ascomycete fungi] CP062560: 2,762 bp at 75.7% identity; Zymoseptoria tritici isolate M4_8 chromosome 1
+      4. Zymoseptoria tritici IPO323 [ascomycete fungi] XM_003856702: 2,762 bp at 75.7% identity; Zymoseptoria tritici IPO323 exosome complex exonuclease DIS3 (MYCGRDRA
+      5. Cercospora kikuchii [ascomycete fungi] XM_044799432: 2,779 bp at 74.4% identity; Cercospora kikuchii exosome catalytic subunit DIS3 (CKM354_000420100),
+  una_h1tg000343l:20,001-30,000 (10,000 bp, GC 54.75%): 1,438 bp matched, 750 by a plant, 688 only by others; best subjects:
+      1. Baudoinia panamericana UAMH 10762 [ascomycete fungi] XM_007674183: 1,243 bp at 69.5% identity; Baudoinia panamericana UAMH 10762 uncharacterized protein (BAUCODRAFT_
+      2. Zymoseptoria tritici [ascomycete fungi] CP062560: 1,211 bp at 67.6% identity; Zymoseptoria tritici isolate M4_8 chromosome 1
+      3. Recurvomyces mirabilis [ascomycete fungi] XM_064834565: 1,034 bp at 67.0% identity; Recurvomyces mirabilis uncharacterized protein (LTS14_001857), partial
+      4. Ramularia collo-cygni [ascomycete fungi] XM_023773618: 1,028 bp at 66.7% identity; Ramularia collo-cygni uncharacterized protein (RCC_08367), partial mRN
+      5. Zasmidium cellare ATCC 36951 [ascomycete fungi] XM_033818190: 911 bp at 70.8% identity; Zasmidium cellare ATCC 36951 uncharacterized protein (M409DRAFT_69230)
+  una_h1tg000343l:30,001-40,000 (10,000 bp, GC 55.29%): 3,695 bp matched, 0 by a plant, 3,695 only by others; best subjects:
+      1. Baudoinia panamericana UAMH 10762 [ascomycete fungi] XM_007674196: 1,390 bp at 79.8% identity; Baudoinia panamericana UAMH 10762 uncharacterized protein (BAUCODRAFT_
+      2. Cercospora beticola [ascomycete fungi] XM_023593068: 1,412 bp at 70.3% identity; Cercospora beticola iron-sulfur cluster assembly protein NAR1 (NAR1), 
+      3. Plenodomus biglobosus/Leptosphaeria biglobosa 'brassicae' group [ascomycete fungi] FO906044: 794 bp at 77.1% identity; Leptosphaeria maculans brassicae jn3_SuperContig_5 complete sequence
+      4. Plenodomus biglobosus/Leptosphaeria biglobosa 'brassicae' group [ascomycete fungi] FO906937: 794 bp at 77.1% identity; Leptosphaeria maculans brassicae wa74_scaffold00149 complete sequence
+      5. Ramularia collo-cygni [ascomycete fungi] XM_023775685: 770 bp at 79.2% identity; Ramularia collo-cygni related to serine/threonine-protein kinase cot-1
+  una_h1tg000343l:40,001-50,000 (10,000 bp, GC 56.64%): 1,717 bp matched, 0 by a plant, 1,717 only by others; best subjects:
+      1. Cladosporium halotolerans [ascomycete fungi] XM_069374530: 1,146 bp at 75.0% identity; Cladosporium halotolerans uncharacterized protein (WHR41_05925), mRNA
+      2. Amphichorda felina [ascomycete fungi] XM_083193426: 1,194 bp at 71.1% identity; Amphichorda felina major facilitator superfamily domain-containing pro
+      3. Dissoconium aciculare CBS 342.82 [ascomycete fungi] XM_033602846: 317 bp at 74.3% identity; Dissoconium aciculare CBS 342.82 Aldo/keto reductase (K489DRAFT_367228
+      4. Dissoconium aciculare CBS 342.82 [ascomycete fungi] XM_033607061: 201 bp at 78.2% identity; Dissoconium aciculare CBS 342.82 DUF1604-domain-containing protein (K4
+      5. Talaromyces rugulosus [ascomycete fungi] XM_035486256: 133 bp at 82.1% identity; Talaromyces rugulosus uncharacterized protein (TRUGW13939_03070), part
+  una_h1tg000343l:50,001-60,000 (10,000 bp, GC 55.8%): 3,206 bp matched, 1,186 by a plant, 2,020 only by others; best subjects:
+      1. Zymoseptoria tritici [ascomycete fungi] CP062560: 2,968 bp at 81.8% identity; Zymoseptoria tritici isolate M4_8 chromosome 1
+      2. Cercospora sp. [ascomycete fungi] MT013894: 1,424 bp at 87.0% identity; Cercospora sp. isolate ARG_19_016 beta-tubulin (tub2) gene, complete c
+      3. Cercospora kikuchii [ascomycete fungi] MT013852: 1,424 bp at 87.0% identity; Cercospora kikuchii isolate ARG_16_004 beta-tubulin (tub2) gene, compl
+      4. Cercospora sp. [ascomycete fungi] MT013858: 1,424 bp at 87.0% identity; Cercospora sp. isolate ARG_16_080 beta-tubulin (tub2) gene, complete c
+      5. Cercospora kikuchii [ascomycete fungi] MT013881: 1,424 bp at 86.9% identity; Cercospora kikuchii isolate ARG_16_417 beta-tubulin (tub2) gene, compl
+  una_h1tg000343l:60,001-70,000 (10,000 bp, GC 55.21%): 1,383 bp matched, 0 by a plant, 1,383 only by others; best subjects:
+      1. Zymoseptoria tritici [ascomycete fungi] CP062560: 1,383 bp at 74.0% identity; Zymoseptoria tritici isolate M4_8 chromosome 1
+      2. Zymoseptoria tritici IPO323 [ascomycete fungi] XM_003856911: 1,383 bp at 73.9% identity; Zymoseptoria tritici IPO323 SSK2 MAP kinase (MgSsk2), partial mRNA
+      3. Aspergillus saccharolyticus JOP 1030-1 [ascomycete fungi] XM_025571928: 428 bp at 73.6% identity; Aspergillus saccharolyticus JOP 1030-1 putative MAP kinase kinase kina
+  una_h1tg000343l:70,001-80,000 (10,000 bp, GC 54.65%): 2,685 bp matched, 0 by a plant, 2,685 only by others; best subjects:
+      1. Recurvomyces mirabilis [ascomycete fungi] XM_064834652: 2,685 bp at 73.6% identity; Recurvomyces mirabilis plasma membrane calcium (PMC1), partial mRNA
+      2. Didymella exigua CBS 183.55 [ascomycete fungi] XM_033587683: 1,097 bp at 73.4% identity; Didymella exigua CBS 183.55 calcium-translocating P-type ATPase (M421D
+      3. Colletotrichum truncatum [ascomycete fungi] XM_036724248: 910 bp at 73.1% identity; Colletotrichum truncatum calcium-translocating p-type atpase (CTRU02_2
+      4. Penicillium arizonense [ascomycete fungi] XM_022628079: 819 bp at 71.5% identity; Penicillium arizonense putative P-type calcium ATPase (pmcA), partial 
+      5. Penicillium canescens [ascomycete fungi] XM_058521988: 819 bp at 70.5% identity; Penicillium canescens putative P-type calcium ATPase (pmcA), partial m
+  una_h1tg000343l:80,001-86,414 (6,414 bp, GC 54.47%): 966 bp matched, 0 by a plant, 966 only by others; best subjects:
+      1. Baudoinia panamericana UAMH 10762 [ascomycete fungi] XM_007673889: 965 bp at 76.1% identity; Baudoinia panamericana UAMH 10762 uncharacterized protein (BAUCODRAFT_
+      2. Neohortaea acidophila [ascomycete fungi] XM_033730977: 676 bp at 80.2% identity; Neohortaea acidophila uncharacterized protein (BDY17DRAFT_249457), par
+      3. Aureobasidium melanogenum CBS 110374 [ascomycete fungi] XM_041022108: 703 bp at 73.4% identity; Aureobasidium melanogenum CBS 110374 uncharacterized protein (M437DRAF
+      4. Saxophila tyrrhenica [ascomycete fungi] XM_064804039: 598 bp at 78.7% identity; Saxophila tyrrhenica uncharacterized protein (LTR77_006799), partial m
+      5. Fulvia fulva [ascomycete fungi] XM_047900178: 644 bp at 73.0% identity; Fulvia fulva GPN-loop GTPase 1 (CLAFUR5_01030), partial mRNA
+  una_h1tg000344l:1-10,000 (10,000 bp, GC 55.72%): 1,464 bp matched, 0 by a plant, 1,464 only by others; best subjects:
+      1. Zasmidium cellare ATCC 36951 [ascomycete fungi] XM_033816615: 1,464 bp at 72.1% identity; Zasmidium cellare ATCC 36951 uncharacterized protein (M409DRAFT_65657)
+      2. Cladosporium halotolerans [ascomycete fungi] XM_069377805: 1,332 bp at 72.3% identity; Cladosporium halotolerans uncharacterized protein (WHR41_09201), parti
+      3. Baudoinia panamericana UAMH 10762 [ascomycete fungi] XM_007677973: 1,281 bp at 75.0% identity; Baudoinia panamericana UAMH 10762 uncharacterized protein (BAUCODRAFT_
+      4. Neodothiora populina [ascomycete fungi] XM_069342241: 1,302 bp at 73.3% identity; Neodothiora populina uncharacterized protein (AAFC00_000277), partial 
+      5. Aureobasidium melanogenum CBS 110374 [ascomycete fungi] XM_041020605: 1,308 bp at 71.8% identity; Aureobasidium melanogenum CBS 110374 homoaconitase mitochondrial precu
+  una_h1tg000344l:10,001-20,000 (10,000 bp, GC 55.13%): 1,587 bp matched, 0 by a plant, 1,587 only by others; best subjects:
+      1. Zymoseptoria tritici [ascomycete fungi] CP062570: 1,560 bp at 86.5% identity; Zymoseptoria tritici isolate M4_8 chromosome 10
+      2. Cladosporium halotolerans [ascomycete fungi] XM_069375556: 1,292 bp at 89.8% identity; Cladosporium halotolerans Tubulin alpha chain (TUBA), mRNA
+      3. Zymoseptoria tritici [ascomycete fungi] Y14509: 1,326 bp at 86.2% identity; Septoria tritici gene encoding alpha-tubulin, exons 1 to 5
+      4. Fulvia fulva [ascomycete fungi] XM_047902385: 1,288 bp at 88.0% identity; Fulvia fulva Tubulin alpha chain (CLAFUR5_03237), partial mRNA
+      5. Recurvomyces mirabilis [ascomycete fungi] XM_064838576: 1,291 bp at 87.8% identity; Recurvomyces mirabilis alpha-tubulin (TUB1), partial mRNA
+  una_h1tg000344l:20,001-30,000 (10,000 bp, GC 55.41%): 731 bp matched, 0 by a plant, 731 only by others; best subjects:
+      1. Cladosporium halotolerans [ascomycete fungi] XM_069372212: 729 bp at 78.6% identity; Cladosporium halotolerans uncharacterized protein (WHR41_03606), parti
+      2. Cucurbitaria berberidis CBS 394.84 [ascomycete fungi] XM_040935209: 515 bp at 74.1% identity; Cucurbitaria berberidis CBS 394.84 UROD/MetE-like protein (K460DRAFT_3
+  una_h1tg000344l:30,001-40,000 (10,000 bp, GC 56.46%): 623 bp matched, 0 by a plant, 623 only by others; best subjects:
+      1. Didymosphaeria variabile [ascomycete fungi] XM_056218059: 305 bp at 83.7% identity; Didymosphaeria variabile uncharacterized protein (N0V89_009308), parti
+      2. Boeremia exigua [ascomycete fungi] XM_046147652: 287 bp at 83.4% identity; Boeremia exigua cleft lip and palate transmembrane protein 1-domain-co
+      3. Cenococcum geophilum 1.58 [ascomycete fungi] XM_067651297: 315 bp at 74.6% identity; Cenococcum geophilum 1.58 CLPTM1 domain protein (K441DRAFT_679707), pa
+      4. Saxophila tyrrhenica [ascomycete fungi] XM_064799928: 273 bp at 84.6% identity; Saxophila tyrrhenica uncharacterized protein (LTR77_002669), partial m
+      5. Baudoinia panamericana UAMH 10762 [ascomycete fungi] XM_007677990: 282 bp at 80.7% identity; Baudoinia panamericana UAMH 10762 uncharacterized protein (BAUCODRAFT_
+  una_h1tg000344l:40,001-50,000 (10,000 bp, GC 55.56%): 1,037 bp matched, 0 by a plant, 1,037 only by others; best subjects:
+      1. Recurvomyces mirabilis [ascomycete fungi] XM_064838441: 1,037 bp at 74.4% identity; Recurvomyces mirabilis uncharacterized protein (LTS14_005743), partial
+      2. Aplosporella prunicola CBS 121167 [ascomycete fungi] XM_033536409: 974 bp at 72.3% identity; Aplosporella prunicola CBS 121167 uncharacterized protein (K452DRAFT_2
+      3. Bipolaris zeicola 26-R-13 [ascomycete fungi] XM_007713578: 896 bp at 72.6% identity; Bipolaris zeicola 26-R-13 uncharacterized protein (COCCADRAFT_94707), 
+      4. Bipolaris victoriae FI3 [ascomycete fungi] XM_014702616: 896 bp at 72.5% identity; Bipolaris victoriae FI3 hypothetical protein partial mRNA
+      5. Coniosporium apollinis CBS 100218 [ascomycete fungi] XM_007778915: 796 bp at 72.7% identity; Coniosporium apollinis CBS 100218 uncharacterized protein (W97_01005),
+  una_h1tg000344l:50,001-53,318 (3,318 bp, GC 53.74%): 1,002 bp matched, 0 by a plant, 1,002 only by others; best subjects:
+      1. Sphaerulina musiva SO2202 [ascomycete fungi] XM_016904345: 1,000 bp at 76.5% identity; Sphaerulina musiva SO2202 Coprogen_oxidas-domain-containing protein (S
+      2. Cercospora kikuchii [ascomycete fungi] XM_044805191: 961 bp at 74.5% identity; Cercospora kikuchii coproporphyrinogen oxidase (CKM354_000975800), par
+      3. Cercospora beticola [ascomycete fungi] XM_023595267: 916 bp at 75.4% identity; Cercospora beticola coproporphyrinogen oxidase (HEM13), partial mRNA
+      4. Amphichorda felina [ascomycete fungi] XM_083195515: 874 bp at 73.3% identity; Amphichorda felina coproporphyrinogen oxidase (HEM13), partial mRNA
+      5. Neurospora tetraspora [ascomycete fungi] XM_062824650: 830 bp at 73.2% identity; Neurospora tetraspora Coproporphyrinogen III oxidase (B0H65DRAFT_42675
+  una_h2tg000145l:1-10,000 (10,000 bp, GC 31.89%): 8,199 bp matched, 0 by a plant, 8,199 only by others; best subjects:
+      1. Neocatenulostroma microsporum [ascomycete fungi] BK073640: 7,671 bp at 85.9% identity; TPA_asm: Neocatenulostroma microsporum mitochondrion, complete sequenc
+      2. Hortaea werneckii [ascomycete fungi] BK073128: 6,085 bp at 88.0% identity; TPA_asm: Hortaea werneckii mitochondrion, complete sequence
+      3. Melanodothis sp. VS III C KN 2 [ascomycete fungi] BK073413: 5,566 bp at 84.9% identity; TPA_asm: Melanodothis sp. VS III C KN 2 mitochondrion, complete sequen
+      4. Cladosporium cladosporioides [ascomycete fungi] MN661341: 5,561 bp at 84.4% identity; Cladosporium cladosporioides strain YFCC 8621 mitochondrion, complete 
+      5. Cladosporium velox [ascomycete fungi] BK072659: 5,543 bp at 84.5% identity; TPA_asm: Cladosporium velox mitochondrion, complete sequence
+  una_h2tg000145l:10,001-20,000 (10,000 bp, GC 30.39%): 8,292 bp matched, 0 by a plant, 8,292 only by others; best subjects:
+      1. Teratosphaeria gauchensis [ascomycete fungi] BK074346: 6,646 bp at 84.6% identity; TPA_asm: Teratosphaeria gauchensis mitochondrion, complete sequence
+      2. Neocatenulostroma microsporum [ascomycete fungi] BK073640: 6,492 bp at 85.1% identity; TPA_asm: Neocatenulostroma microsporum mitochondrion, complete sequenc
+      3. Dothistroma septosporum [ascomycete fungi] BK072923: 6,575 bp at 82.5% identity; TPA_asm: Dothistroma septosporum mitochondrion, complete sequence
+      4. Septoria linicola [ascomycete fungi] CP099434: 6,340 bp at 83.2% identity; Septoria linicola strain SE15195 mitochondrion, complete genome
+      5. Pycnora praestabilis [ascomycete fungi] BK074003: 6,171 bp at 81.7% identity; TPA_asm: Pycnora praestabilis mitochondrion, complete sequence
+  una_h2tg000145l:20,001-30,000 (10,000 bp, GC 30.81%): 8,209 bp matched, 0 by a plant, 8,209 only by others; best subjects:
+      1. Neocatenulostroma microsporum [ascomycete fungi] BK073640: 6,959 bp at 85.9% identity; TPA_asm: Neocatenulostroma microsporum mitochondrion, complete sequenc
+      2. Ramularia vizellae [ascomycete fungi] OZ320850: 5,653 bp at 84.9% identity; Ramularia vizellae genome assembly, organelle: mitochondrion
+      3. fungal sp. Pr8 [fungi] BK074788: 5,066 bp at 84.9% identity; TPA_asm: Fungal sp. Pr8 mitochondrion, complete sequence
+      4. Hortaea werneckii [ascomycete fungi] BK073128: 4,515 bp at 88.6% identity; TPA_asm: Hortaea werneckii mitochondrion, complete sequence
+      5. Acrodontium crateriforme [ascomycete fungi] CP138594: 4,662 bp at 84.7% identity; Acrodontium crateriforme isolate 169a mitochondrion, complete genome
+  una_h2tg000145l:30,001-40,000 (10,000 bp, GC 31.07%): 8,367 bp matched, 0 by a plant, 8,367 only by others; best subjects:
+      1. Neocatenulostroma microsporum [ascomycete fungi] BK073640: 7,635 bp at 85.0% identity; TPA_asm: Neocatenulostroma microsporum mitochondrion, complete sequenc
+      2. Acidomyces sp. 'richmondensis' [ascomycete fungi] BK072121: 7,269 bp at 82.9% identity; TPA_asm: Acidomyces sp. 'richmondensis' mitochondrion, complete sequen
+      3. Cladosporium sphaerospermum [ascomycete fungi] NC_050879: 6,521 bp at 82.6% identity; Cladosporium sphaerospermum mitochondrion, complete genome
+      4. Hortaea werneckii [ascomycete fungi] BK073128: 5,981 bp at 87.0% identity; TPA_asm: Hortaea werneckii mitochondrion, complete sequence
+      5. Salinomyces thailandicus [ascomycete fungi] BK074120: 5,665 bp at 87.1% identity; TPA_asm: Salinomyces thailandicus mitochondrion, complete sequence
+  una_h2tg000145l:40,001-50,000 (10,000 bp, GC 29.34%): 5,527 bp matched, 0 by a plant, 5,527 only by others; best subjects:
+      1. Cercospora apii [ascomycete fungi] BK072602: 4,205 bp at 77.3% identity; TPA_asm: Cercospora apii mitochondrion, complete sequence
+      2. Cercospora beticola [ascomycete fungi] OY758980: 4,205 bp at 77.3% identity; Cercospora beticola genome assembly, organelle: mitochondrion
+      3. Cercospora sesami [ascomycete fungi] BK072606: 4,202 bp at 77.3% identity; TPA_asm: Cercospora sesami mitochondrion, complete sequence
+      4. Cercospora nicotianae [ascomycete fungi] OK075294: 4,201 bp at 77.2% identity; Cercospora nicotianae mitochondrion, complete genome
+      5. Cercospora sp. J1 LZ-2022 [ascomycete fungi] CP095198: 4,197 bp at 77.3% identity; Cercospora sp. J1 LZ-2022 mitochondrion, complete genome
+  una_h2tg000145l:50,001-50,302 (302 bp, GC 34.44%): 165 bp matched, 0 by a plant, 165 only by others; best subjects:
+      1. Acrodontium crateriforme [ascomycete fungi] CP138594: 151 bp at 94.1% identity; Acrodontium crateriforme isolate 169a mitochondrion, complete genome
+      2. Sarcosagium campestre [ascomycete fungi] BK074123: 157 bp at 90.7% identity; TPA_asm: Sarcosagium campestre mitochondrion, complete sequence
+      3. Teratosphaeria gauchensis [ascomycete fungi] BK074346: 155 bp at 90.1% identity; TPA_asm: Teratosphaeria gauchensis mitochondrion, complete sequence
+      4. Rinodina dolichospora [ascomycete fungi] BK074094: 154 bp at 90.4% identity; TPA_asm: Rinodina dolichospora mitochondrion, complete sequence
+      5. Graphis scripta [ascomycete fungi] MK333197: 156 bp at 88.0% identity; Graphis scripta mitochondrion

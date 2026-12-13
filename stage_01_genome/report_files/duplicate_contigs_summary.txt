@@ -1,0 +1,102 @@
+Duplicate contigs: summary
+==========================
+rule: a contig is a duplicate if at least 90% of it is matched by one other sequence of the reference,
+      in alignments that each differ at 1% of their positions at most (definitions in scripts/find_duplicates.py)
+contigs tested: 288 contigs, 37,938,725 bp
+duplicates: 274 contigs, 28,024,453 bp; kept: 14 contigs, 9,914,272 bp
+  step 1 (a chromosome or organelle matches the contig): 272 contigs, 27,089,294 bp
+  step 2 (a longer contig that is kept matches it): 2 contigs, 935,159 bp; 16 contigs were left after step 1
+
+By set
+                                                       contigs        bp  duplicates  duplicate_bp  kept  kept_bp
+set_name                           group                                                                         
+unplaced, decipiens-like haplotype                         100  19515047          97      10903197     3  8611850
+unplaced, virginea-like haplotype                           71   8300348          70       8160796     1   139552
+unassigned                         rdna                      1    593056           0             0     1   593056
+                                   copy                    106   8742580         106       8742580     0        0
+                                   copy_lower_quality        1    217880           1        217880     0        0
+                                   other_organism            8    534659           0             0     8   534659
+                                   telomere                  1     35155           0             0     1    35155
+unplaced, decipiens-like haplotype: 100 contigs, 19,515,047 bp; duplicates 97 contigs, 10,903,197 bp; kept 3 contigs, 8,611,850 bp
+unplaced, virginea-like haplotype: 71 contigs, 8,300,348 bp; duplicates 70 contigs, 8,160,796 bp; kept 1 contigs, 139,552 bp
+unplaced, both haplotypes: 171 contigs, 27,815,395 bp; duplicates 167 contigs, 19,063,993 bp; kept 4 contigs, 8,751,402 bp
+unassigned: 117 contigs, 10,123,330 bp; duplicates 107 contigs, 8,960,460 bp; kept 10 contigs, 1,162,870 bp
+
+What the duplicates repeat
+  a chromosome: 272 contigs, 27,089,294 bp
+  a contig: 2 contigs, 935,159 bp
+  unplaced contigs matched by a chromosome of their own haplotype: 155 contigs, 17,023,530 bp
+  unplaced contigs matched by a chromosome of the other haplotype: 11 contigs, 1,149,901 bp (dec_h1tg000057l_RagTag, dec_h2tg000044l_RagTag, dec_h1tg000342l_RagTag, dec_h1tg000164l_RagTag, dec_h2tg000216l_RagTag, dec_h2tg000229l_RagTag, dec_h1tg000283l_RagTag, vir_h1tg000013l_head, vir_h1tg000268l_RagTag, vir_h1tg000151l_RagTag, vir_h1tg000325l_RagTag)
+  unassigned contigs matched by a chromosome of the decipiens-like haplotype: 58 contigs, 4,448,820 bp
+  unassigned contigs matched by a chromosome of the virginea-like haplotype: 48 contigs, 4,467,043 bp
+  dec_h1tg000050l: 890,562 bp, matched 99.55% (covered 100.0%), its bases 1-890,562 by dec_h2tg000022l bases 932,412-1,818,953, identity 100.0%, 1 alignment(s), stretch ratio 0.995; aligned to chromosomes at any identity 66.02%
+  una_h1tg000363l: 44,597 bp, matched 100.0% (covered 100.0%), its bases 1-44,597 by dec_h2tg000013l_RagTag bases 5,846,616-5,891,212, identity 99.99%, 1 alignment(s), stretch ratio 1.0; aligned to chromosomes at any identity 35.16%; group copy
+
+How well the duplicates match
+  matched: 94.56% to 100.0%; 267 contigs at 99.9% or more
+  identity: 99.27% to 100.0%, median 99.990%; 270 contigs at 99.9% or more
+  alignments per contig: 1 in 272 contigs, 2 in 2 contigs
+  stretch ratio: 0.946 to 1.048; 264 contigs within 0.99-1.01
+  one alignment from the first base to the last: 270 contigs, 27,060,979 bp
+    differences per contig (mismatches + insertions + deletions): 1 to 241, median 5.8 per 100 kb
+    in total: 785 mismatches, 504 insertions (47,364 bp), 520 deletions (62,144 bp); 1,809 differences in 27.06 Mbp = 67 per Mbp
+    unplaced, decipiens-like haplotype: 95 contigs, 10,316,940 bp, 556 differences (226 mismatches, 162 insertions of 10,937 bp, 168 deletions of 34,066 bp)
+    unplaced, virginea-like haplotype: 69 contigs, 8,001,459 bp, 658 differences (350 mismatches, 152 insertions of 35,929 bp, 156 deletions of 17,165 bp)
+    unassigned: 106 contigs, 8,742,580 bp, 595 differences (209 mismatches, 190 insertions of 498 bp, 196 deletions of 10,913 bp)
+    with a single insertion or deletion of 1 kb or more: 8 contigs
+      dec_h2tg000015l_RagTag: largest insertion 12 bp, largest deletion 30,769 bp
+      dec_h1tg000050l: largest insertion 2,377 bp, largest deletion 366 bp
+      dec_h2tg000258l_RagTag: largest insertion 6,172 bp, largest deletion 1 bp
+      dec_h1tg000057l_RagTag: largest insertion 0 bp, largest deletion 2,567 bp
+      vir_h1tg000013l_head: largest insertion 8,784 bp, largest deletion 9,150 bp
+      una_h2tg000247l: largest insertion 5 bp, largest deletion 7,138 bp
+      una_h1tg000245l: largest insertion 1 bp, largest deletion 1,582 bp
+      una_h2tg000201l: largest insertion 0 bp, largest deletion 1,698 bp
+  the other duplicates (not one alignment from the first base to the last):
+    dec_h2tg000136l_RagTag: 523,800 bp, matched 100.0% (covered 100.0%), its bases 1-523,800 by dec_Chr05_RagTag bases 45,251,344-45,798,760, identity 99.883%, 2 alignment(s), stretch ratio 1.045; aligned to chromosomes at any identity 100.0%
+    dec_h2tg000153l_RagTag: 62,457 bp, matched 94.56% (covered 94.56%), its bases 1-59,060 by dec_Chr07_RagTag bases 1,688,358-1,747,421, identity 99.89%, 1 alignment(s), stretch ratio 0.946; aligned to chromosomes at any identity 94.56%
+    vir_h1tg000268l_RagTag: 159,337 bp, matched 94.71% (covered 94.71%), its bases 1-150,914 by dec_Chr02_RagTag bases 36,487,093-36,643,161, identity 99.27%, 1 alignment(s), stretch ratio 0.979; aligned to chromosomes at any identity 100.0%
+    una_h1tg000311l: 217,880 bp, matched 98.76% (covered 98.76%), its bases 1-217,880 by vir_Chr05_RagTag bases 21,727,788-21,945,717, identity 99.813%, 2 alignment(s), stretch ratio 1.0; aligned to chromosomes at any identity 98.76%; group copy_lower_quality
+
+Contigs that are kept, by how much of them is matched
+  una_h1tg000095l: 593,056 bp, matched 60.21% (covered 93.26%), its bases 19,873-593,056 by dec_Chr02_RagTag bases 20,746,825-21,041,823, identity 99.457%, 3 alignment(s), stretch ratio 0.602; aligned to chromosomes at any identity 97.31%; group rdna
+  una_h1tg000388l: 35,155 bp, matched 40.84% (covered 40.84%), its bases 20,797-35,155 by dec_Chr08_RagTag bases 8,726-23,085, identity 99.99%, 1 alignment(s), stretch ratio 0.408; aligned to chromosomes at any identity 40.85%; group telomere
+  vir_h1tg000089l_RagTag: 139,552 bp, matched 34.78% (covered 34.78%), its bases 1-48,542 by vir_Chr08_RagTag bases 50,004,844-50,053,426, identity 99.56%, 1 alignment(s), stretch ratio 0.348; aligned to chromosomes at any identity 95.6%
+  dec_h2tg000022l: 1,848,943 bp, matched 13.88% (covered 14.07%), its bases 1-260,135 by dec_Chr05_RagTag bases 57,688,469-57,945,128, identity 99.98%, 1 alignment(s), stretch ratio 0.139; aligned to chromosomes at any identity 82.03%
+  dec_h2tg000013l_RagTag: 6,681,314 bp, matched 1.82% (covered 1.82%), its bases 1-6,681,314 by dec_Chr03_RagTag bases 28,707,098-31,405,550, identity 99.888%, 2 alignment(s), stretch ratio 0.404; aligned to chromosomes at any identity 56.86%
+  dec_h1tg000357l_RagTag: 81,593 bp, no alignment that counts; aligned to chromosomes at any identity 61.34%
+  una_h1tg000251l: 116,421 bp, no alignment that counts; aligned to chromosomes at any identity 0.0%
+  una_h1tg000343l: 86,414 bp, no alignment that counts; aligned to chromosomes at any identity 0.0%
+  una_h1tg000197l: 86,306 bp, no alignment that counts; aligned to chromosomes at any identity 0.0%
+  una_h1tg000016l: 56,568 bp, no alignment that counts; aligned to chromosomes at any identity 0.0%
+  una_h1tg000257l: 54,413 bp, no alignment that counts; aligned to chromosomes at any identity 0.0%
+  una_h1tg000344l: 53,318 bp, no alignment that counts; aligned to chromosomes at any identity 0.0%
+  una_h2tg000145l: 50,302 bp, no alignment that counts; aligned to chromosomes at any identity 0.0%
+  una_h1tg000308l: 30,917 bp, no alignment that counts; aligned to chromosomes at any identity 0.0%
+
+How much the result depends on the two settings
+  least matched duplicate: dec_h2tg000153l_RagTag, 94.56%
+  most matched contig that is kept: una_h1tg000095l, 60.21%
+  least identical duplicate: vir_h1tg000268l_RagTag, 99.27%
+  duplicates of step 1 with other settings (rows: at least this percentage matched; columns: divergence up to this percentage):
+     0.10 0.25 0.50 0.75 1.00 1.50 2.00 3.00 5.00
+  50  269  271  272  273  273  273  273  274  274
+  60  269  271  272  273  273  273  273  274  274
+  70  269  271  271  272  272  272  272  273  273
+  80  269  270  271  272  272  272  272  273  273
+  85  268  269  271  272  272  272  272  273  273
+  90  268  269  271  272  272  272  272  273  273
+  95  267  267  269  269  269  269  269  269  269
+  97  266  266  268  268  268  268  268  268  268
+  99  266  266  267  267  267  267  267  267  267
+  the same 272 contigs as with the settings used: 70%/0.75%, 80%/0.75%, 85%/0.75%, 90%/0.75%, 70%/1%, 80%/1%, 85%/1%, 90%/1%, 70%/1.5%, 80%/1.5%, 85%/1.5%, 90%/1.5%, 70%/2%, 80%/2%, 85%/2%, 90%/2%
+
+The unassigned contigs: this rule against their groups in unassigned_contigs.tsv
+  duplicate           no  yes
+  group                      
+  copy                 0  106
+  copy_lower_quality   0    1
+  other_organism       8    0
+  rdna                 1    0
+  telomere             1    0
+  contigs for which the column in_reference of that table says otherwise: 0

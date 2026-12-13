@@ -1,0 +1,304 @@
+COPIES: WHERE THE REFERENCE AND THE TREE DISAGREE ON HOW OFTEN A STRETCH OCCURS
+Written by stage_01_genome/scripts/decide_masks.py. Coordinates: start counted from 0, end not included.
+
+Settings (stage_01_genome/config.yaml, part `copies`; `depth_window` for the small windows):
+  window 10,000; pair_min_bp 20,000; pair_max_divergence_pct 0.5; gap_touch_bp 1,000; max_other_masked_pct 10.0; one_copy_below 1.3; two_copies_from 1.6
+  run_none 0.1; run_low 0.7; run_high 1.5; run_smooth_windows 5; run_min_bp 30,000; depth_window 1,000
+  (The settings of the pieces and of the pair candidates are applied by scripts/copies_candidates.py.)
+
+1. Sequences and depth
+  Nuclear sequences of the unmasked reference: 26, 1,070,065,124 bp (22 chromosomes, 1,061,313,722 bp; 4 unplaced contigs, 8,751,402 bp)
+    dec: 11 chromosomes, 547,422,051 bp; 3 unplaced contigs, 8,611,850 bp (dec_h2tg000013l_RagTag, dec_h1tg000357l_RagTag, dec_h2tg000022l)
+    vir: 11 chromosomes, 513,891,671 bp; 1 unplaced contigs, 139,552 bp (vir_h1tg000089l_RagTag)
+  Gaps (runs of N): 16, 2,086,004 bp; bases that are not N: 1,067,979,120
+  Probe libraries: MMAA, MMAB, MMAC; depth measured in windows of 1,000 bp, joined into windows of 10,000 bp for single-copy depth and the runs
+    MMAA: 45,818,720 reads, 45,541,184 mapped (99.39%), 45,303,262 in a proper pair (98.88%)
+    MMAB: 44,719,912 reads, 44,510,381 mapped (99.53%), 44,285,486 in a proper pair (99.03%)
+    MMAC: 50,227,746 reads, 49,692,564 mapped (98.93%), 49,452,278 in a proper pair (98.46%)
+  Single-copy depth (median window of the chromosomes, all reads): 17.30x; at mapping quality 30 or more: 16.58x
+  Full windows of the chromosomes: 105,894
+    relative depth below 0.1 :      47 (0.04%)
+    relative depth 0.1-0.7   :   1,545 (1.46%)
+    relative depth 0.7-1.5   : 103,993 (98.20%)
+    relative depth above 1.5 :     309 (0.29%)
+
+2. Divergence between the haplotypes (primary alignments of one haplotype's sequences to the other's)
+  dec_vs_vir: 26,293 alignments, 370,563,946 bp; divergence weighted by aligned length: mean 4.5%, median 4.12%
+  vir_vs_dec: 24,240 alignments, 350,422,455 bp; divergence weighted by aligned length: mean 4.42%, median 4.08%
+    dec_vs_vir, divergence   0-0.1%:      7 alignments,    6,208,720 bp (1.68%)
+    dec_vs_vir, divergence 0.1-0.5%:     21 alignments,      365,295 bp (0.1%)
+    dec_vs_vir, divergence   0.5-1%:     45 alignments,    1,755,700 bp (0.47%)
+    dec_vs_vir, divergence     1-2%:    350 alignments,    6,106,053 bp (1.65%)
+    dec_vs_vir, divergence     2-3%:  1,798 alignments,   32,220,015 bp (8.69%)
+    dec_vs_vir, divergence     3-4%:  5,021 alignments,  124,144,205 bp (33.5%)
+    dec_vs_vir, divergence     4-5%:  5,431 alignments,  107,095,826 bp (28.9%)
+    dec_vs_vir, divergence     5-7%:  6,133 alignments,   61,654,547 bp (16.64%)
+    dec_vs_vir, divergence    7-10%:  4,309 alignments,   20,054,104 bp (5.41%)
+    dec_vs_vir, divergence     >10%:  3,178 alignments,   10,959,481 bp (2.96%)
+
+3. Pieces between gaps (rule M1)
+  Pieces: 12, 8,000,347 bp. Duplicates by alignment: 10, 4,131,997 bp. Masked: 10, 4,131,997 bp
+    dec_Chr02_RagTag:20,390,689-20,465,396 (74,707 bp, between gap and gap) = dec_Chr02_RagTag:16,070,100-16,144,805 (+): matched 100.0%, divergence 0.00%, 3 differing bases; duplicate yes; copies in the tree 1.1 (one copy); masked (M1)
+    dec_Chr02_RagTag:20,465,496-20,570,593 (105,097 bp, between gap and gap) = dec_Chr02_RagTag:16,180,779-16,285,875 (+): matched 100.0%, divergence 0.00%, 2 differing bases; duplicate yes; copies in the tree 1.65 (two copies); masked (M1)
+    dec_Chr02_RagTag:20,570,693-20,640,104 (69,411 bp, between gap and gap) = dec_Chr02_RagTag:19,169,683-19,239,094 (-): matched 100.0%, divergence 0.00%, 1 differing bases; duplicate yes; copies in the tree 1.21 (one copy); masked (M1)
+    dec_Chr02_RagTag:51,347,787-54,846,818 (3,499,031 bp, between gap and sequence end): no other sequence matches it; relative depth 0.94
+    dec_Chr03_RagTag:31,240,839-31,335,995 (95,156 bp, between gap and gap) = dec_h2tg000013l_RagTag:5,357,207-5,452,365 (+): matched 100.0%, divergence 0.00%, 3 differing bases; duplicate yes; copies in the tree 1.1 (one copy); masked (M1)
+    dec_Chr05_RagTag:0-70,166 (70,166 bp, between sequence start and gap) = vir_Chr05_RagTag:163,410-233,577 (+): matched 100.0%, divergence 0.00%, 3 differing bases; duplicate yes; copies in the tree 1.26 (one copy); masked (M1)
+    dec_Chr05_RagTag:57,945,228-60,943,432 (2,998,204 bp, between gap and gap) = vir_Chr05_RagTag:54,309,837-57,297,340 (+): matched 99.64%, divergence 0.00%, 14,784 differing bases; duplicate yes; copies in the tree 1.05 (one copy); masked (M1)
+    dec_Chr05_RagTag:62,033,945-62,452,533 (418,588 bp, between gap and gap) = vir_Chr05_RagTag:58,391,127-58,804,079 (+): matched 98.65%, divergence 0.03%, 22,839 differing bases; duplicate yes; copies in the tree 1.33 (unclear); masked (M1)
+    dec_Chr05_RagTag:62,826,556-62,999,077 (172,521 bp, between gap and sequence end) = vir_Chr05_RagTag:59,176,105-59,346,625 (+): matched 98.84%, divergence 0.01%, 2,016 differing bases; duplicate yes; copies in the tree 1.11 (one copy); masked (M1)
+    vir_Chr02_RagTag:17,894,409-18,263,728 (369,319 bp, between gap and gap): no other sequence matches it; relative depth 2.0
+    vir_Chr02_RagTag:18,263,828-18,330,524 (66,696 bp, between gap and gap) = vir_Chr02_RagTag:19,281,277-19,347,974 (+): matched 100.0%, divergence 0.00%, 2 differing bases; duplicate yes; copies in the tree 1.03 (one copy); masked (M1)
+    vir_Chr02_RagTag:18,330,624-18,392,075 (61,451 bp, between gap and gap) = dec_Chr02_RagTag:32,402,330-32,463,783 (+): matched 100.0%, divergence 0.00%, 3 differing bases; duplicate yes; copies in the tree 1.02 (one copy); masked (M1)
+
+4. Near-identical pairs (20,000 bp or more, differing at 0.5% of positions at most; rules M2 and E1)
+  Copies in the tree = 2 x mean depth over both stretches / single-copy depth. Below 1.3: one copy. 1.6 or more: two copies.
+  Pairs: 62, 13,092,934 bp
+    between haplotypes     one copy     5 pairs,  5,822,562 bp
+    between haplotypes     two copies   4 pairs,    238,408 bp
+    between haplotypes     unclear      1 pairs,    418,588 bp
+    within dec             one copy    11 pairs,    878,586 bp
+    within dec             two copies  18 pairs,  3,092,275 bp
+    within dec             unclear      1 pairs,    102,959 bp
+    within vir             one copy     3 pairs,    352,135 bp
+    within vir             two copies  18 pairs,  2,159,464 bp
+    within vir             unclear      1 pairs,     27,957 bp
+    decision `not masked: depth gives two copies`: 24 pairs, 1,543,609 bp
+    decision `not masked: depth gives unclear`: 1 pairs, 27,957 bp
+    decision `not masked: the reference holds the sequence in more than two places`: 4 pairs, 113,536 bp
+    decision `not masked: the two stretches overlap (an array of repeats)`: 20 pairs, 4,525,396 bp
+    decision `one stretch masked (M2)`: 6 pairs, 2,996,937 bp
+    decision `settled: one stretch is masked`: 7 pairs, 3,885,499 bp
+    P01 dec_Chr01_RagTag:24,912,875-24,965,016 = dec_Chr01_RagTag:38,485,482-38,538,546 (-) 52,141 bp, 0.21%, 1,080 differing bases; A touches no, B touches no; other places 0; relative depth 1.03 + 1.02; copies in the tree 2.05 (mapq30 0.32), two copies; not masked: depth gives two copies
+    P02 dec_Chr01_RagTag:29,852,819-29,900,735 = dec_Chr01_RagTag:29,945,650-29,993,570 (+) 47,916 bp, 0.07%, 41 differing bases; A touches gap, B touches no; other places 0; relative depth 0.57 + 0.51; copies in the tree 1.08 (mapq30 0.05), one copy; stretch A masked (M2)
+    P03 dec_Chr01_RagTag:34,848,688-34,888,137 = dec_Chr01_RagTag:34,894,324-34,933,772 (+) 39,449 bp, 0.03%, 11 differing bases; A touches no, B touches no; other places 0; relative depth 0.99 + 0.98; copies in the tree 1.97 (mapq30 0.06), two copies; not masked: depth gives two copies
+    P04 dec_Chr01_RagTag:36,637,517-36,663,524 = dec_Chr09_RagTag:23,668,503-23,692,640 (+) 26,007 bp, 0.16%, 2,067 differing bases; A touches no, B touches no; other places 3; relative depth 1.05 + 0.99; copies in the tree 2.05 (mapq30 0.2), two copies; not masked: depth gives two copies
+    P05 dec_Chr01_RagTag:36,637,518-36,662,677 = dec_Chr06_RagTag:41,073,814-41,092,539 (-) 25,159 bp, 0.19%, 6,513 differing bases; A touches no, B touches no; other places 2; relative depth 1.06 + 1.06; copies in the tree 2.12 (mapq30 0.21), two copies; not masked: depth gives two copies
+    P06 dec_Chr01_RagTag:36,637,518-36,663,525 = vir_Chr11_RagTag:6,804,137-6,830,030 (-) 26,007 bp, 0.21%, 388 differing bases; A touches no, B touches no; other places 3; relative depth 1.05 + 0.96; copies in the tree 2.01 (mapq30 0.19), two copies; not masked: depth gives two copies
+    P07 dec_Chr01_RagTag:36,875,942-36,896,229 = dec_Chr08_RagTag:7,442,392-7,462,672 (+) 20,287 bp, 0.03%, 8 differing bases; A touches no, B touches no; other places 2; relative depth 0.34 + 0.36; copies in the tree 0.7 (mapq30 0.04), one copy; not masked: the reference holds the sequence in more than two places
+    P08 dec_Chr01_RagTag:36,875,943-36,896,229 = dec_Chr08_RagTag:39,305,362-39,325,633 (-) 20,286 bp, 0.03%, 16 differing bases; A touches no, B touches no; other places 2; relative depth 0.34 + 0.38; copies in the tree 0.72 (mapq30 0.06), one copy; not masked: the reference holds the sequence in more than two places
+    P09 dec_Chr02_RagTag:6,702,257-6,750,165 = dec_Chr02_RagTag:6,798,703-6,846,522 (+) 47,908 bp, 0.14%, 166 differing bases; A touches no, B touches no; other places 0; relative depth 0.97 + 0.99; copies in the tree 1.96 (mapq30 0.23), two copies; not masked: depth gives two copies
+    P10 dec_Chr02_RagTag:12,047,355-12,212,558 = dec_Chr02_RagTag:12,067,577-12,233,298 (+) 165,203 bp, 0.25%, 4,307 differing bases; A touches no, B touches no; other places 0; relative depth 1.23 + 1.23; copies in the tree 2.45 (mapq30 0.17), two copies; not masked: the two stretches overlap (an array of repeats)
+    P11 dec_Chr02_RagTag:19,169,683-19,239,094 = dec_Chr02_RagTag:20,570,693-20,640,104 (-) 69,411 bp, 0.00%, 1 differing bases; A touches no, B touches gap; other places 0; relative depth 0.6 + 0.61; copies in the tree 1.21 (mapq30 0.0), one copy; settled: stretch B is masked
+    P12 dec_Chr02_RagTag:19,332,787-19,444,098 = dec_Chr02_RagTag:19,426,949-19,551,672 (+) 111,311 bp, 0.16%, 14,543 differing bases; A touches no, B touches no; other places 0; relative depth 1.13 + 1.12; copies in the tree 2.23 (mapq30 0.33), two copies; not masked: the two stretches overlap (an array of repeats)
+    P13 dec_Chr02_RagTag:19,978,606-20,043,311 = dec_Chr02_RagTag:19,999,834-20,063,403 (+) 64,705 bp, 0.24%, 23,757 differing bases; A touches no, B touches no; other places 0; relative depth 1.3 + 1.32; copies in the tree 2.59 (mapq30 0.35), two copies; not masked: the two stretches overlap (an array of repeats)
+    P14 dec_Chr02_RagTag:20,989,574-21,010,438 = vir_Chr02_RagTag:18,215,167-18,236,003 (+) 20,864 bp, 0.32%, 221 differing bases; A touches no, B touches no; other places 0; relative depth 2.73 + 2.55; copies in the tree 5.28 (mapq30 0.02), two copies; not masked: depth gives two copies
+    P15 dec_Chr02_RagTag:32,402,330-32,463,783 = vir_Chr02_RagTag:18,330,624-18,392,075 (+) 61,453 bp, 0.00%, 3 differing bases; A touches no, B touches gap; other places 0; relative depth 0.53 + 0.5; copies in the tree 1.02 (mapq30 0.01), one copy; settled: stretch B is masked
+    P16 dec_Chr02_RagTag:51,293,582-51,347,687 = dec_Chr02_RagTag:51,347,787-51,401,891 (+) 54,105 bp, 0.01%, 8 differing bases; A touches gap, B touches gap; other places 0; relative depth 0.46 + 0.46; copies in the tree 0.92 (mapq30 0.01), one copy; stretch B masked (M2)
+    P17 dec_Chr03_RagTag:28,707,097-28,759,780 = dec_h2tg000013l_RagTag:0-52,475 (+) 52,683 bp, 0.26%, 372 differing bases; A touches no, B touches sequence end; other places 1; relative depth 0.51 + 0.6; copies in the tree 1.11 (mapq30 0.18), one copy; not masked: the reference holds the sequence in more than two places
+    P18 dec_Chr03_RagTag:28,720,521-31,240,739 = vir_Chr03_RagTag:27,918,511-30,439,098 (+) 2,520,218 bp, 0.04%, 4,408 differing bases; A touches gap, B touches no; other places 0; relative depth 0.55 + 0.55; copies in the tree 1.1 (mapq30 0.01), one copy; stretch A masked (M2)
+    P19 dec_Chr03_RagTag:31,240,839-31,335,995 = dec_h2tg000013l_RagTag:5,357,207-5,452,365 (+) 95,156 bp, 0.00%, 3 differing bases; A touches gap, B touches no; other places 0; relative depth 0.54 + 0.56; copies in the tree 1.1 (mapq30 0.01), one copy; settled: stretch A is masked
+    P20 dec_Chr03_RagTag:31,336,095-31,405,550 = dec_h2tg000013l_RagTag:6,611,858-6,681,314 (+) 69,455 bp, 0.00%, 4 differing bases; A touches gap, B touches sequence end; other places 0; relative depth 0.51 + 0.54; copies in the tree 1.04 (mapq30 0.01), one copy; stretch B masked (M2)
+    P21 dec_Chr04_RagTag:36,485,011-36,763,525 = dec_Chr04_RagTag:36,571,630-36,867,102 (+) 278,514 bp, 0.21%, 26,686 differing bases; A touches no, B touches no; other places 0; relative depth 1.04 + 1.03; copies in the tree 2.07 (mapq30 0.22), two copies; not masked: the two stretches overlap (an array of repeats)
+    P22 dec_Chr05_RagTag:0-70,166 = vir_Chr05_RagTag:163,410-233,577 (+) 70,166 bp, 0.00%, 3 differing bases; A touches gap, B touches no; other places 0; relative depth 0.63 + 0.64; copies in the tree 1.26 (mapq30 0.01), one copy; settled: stretch A is masked
+    P23 dec_Chr05_RagTag:33,752,791-33,848,089 = dec_Chr05_RagTag:33,781,829-33,888,665 (+) 95,298 bp, 0.47%, 15,163 differing bases; A touches no, B touches no; other places 0; relative depth 1.16 + 1.15; copies in the tree 2.33 (mapq30 0.4), two copies; not masked: the two stretches overlap (an array of repeats)
+    P24 dec_Chr05_RagTag:57,688,468-57,945,128 = dec_h2tg000022l:0-260,135 (+) 256,660 bp, 0.03%, 17,456 differing bases; A touches gap, B touches sequence end; other places 0; relative depth 0.57 + 0.56; copies in the tree 1.13 (mapq30 0.0), one copy; stretch B masked (M2)
+    P25 dec_Chr05_RagTag:57,945,228-60,943,432 = vir_Chr05_RagTag:54,309,837-57,297,340 (+) 2,998,204 bp, 0.00%, 14,784 differing bases; A touches gap, B touches no; other places 0; relative depth 0.53 + 0.53; copies in the tree 1.05 (mapq30 0.0), one copy; settled: stretch A is masked
+    P26 dec_Chr05_RagTag:62,033,945-62,452,533 = vir_Chr05_RagTag:58,391,127-58,804,079 (+) 418,588 bp, 0.04%, 22,880 differing bases; A touches gap, B touches no; other places 0; relative depth 0.67 + 0.66; copies in the tree 1.33 (mapq30 0.0), unclear; settled: stretch A is masked
+    P27 dec_Chr05_RagTag:62,826,556-62,999,077 = vir_Chr05_RagTag:59,176,105-59,346,625 (+) 172,521 bp, 0.01%, 2,016 differing bases; A touches gap, B touches no; other places 0; relative depth 0.55 + 0.56; copies in the tree 1.11 (mapq30 0.0), one copy; settled: stretch A is masked
+    P28 dec_Chr06_RagTag:6,028,773-6,056,068 = dec_Chr06_RagTag:6,137,735-6,165,246 (+) 27,295 bp, 0.33%, 447 differing bases; A touches no, B touches no; other places 0; relative depth 0.99 + 0.99; copies in the tree 1.98 (mapq30 0.37), two copies; not masked: depth gives two copies
+    P29 dec_Chr06_RagTag:44,595,986-44,848,618 = dec_Chr06_RagTag:44,635,453-44,881,654 (+) 252,632 bp, 0.44%, 33,804 differing bases; A touches no, B touches no; other places 0; relative depth 0.97 + 0.96; copies in the tree 1.95 (mapq30 0.2), two copies; not masked: the two stretches overlap (an array of repeats)
+    P30 dec_Chr07_RagTag:12,349,459-12,521,806 = dec_Chr07_RagTag:12,467,626-12,639,842 (+) 172,347 bp, 0.19%, 795 differing bases; A touches no, B touches no; other places 0; relative depth 0.7 + 0.57; copies in the tree 1.28 (mapq30 0.14), one copy; not masked: the two stretches overlap (an array of repeats)
+    P31 dec_Chr08_RagTag:7,442,393-7,462,673 = dec_Chr08_RagTag:39,305,361-39,325,633 (-) 20,280 bp, 0.03%, 10 differing bases; A touches no, B touches no; other places 2; relative depth 0.36 + 0.38; copies in the tree 0.75 (mapq30 0.06), one copy; not masked: the reference holds the sequence in more than two places
+    P32 dec_Chr08_RagTag:59,906,677-59,930,680 = dec_Chr08_RagTag:59,959,669-59,982,673 (-) 24,003 bp, 0.34%, 1,195 differing bases; A touches no, B touches no; other places 0; relative depth 0.92 + 0.92; copies in the tree 1.84 (mapq30 0.25), two copies; not masked: depth gives two copies
+    P33 dec_Chr09_RagTag:4,264,767-4,286,554 = dec_Chr09_RagTag:4,292,424-4,313,936 (-) 21,787 bp, 0.09%, 353 differing bases; A touches no, B touches no; other places 0; relative depth 1.08 + 1.05; copies in the tree 2.13 (mapq30 0.18), two copies; not masked: depth gives two copies
+    P34 dec_Chr09_RagTag:13,498,021-13,665,422 = vir_Chr09_RagTag:11,549,693-11,711,223 (+) 167,401 bp, 0.29%, 9,283 differing bases; A touches no, B touches no; other places 0; relative depth 1.02 + 1.01; copies in the tree 2.03 (mapq30 0.36), two copies; not masked: depth gives two copies
+    P35 dec_Chr09_RagTag:23,668,504-23,692,640 = vir_Chr11_RagTag:6,804,138-6,830,030 (-) 24,136 bp, 0.17%, 1,847 differing bases; A touches no, B touches no; other places 2; relative depth 0.99 + 0.96; copies in the tree 1.95 (mapq30 0.16), two copies; not masked: depth gives two copies
+    P36 dec_Chr10_RagTag:14,512,537-14,615,496 = dec_Chr10_RagTag:14,561,859-14,668,385 (+) 102,959 bp, 0.30%, 16,073 differing bases; A touches no, B touches no; other places 0; relative depth 0.72 + 0.8; copies in the tree 1.55 (mapq30 0.14), unclear; not masked: the two stretches overlap (an array of repeats)
+    P37 dec_Chr10_RagTag:37,002,709-37,201,004 = dec_Chr10_RagTag:37,155,700-37,342,765 (+) 198,295 bp, 0.47%, 39,774 differing bases; A touches no, B touches no; other places 0; relative depth 1.12 + 1.11; copies in the tree 2.23 (mapq30 0.46), two copies; not masked: the two stretches overlap (an array of repeats)
+    P38 dec_Chr11_RagTag:11,521,957-11,545,557 = dec_h2tg000013l_RagTag:1,359,253-1,380,273 (-) 23,600 bp, 0.47%, 11,387 differing bases; A touches no, B touches no; other places 1; relative depth 0.99 + 1.05; copies in the tree 2.03 (mapq30 0.19), two copies; not masked: depth gives two copies
+    P39 dec_Chr11_RagTag:12,624,406-14,242,396 = dec_Chr11_RagTag:12,911,701-14,504,957 (+) 1,617,990 bp, 0.17%, 94,876 differing bases; A touches no, B touches no; other places 0; relative depth 1.12 + 1.12; copies in the tree 2.25 (mapq30 0.05), two copies; not masked: the two stretches overlap (an array of repeats)
+    P40 dec_Chr11_RagTag:12,768,761-12,789,739 = dec_h2tg000013l_RagTag:1,359,252-1,380,273 (-) 20,978 bp, 0.41%, 180 differing bases; A touches no, B touches no; other places 2; relative depth 1.08 + 1.05; copies in the tree 2.13 (mapq30 0.06), two copies; not masked: depth gives two copies
+    P41 vir_Chr01_RagTag:9,514,010-9,534,645 = vir_Chr09_RagTag:34,562,980-34,574,980 (-) 20,635 bp, 0.12%, 8,648 differing bases; A touches no, B touches no; other places 0; relative depth 1.1 + 1.1; copies in the tree 2.2 (mapq30 0.14), two copies; not masked: depth gives two copies
+    P42 vir_Chr01_RagTag:34,350,732-34,449,403 = vir_Chr01_RagTag:34,406,821-34,511,800 (+) 98,671 bp, 0.40%, 7,192 differing bases; A touches no, B touches no; other places 0; relative depth 0.92 + 0.94; copies in the tree 1.87 (mapq30 0.43), two copies; not masked: the two stretches overlap (an array of repeats)
+    P43 vir_Chr02_RagTag:29,102,002-29,708,133 = vir_Chr02_RagTag:29,890,468-30,509,826 (+) 606,131 bp, 0.25%, 18,818 differing bases; A touches no, B touches no; other places 0; relative depth 1.04 + 1.03; copies in the tree 2.07 (mapq30 0.28), two copies; not masked: depth gives two copies
+    P44 vir_Chr02_RagTag:40,006,802-40,084,051 = vir_Chr02_RagTag:40,174,511-40,251,531 (+) 77,249 bp, 0.41%, 577 differing bases; A touches no, B touches no; other places 1; relative depth 1.13 + 1.11; copies in the tree 2.25 (mapq30 0.26), two copies; not masked: depth gives two copies
+    P45 vir_Chr02_RagTag:40,084,432-40,359,401 = vir_Chr02_RagTag:40,252,039-40,525,873 (+) 274,969 bp, 0.36%, 23,355 differing bases; A touches no, B touches no; other places 0; relative depth 1.14 + 1.13; copies in the tree 2.26 (mapq30 0.3), two copies; not masked: the two stretches overlap (an array of repeats)
+    P46 vir_Chr03_RagTag:2,758,386-3,141,168 = vir_Chr03_RagTag:2,934,908-3,333,155 (+) 382,782 bp, 0.46%, 63,665 differing bases; A touches no, B touches no; other places 0; relative depth 1.08 + 1.07; copies in the tree 2.16 (mapq30 0.19), two copies; not masked: the two stretches overlap (an array of repeats)
+    P47 vir_Chr03_RagTag:11,230,945-11,251,570 = vir_Chr09_RagTag:34,362,619-34,376,476 (-) 20,625 bp, 0.32%, 6,938 differing bases; A touches no, B touches no; other places 0; relative depth 0.88 + 1.01; copies in the tree 1.86 (mapq30 0.32), two copies; not masked: depth gives two copies
+    P48 vir_Chr03_RagTag:56,264,250-56,292,207 = vir_Chr09_RagTag:36,496,686-36,524,651 (+) 27,957 bp, 0.11%, 36 differing bases; A touches no, B touches no; other places 0; relative depth 0.3 + 1.26; copies in the tree 1.56 (mapq30 0.07), unclear; not masked: depth gives unclear
+    P49 vir_Chr04_RagTag:12,218,955-12,270,616 = vir_Chr04_RagTag:12,249,421-12,301,039 (+) 51,661 bp, 0.18%, 141 differing bases; A touches no, B touches no; other places 0; relative depth 1.05 + 1.09; copies in the tree 2.16 (mapq30 0.1), two copies; not masked: the two stretches overlap (an array of repeats)
+    P50 vir_Chr04_RagTag:12,882,022-12,903,085 = vir_Chr04_RagTag:12,997,784-13,018,798 (-) 21,063 bp, 0.19%, 101 differing bases; A touches no, B touches no; other places 0; relative depth 1.04 + 1.04; copies in the tree 2.09 (mapq30 0.23), two copies; not masked: depth gives two copies
+    P51 vir_Chr04_RagTag:12,894,601-12,960,344 = vir_Chr04_RagTag:13,015,797-13,080,077 (-) 65,743 bp, 0.30%, 8,227 differing bases; A touches no, B touches no; other places 0; relative depth 1.06 + 1.07; copies in the tree 2.13 (mapq30 0.42), two copies; not masked: depth gives two copies
+    P52 vir_Chr05_RagTag:75,274-157,859 = vir_Chr05_RagTag:100,078-182,691 (+) 82,585 bp, 0.04%, 58 differing bases; A touches no, B touches no; other places 0; relative depth 0.96 + 0.94; copies in the tree 1.89 (mapq30 0.02), two copies; not masked: the two stretches overlap (an array of repeats)
+    P53 vir_Chr06_RagTag:2,777,024-2,801,417 = vir_Chr06_RagTag:2,800,359-2,824,952 (+) 24,393 bp, 0.34%, 375 differing bases; A touches no, B touches no; other places 0; relative depth 0.93 + 0.89; copies in the tree 1.81 (mapq30 0.44), two copies; not masked: the two stretches overlap (an array of repeats)
+    P54 vir_Chr06_RagTag:49,508,546-49,601,209 = vir_Chr06_RagTag:49,591,639-49,684,284 (+) 92,663 bp, 0.31%, 342 differing bases; A touches no, B touches no; other places 0; relative depth 0.61 + 0.6; copies in the tree 1.22 (mapq30 0.14), one copy; not masked: the two stretches overlap (an array of repeats)
+    P55 vir_Chr07_RagTag:10,685,674-10,896,563 = vir_Chr07_RagTag:10,792,890-10,952,069 (+) 210,889 bp, 0.02%, 51,748 differing bases; A touches no, B touches no; other places 0; relative depth 0.62 + 0.66; copies in the tree 1.29 (mapq30 0.02), one copy; not masked: the two stretches overlap (an array of repeats)
+    P56 vir_Chr08_RagTag:35,502,319-35,583,384 = vir_Chr08_RagTag:35,603,851-35,684,741 (+) 81,065 bp, 0.47%, 1,151 differing bases; A touches no, B touches no; other places 0; relative depth 1.11 + 1.07; copies in the tree 2.17 (mapq30 0.43), two copies; not masked: depth gives two copies
+    P57 vir_Chr08_RagTag:50,004,843-50,053,426 = vir_h1tg000089l_RagTag:0-48,542 (+) 48,583 bp, 0.44%, 264 differing bases; A touches no, B touches sequence end; other places 0; relative depth 0.55 + 0.51; copies in the tree 1.05 (mapq30 0.07), one copy; stretch B masked (M2)
+    P58 vir_Chr08_RagTag:59,999,492-60,113,509 = vir_Chr08_RagTag:60,093,544-60,216,995 (+) 114,017 bp, 0.42%, 10,233 differing bases; A touches no, B touches no; other places 0; relative depth 1.02 + 1.05; copies in the tree 2.08 (mapq30 0.19), two copies; not masked: the two stretches overlap (an array of repeats)
+    P59 vir_Chr09_RagTag:8,290,646-8,424,158 = vir_Chr09_RagTag:8,420,358-8,558,740 (+) 133,512 bp, 0.31%, 5,510 differing bases; A touches no, B touches no; other places 0; relative depth 1.11 + 1.11; copies in the tree 2.21 (mapq30 0.31), two copies; not masked: the two stretches overlap (an array of repeats)
+    P60 vir_Chr11_RagTag:9,709,790-9,748,780 = vir_Chr11_RagTag:9,758,502-9,797,356 (-) 38,990 bp, 0.50%, 418 differing bases; A touches no, B touches no; other places 0; relative depth 1.08 + 1.05; copies in the tree 2.14 (mapq30 0.62), two copies; not masked: depth gives two copies
+    P61 vir_Chr11_RagTag:10,039,152-10,066,044 = vir_Chr11_RagTag:10,072,055-10,098,582 (-) 26,892 bp, 0.46%, 9,563 differing bases; A touches no, B touches no; other places 0; relative depth 1.05 + 1.05; copies in the tree 2.1 (mapq30 0.11), two copies; not masked: depth gives two copies
+    P62 vir_Chr11_RagTag:10,724,735-10,763,216 = vir_Chr11_RagTag:10,773,317-10,811,893 (-) 38,481 bp, 0.43%, 546 differing bases; A touches no, B touches no; other places 0; relative depth 1.05 + 1.08; copies in the tree 2.12 (mapq30 0.48), two copies; not masked: depth gives two copies
+
+5. Masked stretches (replaced by N in the mapping reference)
+  Decisions: 16 (10 by M1, 6 by M2). Masked bases: 7,132,368 (0.67% of the nuclear bases that are not N), in 16 stretches after merging
+    M1: 10 stretches, 4,131,997 bp
+    M2: 6 stretches, 3,000,371 bp
+    dec: 6,955,679 bp (6,626,088 bp in chromosomes, 329,591 bp in unplaced contigs)
+    vir: 176,689 bp (128,147 bp in chromosomes, 48,542 bp in unplaced contigs)
+    dec_Chr01_RagTag: 47,916 bp of 43,773,715 bp
+    dec_Chr02_RagTag: 303,319 bp of 54,846,818 bp
+    dec_Chr03_RagTag: 2,615,374 bp of 56,208,152 bp
+    dec_Chr05_RagTag: 3,659,479 bp of 62,999,077 bp
+    dec_h2tg000013l_RagTag: 69,456 bp of 6,681,314 bp
+    dec_h2tg000022l: 260,135 bp of 1,848,943 bp
+    vir_Chr02_RagTag: 128,147 bp of 51,985,287 bp
+    vir_h1tg000089l_RagTag: 48,542 bp of 139,552 bp
+  The stretches that stay and get their reads: 7,110,972 bp
+    M01 dec_Chr01_RagTag:29,852,819-29,900,735 (47,916 bp) M2; the copy that stays: dec_Chr01_RagTag:29945650-29993570; copies in the tree 1.08; masked because it touches a gap and the other copy does not
+    M02 dec_Chr02_RagTag:20,390,689-20,465,396 (74,707 bp) M1; the copy that stays: dec_Chr02_RagTag:16070100-16144805; copies in the tree 1.1
+    M03 dec_Chr02_RagTag:20,465,496-20,570,593 (105,097 bp) M1; the copy that stays: dec_Chr02_RagTag:16180779-16285875; copies in the tree 1.65
+    M04 dec_Chr02_RagTag:20,570,693-20,640,104 (69,411 bp) M1; the copy that stays: dec_Chr02_RagTag:19169683-19239094; copies in the tree 1.21
+    M05 dec_Chr02_RagTag:51,347,787-51,401,891 (54,104 bp) M2; the copy that stays: dec_Chr02_RagTag:51293582-51347687; copies in the tree 0.92; masked because both copies touch a gap or a sequence end, and this one comes later in the reference
+    M06 dec_Chr03_RagTag:28,720,521-31,240,739 (2,520,218 bp) M2; the copy that stays: vir_Chr03_RagTag:27918511-30439098; copies in the tree 1.1; masked because it touches a gap and the other copy does not
+    M07 dec_Chr03_RagTag:31,240,839-31,335,995 (95,156 bp) M1; the copy that stays: dec_h2tg000013l_RagTag:5357207-5452365; copies in the tree 1.1
+    M08 dec_Chr05_RagTag:0-70,166 (70,166 bp) M1; the copy that stays: vir_Chr05_RagTag:163410-233577; copies in the tree 1.26
+    M09 dec_Chr05_RagTag:57,945,228-60,943,432 (2,998,204 bp) M1; the copy that stays: vir_Chr05_RagTag:54309837-57297340; copies in the tree 1.05
+    M10 dec_Chr05_RagTag:62,033,945-62,452,533 (418,588 bp) M1; the copy that stays: vir_Chr05_RagTag:58391127-58804079; copies in the tree 1.33
+    M11 dec_Chr05_RagTag:62,826,556-62,999,077 (172,521 bp) M1; the copy that stays: vir_Chr05_RagTag:59176105-59346625; copies in the tree 1.11
+    M12 dec_h2tg000013l_RagTag:6,611,858-6,681,314 (69,456 bp) M2; the copy that stays: dec_Chr03_RagTag:31336095-31405550; copies in the tree 1.04; masked because both copies touch a gap or a sequence end, and this one is on an unplaced contig, the other on a chromosome
+    M13 dec_h2tg000022l:0-260,135 (260,135 bp) M2; the copy that stays: dec_Chr05_RagTag:57688468-57945128; copies in the tree 1.13; masked because both copies touch a gap or a sequence end, and this one is on an unplaced contig, the other on a chromosome
+    M14 vir_Chr02_RagTag:18,263,828-18,330,524 (66,696 bp) M1; the copy that stays: vir_Chr02_RagTag:19281277-19347974; copies in the tree 1.03
+    M15 vir_Chr02_RagTag:18,330,624-18,392,075 (61,451 bp) M1; the copy that stays: dec_Chr02_RagTag:32402330-32463783; copies in the tree 1.02
+    M16 vir_h1tg000089l_RagTag:0-48,542 (48,542 bp) M2; the copy that stays: vir_Chr08_RagTag:50004843-50053426; copies in the tree 1.05; masked because it touches a sequence end and the other copy does not
+
+6. Depth test of the duplicate contigs that stage 1 left out (rule E2)
+  Copies in the tree = depth of the stretch that the contig repeats / single-copy depth (the contig is not in the reference, so its reads map there).
+    one copy   268 contigs, 27,077,390 bp
+    unclear      4 contigs,    263,926 bp
+    two copies   2 contigs,    683,137 bp
+    not tested   0 contigs,          0 bp
+  Median copies in the tree: 1.05; range 0.89-2.03
+    dec_h2tg000136l_RagTag (523,800 bp) = dec_Chr05_RagTag:45,251,343-45,798,760, identity 99.883%: copies 2.03; two copies
+    vir_h1tg000268l_RagTag (159,337 bp) = dec_Chr02_RagTag:36,487,092-36,643,161, identity 99.27%: copies 1.81; two copies
+    una_h2tg000226l (72,915 bp) = dec_Chr08_RagTag:50,557,729-50,630,663, identity 99.98%: copies 1.4; unclear
+    una_h2tg000119l (48,777 bp) = dec_Chr05_RagTag:45,244,223-45,292,999, identity 99.99%: copies 1.39; unclear
+    una_h1tg000226l (79,777 bp) = vir_Chr01_RagTag:1,626,637-1,706,414, identity 99.99%: copies 1.36; unclear
+    dec_h2tg000153l_RagTag (62,457 bp) = dec_Chr07_RagTag:1,688,357-1,747,421, identity 99.89%: copies 1.31; unclear
+
+7. Runs of 30,000 bp or more with odd depth (rule E3; running median of 5 windows; depth expected after masking)
+    none    3 runs,    127,528 bp; not in a stretch of E1 or E2: 3 runs, 127,528 bp
+    low    29 runs,  1,538,589 bp; not in a stretch of E1 or E2: 21 runs, 818,589 bp
+    high   14 runs,  2,558,611 bp; not in a stretch of E1 or E2: 11 runs, 1,868,611 bp
+  Runs that reach to within 100,000 bp of an end of a chromosome: 13, 523,583 bp
+  The class (none, low, high) is that of the running median. The depth given for a run is the median of its windows.
+    low   dec_Chr01_RagTag:7,010,000-7,040,000 (30,000 bp) median relative depth 0.56 (mapq30 0.02)
+    none  dec_Chr01_RagTag:29,900,000-29,940,000 (40,000 bp) median relative depth 0.02 (mapq30 0.0)
+    low   dec_Chr01_RagTag:36,870,000-36,900,000 (30,000 bp) median relative depth 0.55 (mapq30 0.37); also in E1 or E2 (68%)
+    low   dec_Chr01_RagTag:40,970,000-41,000,000 (30,000 bp) median relative depth 0.47 (mapq30 0.03)
+    high  dec_Chr02_RagTag:16,270,000-16,300,000 (30,000 bp) median relative depth 2.84 (mapq30 0.0); also in E1 or E2 (53%)
+    high  dec_Chr02_RagTag:20,120,000-20,390,000 (270,000 bp) median relative depth 1.77 (mapq30 0.0)
+    high  dec_Chr02_RagTag:20,640,000-21,110,000 (470,000 bp) median relative depth 2.65 (mapq30 0.0)
+    high  dec_Chr02_RagTag:36,500,000-36,640,000 (140,000 bp) median relative depth 1.83 (mapq30 0.0); also in E1 or E2 (100%)
+    high  dec_Chr03_RagTag:53,150,000-53,180,000 (30,000 bp) median relative depth 2.27 (mapq30 0.76)
+    low   dec_Chr03_RagTag:56,160,000-56,208,152 (48,152 bp) median relative depth 0.63 (mapq30 0.0)
+    low   dec_Chr04_RagTag:4,510,000-4,560,000 (50,000 bp) median relative depth 0.66 (mapq30 0.62)
+    high  dec_Chr05_RagTag:45,280,000-45,800,000 (520,000 bp) median relative depth 2.08 (mapq30 2.05); also in E1 or E2 (100%)
+    low   dec_Chr06_RagTag:0-30,000 (30,000 bp) median relative depth 0.35 (mapq30 0.0)
+    low   dec_Chr06_RagTag:23,540,000-23,570,000 (30,000 bp) median relative depth 0.45 (mapq30 0.03)
+    low   dec_Chr06_RagTag:45,220,000-45,250,000 (30,000 bp) median relative depth 0.56 (mapq30 0.12)
+    low   dec_Chr07_RagTag:12,420,000-12,600,000 (180,000 bp) median relative depth 0.55 (mapq30 0.0); also in E1 or E2 (100%)
+    low   dec_Chr07_RagTag:51,280,000-51,310,000 (30,000 bp) median relative depth 0.09 (mapq30 0.0)
+    low   dec_Chr08_RagTag:7,440,000-7,470,000 (30,000 bp) median relative depth 0.47 (mapq30 0.2); also in E1 or E2 (68%)
+    low   dec_Chr08_RagTag:52,570,000-52,600,000 (30,000 bp) median relative depth 0.49 (mapq30 0.0)
+    low   dec_Chr08_RagTag:60,800,000-60,850,000 (50,000 bp) median relative depth 0.56 (mapq30 0.0)
+    low   dec_Chr10_RagTag:27,690,000-27,720,000 (30,000 bp) median relative depth 0.67 (mapq30 0.66)
+    low   dec_Chr11_RagTag:30,000-60,000 (30,000 bp) median relative depth 0.26 (mapq30 0.0)
+    high  dec_Chr11_RagTag:42,140,000-42,197,018 (57,018 bp) median relative depth 1.63 (mapq30 1.03)
+    low   dec_h2tg000013l_RagTag:0-40,000 (40,000 bp) median relative depth 0.52 (mapq30 0.01); also in E1 or E2 (100%)
+    none  dec_h1tg000357l_RagTag:0-30,000 (30,000 bp) median relative depth 0.06 (mapq30 0.0)
+    high  dec_h1tg000357l_RagTag:50,000-81,593 (31,593 bp) median relative depth 2.32 (mapq30 1.1)
+    none  vir_Chr01_RagTag:41,900,000-41,957,528 (57,528 bp) median relative depth 0.06 (mapq30 0.0)
+    high  vir_Chr02_RagTag:16,910,000-17,140,000 (230,000 bp) median relative depth 2.32 (mapq30 0.0)
+    high  vir_Chr02_RagTag:17,150,000-17,290,000 (140,000 bp) median relative depth 2.32 (mapq30 0.0)
+    high  vir_Chr02_RagTag:17,890,000-18,260,000 (370,000 bp) median relative depth 1.88 (mapq30 0.0)
+    high  vir_Chr02_RagTag:18,390,000-18,590,000 (200,000 bp) median relative depth 2.35 (mapq30 0.0)
+    low   vir_Chr02_RagTag:51,910,000-51,960,000 (50,000 bp) median relative depth 0.1 (mapq30 0.0)
+    high  vir_Chr03_RagTag:27,920,000-27,950,000 (30,000 bp) median relative depth 1.57 (mapq30 1.01)
+    low   vir_Chr03_RagTag:56,270,000-56,320,000 (50,000 bp) median relative depth 0.2 (mapq30 0.0); also in E1 or E2 (44%)
+    low   vir_Chr04_RagTag:4,300,000-4,340,000 (40,000 bp) median relative depth 0.68 (mapq30 0.66)
+    low   vir_Chr06_RagTag:0-30,000 (30,000 bp) median relative depth 0.2 (mapq30 0.0)
+    high  vir_Chr06_RagTag:21,920,000-21,960,000 (40,000 bp) median relative depth 3.15 (mapq30 1.02)
+    low   vir_Chr06_RagTag:49,520,000-49,680,000 (160,000 bp) median relative depth 0.57 (mapq30 0.0); also in E1 or E2 (100%)
+    low   vir_Chr07_RagTag:10,710,000-10,890,000 (180,000 bp) median relative depth 0.59 (mapq30 0.0); also in E1 or E2 (100%)
+    low   vir_Chr07_RagTag:45,160,000-45,190,885 (30,885 bp) median relative depth 0.3 (mapq30 0.0)
+    low   vir_Chr08_RagTag:0-30,000 (30,000 bp) median relative depth 0.1 (mapq30 0.0)
+    low   vir_Chr08_RagTag:38,270,000-38,310,000 (40,000 bp) median relative depth 0.06 (mapq30 0.05)
+    low   vir_Chr08_RagTag:50,100,000-50,160,000 (60,000 bp) median relative depth 0.54 (mapq30 0.0)
+    low   vir_Chr09_RagTag:36,500,000-36,550,000 (50,000 bp) median relative depth 0.1 (mapq30 0.0); also in E1 or E2 (49%)
+    low   vir_Chr10_RagTag:0-30,000 (30,000 bp) median relative depth 0.11 (mapq30 0.0)
+    low   vir_h1tg000089l_RagTag:50,000-139,552 (89,552 bp) median relative depth 0.54 (mapq30 0.0)
+
+8. Excluded stretches (kept in the reference, not to be used for calling)
+  Excluded bases: 13,619,377 (1.28% of the nuclear bases that are not N), in 106 stretches after merging
+    E1: 98 rows, 9,320,895 bp
+    E2: 8 rows, 1,440,429 bp
+    E3: 46 rows, 4,221,814 bp
+    E3 alone (not in E1 or E2): 2,858,053 bp
+    dec: 7,121,089 bp
+    vir: 6,498,288 bp
+    dec_Chr01_RagTag: 339,375 bp of 43,773,715 bp (0.78%)
+    dec_Chr02_RagTag: 1,600,538 bp of 54,846,818 bp (2.92%)
+    dec_Chr03_RagTag: 91,576 bp of 56,208,152 bp (0.16%)
+    dec_Chr04_RagTag: 432,091 bp of 38,016,435 bp (1.14%)
+    dec_Chr05_RagTag: 691,651 bp of 62,999,077 bp (1.10%)
+    dec_Chr06_RagTag: 449,199 bp of 54,055,999 bp (0.83%)
+    dec_Chr07_RagTag: 379,447 bp of 51,317,226 bp (0.74%)
+    dec_Chr08_RagTag: 250,213 bp of 65,682,488 bp (0.38%)
+    dec_Chr09_RagTag: 234,837 bp of 39,819,196 bp (0.59%)
+    dec_Chr10_RagTag: 525,904 bp of 38,505,927 bp (1.37%)
+    dec_Chr11_RagTag: 1,991,169 bp of 42,197,018 bp (4.72%)
+    dec_h2tg000013l_RagTag: 73,496 bp of 6,681,314 bp (1.10%)
+    dec_h1tg000357l_RagTag: 61,593 bp of 81,593 bp (75.49%)
+    vir_Chr01_RagTag: 319,008 bp of 41,957,528 bp (0.76%)
+    vir_Chr02_RagTag: 2,732,104 bp of 51,985,287 bp (5.26%)
+    vir_Chr03_RagTag: 681,144 bp of 56,324,520 bp (1.21%)
+    vir_Chr04_RagTag: 282,699 bp of 35,395,541 bp (0.80%)
+    vir_Chr05_RagTag: 520,369 bp of 59,378,016 bp (0.88%)
+    vir_Chr06_RagTag: 293,666 bp of 51,144,739 bp (0.57%)
+    vir_Chr07_RagTag: 297,280 bp of 45,190,885 bp (0.66%)
+    vir_Chr08_RagTag: 509,458 bp of 61,689,065 bp (0.83%)
+    vir_Chr09_RagTag: 508,795 bp of 36,556,964 bp (1.39%)
+    vir_Chr10_RagTag: 30,000 bp of 34,622,961 bp (0.09%)
+    vir_Chr11_RagTag: 234,213 bp of 39,646,165 bp (0.59%)
+    vir_h1tg000089l_RagTag: 89,552 bp of 139,552 bp (64.17%)
+  Stretches of 100,000 bp or more after merging: 31, 10,563,984 bp. The 20 longest:
+    dec_Chr11_RagTag:12,624,406-14,504,957 (1,880,551 bp) E1
+    vir_Chr02_RagTag:29,890,468-30,509,826 (619,358 bp) E1
+    vir_Chr02_RagTag:29,102,002-29,708,133 (606,131 bp) E1
+    vir_Chr03_RagTag:2,758,386-3,333,155 (574,769 bp) E1
+    dec_Chr05_RagTag:45,244,223-45,800,000 (555,777 bp) E2, E3
+    dec_Chr02_RagTag:20,640,104-21,110,000 (469,896 bp) E1, E3
+    vir_Chr02_RagTag:40,084,432-40,525,873 (441,441 bp) E1
+    vir_Chr05_RagTag:58,391,127-58,804,079 (412,952 bp) E2
+    dec_Chr04_RagTag:36,485,011-36,867,102 (382,091 bp) E1
+    vir_Chr02_RagTag:17,890,000-18,260,000 (370,000 bp) E1, E3
+    dec_Chr10_RagTag:37,002,709-37,342,765 (340,056 bp) E1
+    dec_Chr07_RagTag:12,349,459-12,639,842 (290,383 bp) E1, E3
+    dec_Chr06_RagTag:44,595,986-44,881,654 (285,668 bp) E1
+    dec_Chr02_RagTag:20,120,000-20,390,000 (270,000 bp) E3
+    vir_Chr09_RagTag:8,290,646-8,558,740 (268,094 bp) E1
+    vir_Chr07_RagTag:10,685,674-10,952,069 (266,395 bp) E1, E3
+    vir_Chr02_RagTag:16,910,000-17,140,000 (230,000 bp) E3
+    dec_Chr02_RagTag:19,332,787-19,551,672 (218,885 bp) E1
+    vir_Chr08_RagTag:59,999,492-60,216,995 (217,503 bp) E1
+    vir_Chr02_RagTag:18,392,075-18,590,000 (197,925 bp) E3
+  Masked or excluded: 20,751,745 bp (1.94% of the nuclear bases that are not N)
+
+9. What other thresholds would give (rules M1 and M2 only; all else as configured)
+  As configured: pairs of 20,000 bp or more within 0.5%; one copy below 1.3: 16 decisions, 7,132,368 bp masked
+    pairs of at least (bp)   10,000: 159 pairs;  7 masked by M2; 17 decisions,  7,148,804 bp masked
+    pairs of at least (bp)   20,000:  62 pairs;  6 masked by M2; 16 decisions,  7,132,368 bp masked
+    pairs of at least (bp)   30,000:  43 pairs;  6 masked by M2; 16 decisions,  7,132,368 bp masked
+    pairs of at least (bp)   40,000:  40 pairs;  6 masked by M2; 16 decisions,  7,132,368 bp masked
+    pairs of at least (bp)   50,000:  37 pairs;  4 masked by M2; 14 decisions,  7,035,910 bp masked
+    pair divergence at most (%)     0.25:  36 pairs;  5 masked by M2; 15 decisions,  7,083,826 bp masked
+    pair divergence at most (%)      0.5:  62 pairs;  6 masked by M2; 16 decisions,  7,132,368 bp masked
+    pair divergence at most (%)      1.0: 132 pairs;  6 masked by M2; 16 decisions,  7,132,368 bp masked
+    one copy below      1.2:  62 pairs;  6 masked by M2; 16 decisions,  7,132,368 bp masked
+    one copy below      1.3:  62 pairs;  6 masked by M2; 16 decisions,  7,132,368 bp masked
+    one copy below      1.4:  62 pairs;  6 masked by M2; 16 decisions,  7,132,368 bp masked
+    one copy below      1.5:  62 pairs;  6 masked by M2; 16 decisions,  7,132,368 bp masked
+  (The candidates hold alignments of 10,014 bp or more within 1.00%, so looser thresholds than those cannot be shown.)

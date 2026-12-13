@@ -10,12 +10,99 @@ fastp_dir: results/stage_00_read_qc/fastp
 # large output (reference, CRAM files, statistics, logs); not tracked by git
 results: results/stage_01_genome
 
-# The reference that reads are mapped to. Sequences are joined in this order and each name gets its
-# prefix, so "dec_chr01" and "vir_chr01" are the two copies of chromosome 1.
-# `name` labels the mapping round; change it (and the parts) to map to a different reference
-# without overwriting the earlier round.
+# small tables and figures used by README.md; tracked by git
+report_files: stage_01_genome/report_files
+
+# The contigs that the assembly could not assign to a parent. The `contigs` target sorts them into
+# groups (stage_01_genome/scripts/classify_unassigned.py). Those that are not copies of sequence
+# already in a haplotype join the reference under the prefix "una".
+unassigned:
+  fasta: raw_data/E_phylacis_unassigned_contigs.fa
+  # Mash sketch of each contig: k-mer length and number of k-mers kept
+  kmer: 21
+  sketch_size: 5000
+  # plant telomere repeat, and the last 13 bases of the Nanopore sequencing adapter
+  telomere_repeat: AAACCCT
+  nanopore_adapter_end: GTTACGTATTGCT
+  # libraries whose trimmed reads are screened for the contigs' k-mers: the three leaves of
+  # branches B and Q, and the two other libraries with most DNA that is not in the assembly
+  screen_libraries: [MMBA, MMBB, MMBC, MMQA, MMQB, MMQC, MMSC, MMJC]
+
+# Local copies of NCBI's ready-made BLAST databases, for naming sequence that is not the plant's.
+# The `blast_db` target fetches them with update_blastdb.pl, and `blast_db_check` compares them with
+# the published copy. core_nt is about 319 GB; the others are under 1 GB together. Not tracked by git.
+# `source` is where they come from: ncbi, aws or gcp. NCBI's own server sends one file at a time
+# (2 to 10 MB per second from our server); the copies at aws and gcp can be fetched in parallel
+# streams, one per thread of the rule.
+blast:
+  db_dir: results/stage_01_genome/blastdb
+  source: aws
+  # Searches of the unassigned contigs in the group other_organism (`blast_contigs` target).
+  # megablast finds near-identical sequence; dc-megablast also finds sequence of related species.
+  searches:
+    - {db: mito, task: dc-megablast}
+    - {db: core_nt, task: megablast}
+    - {db: core_nt, task: dc-megablast}
+  # taxdb gives each match its organism. The three small databases of fungal rRNA genes are not
+  # searched yet: the other-organism contigs have no rRNA genes. They are for the contigs that
+  # will be assembled from the unmapped reads.
+  databases: [core_nt, taxdb, mito, ITS_RefSeq_Fungi, 18S_fungal_sequences, 28S_fungal_sequences]
+
+# NCBI's taxonomy, from which TaxonKit reads the class, order and family of the organisms that BLAST
+# matches. A dated monthly archive, so that a rerun gives the same names (about 80 MB to fetch).
+taxonomy:
+  snapshot: taxdmp_2026-12-01
+  url: https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump_archive
+  dir: results/stage_01_genome/taxdump
+
+# The unplaced contigs: the sequences inside the two haplotype files that are not chromosomes.
+# The `blast_unplaced` target
+# searches them against a BLAST database to see whether any of them is not plant.
+unplaced:
+  # a sequence whose name matches this is a chromosome; every other sequence is unplaced
+  chromosome_pattern: "^Chr"
+  # Each contig is cut into windows of this many bases and each window is searched on its own, so
+  # that every stretch of a contig gets its own list of best matches. (With windows of 100 kb the
+  # list of 50 database sequences was full for 129 of the first 137 windows, mostly with genes and
+  # repeats, and said nothing about the rest of the window.)
+  window: 10000
+  search: {db: core_nt, task: megablast}
+  # the windows that this search leaves without any alignment are searched again, with a slower
+  # kind of search that also finds more distant relatives
+  second_search: {db: core_nt, task: dc-megablast}
+  # BLAST's names for the organism groups that count as plant: all 13 groups that NCBI's taxonomy
+  # of 1 December 2026 has inside the green plants (the names of class "blast name" in names.dmp
+  # whose lineage holds taxid 33090). A eucalypt is in "eudicots"; some stretches match a plant
+  # of another group best, for example in organelle DNA.
+  plant_groups: [eudicots, monocots, flowering plants, seed plants, vascular plants, land plants,
+                 ferns, clubmosses, mosses, liverworts, hornworts, green algae, green plants]
+
+# Duplicates: contigs outside the chromosomes (unplaced and unassigned alike) that repeat sequence
+# the reference already has. The `duplicates` target finds them, and the reference is built without
+# them. The rule and its words are defined in stage_01_genome/scripts/find_duplicates.py.
+duplicates:
+  # a contig is a duplicate if at least this percentage of it is matched by one other sequence
+  # (a chromosome, an organelle genome, or a longer contig that is kept) ...
+  min_matched_pct: 90
+  # ... in alignments that each differ at no more than this percentage of their positions
+  max_divergence_pct: 1
+
+# The reference that reads are mapped to. It is built in two steps, each under its own name, so that
+# neither overwrites the other:
+#   `unmasked`  the parts joined in this order, each sequence name given its part's prefix, so that
+#               "dec_Chr01_RagTag" and "vir_Chr01_RagTag" are the two copies of chromosome 1. The
+#               unassigned contigs ("una") and PhiX ("phix") follow. Contigs that the `duplicates`
+#               target marks as duplicates are left out, whichever part they are in. Only the probe
+#               libraries (below) are mapped to it, to measure depth for the `copies` target.
+#   `name`      the same sequences with the stretches listed in report_files/masked_regions.bed
+#               replaced by N (the `copies` target writes that list). Every coordinate stays the
+#               same. This is the reference that all libraries are mapped to.
+# Change both names to map to a different reference without overwriting an earlier round.
+# `haplotypes` are the parts whose sequences are analysed as the nuclear genome.
 reference:
+  unmasked: round0
   name: round1
+  haplotypes: [dec, vir]
   parts:
     dec: raw_data/E_phylacis_decipiens_like.scaffolds.fa
     vir: raw_data/E_phylacis_virginea_like.scaffolds.fa
@@ -23,6 +110,66 @@ reference:
     mito: raw_data/E_phylacis.mito.ctg.fasta
   # PhiX is the control DNA added to Illumina runs. It is fetched from NCBI and added as a decoy.
   phix_accession: NC_001422.1
+
+# The probe: the libraries that are mapped to the unmasked reference, so that read depth can say
+# how many copies of a stretch the tree has (`copies` target). One branch is enough: its three
+# leaves together give about 17x on each haplotype. Any branch will do; the mapping of all
+# libraries to the masked reference repeats the test afterwards.
+probe:
+  libraries: [MMAA, MMAB, MMAC]
+
+# Copies: where the reference holds a stretch more often, or less often, than the tree does. The
+# `copies` target finds those stretches, masks some (they become N in the reference `name` above)
+# and lists the others as not to be used for calling. The rules, and what each number below does,
+# are written out at the top of stage_01_genome/scripts/decide_masks.py (and, for pieces and pair
+# candidates, of scripts/copies_candidates.py). Section 9 of report_files/copies_summary.txt shows
+# what other values of the main numbers would give.
+copies:
+  # single-copy depth and the runs of odd depth use windows of this many bases. (The depth of a
+  # stretch is taken from the smaller windows of `depth_window` below, of which this is a multiple.)
+  window: 10000
+  # --- pieces: stretches between two gaps, or between a gap and a sequence end
+  # only stretches up to this length are pieces (a longer stretch is trusted like a contig of its own)
+  piece_max_bp: 5000000
+  # a piece is a duplicate if at least this percentage of it is matched by one other sequence ...
+  piece_min_matched_pct: 90
+  # ... in alignments that each differ at no more than this percentage of their positions
+  # (the same two numbers as for the contigs outside the chromosomes, in `duplicates` above)
+  piece_max_divergence_pct: 1
+  # a duplicate piece is not masked if more than this percentage of the stretch it repeats is
+  # already masked (so two pieces that repeat each other are not both masked)
+  max_other_masked_pct: 10
+  # --- pairs: two stretches joined by one near-identical alignment
+  # a pair is at least this long ...
+  pair_min_bp: 20000
+  # ... and differs at no more than this percentage of its positions. (The two haplotypes differ at
+  # about 4.4% on average, and transposable elements with near-identical copies are shorter than 20 kb.)
+  pair_max_divergence_pct: 0.5
+  # the alignment table keeps looser candidates than that, so that the summary can show what
+  # other thresholds would give
+  candidate_min_bp: 10000
+  candidate_max_divergence_pct: 1
+  # an alignment of a sequence to itself, shifted by less than this, is the echo of an array of
+  # short repeats and not a pair
+  tandem_min_shift_bp: 20000
+  # a stretch "touches" a gap or a sequence end if it starts or ends within this many bases of one
+  gap_touch_bp: 1000
+  # --- copies in the tree, from depth (1 = single-copy depth)
+  # below this: one copy; at or above the second number: two copies; between them: unclear
+  one_copy_below: 1.3
+  two_copies_from: 1.6
+  # --- runs of windows with odd depth
+  # relative depth (running median of `run_smooth_windows` windows) below `run_low` or above
+  # `run_high`, for at least `run_min_bp`; below `run_none` the run is reported as without reads
+  run_none: 0.1
+  run_low: 0.7
+  run_high: 1.5
+  run_smooth_windows: 5
+  run_min_bp: 30000
+  # --- figures: one close-up for every group of masked stretches with at least this many masked
+  # bases (masked stretches of one sequence that lie within `closeup_join_bp` of each other form a group)
+  closeup_min_bp: 1000000
+  closeup_join_bp: 2000000
 
 # window size (bp) for per-library depth
 depth_window: 1000
