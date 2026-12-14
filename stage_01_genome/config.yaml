@@ -221,3 +221,117 @@ mapping_report:
   # two clusters on one tile within this distance are what `samtools markdup -d` calls optical
   # (the number that rule merge_markdup passes)
   optical_distance: 100
+
+# The reads that did not map, and the decoys made from them (targets `unmapped_reads`,
+# `unmapped_assembly`, `unmapped_contigs`, `decoys`). The reads are taken from the CRAM files of
+# the reference `reference.name` above, assembled, and the contigs are described. What each number
+# does is written out at the top of scripts/unmapped_reads_table.py and scripts/unmapped_contigs.py.
+unmapped:
+  # --- the read pairs that are collected, in two classes:
+  #   neither   neither end mapped
+  #   one       one end mapped and the other did not (both reads are kept)
+  # --- the assemblies: each is one MEGAHIT run on the listed classes of all libraries together
+  sets:
+    neither: [neither]
+    either: [neither, one]
+  megahit:
+    # contigs shorter than this are not written
+    min_contig_len: 500
+    # most memory, in bytes, for building the graph (MEGAHIT's default is 90% of the machine)
+    memory: 64000000000
+    threads: 24
+  # a mapped end counts as "beside a run of N" (a gap or a masked stretch) within this many bases
+  near_n_bp: 500
+  # windows for the table of where the mapped ends sit
+  ends_window: 1000
+  # --- is a stretch of a contig a copy of sequence that the reference has? The contigs are cut into
+  # pieces of piece_bp bases, a new piece every piece_step bases, and the pieces are mapped to the
+  # reference like reads. A piece is a copy if at least piece_min_aligned of its bases align with
+  # no more than piece_max_differences_pct differences (mismatches and gap bases, % of the aligned
+  # bases). The aligned bases of such a piece are masked (replaced by N) in a decoy.
+  piece_bp: 150
+  piece_step: 50
+  piece_min_aligned: 100
+  piece_max_differences_pct: 2
+  # --- which contigs become decoys (the rule is at the top of scripts/unmapped_contigs.py); the
+  # duplicate rule of `duplicates` above is applied too
+  # the assembly whose contigs are used (one of `sets`)
+  decoy_set: neither
+  # a decoy has at least this many bases left that are not masked. (The plan said 1,000. The contigs
+  # of 500 to 999 bases hold a fifth of the reads of pairs with neither end mapped and no reference
+  # sequence; section 4 of the assembly summaries shows what other values give.)
+  decoy_min_bp: 500
+  # a contig with more than this percentage of low-complexity sequence (dustmasker) is left out
+  decoy_max_low_complexity_pct: 50
+  # prefix of the decoys' names in the reference
+  decoy_prefix: umr
+  # name of the reference with the decoys: the sequences of `reference.name`, unchanged, then the decoys
+  decoy_reference: round2
+  # --- naming: contigs of at least this length are searched in the BLAST databases, cut into
+  # windows as the unplaced contigs are (unplaced.window), with the same two searches
+  blast_min_len: 500
+  # threads of one search
+  blast_threads: 32
+  # the second, slower search (unplaced.second_search) is run on the windows without a match of
+  # the contigs of at least this many bases only. It took 4 hours 21 minutes for 3.7 Mbp of the
+  # unplaced contigs; megablast leaves 72.6 Mbp of these contigs without a match, 4.3 Mbp of it
+  # in contigs of 5,000 bases or more, which hold the reads of the organisms that are deepest
+  second_search_min_len: 5000
+  # lower ends of the length classes in which the decoys without a match are counted
+  no_match_lengths: [500, 1000, 2000, 5000, 10000]
+  # the naming summary lists, for this many libraries with most bases of decoys, the classes with at
+  # least this many decoys
+  names_top_libraries: 8
+  names_top_libraries_min_decoys: 10
+  # the naming summary lists the decoys that are tied to one place in the reference: at least this
+  # many of their reads have a mate that mapped, and at least this share (%) of those mates sit in
+  # one window. The same two numbers as in part 6 of the contig summary (scripts/unmapped_contigs.py)
+  tied_min_reads: 10
+  tied_min_pct: 80
+  # organisms (best match of a decoy, as BLAST names them) for which the naming summary gives the
+  # reads on their decoys and where those reads were in the first round
+  organisms_listed: [Homo sapiens]
+  # the figure of the named decoys has a panel for every class with at least this share (%) of the
+  # reads on decoys
+  figure_min_share_pct: 0.5
+  # small databases of rRNA genes that all those contigs are also searched in
+  rrna_databases: [ITS_RefSeq_Fungi, 18S_fungal_sequences, 28S_fungal_sequences]
+  # sequencing adapters looked for in the contigs, exact matches on either strand (rule
+  # unm_adapter). A contig that holds one is classed `adapter` in the naming table, whatever
+  # BLAST says: adapter is also in many database entries. These are Illumina's published TruSeq
+  # sequences: what a read runs into after its insert (read 1, read 2; written without the
+  # first A, because a read pair with no insert at all starts at the G), and the two ends
+  # that bind the flow cell (p5, p7).
+  adapters:
+    truseq_read1: GATCGGAAGAGCACACGTCTGAACTCCAGTCA
+    truseq_read2: GATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT
+    p5: AATGATACGGCGACCACCGAGATCTACAC
+    p7: CAAGCAGAAGACGGCATACGAGAT
+  # --- the two rounds of mapping compared (scripts/round_moved_library.py, scripts/round_compare.py)
+  # a read that is now on a decoy was "good" on the reference if it had mapping quality 30 or
+  # more, at most this many clipped bases and differences of at most this percentage of its
+  # aligned bases (and "perfect" with none of either, in a proper pair)
+  good_clip_bp: 10
+  good_differences_pct: 2
+  # a poor read of which a part had mapped well: mapping quality 30 or more, at least this many
+  # bases aligned, differences within good_differences_pct. Such a read is part reference and part
+  # something else; they are counted, so that it is known how many the decoys drew away
+  part_min_aligned_bp: 50
+  # --- what still does not map to the reference with decoys (scripts/unmapped_left_sample.py):
+  # from every library this many reads of each kind (first reads of pairs of which neither end
+  # mapped; reads that did not map and whose mate did), drawn at random with this seed, are
+  # searched in the BLAST database of unplaced.search
+  left_sample_reads: 300
+  left_sample_seed: 11
+  # a read with a mean base quality below this is of low quality (the pairs with one end mapped)
+  low_quality: 20
+  # the table of windows keeps every window whose depth changed by at least the smallest of these
+  # (in units of single-copy depth); the summary counts the windows at each of them
+  change_thresholds: [0.02, 0.05, 0.1, 0.2]
+  # windows that lost this much or more, joined into stretches
+  stretch_threshold: 0.05
+  # what the mapping with decoys adds to the stretches that are not used (scripts/decoy_exclusions.py):
+  #   E7  every stretch on a haplotype that lost `stretch_threshold` or more
+  exclusion_rules: [E7]
+  # libraries that are mapped first, as a trial of the reference with decoys (`decoy_trial` target)
+  trial_libraries: [MMEA, MMQB]

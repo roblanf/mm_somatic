@@ -1,6 +1,7 @@
 # Stage 1: genome. Check the contigs that the assembly left out, find the stretches that the
 # assembly holds more often or less often than the tree does, build the mapping reference, map the
-# trimmed reads of stage 0 to it and measure the result.
+# trimmed reads of stage 0 to it and measure the result. Then assemble the reads that did not
+# map, add the contigs to the reference as decoys, and map again.
 # (Polishing and repeat masking will be added to this stage once the mapping has been looked at.)
 #
 # No rule or script names a sequence or a position of the genome. The genome files, and every
@@ -9,7 +10,7 @@
 # from config (reference.haplotypes). How to run the stage with another genome file is written in
 # README.md ("How to re-run with a new genome").
 #
-# Eight parts, run in this order, each with its own target so that one can be run and looked at
+# Fifteen parts, run in this order, each with its own target so that one can be run and looked at
 # before the next:
 #   contigs    sort the unassigned contigs into groups (copy of assembled sequence, rDNA array,
 #              telomere array, other organism), and screen some libraries' reads for them
@@ -34,7 +35,26 @@
 #   mapping_report  the mapping, checked (read-only on the CRAM files): one row per library and per
 #              branch; depth on the masked reference against what the masking forecast, and each
 #              branch against the others; where the duplicates come from; mismatches by read cycle
-# And five targets for naming sequence that is not the plant's (they feed README.md, not the reference):
+#   unmapped_reads     the read pairs with an end that did not map, collected from every CRAM file
+#   unmapped_assembly  MEGAHIT assemblies of them (config: unmapped.sets), and the collected reads
+#              mapped back to the contigs
+#   unmapped_describe  one row per contig; the tests for copies of the reference; the rule for
+#              decoys (first lines of scripts/unmapped_contigs.py)
+#   decoy_reference    the reference with decoys (config: unmapped.decoy_reference): the mapping
+#              reference, byte for byte, followed by the decoys
+#   decoy_trial        two libraries (config: unmapped.trial_libraries) mapped to it and compared
+#              with their first mapping, before all the others are mapped
+#   mapping_decoys     all libraries mapped to the reference with decoys, with the rules of `mapping`
+#   mapping_decoys_report  what the decoys changed, read by read and window by window; what that
+#              adds to the stretches that are not used (rule E7, scripts/decoy_exclusions.py); and
+#              the checks of `mapping_report` again, each table set against the one of the first mapping
+# And seven targets for naming sequence that is not the plant's (they feed README.md, not the reference):
+#   unmapped_names  what the contigs from unmapped reads are: BLAST in windows like blast_unplaced
+#                   (the second, slower search only for the longer contigs:
+#                   unmapped.second_search_min_len), fungal rRNA databases, and sequencing adapter
+#   unmapped_left   what still does not map to the reference with decoys: a sample of reads from
+#                   every library searched with megablast, and for the pairs with one end mapped,
+#                   which end did not map and its base quality
 #   blast_db        local copies of NCBI BLAST databases (core_nt and some small ones), about 319 GB
 #   blast_db_check  the same, then compared with NCBI's published size and content of each database
 #   blast_contigs   BLAST of the unassigned contigs of the other organism against those databases
@@ -56,8 +76,17 @@
 #   numactl --physcpubind=48-87 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 40 reference
 #   numactl --cpunodebind=0 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 52 mapping
 #   numactl --cpunodebind=0 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 48 mapping_report
+#   numactl --cpunodebind=0 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 48 unmapped_reads
+#   numactl --cpunodebind=0 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 48 unmapped_assembly
+#   numactl --cpunodebind=0 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 48 unmapped_describe
+#   numactl --cpunodebind=0 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 28 decoy_reference
+#   numactl --cpunodebind=0 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 28 decoy_trial
+#   numactl --cpunodebind=0 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 48 mapping_decoys
+#   numactl --cpunodebind=0 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 48 mapping_decoys_report
 # (a target comes before --config on the command line), and for the BLAST targets (8 download
 # streams; one search uses 32 threads):
+#   numactl --cpunodebind=0 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 32 unmapped_names
+#   numactl --cpunodebind=0 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 32 unmapped_left
 #   numactl --physcpubind=88-95 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 8 blast_db_check
 #   numactl --physcpubind=48-87 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 40 blast_contigs
 #   numactl --physcpubind=48-87 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 40 blast_unplaced
@@ -1432,8 +1461,8 @@ MAPPING_REPORT_TARGETS = [
     f"{REP}/duplicate_origin_runs.tsv",
     f"{REP}/duplicate_origin_summary.txt",
     f"{REP}/excluded_after_mapping.tsv",
-    f"{REP}/excluded_regions_final.tsv",
-    f"{REP}/excluded_regions_final.bed",
+    f"{REP}/excluded_regions_{REF}.tsv",
+    f"{REP}/excluded_regions_{REF}.bed",
     f"{REP}/excluded_after_mapping_summary.txt",
     f"{REP}/mapping_libraries.png",
     f"{REP}/mapping_depth.png",
@@ -1628,7 +1657,9 @@ rule duplicate_origin:
 
 rule mapping_exclusions:
     """Rules E4 to E6: what the mapping of all libraries adds to the list of stretches that are
-    not used. The list of before (rule copies_decide) is an input and is not changed."""
+    not used. The list of before (rule copies_decide) is an input and is not changed. The list
+    written here is named after the mapping reference; rule decoy_exclusions adds rule E7 to it
+    and writes the list for the later stages (excluded_regions_final)."""
     input:
         script=f"{SCRIPTS}/mapping_exclusions.py",
         before=f"{REP}/excluded_regions.tsv",
@@ -1638,8 +1669,8 @@ rule mapping_exclusions:
         fai=f"{OUT}/ref/{REF}/ref.fa.fai",
     output:
         added=f"{REP}/excluded_after_mapping.tsv",
-        table=f"{REP}/excluded_regions_final.tsv",
-        bed=f"{REP}/excluded_regions_final.bed",
+        table=f"{REP}/excluded_regions_{REF}.tsv",
+        bed=f"{REP}/excluded_regions_{REF}.bed",
         summary=f"{REP}/excluded_after_mapping_summary.txt",
     log:
         f"{OUT}/logs/mapping_report/exclusions.log",
@@ -1683,3 +1714,1113 @@ rule mapping_figures:
         "--branch-windows {input.branch_windows} --branch-low {MR[branch_low]} --branch-high {MR[branch_high]} "
         "--libraries-figure {output.libraries} --depth-figure {output.depth} --stays-figure {output.stays} "
         "--branches-figure {output.branches} > {log} 2>&1"
+
+
+# ------------------------------------------------------------------ the reads that did not map
+# Between the first and the second round of mapping: the reads that did not map to the reference
+# are collected, assembled, and the contigs described. The contigs that pass the rule at the top
+# of scripts/unmapped_contigs.py join the next reference as decoys. No read is removed.
+#   scripts/unmapped_reads_table.py   what was collected, per library, and where the mapped ends sit
+
+UM = config["unmapped"]
+UNM = f"{OUT}/unmapped/{REF}"
+UNM_CLASSES = ["neither", "one"]
+
+wildcard_constraints:
+    cls="|".join(UNM_CLASSES),
+    set="|".join(UM["sets"]),
+
+UNMAPPED_READS_TARGETS = [
+    f"{REP}/unmapped_reads.tsv",
+    f"{REP}/unmapped_mapped_ends.tsv",
+    f"{REP}/unmapped_reads_summary.txt",
+]
+
+
+rule unmapped_reads:
+    input:
+        UNMAPPED_READS_TARGETS,
+
+
+rule unm_collect:
+    """The read pairs of one library in which at least one end did not map, from its CRAM file.
+
+    Two classes: `neither` (neither end mapped) and `one` (one end mapped, the other did not; both
+    reads of the pair are written). Supplementary alignments are left out, so every read is written
+    once, and samtools fastq writes it as it was sequenced. collate puts the two reads of a pair
+    next to each other. The files for reads without a mate must stay empty (the tests).
+    mapped_ends: for class `one`, where the mapped end sits (read name, which read of the pair it
+    is, sequence, position, mapping quality). counts: reads of each kind in the collected file, and
+    pairs in each FASTQ file."""
+    input:
+        cram=f"{OUT}/map/{REF}/{{library}}.cram",
+        crai=f"{OUT}/map/{REF}/{{library}}.cram.crai",
+        fa=f"{OUT}/ref/{REF}/ref.fa",
+    output:
+        n1=f"{UNM}/reads/{{library}}.neither_R1.fastq.gz",
+        n2=f"{UNM}/reads/{{library}}.neither_R2.fastq.gz",
+        o1=f"{UNM}/reads/{{library}}.one_R1.fastq.gz",
+        o2=f"{UNM}/reads/{{library}}.one_R2.fastq.gz",
+        ends=f"{UNM}/reads/{{library}}.one_mapped_ends.tsv.gz",
+        counts=f"{UNM}/reads/{{library}}.counts.tsv",
+    log:
+        f"{OUT}/logs/unmapped/{REF}/{{library}}.collect.log",
+    params:
+        tmp=lambda w, output: output.counts[:-len(".counts.tsv")] + ".tmp",
+        ends=r'''BEGIN {OFS = "\t"} {print $1, (and($2, 64) ? 1 : 2), $3, $4, $5}''',
+    threads: 4
+    shell:
+        "(samtools view -@ {threads} -u -T {input.fa} --rf 12 -F 0x900 {input.cram} "
+        "| samtools collate -@ {threads} -l 1 -T {params.tmp}.collate -o {params.tmp}.bam - "
+        "&& samtools fastq -f 12 -n -1 {output.n1} -2 {output.n2} -0 {params.tmp}.n0.fq -s {params.tmp}.ns.fq {params.tmp}.bam "
+        "&& samtools fastq -G 12 -n -1 {output.o1} -2 {output.o2} -0 {params.tmp}.o0.fq -s {params.tmp}.os.fq {params.tmp}.bam "
+        "&& test ! -s {params.tmp}.n0.fq && test ! -s {params.tmp}.ns.fq "
+        "&& test ! -s {params.tmp}.o0.fq && test ! -s {params.tmp}.os.fq "
+        "&& samtools view -f 8 -F 4 {params.tmp}.bam | awk -F'\\t' '{params.ends}' | gzip -c > {output.ends} "
+        "&& printf '%s\\t%s\\t%s\\t%s\\t%s\\t%s\\t%s\\t%s\\n' {wildcards.library} "
+        "$(samtools view -c -f 12 {params.tmp}.bam) $(samtools view -c -f 4 -F 8 {params.tmp}.bam) "
+        "$(samtools view -c -f 8 -F 4 {params.tmp}.bam) "
+        "$(( $(zcat {output.n1} | wc -l) / 4 )) $(( $(zcat {output.n2} | wc -l) / 4 )) "
+        "$(( $(zcat {output.o1} | wc -l) / 4 )) $(( $(zcat {output.o2} | wc -l) / 4 )) > {output.counts} "
+        "&& rm -f {params.tmp}.bam {params.tmp}.n0.fq {params.tmp}.ns.fq {params.tmp}.o0.fq {params.tmp}.os.fq) 2> {log}"
+
+
+rule unm_reads_table:
+    input:
+        script=f"{SCRIPTS}/unmapped_reads_table.py",
+        libraries=config["libraries"],
+        not_used=MR["libraries_not_used"],
+        fai=f"{OUT}/ref/{REF}/ref.fa.fai",
+        n=f"{OUT}/ref/{REF}/n.bed",
+        flagstat=expand(f"{MQC}/{{library}}.flagstat.txt", library=LIBRARIES),
+        counts=expand(f"{UNM}/reads/{{library}}.counts.tsv", library=LIBRARIES),
+        ends=expand(f"{UNM}/reads/{{library}}.one_mapped_ends.tsv.gz", library=LIBRARIES),
+    output:
+        reads=f"{REP}/unmapped_reads.tsv",
+        ends=f"{REP}/unmapped_mapped_ends.tsv",
+        windows=f"{UNM}/mapped_ends_windows.tsv.gz",
+        summary=f"{REP}/unmapped_reads_summary.txt",
+    log:
+        f"{OUT}/logs/unmapped/{REF}/reads_table.log",
+    params:
+        haps=" ".join(HAPS),
+        pattern=UNP["chromosome_pattern"],
+    shell:
+        "python {input.script} --libraries {input.libraries} --not-used {input.not_used} --qc-dir {MQC} "
+        "--reads-dir {UNM}/reads --fai {input.fai} --n-bed {input.n} --haplotypes {params.haps} "
+        "--chromosome-pattern '{params.pattern}' --near-n {UM[near_n_bp]} --window {UM[ends_window]} "
+        "--reads-table {output.reads} --ends-table {output.ends} --windows-table {output.windows} "
+        "--summary {output.summary} > {log} 2>&1"
+
+
+# ---------------------------------------------------------------------- unmapped reads, assembled
+# Each set of config unmapped.sets is one assembly of all libraries together: an organism that is
+# thin in every library can still have enough reads in all of them. Then every library's collected
+# reads are mapped back to the contigs, for the depth of every contig in every library.
+
+UNMAPPED_ASSEMBLY_TARGETS = (
+    expand(f"{UNM}/assembly/{{set}}.contigs.fa", set=UM["sets"])
+    + expand(f"{UNM}/back/{{set}}/{{library}}.counts.tsv.gz", set=UM["sets"], library=LIBRARIES)
+)
+
+
+rule unmapped_assembly:
+    input:
+        UNMAPPED_ASSEMBLY_TARGETS,
+
+
+rule unm_assemble:
+    """One MEGAHIT assembly of the read pairs of all libraries in the classes of a set, with
+    MEGAHIT's own list of k-mer lengths. MEGAHIT wants a folder that does not exist yet; its log
+    is kept and the rest of the folder is removed."""
+    input:
+        r1=lambda w: [f"{UNM}/reads/{l}.{c}_R1.fastq.gz" for c in UM["sets"][w.set] for l in LIBRARIES],
+        r2=lambda w: [f"{UNM}/reads/{l}.{c}_R2.fastq.gz" for c in UM["sets"][w.set] for l in LIBRARIES],
+    output:
+        fa=f"{UNM}/assembly/{{set}}.megahit.fa",
+        megahit_log=f"{UNM}/assembly/{{set}}.megahit.log",
+    log:
+        f"{OUT}/logs/unmapped/{REF}/megahit_{{set}}.log",
+    params:
+        dir=f"{UNM}/assembly/{{set}}_megahit",
+        r1=lambda w, input: ",".join(input.r1),
+        r2=lambda w, input: ",".join(input.r2),
+        min_len=UM["megahit"]["min_contig_len"],
+        memory=UM["megahit"]["memory"],
+    threads: UM["megahit"]["threads"]
+    shell:
+        "(rm -rf {params.dir} && megahit -1 {params.r1} -2 {params.r2} -o {params.dir} "
+        "--min-contig-len {params.min_len} -m {params.memory} -t {threads} "
+        "&& cp {params.dir}/final.contigs.fa {output.fa} && cp {params.dir}/log {output.megahit_log} "
+        "&& rm -rf {params.dir}) > {log} 2>&1"
+
+
+rule unm_contigs_fasta:
+    """The contigs, longest first (equal lengths: in the order of their sequence), named
+    <set>_<number>, so that the names do not depend on the order in which MEGAHIT wrote them.
+    names: the new name, MEGAHIT's name, its flag (3: a circular contig), its multi (the mean
+    depth of the contig's k-mers in the reads) and the length."""
+    input:
+        f"{UNM}/assembly/{{set}}.megahit.fa",
+    output:
+        fa=f"{UNM}/assembly/{{set}}.contigs.fa",
+        fai=f"{UNM}/assembly/{{set}}.contigs.fa.fai",
+        names=f"{UNM}/assembly/{{set}}.names.tsv",
+    log:
+        f"{OUT}/logs/unmapped/{REF}/contigs_fasta_{{set}}.log",
+    params:
+        length=r'''{print length($2) "\t" $1 "\t" $2}''',
+        write=r'''BEGIN {OFS = "\t"} {name = sprintf("%s_%06d", set, NR); split($2, h, " "); sub(/^flag=/, "", h[2]); sub(/^multi=/, "", h[3]); print ">" name "\n" $3 > fa; print name, h[1], h[2], h[3], $1}''',
+    shell:
+        "(seqkit fx2tab {input} | awk -F'\\t' '{params.length}' | LC_ALL=C sort -t$'\\t' -k1,1nr -k3,3 "
+        "| awk -F'\\t' -v set={wildcards.set} -v fa={output.fa} '{params.write}' > {output.names} "
+        "&& samtools faidx {output.fa} "
+        "&& test $(wc -l < {output.names}) -eq $(grep -c '>' {input})) 2> {log}"
+
+
+rule unm_index:
+    input:
+        f"{UNM}/assembly/{{set}}.contigs.fa",
+    output:
+        multiext(f"{UNM}/assembly/{{set}}.contigs.fa", ".0123", ".amb", ".ann", ".bwt.2bit.64", ".pac"),
+    log:
+        f"{OUT}/logs/unmapped/{REF}/bwa_index_{{set}}.log",
+    shell:
+        "bwa-mem2 index {input} > {log} 2>&1"
+
+
+rule unm_map_back:
+    """The collected read pairs of one library mapped to the contigs of one assembly, with the
+    settings of rule map_unit. One row per contig, class of pair and kind of read, with the number
+    of reads on the contig (primary alignments) and the bases they cover it with:
+      neither         a read of a pair in which neither end had mapped
+      one_unmapped    the read that had not mapped, of a pair in which the other end had
+      one_mapped      the read that had mapped (it is sequence of the reference)
+    anchors: for every read of kind one_unmapped that is now on a contig, where its mate sits in
+    the reference: contig, sequence, start of the window of 10 kb, and the number of such reads."""
+    input:
+        n1=f"{UNM}/reads/{{library}}.neither_R1.fastq.gz",
+        n2=f"{UNM}/reads/{{library}}.neither_R2.fastq.gz",
+        o1=f"{UNM}/reads/{{library}}.one_R1.fastq.gz",
+        o2=f"{UNM}/reads/{{library}}.one_R2.fastq.gz",
+        ends=f"{UNM}/reads/{{library}}.one_mapped_ends.tsv.gz",
+        fa=f"{UNM}/assembly/{{set}}.contigs.fa",
+        idx=multiext(f"{UNM}/assembly/{{set}}.contigs.fa", ".0123", ".amb", ".ann", ".bwt.2bit.64", ".pac"),
+    output:
+        counts=f"{UNM}/back/{{set}}/{{library}}.counts.tsv.gz",
+        anchors=f"{UNM}/back/{{set}}/{{library}}.anchors.tsv.gz",
+        flagstat_neither=f"{UNM}/back/{{set}}/{{library}}.neither.flagstat.txt",
+        flagstat_one=f"{UNM}/back/{{set}}/{{library}}.one.flagstat.txt",
+    log:
+        f"{OUT}/logs/unmapped/{REF}/back_{{set}}/{{library}}.log",
+    params:
+        tmp=lambda w, output: output.counts[:-len(".counts.tsv.gz")] + ".tmp",
+        neither=r'''BEGIN {OFS = "\t"} {n[$3]++; b[$3] += length($10)} END {for (c in n) print c, "neither", n[c], b[c]}''',
+        one=r'''BEGIN {OFS = "\t"} FILENAME == ARGV[1] {mapped[$1 "\t" $2] = $3 "\t" int(($4 - 1) / 10000) * 10000; next}
+            {r = and($2, 64) ? 1 : 2; if (($1 "\t" r) in mapped) k = "one_mapped"; else {k = "one_unmapped"; m = $1 "\t" (3 - r); if (m in mapped) anchor[$3 "\t" mapped[m]]++}
+             n[$3 "\t" k]++; b[$3 "\t" k] += length($10)}
+            END {for (c in n) print c, n[c], b[c]; for (x in anchor) print x, anchor[x] > anchors}''',
+    threads: 4
+    shell:
+        "(bwa-mem2 mem -t {threads} -K 100000000 -Y {input.fa} {input.n1} {input.n2} | samtools view -b -o {params.tmp}.neither.bam - "
+        "&& bwa-mem2 mem -t {threads} -K 100000000 -Y {input.fa} {input.o1} {input.o2} | samtools view -b -o {params.tmp}.one.bam - "
+        "&& samtools flagstat {params.tmp}.neither.bam > {output.flagstat_neither} "
+        "&& samtools flagstat {params.tmp}.one.bam > {output.flagstat_one} "
+        "&& : > {params.tmp}.anchors "
+        "&& ( samtools view -F 0x904 {params.tmp}.neither.bam | awk -F'\\t' '{params.neither}' "
+        "&& samtools view -F 0x904 {params.tmp}.one.bam | awk -F'\\t' -v anchors={params.tmp}.anchors '{params.one}' <(zcat {input.ends}) - ) "
+        "| LC_ALL=C sort | gzip -c > {output.counts} "
+        "&& LC_ALL=C sort {params.tmp}.anchors | gzip -c > {output.anchors} "
+        "&& rm -f {params.tmp}.neither.bam {params.tmp}.one.bam {params.tmp}.anchors) 2> {log}"
+
+
+# -------------------------------------------------------------------- the contigs, described
+# Length, GC and low-complexity sequence; rRNA genes; and two comparisons with the reference:
+# read-length pieces mapped like reads (which stretches of a contig would compete with the
+# reference for reads), and whole-contig alignments as for the duplicate contigs.
+#   scripts/unmapped_contigs.py   one row per contig; the assemblies side by side
+
+DESC = f"{UNM}/describe"
+
+wildcard_constraints:
+    rk=r"euk|bac|arc|mito",
+
+
+rule unm_stats:
+    """Length and GC of every contig, and its low-complexity stretches (dustmasker; start and end
+    counted from 0, both included)."""
+    input:
+        f"{UNM}/assembly/{{set}}.contigs.fa",
+    output:
+        stats=f"{DESC}/{{set}}.stats.tsv",
+        dust=f"{DESC}/{{set}}.dust.tsv.gz",
+    log:
+        f"{OUT}/logs/unmapped/{REF}/stats_{{set}}.log",
+    shell:
+        "(seqkit fx2tab -n -i -l -g {input} > {output.stats} "
+        "&& dustmasker -in {input} -outfmt acclist | sed 's/^>//' | gzip -c > {output.dust}) 2> {log}"
+
+
+rule unm_rrna:
+    """rRNA genes on the contigs, with barrnap's four sets of models."""
+    input:
+        f"{UNM}/assembly/{{set}}.contigs.fa",
+    output:
+        f"{DESC}/{{set}}.barrnap_{{rk}}.gff",
+    log:
+        f"{OUT}/logs/unmapped/{REF}/barrnap_{{set}}_{{rk}}.log",
+    threads: 4
+    shell:
+        "barrnap --kingdom {wildcards.rk} --threads {threads} {input} > {output} 2> {log}"
+
+
+rule unm_pieces:
+    """Read-length pieces of the contigs, mapped to the reference with the settings of rule
+    map_unit (single reads). Kept per piece: name (<contig>_sliding:<start>-<end>), flag, sequence,
+    position, mapping quality, CIGAR, and the tags NM (differences) and AS (alignment score)."""
+    input:
+        fa=f"{UNM}/assembly/{{set}}.contigs.fa",
+        ref=f"{OUT}/ref/{REF}/ref.fa",
+        idx=multiext(f"{OUT}/ref/{REF}/ref.fa", ".0123", ".amb", ".ann", ".bwt.2bit.64", ".pac"),
+    output:
+        f"{DESC}/{{set}}.pieces_vs_{REF}.tsv.gz",
+    log:
+        f"{OUT}/logs/unmapped/{REF}/pieces_{{set}}.log",
+    params:
+        awk=r'''BEGIN {OFS = "\t"} {nm = as = "."; for (i = 12; i <= NF; i++) {if (substr($i, 1, 5) == "NM:i:") nm = substr($i, 6); else if (substr($i, 1, 5) == "AS:i:") as = substr($i, 6)} print $1, $2, $3, $4, $5, $6, nm, as}''',
+    threads: 16
+    shell:
+        "(seqkit sliding -g -W {UM[piece_bp]} -s {UM[piece_step]} {input.fa} "
+        "| bwa-mem2 mem -t {threads} -K 100000000 -Y {input.ref} - "
+        "| samtools view -F 0x900 - | awk -F'\\t' '{params.awk}' | gzip -c > {output}) 2> {log}"
+
+
+rule unm_align_reference:
+    """Every contig against the unmasked reference, as rule dup_align_chromosomes aligns the
+    contigs outside the chromosomes: for the duplicate rule (config: duplicates)."""
+    input:
+        target=f"{OUT}/ref/{REF0}/ref.fa",
+        query=f"{UNM}/assembly/{{set}}.contigs.fa",
+    output:
+        f"{DESC}/{{set}}.contigs_vs_{REF0}.paf.gz",
+    log:
+        f"{OUT}/logs/unmapped/{REF}/align_reference_{{set}}.log",
+    threads: 16
+    shell:
+        "(minimap2 -cx asm20 --eqx -t {threads} {input.target} {input.query} | gzip -c > {output}) 2> {log}"
+
+
+UNMAPPED_DESCRIBE_FILES = {s: dict(
+    names=f"{UNM}/assembly/{s}.names.tsv",
+    stats=f"{DESC}/{s}.stats.tsv",
+    dust=f"{DESC}/{s}.dust.tsv.gz",
+    rrna=[f"{DESC}/{s}.barrnap_{k}.gff" for k in ("euk", "bac", "arc", "mito")],
+    pieces=f"{DESC}/{s}.pieces_vs_{REF}.tsv.gz",
+    paf=f"{DESC}/{s}.contigs_vs_{REF0}.paf.gz",
+    back=[f"{UNM}/back/{s}/{l}.counts.tsv.gz" for l in LIBRARIES],
+    anchors=[f"{UNM}/back/{s}/{l}.anchors.tsv.gz" for l in LIBRARIES],
+) for s in UM["sets"]}
+
+
+rule unm_contig_table:
+    input:
+        script=f"{SCRIPTS}/unmapped_contigs.py",
+        libraries=config["libraries"],
+        not_used=MR["libraries_not_used"],
+        reads=f"{REP}/unmapped_reads.tsv",
+        names=lambda w: UNMAPPED_DESCRIBE_FILES[w.set]["names"],
+        stats=lambda w: UNMAPPED_DESCRIBE_FILES[w.set]["stats"],
+        dust=lambda w: UNMAPPED_DESCRIBE_FILES[w.set]["dust"],
+        rrna=lambda w: UNMAPPED_DESCRIBE_FILES[w.set]["rrna"],
+        pieces=lambda w: UNMAPPED_DESCRIBE_FILES[w.set]["pieces"],
+        paf=lambda w: UNMAPPED_DESCRIBE_FILES[w.set]["paf"],
+        back=lambda w: UNMAPPED_DESCRIBE_FILES[w.set]["back"],
+        anchors=lambda w: UNMAPPED_DESCRIBE_FILES[w.set]["anchors"],
+    output:
+        table=f"{DESC}/{{set}}.contigs.tsv.gz",
+        depth=f"{DESC}/{{set}}.reads_per_library.tsv.gz",
+        mask=f"{DESC}/{{set}}.copies_of_reference.bed",
+        summary=f"{DESC}/{{set}}.summary.txt",
+    log:
+        f"{OUT}/logs/unmapped/{REF}/contig_table_{{set}}.log",
+    params:
+        back=lambda w: f"{UNM}/back/{w.set}",
+        haps=" ".join(HAPS),
+    shell:
+        "python {input.script} --set {wildcards.set} --libraries {input.libraries} --not-used {input.not_used} "
+        "--reads-table {input.reads} --names {input.names} --stats {input.stats} --dust {input.dust} "
+        "--rrna {input.rrna} --pieces {input.pieces} --piece-min-aligned {UM[piece_min_aligned]} "
+        "--piece-max-differences {UM[piece_max_differences_pct]} --paf {input.paf} {DUP_SETTINGS} "
+        "--back-dir {params.back} --haplotypes {params.haps} --min-bp {UM[decoy_min_bp]} "
+        "--max-low-complexity {UM[decoy_max_low_complexity_pct]} "
+        "--table {output.table} --reads-per-library {output.depth} --mask {output.mask} "
+        "--summary {output.summary} > {log} 2>&1"
+
+
+rule unmapped_describe:
+    input:
+        expand(f"{DESC}/{{set}}.contigs.tsv.gz", set=UM["sets"]),
+        expand(f"{REP}/unmapped_contigs_{{set}}_summary.txt", set=list(UM["sets"])),
+        f"{REP}/unmapped_contigs_{UM['decoy_set']}.tsv.gz",
+
+
+# ------------------------------------------------------------------- the reference with decoys
+# The contigs of one assembly (config: unmapped.decoy_set) that pass the rule for decoys
+# (scripts/unmapped_contigs.py) are added to the reference after its own sequences, which keep
+# their names, their order and every coordinate. The mapping rules above are used as they are.
+
+DECOY_SET = UM["decoy_set"]
+REF2 = UM["decoy_reference"]
+DECOYS = f"{UNM}/decoys"
+
+DECOY_REFERENCE_TARGETS = [
+    f"{OUT}/ref/{REF2}/ref.fa",
+    f"{REP}/reference_{REF2}.tsv",
+]
+MAPPING_DECOYS_TARGETS = (
+    [f"{OUT}/qc/multiqc_{REF2}/multiqc_report.html"]
+    + expand(f"{OUT}/map/{REF2}/{{library}}.cram.crai", library=LIBRARIES)
+)
+
+
+rule decoy_reference:
+    input:
+        DECOY_REFERENCE_TARGETS,
+
+
+rule mapping_decoys:
+    input:
+        MAPPING_DECOYS_TARGETS,
+
+
+rule decoy_fasta:
+    """The decoys: the contigs marked `decoy` in the contig table, their copy stretches replaced
+    by N, named <decoy_prefix>_<number of the contig>. The tests: as many sequences as the table
+    marks, and as many N as the table says are masked in them (MEGAHIT writes no N itself)."""
+    input:
+        table=f"{DESC}/{DECOY_SET}.contigs.tsv.gz",
+        mask=f"{DESC}/{DECOY_SET}.copies_of_reference.bed",
+        fa=f"{UNM}/assembly/{DECOY_SET}.contigs.fa",
+    output:
+        fa=f"{DECOYS}/decoys.fa",
+        names=f"{DECOYS}/decoys.txt",
+    log:
+        f"{OUT}/logs/unmapped/{REF}/decoy_fasta.log",
+    params:
+        tmp=f"{DECOYS}/decoys.tmp",
+        names=r'''NR == 1 {for (i = 1; i <= NF; i++) {if ($i == "decoy") d = i; if ($i == "copy_bp") c = i}; if (!d || !c) exit 3; next} $d == "yes" {print $1; n += $c} END {print n + 0 > sum}''',
+        prefix=UM["decoy_prefix"],
+    shell:
+        "(zcat {input.table} | awk -F'\\t' -v sum={params.tmp}.masked '{params.names}' > {output.names} "
+        "&& seqkit grep -f {output.names} {input.fa} > {params.tmp}.fa "
+        "&& bedtools maskfasta -fi {params.tmp}.fa -bed {input.mask} -fo {params.tmp}.masked.fa "
+        "&& seqkit replace -p '^{DECOY_SET}_' -r '{params.prefix}_' {params.tmp}.masked.fa | seqkit seq -w 60 > {output.fa} "
+        "&& test $(grep -c '>' {output.fa}) -eq $(wc -l < {output.names}) "
+        "&& test $(seqkit fx2tab -n -i -C N {output.fa} | awk -F'\\t' '{{s += $2}} END {{print s + 0}}') -eq $(cat {params.tmp}.masked) "
+        "&& rm -f {params.tmp}.fa {params.tmp}.fa.fai {params.tmp}.masked.fa {params.tmp}.masked) > {log} 2>&1"
+
+
+rule build_decoy_reference:
+    """The reference with the decoys: the mapping reference, byte for byte (the test), then the
+    decoys."""
+    input:
+        ref=f"{OUT}/ref/{REF}/ref.fa",
+        decoys=f"{DECOYS}/decoys.fa",
+    output:
+        fa=f"{OUT}/ref/{REF2}/ref.fa",
+        fai=f"{OUT}/ref/{REF2}/ref.fa.fai",
+    log:
+        f"{OUT}/logs/ref/{REF2}.build.log",
+    shell:
+        "(cat {input.ref} {input.decoys} > {output.fa} "
+        "&& cmp -n $(stat -c %s {input.ref}) {input.ref} {output.fa} "
+        "&& samtools faidx {output.fa} "
+        "&& test $(wc -l < {output.fai}) -eq $(( $(grep -c '>' {input.ref}) + $(grep -c '>' {input.decoys}) ))) > {log} 2>&1"
+
+
+use rule multiqc as multiqc_decoys with:
+    input:
+        expand(f"{FASTP}/{{unit}}.fastp.json", unit=sorted(UNITS.index)),
+        expand(f"{OUT}/qc/map/{REF2}/{{library}}.{{ext}}", library=LIBRARIES,
+               ext=["flagstat.txt", "stats.txt", "idxstats.txt", "markdup.txt"]),
+        expand(f"{OUT}/qc/map/{REF2}/depth/{{library}}.Q{{q}}.mosdepth.summary.txt", library=LIBRARIES, q=[0, 30]),
+    output:
+        f"{OUT}/qc/multiqc_{REF2}/multiqc_report.html",
+    log:
+        f"{OUT}/logs/multiqc_{REF2}.log",
+    params:
+        outdir=lambda w, output: os.path.dirname(output[0]),
+        dirs=f"{FASTP} {OUT}/qc/map/{REF2}",
+
+
+# ------------------------------------------------------------------------- the contigs, named
+# The contigs of the decoy assembly that are long enough (config: unmapped.blast_min_len) are
+# searched in the BLAST databases with the rules of the unplaced contigs: cut into windows,
+# megablast of every window, then discontiguous megablast of the windows without a match. They
+# are also searched in the small databases of fungal rRNA genes, and for sequencing adapters.
+# Naming does not decide which contig is a decoy: it says what the decoys are.
+#   scripts/unmapped_contig_names.py   one row per contig: what its windows match
+
+NAMED = f"{UNM}/blast"
+
+
+rule unm_blast_fasta:
+    """The contigs to be named, and the same cut into windows (seqkit names a window
+    <contig>_sliding:<start>-<end>; -g keeps the last, shorter window)."""
+    input:
+        f"{UNM}/assembly/{{set}}.contigs.fa",
+    output:
+        fa=f"{NAMED}/{{set}}.fa",
+        windows=f"{NAMED}/{{set}}_windows.fa",
+        windows_tsv=f"{NAMED}/{{set}}_windows.tsv",
+    log:
+        f"{OUT}/logs/unmapped/{REF}/blast_fasta_{{set}}.log",
+    shell:
+        "(seqkit seq -m {UM[blast_min_len]} {input} > {output.fa} "
+        "&& seqkit sliding -g -W {UNP[window]} -s {UNP[window]} {output.fa} > {output.windows} "
+        "&& seqkit fx2tab -n -i -l -g {output.windows} > {output.windows_tsv}) 2> {log}"
+
+
+use rule unplaced_blast as unm_blast with:
+    input:
+        fa=f"{NAMED}/{{set}}_windows.fa",
+        db=f"{REP}/blast_databases.tsv",
+    output:
+        f"{NAMED}/{{set}}_windows_vs_{{db}}.{{task}}.tsv",
+    log:
+        f"{OUT}/logs/unmapped/{REF}/blast_{{set}}_{{db}}.{{task}}.log",
+    threads: UM["blast_threads"]
+
+
+use rule unplaced_no_match as unm_no_match with:
+    input:
+        fa=f"{NAMED}/{{set}}_windows.fa",
+        hits=f"{NAMED}/{{set}}_windows_vs_{S1}.tsv",
+    output:
+        f"{NAMED}/{{set}}_windows_no_match.fa",
+    log:
+        f"{OUT}/logs/unmapped/{REF}/blast_no_match_{{set}}.log",
+
+
+rule unm_no_match_long:
+    """Of the windows without a match, those of the contigs of unmapped.second_search_min_len bases
+    or more: the second search is too slow for all of them. The length of a contig is the sum of
+    its windows."""
+    input:
+        fa=f"{NAMED}/{{set}}_windows_no_match.fa",
+        windows=f"{NAMED}/{{set}}_windows.tsv",
+    output:
+        fa=f"{NAMED}/{{set}}_windows_no_match_long.fa",
+        ids=f"{NAMED}/{{set}}_windows_no_match_long.txt",
+    log:
+        f"{OUT}/logs/unmapped/{REF}/blast_no_match_long_{{set}}.log",
+    params:
+        awk=r"""{c = $1; sub(/_sliding:[0-9]+-[0-9]+$/, "", c); if (NR == FNR) {len[c] += $2; next} if (len[c] >= min) print $1}""",
+    shell:
+        "(seqkit grep -f <(awk -F'\t' -v min={UM[second_search_min_len]} '{params.awk}' {input.windows} {input.windows}) "
+        "{input.fa} > {output.fa} && seqkit seq -n -i {output.fa} > {output.ids}) 2> {log}"
+
+
+use rule unplaced_blast_second as unm_blast_second with:
+    input:
+        fa=f"{NAMED}/{{set}}_windows_no_match_long.fa",
+        db=f"{REP}/blast_databases.tsv",
+    output:
+        f"{NAMED}/{{set}}_windows_no_match_vs_{{db}}.{{task}}.tsv",
+    log:
+        f"{OUT}/logs/unmapped/{REF}/blast_no_match_{{set}}_{{db}}.{{task}}.log",
+    threads: UM["blast_threads"]
+
+
+rule unm_adapter:
+    """Where the contigs hold a sequencing adapter (config: unmapped.adapters): exact matches on
+    either strand (seqkit locate searches both). Read pairs with no insert are adapter from the
+    first base; the trimming of stage 0 finds adapter by the overlap of the two reads of a pair,
+    so it cannot see them, and they come through to here and assemble."""
+    input:
+        f"{UNM}/assembly/{{set}}.contigs.fa",
+    output:
+        patterns=f"{NAMED}/{{set}}.adapter_patterns.fa",
+        table=f"{NAMED}/{{set}}.adapter.tsv",
+    log:
+        f"{OUT}/logs/unmapped/{REF}/adapter_{{set}}.log",
+    params:
+        fasta="".join(f">{name}\\n{seq}\\n" for name, seq in UM["adapters"].items()),
+    threads: 4
+    shell:
+        "(printf '{params.fasta}' > {output.patterns} "
+        "&& seqkit locate -i -j {threads} -f {output.patterns} {input} > {output.table}) 2> {log}"
+
+
+# --------------------------------------------------------- the two rounds of mapping, compared
+# What the decoys changed. Read-only on the CRAM files of both rounds.
+#   scripts/round_moved_library.py   per library: the reads now on a decoy, and where each was
+#   scripts/round_compare.py         all libraries: reads, depth in windows, stretches that lost reads
+
+MQC2 = f"{OUT}/qc/map/{REF2}"
+RC = f"{MQC2}/compare_{REF}"
+
+
+rule decoy_bed:
+    """The decoys of the reference, whole, as a BED file."""
+    input:
+        f"{OUT}/ref/{REF2}/ref.fa.fai",
+    output:
+        f"{OUT}/ref/{REF2}/decoys.bed",
+    params:
+        prefix=UM["decoy_prefix"],
+    shell:
+        "awk -F'\\t' -v p='^{params.prefix}_' 'BEGIN {{OFS = \"\\t\"}} $1 ~ p {{print $1, 0, $2}}' {input} > {output} && test -s {output}"
+
+
+rule round_moved:
+    """now: the reads on the decoys in the round with decoys (primary alignments; a read that is
+    not mapped is listed beside its mate and is dropped later). before: the same reads and their
+    mates in the round without decoys, found by name. Columns as in scripts/round_moved_library.py."""
+    input:
+        cram2=f"{OUT}/map/{REF2}/{{library}}.cram",
+        crai2=f"{OUT}/map/{REF2}/{{library}}.cram.crai",
+        fa2=f"{OUT}/ref/{REF2}/ref.fa",
+        bed=f"{OUT}/ref/{REF2}/decoys.bed",
+        cram1=f"{OUT}/map/{REF}/{{library}}.cram",
+        crai1=f"{OUT}/map/{REF}/{{library}}.cram.crai",
+        fa1=f"{OUT}/ref/{REF}/ref.fa",
+    output:
+        now=f"{RC}/{{library}}.on_decoys.tsv.gz",
+        before=f"{RC}/{{library}}.before.tsv.gz",
+    log:
+        f"{OUT}/logs/map/{REF2}/{{library}}.round_moved.log",
+    params:
+        names=lambda w, output: output.now[:-len(".on_decoys.tsv.gz")] + ".names.tmp",
+        now=r'''BEGIN {OFS = "\t"} {nm = mq = "."; for (i = 12; i <= NF; i++) {if (substr($i, 1, 5) == "NM:i:") nm = substr($i, 6); else if (substr($i, 1, 5) == "MQ:i:") mq = substr($i, 6)} print $1, (and($2, 64) ? 1 : 2), $2, $3, $4, $5, nm, $6, $7, $8, mq}''',
+        before=r'''BEGIN {OFS = "\t"} {nm = "."; for (i = 12; i <= NF; i++) if (substr($i, 1, 5) == "NM:i:") {nm = substr($i, 6); break} print $1, (and($2, 64) ? 1 : 2), $2, $3, $4, $5, $6, nm}''',
+    threads: 4
+    shell:
+        "(samtools view -@ {threads} -T {input.fa2} -F 0x900 -M -L {input.bed} {input.cram2} "
+        "| awk -F'\\t' '{params.now}' | gzip -c > {output.now} "
+        "&& zcat {output.now} | cut -f1 | LC_ALL=C sort -u > {params.names} "
+        "&& samtools view -@ {threads} -T {input.fa1} -F 0x900 -N {params.names} {input.cram1} "
+        "| awk -F'\\t' '{params.before}' | gzip -c > {output.before} "
+        "&& rm -f {params.names}) 2> {log}"
+
+
+rule round_moved_summary:
+    input:
+        script=f"{SCRIPTS}/round_moved_library.py",
+        now=f"{RC}/{{library}}.on_decoys.tsv.gz",
+        before=f"{RC}/{{library}}.before.tsv.gz",
+        adapter=f"{NAMED}/{DECOY_SET}.adapter.tsv",
+    output:
+        summary=f"{RC}/{{library}}.moved.tsv",
+        windows=f"{RC}/{{library}}.left_windows.tsv.gz",
+    log:
+        f"{OUT}/logs/map/{REF2}/{{library}}.round_moved_summary.log",
+    params:
+        haps=" ".join(HAPS),
+    shell:
+        "python {input.script} --library {wildcards.library} --now {input.now} --before {input.before} "
+        "--decoy-prefix {UM[decoy_prefix]} --haplotypes {params.haps} --good-clip {UM[good_clip_bp]} "
+        "--good-nm {UM[good_differences_pct]} --part-min-aligned {UM[part_min_aligned_bp]} --adapter {input.adapter} "
+        "--window {config[depth_window]} "
+        "--summary {output.summary} --windows {output.windows} > {log} 2>&1"
+
+
+def round_compare_inputs(libraries):
+    return dict(
+        script=f"{SCRIPTS}/round_compare.py",
+        lib=f"{SCRIPTS}/depth_lib.py",
+        libraries=config["libraries"],
+        not_used=MR["libraries_not_used"],
+        fai=f"{OUT}/ref/{REF}/ref.fa.fai",
+        n=f"{OUT}/ref/{REF}/n.bed",
+        contigs=f"{DESC}/{DECOY_SET}.contigs.tsv.gz",
+        per_library=f"{DESC}/{DECOY_SET}.reads_per_library.tsv.gz",
+        excluded=f"{REP}/excluded_regions_{REF}.bed",
+        stats=expand("{d}/{library}.flagstat.txt", d=[MQC, MQC2], library=libraries),
+        depth=expand("{d}/depth/{library}.Q{q}.regions.bed.gz", d=[MQC, MQC2], library=libraries, q=[0, 30]),
+        moved=expand(f"{RC}/{{library}}.moved.tsv", library=libraries),
+        windows=expand(f"{RC}/{{library}}.left_windows.tsv.gz", library=libraries),
+    )
+
+
+ROUND_COMPARE = (
+    "python {input.script} --libraries {input.libraries} --not-used {input.not_used} {params.only} "
+    "--qc-before {MQC} --qc-after {MQC2} --fai-before {input.fai} --n-bed {input.n} --moved-dir {RC} "
+    "--contigs {input.contigs} --reads-per-library {input.per_library} --haplotypes {params.haps} "
+    "--chromosome-pattern '{params.pattern}' --decoy-prefix {UM[decoy_prefix]} --window {CP[window]} "
+    "--thresholds {params.thresholds} --stretch-threshold {UM[stretch_threshold]} --excluded {input.excluded} "
+    "--libraries-table {output.libraries} --windows-table {output.windows} --stretches-table {output.stretches} "
+    "--summary {output.summary} > {log} 2>&1"
+)
+
+
+rule round_compare_trial:
+    """The comparison for the trial libraries only, before all libraries are mapped."""
+    input:
+        **round_compare_inputs(UM["trial_libraries"]),
+    output:
+        libraries=f"{RC}/trial/libraries.tsv",
+        windows=f"{RC}/trial/windows.tsv.gz",
+        stretches=f"{RC}/trial/stretches.tsv",
+        summary=f"{RC}/trial/summary.txt",
+    log:
+        f"{OUT}/logs/map/{REF2}/round_compare_trial.log",
+    params:
+        only="--only " + " ".join(UM["trial_libraries"]),
+        haps=" ".join(HAPS),
+        pattern=UNP["chromosome_pattern"],
+        thresholds=" ".join(str(t) for t in UM["change_thresholds"]),
+    shell:
+        ROUND_COMPARE
+
+
+rule decoy_trial:
+    input:
+        f"{RC}/trial/summary.txt",
+
+
+rule round_compare:
+    input:
+        **round_compare_inputs(LIBRARIES),
+    output:
+        libraries=f"{REP}/decoys_libraries.tsv",
+        windows=f"{REP}/decoys_changed_windows.tsv.gz",
+        stretches=f"{REP}/decoys_changed_stretches.tsv",
+        summary=f"{REP}/decoys_mapping_summary.txt",
+    log:
+        f"{OUT}/logs/map/{REF2}/round_compare.log",
+    params:
+        only="",
+        haps=" ".join(HAPS),
+        pattern=UNP["chromosome_pattern"],
+        thresholds=" ".join(str(t) for t in UM["change_thresholds"]),
+    shell:
+        ROUND_COMPARE
+
+
+rule decoy_exclusions:
+    """Rule E7: the stretches on the haplotypes that lost depth when the decoys were added join
+    the list of stretches that are not used. The list after the first mapping is an input and is
+    not changed. excluded_regions_final is the list for the later stages."""
+    input:
+        script=f"{SCRIPTS}/decoy_exclusions.py",
+        before=f"{REP}/excluded_regions_{REF}.tsv",
+        stretches=f"{REP}/decoys_changed_stretches.tsv",
+        fai=f"{OUT}/ref/{REF}/ref.fa.fai",
+    output:
+        added=f"{REP}/excluded_after_decoys.tsv",
+        table=f"{REP}/excluded_regions_final.tsv",
+        bed=f"{REP}/excluded_regions_final.bed",
+        summary=f"{REP}/excluded_after_decoys_summary.txt",
+    log:
+        f"{OUT}/logs/mapping_report_{REF2}/exclusions.log",
+    params:
+        haps=" ".join(HAPS),
+        rules=" ".join(UM["exclusion_rules"]),
+    shell:
+        "python {input.script} --before {input.before} --stretches {input.stretches} --threshold {UM[stretch_threshold]} "
+        "--fai {input.fai} --haplotypes {params.haps} --rules {params.rules} --added {output.added} "
+        "--final-table {output.table} --final-bed {output.bed} --summary {output.summary} > {log} 2>&1"
+
+
+# ------------------------------------------------------------------ naming: the summary
+# (placed after the comparison rules; it belongs to "the contigs, named" above)
+
+rule unm_decoy_reads:
+    """Reads of one library on every decoy in the round with decoys: the mapped reads of the list
+    of rule round_moved (a read that did not map is listed there beside its mate, and is left out
+    here). Columns: decoy; reads; of them, reads that had mapped in the round without decoys; of
+    those, at mapping quality 30 or more; and of those, flagged as a proper pair."""
+    input:
+        now=f"{RC}/{{library}}.on_decoys.tsv.gz",
+        before=f"{RC}/{{library}}.before.tsv.gz",
+    output:
+        f"{RC}/{{library}}.decoy_reads.tsv",
+    params:
+        awk=r'''NR == FNR {if (!and($3, 4)) b[$1 "\t" $2] = $6 "\t" and($3, 2); next}
+               !and($3, 4) {n[$4]++; k = $1 "\t" $2; if (k in b) {m[$4]++; split(b[k], x, "\t"); if (x[1] >= 30) {q[$4]++; if (x[2]) p[$4]++}}}
+               END {for (d in n) print d "\t" n[d] "\t" m[d] + 0 "\t" q[d] + 0 "\t" p[d] + 0}''',
+    shell:
+        "awk -F'\\t' '{params.awk}' <(zcat {input.before}) <(zcat {input.now}) | LC_ALL=C sort > {output}"
+
+
+rule unm_names:
+    wildcard_constraints:
+        set=DECOY_SET,
+    input:
+        script=f"{SCRIPTS}/unmapped_contig_names.py",
+        tools=f"{SCRIPTS}/blast_tools.py",
+        classes=f"{SCRIPTS}/blast_classes.py",
+        contigs=f"{DESC}/{{set}}.contigs.tsv.gz",
+        windows=f"{NAMED}/{{set}}_windows.tsv",
+        hits=f"{NAMED}/{{set}}_windows_vs_{S1}.tsv",
+        second=f"{NAMED}/{{set}}_windows_no_match_vs_{S2}.tsv",
+        second_ids=f"{NAMED}/{{set}}_windows_no_match_long.txt",
+        rrna=expand(f"{NAMED}/{{{{set}}}}_windows_vs_{{db}}.megablast.tsv", db=UM["rrna_databases"]),
+        adapter=f"{NAMED}/{{set}}.adapter.tsv",
+        round2=expand(f"{RC}/{{library}}.decoy_reads.tsv", library=LIBRARIES),
+        decoys_libraries=f"{REP}/decoys_libraries.tsv",
+    output:
+        table=f"{NAMED}/{{set}}.names.tsv.gz",
+        by_library=f"{NAMED}/{{set}}.names_by_library.tsv",
+        summary=f"{NAMED}/{{set}}.names_summary.txt",
+    log:
+        f"{OUT}/logs/unmapped/{REF}/names_{{set}}.log",
+    params:
+        groups=" ".join(f"'{g}'" for g in UNP["plant_groups"]),
+        organisms=" ".join(f"'{o}'" for o in UM["organisms_listed"]),
+    shell:
+        "python {input.script} --contigs {input.contigs} --windows {input.windows} --hits {input.hits} "
+        "--hits-second {input.second} --second-searched {input.second_ids} --rrna-hits {input.rrna} --adapter {input.adapter} --round2-reads {input.round2} --decoys-libraries {input.decoys_libraries} "
+        "--contig-prefix {wildcards.set} --decoy-prefix {UM[decoy_prefix]} --organisms {params.organisms} --columns '{BLAST_COLUMNS}' "
+        "--plant-groups {params.groups} --table {output.table} --by-library {output.by_library} "
+        "--no-match-lengths {UM[no_match_lengths]} --top-libraries {UM[names_top_libraries]} "
+        "--top-libraries-min-decoys {UM[names_top_libraries_min_decoys]} --tied-min-reads {UM[tied_min_reads]} "
+        "--tied-min-pct {UM[tied_min_pct]} --summary {output.summary} > {log} 2>&1"
+
+
+rule unm_names_figure:
+    """The figure of the named decoys (scripts/decoys_classes_figure.py)."""
+    input:
+        script=f"{SCRIPTS}/decoys_classes_figure.py",
+        by_library=f"{REP}/unmapped_contigs_{DECOY_SET}_names_by_library.tsv",
+    output:
+        f"{REP}/decoys_classes.png",
+    log:
+        f"{OUT}/logs/unmapped/{REF}/names_figure.log",
+    shell:
+        "python {input.script} --by-library {input.by_library} --min-share {UM[figure_min_share_pct]} "
+        "--figure {output} > {log} 2>&1"
+
+
+rule unmapped_names:
+    input:
+        f"{REP}/decoys_classes.png",
+        f"{REP}/unmapped_contigs_{DECOY_SET}_names.tsv.gz",
+        f"{REP}/unmapped_contigs_{DECOY_SET}_names_by_library.tsv",
+        f"{REP}/unmapped_contigs_{DECOY_SET}_names_summary.txt",
+        f"{REP}/unmapped_contigs_{DECOY_SET}_adapter.tsv",
+
+
+# ---------------------------------------- the mapping with decoys, checked like the first round
+# The checks of `mapping_report` again, on the round with decoys, with the same scripts and
+# thresholds; then every table set against the one of the first round. The sequences, masks and
+# coordinates of the reference are those of the first round, so the checks should give the same.
+#   scripts/round_tables_diff.py   two tables of the same check, row by row
+
+RR2 = f"{OUT}/mapping_report_{REF2}"
+ROUND2_CHECKS = ["stays", "stays_by_branch", "depth_runs", "forecast_check", "branch_runs", "leaves_at_branch_runs", "leaf_check"]
+
+MAPPING_DECOYS_REPORT_TARGETS = [
+    f"{REP}/decoys_libraries.tsv",
+    f"{REP}/decoys_changed_windows.tsv.gz",
+    f"{REP}/decoys_changed_stretches.tsv",
+    f"{REP}/decoys_mapping_summary.txt",
+    f"{REP}/excluded_after_decoys.tsv",
+    f"{REP}/excluded_regions_final.tsv",
+    f"{REP}/excluded_regions_final.bed",
+    f"{REP}/excluded_after_decoys_summary.txt",
+    f"{REP}/mapping_{REF2}_libraries.tsv",
+    f"{REP}/mapping_{REF2}_branches.tsv",
+    f"{REP}/mapping_{REF2}_summary.txt",
+    f"{REP}/mapping_{REF2}_depth_summary.txt",
+    f"{REP}/mapping_{REF2}_against_{REF}.txt",
+    f"{REP}/decoys_libraries.png",
+]
+
+
+rule mapping_decoys_report:
+    input:
+        MAPPING_DECOYS_REPORT_TARGETS,
+
+
+rule mapping_decoys_library_stats:
+    """scripts/mapping_library_stats.py on the round with decoys. The decoys are one more part of
+    the reference (their prefix), so they get their own columns."""
+    input:
+        script=f"{SCRIPTS}/mapping_library_stats.py",
+        lib=f"{SCRIPTS}/depth_lib.py",
+        libraries=config["libraries"],
+        not_used=MR["libraries_not_used"],
+        fai=f"{OUT}/ref/{REF2}/ref.fa.fai",
+        n=f"{OUT}/ref/{REF2}/n.bed",
+        fastp=MR["fastp_summary"],
+        mash=MR["mash_classes"],
+        stats=expand(f"{MQC2}/{{library}}.{{ext}}", library=LIBRARIES, ext=["flagstat.txt", "stats.txt", "idxstats.txt", "markdup.txt"]),
+        depth=expand(f"{MQC2}/depth/{{library}}.Q{{q}}.regions.bed.gz", library=LIBRARIES, q=[0, 30]),
+    output:
+        libraries=f"{REP}/mapping_{REF2}_libraries.tsv",
+        branches=f"{REP}/mapping_{REF2}_branches.tsv",
+        summary=f"{REP}/mapping_{REF2}_summary.txt",
+    log:
+        f"{OUT}/logs/mapping_report_{REF2}/library_stats.log",
+    params:
+        haps=" ".join(HAPS),
+        pattern=UNP["chromosome_pattern"],
+    shell:
+        "python {input.script} --libraries {input.libraries} --not-used {input.not_used} --qc-dir {MQC2} --fai {input.fai} "
+        "--n-bed {input.n} --haplotypes {params.haps} --chromosome-pattern '{params.pattern}' --window {CP[window]} "
+        "--fastp-summary {input.fastp} --mash-classes {input.mash} --libraries-table {output.libraries} "
+        "--branches-table {output.branches} --summary {output.summary} > {log} 2>&1"
+
+
+rule mapping_decoys_depth_checks:
+    """scripts/mapping_depth_checks.py on the round with decoys, with the settings of rule
+    mapping_depth_checks. The tables go to the results folder; rule round_tables_diff sets them
+    against those of the first round."""
+    input:
+        script=f"{SCRIPTS}/mapping_depth_checks.py",
+        lib=f"{SCRIPTS}/depth_lib.py",
+        libraries=config["libraries"],
+        not_used=MR["libraries_not_used"],
+        fai=f"{OUT}/ref/{REF2}/ref.fa.fai",
+        n=f"{OUT}/ref/{REF2}/n.bed",
+        n0=f"{OUT}/ref/{REF0}/n.bed",
+        masked=f"{REP}/masked_regions.tsv",
+        excluded=f"{REP}/excluded_regions.bed",
+        forecast=f"{REP}/depth_runs.tsv",
+        depth=expand(f"{MQC2}/depth/{{library}}.Q{{q}}.regions.bed.gz", library=LIBRARIES, q=[0, 30]),
+        before=expand(f"{OUT}/qc/map/{REF0}/depth/{{library}}.Q{{q}}.regions.bed.gz", library=PROBE, q=[0, 30]),
+    output:
+        stays=f"{RR2}/mapping_stays.tsv",
+        stays_branches=f"{RR2}/mapping_stays_by_branch.tsv",
+        runs=f"{RR2}/mapping_depth_runs.tsv",
+        forecast=f"{RR2}/mapping_forecast_check.tsv",
+        sequences=f"{RR2}/mapping_depth_by_sequence.tsv",
+        branch_runs=f"{RR2}/mapping_branch_runs.tsv",
+        leaf_table=f"{RR2}/mapping_leaves_at_branch_runs.tsv",
+        leaf_check=f"{RR2}/mapping_leaf_check.tsv",
+        stretch_windows=f"{RR2}/mapping_branch_stretches_windows.tsv",
+        windows=f"{RR2}/depth_windows.tsv.gz",
+        branch_windows=f"{RR2}/branch_windows.tsv.gz",
+        summary=f"{REP}/mapping_{REF2}_depth_summary.txt",
+    log:
+        f"{OUT}/logs/mapping_report_{REF2}/depth_checks.log",
+    params:
+        haps=" ".join(HAPS),
+        pattern=UNP["chromosome_pattern"],
+        probe=" ".join(PROBE),
+    shell:
+        "python {input.script} --libraries {input.libraries} --not-used {input.not_used} --depth-dir {MQC2}/depth "
+        "--fai {input.fai} --n-bed {input.n} "
+        "--haplotypes {params.haps} --chromosome-pattern '{params.pattern}' --masked-table {input.masked} "
+        "--excluded-bed {input.excluded} --forecast-runs {input.forecast} "
+        "--before-depth-dir {OUT}/qc/map/{REF0}/depth --before-libraries {params.probe} --before-n-bed {input.n0} "
+        "--window {CP[window]} --one-copy-below {CP[one_copy_below]} --run-none {CP[run_none]} --run-low {CP[run_low]} "
+        "--run-high {CP[run_high]} --run-smooth {CP[run_smooth_windows]} --run-min-bp {CP[run_min_bp]} "
+        "--branch-window {MR[branch_window]} --branch-low {MR[branch_low]} --branch-high {MR[branch_high]} "
+        "--branch-min-windows {MR[branch_min_windows]} --leaf-difference {MR[leaf_difference]} "
+        "--leaf-table {output.leaf_table} --leaf-check {output.leaf_check} --stretch-windows {output.stretch_windows} "
+        "--masked-check {output.stays} --masked-check-branches {output.stays_branches} "
+        "--runs-table {output.runs} --forecast-check {output.forecast} --sequence-table {output.sequences} "
+        "--branch-runs {output.branch_runs} --windows {output.windows} --branch-windows {output.branch_windows} "
+        "--summarise-parts {UM[decoy_prefix]} --summary {output.summary} > {log} 2>&1"
+
+
+rule round_tables_diff:
+    input:
+        script=f"{SCRIPTS}/round_tables_diff.py",
+        before=expand(f"{REP}/mapping_{{check}}.tsv", check=ROUND2_CHECKS),
+        after=expand(f"{RR2}/mapping_{{check}}.tsv", check=ROUND2_CHECKS),
+        libraries_before=f"{REP}/mapping_libraries.tsv",
+        libraries_after=f"{REP}/mapping_{REF2}_libraries.tsv",
+    output:
+        f"{REP}/mapping_{REF2}_against_{REF}.txt",
+    log:
+        f"{OUT}/logs/mapping_report_{REF2}/tables_diff.log",
+    params:
+        names=" ".join(ROUND2_CHECKS),
+    shell:
+        "python {input.script} --names {params.names} libraries --before {input.before} {input.libraries_before} "
+        "--after {input.after} {input.libraries_after} --label-before {REF} --label-after {REF2} --out {output} > {log} 2>&1"
+
+
+# ---------------------------------------------------------- the decoys: files that README.md quotes
+# The summaries of the two assemblies, the contig table of the assembly that gives the decoys,
+# its adapter matches and its naming table, copied from the results folder to report_files/.
+# Every number in README.md is then in a tracked file. They belong to the targets
+# unmapped_describe and unmapped_names. In these tables a contig is named <set>_<number>; in the
+# reference the same contig is <decoy_prefix>_<number>.
+
+rule unm_summary_copy:
+    input:
+        f"{DESC}/{{set}}.summary.txt",
+    output:
+        f"{REP}/unmapped_contigs_{{set}}_summary.txt",
+    shell:
+        "cp {input} {output}"
+
+
+rule unm_table_copy:
+    input:
+        f"{DESC}/{DECOY_SET}.contigs.tsv.gz",
+    output:
+        f"{REP}/unmapped_contigs_{DECOY_SET}.tsv.gz",
+    shell:
+        "cp {input} {output}"
+
+
+rule unm_names_copy:
+    input:
+        names=f"{NAMED}/{DECOY_SET}.names.tsv.gz",
+        by_library=f"{NAMED}/{DECOY_SET}.names_by_library.tsv",
+        summary=f"{NAMED}/{DECOY_SET}.names_summary.txt",
+        adapter=f"{NAMED}/{DECOY_SET}.adapter.tsv",
+    output:
+        names=f"{REP}/unmapped_contigs_{DECOY_SET}_names.tsv.gz",
+        by_library=f"{REP}/unmapped_contigs_{DECOY_SET}_names_by_library.tsv",
+        summary=f"{REP}/unmapped_contigs_{DECOY_SET}_names_summary.txt",
+        adapter=f"{REP}/unmapped_contigs_{DECOY_SET}_adapter.tsv",
+    shell:
+        "cp {input.names} {output.names} && cp {input.by_library} {output.by_library} "
+        "&& cp {input.summary} {output.summary} && cp {input.adapter} {output.adapter}"
+
+
+rule decoys_figures:
+    """The figure of the mapping with decoys (scripts/decoys_figures.py)."""
+    input:
+        script=f"{SCRIPTS}/decoys_figures.py",
+        libraries=f"{REP}/decoys_libraries.tsv",
+        contigs=f"{DESC}/{DECOY_SET}.contigs.tsv.gz",
+    output:
+        f"{REP}/decoys_libraries.png",
+    log:
+        f"{OUT}/logs/mapping_report_{REF2}/figures.log",
+    shell:
+        "python {input.script} --libraries-table {input.libraries} --contigs {input.contigs} --label-before {REF} "
+        "--label-after {REF2} --libraries-figure {output} > {log} 2>&1"
+
+
+# ------------------------------------------------ what still does not map: a sample, searched
+# A random sample of the reads that do not map to the reference with decoys either, from every
+# library, searched in the BLAST database of the other searches (megablast). It can show DNA of
+# an organism whose genome is in the database, which could be one more decoy.
+#   scripts/unmapped_left_sample.py   the reads by the class of their best match
+# And for the pairs with one end mapped: which end did not map and its base quality.
+#   scripts/unmapped_one_quality.py   per library
+
+LEFT = f"{UNM}/left_{REF2}"
+
+
+rule unm_left_reads:
+    """From one library's CRAM file of the round with decoys, in one pass: the reads that did not
+    map, as FASTA, named <library>__<kind>__<name>. Kind `neither` is the first read of a pair of
+    which neither end mapped, kind `one` a read whose mate mapped. Then the same number of each
+    kind, drawn at random (seqkit shuffle with a fixed seed, then the first reads)."""
+    input:
+        cram=f"{OUT}/map/{REF2}/{{library}}.cram",
+        crai=f"{OUT}/map/{REF2}/{{library}}.cram.crai",
+        fa=f"{OUT}/ref/{REF2}/ref.fa",
+    output:
+        f"{LEFT}/reads/{{library}}.fa",
+    log:
+        f"{OUT}/logs/unmapped/{REF}/left_reads_{{library}}.log",
+    params:
+        tmp=lambda w, output: output[0] + ".tmp",
+        awk=r"""{kind = and($2, 8) ? "neither" : "one"; if (kind == "neither" && !and($2, 64)) next; print ">" lib "__" kind "__" $1 "\n" $10 > (tmp "." kind)}""",
+    threads: 4
+    shell:
+        "(: > {params.tmp}.neither && : > {params.tmp}.one "
+        "&& samtools view -@ {threads} -T {input.fa} -f 4 -F 0x900 {input.cram} "
+        "| awk -F'\\t' -v lib={wildcards.library} -v tmp={params.tmp} '{params.awk}' "
+        "&& for kind in neither one; do seqkit shuffle -s {UM[left_sample_seed]} {params.tmp}.$kind -o {params.tmp}.$kind.shuffled "
+        "&& seqkit range -r 1:{UM[left_sample_reads]} {params.tmp}.$kind.shuffled; done > {output} "
+        "&& rm -f {params.tmp}.neither {params.tmp}.one {params.tmp}.neither.shuffled {params.tmp}.one.shuffled) 2> {log}"
+
+
+rule unm_left_fasta:
+    input:
+        expand(f"{LEFT}/reads/{{library}}.fa", library=LIBRARIES),
+    output:
+        fa=f"{LEFT}/sample.fa",
+        tsv=f"{LEFT}/sample.tsv",
+    log:
+        f"{OUT}/logs/unmapped/{REF}/left_fasta.log",
+    shell:
+        "(cat {input} > {output.fa} && seqkit fx2tab -n -i -l {output.fa} > {output.tsv}) 2> {log}"
+
+
+use rule unplaced_blast as unm_left_blast with:
+    input:
+        fa=f"{LEFT}/sample.fa",
+        db=f"{REP}/blast_databases.tsv",
+    output:
+        f"{LEFT}/sample_vs_{{db}}.{{task}}.tsv",
+    log:
+        f"{OUT}/logs/unmapped/{REF}/left_blast_{{db}}.{{task}}.log",
+    threads: UM["blast_threads"]
+
+
+rule unm_left_composition:
+    input:
+        f"{LEFT}/sample.fa",
+    output:
+        f"{LEFT}/sample.composition.tsv",
+    log:
+        f"{OUT}/logs/unmapped/{REF}/left_composition.log",
+    shell:
+        "seqkit fx2tab -n -i -l -g -B A -B C -B G -B T {input} > {output} 2> {log}"
+
+
+rule unm_left_table:
+    input:
+        script=f"{SCRIPTS}/unmapped_left_sample.py",
+        composition=f"{LEFT}/sample.composition.tsv",
+        flagstat=expand(f"{MQC2}/{{library}}.flagstat.txt", library=LIBRARIES),
+        tools=f"{SCRIPTS}/blast_tools.py",
+        classes=f"{SCRIPTS}/blast_classes.py",
+        reads=f"{LEFT}/sample.tsv",
+        hits=f"{LEFT}/sample_vs_{S1}.tsv",
+        libraries=config["libraries"],
+    output:
+        table=f"{REP}/unmapped_left_sample.tsv",
+        summary=f"{REP}/unmapped_left_sample_summary.txt",
+    log:
+        f"{OUT}/logs/unmapped/{REF}/left_table.log",
+    params:
+        groups=" ".join(f"'{g}'" for g in UNP["plant_groups"]),
+    shell:
+        "python {input.script} --reads {input.reads} --composition {input.composition} --flagstat-dir {MQC2} "
+        "--hits {input.hits} --columns '{BLAST_COLUMNS}' "
+        "--plant-groups {params.groups} --libraries {input.libraries} --table {output.table} "
+        "--summary {output.summary} > {log} 2>&1"
+
+
+rule unm_one_quality_reads:
+    """Length, GC content and mean base quality of every read of the pairs with one end mapped
+    (collected after the first round: rule unm_collect)."""
+    input:
+        r1=f"{UNM}/reads/{{library}}.one_R1.fastq.gz",
+        r2=f"{UNM}/reads/{{library}}.one_R2.fastq.gz",
+    output:
+        r1=f"{UNM}/one_quality/{{library}}.R1.tsv",
+        r2=f"{UNM}/one_quality/{{library}}.R2.tsv",
+    log:
+        f"{OUT}/logs/unmapped/{REF}/one_quality_{{library}}.log",
+    threads: 2
+    shell:
+        "(seqkit fx2tab -j {threads} -n -i -l -g -q {input.r1} > {output.r1} "
+        "&& seqkit fx2tab -j {threads} -n -i -l -g -q {input.r2} > {output.r2}) 2> {log}"
+
+
+rule unm_one_quality:
+    input:
+        script=f"{SCRIPTS}/unmapped_one_quality.py",
+        quality=expand(f"{UNM}/one_quality/{{library}}.R{{n}}.tsv", library=LIBRARIES, n=[1, 2]),
+        ends=expand(f"{UNM}/reads/{{library}}.one_mapped_ends.tsv.gz", library=LIBRARIES),
+        libraries=config["libraries"],
+    output:
+        table=f"{REP}/unmapped_one_quality.tsv",
+        summary=f"{REP}/unmapped_one_quality_summary.txt",
+    log:
+        f"{OUT}/logs/unmapped/{REF}/one_quality.log",
+    shell:
+        "python {input.script} --libraries {input.libraries} --reads-dir {UNM}/reads --quality-dir {UNM}/one_quality "
+        "--low-quality {UM[low_quality]} --table {output.table} --summary {output.summary} > {log} 2>&1"
+
+
+rule unmapped_left:
+    input:
+        f"{REP}/unmapped_one_quality.tsv",
+        f"{REP}/unmapped_one_quality_summary.txt",
+        f"{REP}/unmapped_left_sample.tsv",

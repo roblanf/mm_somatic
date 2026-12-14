@@ -1,0 +1,98 @@
+The reads that do not map to the reference with decoys: a sample, searched with megablast
+==========================================================================================
+
+Libraries: 48. Reads sampled: 28,800 (4,336,994 bases).
+
+1. Kind `neither`: 14,400 reads; per library 300 to 300
+   class              reads   % of reads   identity %, median   aligned bases, median   libraries with such a read
+   plant                136          0.9                 93.4                     150                           32
+   fungus               289          2.0                 86.6                     139                           45
+   bacterium            760          5.3                 93.4                     151                           47
+   archaeon               1          0.0                 88.2                     110                            1
+   virus                 11          0.1                 96.0                     148                            8
+   other eukaryote      684          4.8                100.0                     151                           43
+   other                 93          0.6                100.0                     151                           28
+   no match          12,426         86.3                    -                       -                           48
+   the organisms that are the best match of most reads (reads; libraries; median identity %; class):
+     Homo sapiens                                          604   42   100.0   other eukaryote
+     eukaryotic synthetic construct                         90   28   100.0   other
+     Cutibacterium acnes KPA171202                          57   28   100.0   bacterium
+     Cutibacterium acnes                                    36   17   100.0   bacterium
+     Mus musculus                                           33    9   100.0   other eukaryote
+     Protomyces lactucae-debilis                            26   15    85.0   fungus
+     Escherichia coli                                       22   12   100.0   bacterium
+     Lolium perenne                                         21   11    93.4   plant
+     Olea europaea                                          20    8    89.5   plant
+     Pseudomonas fragi                                      19    1   100.0   bacterium
+     Pan troglodytes                                        15   10   100.0   other eukaryote
+     Actinomycetota bacterium                               15   10    87.6   bacterium
+     Alphaproteobacteria bacterium                          15    9    90.1   bacterium
+     Triticum aestivum                                      15    4    93.4   plant
+     Acetobacteraceae bacterium                             12   10    90.4   bacterium
+   reads with a match, per library: median 11.5%, lowest 1.7% (MMAC), highest 36.0% (MMNC)
+   class plant, per library: median 0.3%, highest 10.3% (MMPA)
+   class fungus, per library: median 2.0%, highest 5.0% (MMGA)
+   class bacterium, per library: median 4.5%, highest 17.3% (MMPA)
+   class other eukaryote, per library: median 2.5%, highest 25.0% (MMRA)
+
+2. Kind `one`: 14,400 reads; per library 300 to 300
+   class              reads   % of reads   identity %, median   aligned bases, median   libraries with such a read
+   plant                  5          0.0                 80.7                     114                            4
+   fungus                20          0.1                 87.3                     130                           12
+   bacterium              8          0.1                 92.4                     144                            4
+   other eukaryote        1          0.0                100.0                     151                            1
+   no match          14,366         99.8                    -                       -                           48
+   the organisms that are the best match of most reads (reads; libraries; median identity %; class):
+     Acetobacteraceae bacterium                              2    2    92.7   bacterium
+     Euphorbia jolkinii                                      1    1    78.0   plant
+     Neohortaea acidophila                                   1    1    90.5   fungus
+     Medicago polymorpha                                     1    1    80.7   plant
+     Alternaria arbusti                                      1    1    82.8   fungus
+     Paradevosia tibetensis                                  1    1    81.2   bacterium
+     Fusarium sp.                                            1    1    88.3   fungus
+     Cladophialophora psammophila CBS 110553                 1    1    80.6   fungus
+     Cladosporium halotolerans                               1    1    81.8   fungus
+     Calcarisporiella thermophila                            1    1    84.9   fungus
+     Methylobacterium tardum                                 1    1    98.7   bacterium
+     Neocatenulostroma germanicum                            1    1   100.0   fungus
+     Aspergillus flavus                                      1    1    87.0   fungus
+     Saxophila tyrrhenica                                    1    1    95.4   fungus
+     Hyphomonadaceae bacterium                               1    1    94.4   bacterium
+   reads with a match, per library: median 0.0%, lowest 0.0% (MMAB), highest 3.3% (MMSC)
+   class plant, per library: median 0.0%, highest 0.7% (MMRB)
+   class fungus, per library: median 0.0%, highest 2.3% (MMSC)
+   class bacterium, per library: median 0.0%, highest 1.0% (MMSC)
+   class other eukaryote, per library: median 0.0%, highest 0.3% (MMRA)
+
+3. Scaled to all the reads that do not map (2,059,361,538 reads in 48 libraries)
+   each library's share in its sample, times its reads of the kind, added up
+   kind `neither`: 3,738,626 reads (0.182% of all reads)
+     class              reads, estimate   % of the kind   per million of all reads
+     plant                        6,851             0.2                        3.3
+     fungus                      61,286             1.6                       29.8
+     bacterium                  146,547             3.9                       71.2
+     archaeon                        44             0.0                        0.0
+     virus                          379             0.0                        0.2
+     other eukaryote             42,734             1.1                       20.8
+     other                        4,843             0.1                        2.4
+     no match                 3,475,941            93.0                     1687.9
+     Homo sapiens: 32,782 reads, 15.9 per million of all reads
+     eukaryotic synthetic construct: 4,734 reads, 2.3 per million of all reads
+     Cutibacterium acnes KPA171202: 2,113 reads, 1.0 per million of all reads
+   kind `one`: 6,044,946 reads (0.294% of all reads)
+     class              reads, estimate   % of the kind   per million of all reads
+     plant                        2,220             0.0                        1.1
+     fungus                      10,059             0.2                        4.9
+     bacterium                    4,074             0.1                        2.0
+     other eukaryote                297             0.0                        0.1
+     no match                 6,028,296            99.7                     2927.3
+     Acetobacteraceae bacterium: 945 reads, 0.5 per million of all reads
+     Euphorbia jolkinii: 467 reads, 0.2 per million of all reads
+     Neohortaea acidophila: 491 reads, 0.2 per million of all reads
+
+4. What the reads look like (reads sampled)
+   kind      best match   reads   GC %, median   reads of which one base is half or more, %
+   neither   with one     1,974           50.3                                          0.3
+   neither   none        12,426           49.7                                          0.9
+   one       with one        34           55.6                                          0.0
+   one       none        14,366           35.8                                          9.0

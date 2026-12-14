@@ -1,0 +1,97 @@
+library	branch	kind	reads_of_this_kind	reads	with_match	plant	fungus	bacterium	archaeon	virus	other_eukaryote	other	top_organism	top_organism_reads
+MMAA	A	neither	13200	300	48	3	8	11	0	0	22	4	Homo sapiens	19
+MMAA	A	one	140158	300	1	1	0	0	0	0	0	0	Euphorbia jolkinii	1
+MMAB	A	neither	10496	300	33	2	2	22	0	0	6	1	Homo sapiens	5
+MMAB	A	one	122994	300	0	0	0	0	0	0	0	0		0
+MMAC	A	neither	212582	300	5	0	0	3	0	0	2	0	Homo sapiens	1
+MMAC	A	one	147443	300	1	0	1	0	0	0	0	0	Neohortaea acidophila	1
+MMBA	B	neither	6102	300	42	1	6	19	0	0	13	3	Homo sapiens	9
+MMBA	B	one	160628	300	1	1	0	0	0	0	0	0	Medicago polymorpha	1
+MMBB	B	neither	7788	300	30	2	8	12	0	0	7	1	Homo sapiens	5
+MMBB	B	one	156938	300	1	0	1	0	0	0	0	0	Alternaria arbusti	1
+MMBC	B	neither	29378	300	26	0	4	3	0	0	16	3	Homo sapiens	16
+MMBC	B	one	175043	300	0	0	0	0	0	0	0	0		0
+MMDA	D	neither	26950	300	17	0	12	3	0	0	2	0	Aureobasidium namibiae CBS 147.97	3
+MMDA	D	one	125347	300	0	0	0	0	0	0	0	0		0
+MMDB	D	neither	78938	300	29	0	12	14	0	0	3	0	Caulobacteraceae bacterium	2
+MMDB	D	one	140697	300	1	0	0	1	0	0	0	0	Paradevosia tibetensis	1
+MMDC	D	neither	26958	300	16	0	14	2	0	0	0	0	Didymosphaeria variabile	3
+MMDC	D	one	133468	300	0	0	0	0	0	0	0	0		0
+MMEA	E	neither	1526	300	71	4	2	32	0	4	26	3	Homo sapiens	23
+MMEA	E	one	133640	300	0	0	0	0	0	0	0	0		0
+MMEB	E	neither	2810	300	94	8	7	38	0	0	34	7	Homo sapiens	33
+MMEB	E	one	114904	300	1	0	1	0	0	0	0	0	Fusarium sp.	1
+MMEC	E	neither	2292	300	78	6	8	31	0	0	30	3	Homo sapiens	28
+MMEC	E	one	113478	300	0	0	0	0	0	0	0	0		0
+MMGA	G	neither	17256	300	25	0	15	9	0	0	1	0	Protomyces lactucae-debilis	3
+MMGA	G	one	102948	300	0	0	0	0	0	0	0	0		0
+MMGB	G	neither	85106	300	23	0	7	12	0	0	3	1	Homo sapiens	3
+MMGB	G	one	118289	300	1	0	1	0	0	0	0	0	Cladophialophora psammophila CBS 110553	1
+MMGC	G	neither	34768	300	15	0	6	6	0	0	3	0	Exophiala xenobiotica	2
+MMGC	G	one	82674	300	0	0	0	0	0	0	0	0		0
+MMHA	H	neither	21316	300	42	1	3	17	0	0	16	5	Homo sapiens	16
+MMHA	H	one	157794	300	0	0	0	0	0	0	0	0		0
+MMHB	H	neither	21488	300	39	1	4	6	0	1	23	4	Homo sapiens	20
+MMHB	H	one	105801	300	0	0	0	0	0	0	0	0		0
+MMHC	H	neither	10026	300	19	3	12	3	0	0	0	1	Medicago truncatula	2
+MMHC	H	one	85613	300	1	0	1	0	0	0	0	0	Cladosporium halotolerans	1
+MMJA	J	neither	9110	300	33	3	1	10	0	0	14	5	Homo sapiens	14
+MMJA	J	one	108064	300	0	0	0	0	0	0	0	0		0
+MMJB	J	neither	6702	300	44	4	3	20	0	1	16	0	Homo sapiens	16
+MMJB	J	one	108264	300	0	0	0	0	0	0	0	0		0
+MMJC	J	neither	431494	300	5	0	0	0	0	0	5	0	Bactrocera neohumeralis	1
+MMJC	J	one	181701	300	0	0	0	0	0	0	0	0		0
+MMKA	K	neither	45196	300	39	2	4	19	0	0	12	2	Homo sapiens	11
+MMKA	K	one	120647	300	0	0	0	0	0	0	0	0		0
+MMKB	K	neither	28252	300	17	2	3	5	0	0	7	0	Homo sapiens	5
+MMKB	K	one	126232	300	1	0	1	0	0	0	0	0	Calcarisporiella thermophila	1
+MMKC	K	neither	66688	300	14	1	1	7	0	0	4	1	Homo sapiens	4
+MMKC	K	one	108980	300	2	0	0	2	0	0	0	0	Methylobacterium tardum	1
+MMLA	L	neither	28370	300	40	4	7	20	0	0	9	0	Homo sapiens	9
+MMLA	L	one	91623	300	0	0	0	0	0	0	0	0		0
+MMLB	L	neither	23916	300	79	18	5	37	0	1	18	0	Homo sapiens	15
+MMLB	L	one	109075	300	0	0	0	0	0	0	0	0		0
+MMLC	L	neither	18520	300	41	0	9	15	0	1	12	4	Homo sapiens	11
+MMLC	L	one	159547	300	1	0	1	0	0	0	0	0	Neocatenulostroma germanicum	1
+MMNA	N	neither	1684	300	93	6	7	33	0	0	43	4	Homo sapiens	26
+MMNA	N	one	161300	300	0	0	0	0	0	0	0	0		0
+MMNB	N	neither	2408	300	103	3	3	28	0	1	63	5	Homo sapiens	54
+MMNB	N	one	140142	300	0	0	0	0	0	0	0	0		0
+MMNC	N	neither	2160	300	108	6	1	26	0	0	66	9	Homo sapiens	63
+MMNC	N	one	159044	300	0	0	0	0	0	0	0	0		0
+MMOA	O	neither	48040	300	13	1	5	1	0	0	4	2	eukaryotic synthetic construct	2
+MMOA	O	one	121696	300	0	0	0	0	0	0	0	0		0
+MMOB	O	neither	37370	300	46	3	9	12	0	0	21	1	Homo sapiens	18
+MMOB	O	one	131230	300	0	0	0	0	0	0	0	0		0
+MMOC	O	neither	12344	300	36	6	9	14	0	0	6	1	Homo sapiens	6
+MMOC	O	one	103985	300	0	0	0	0	0	0	0	0		0
+MMPA	P	neither	5506	300	103	31	6	52	0	0	14	0	Pseudomonas fragi	19
+MMPA	P	one	80081	300	0	0	0	0	0	0	0	0		0
+MMPB	P	neither	4164	300	68	1	10	20	0	0	33	4	Homo sapiens	29
+MMPB	P	one	74563	300	0	0	0	0	0	0	0	0		0
+MMPC	P	neither	6094	300	45	5	6	14	0	1	18	1	Homo sapiens	18
+MMPC	P	one	125331	300	1	0	1	0	0	0	0	0	Aspergillus flavus	1
+MMQA	Q	neither	55670	300	21	1	5	15	0	0	0	0	Sphingomonas sp.	2
+MMQA	Q	one	113621	300	0	0	0	0	0	0	0	0		0
+MMQB	Q	neither	889392	300	13	0	0	13	0	0	0	0	Hymenobacter sp. BRD128	2
+MMQB	Q	one	169872	300	3	0	1	2	0	0	0	0	Saxophila tyrrhenica	1
+MMQC	Q	neither	274438	300	28	1	4	21	0	0	2	0	Acetobacteraceae bacterium	3
+MMQC	Q	one	140702	300	2	0	2	0	0	0	0	0	Recurvomyces mirabilis	1
+MMRA	R	neither	28538	300	101	1	6	7	0	1	75	11	Homo sapiens	72
+MMRA	R	one	89067	300	2	1	0	0	0	0	1	0	Lolium perenne	1
+MMRB	R	neither	20514	300	20	3	3	9	0	0	4	1	Homo sapiens	4
+MMRB	R	one	138062	300	2	2	0	0	0	0	0	0	Chiococca alba	1
+MMRC	R	neither	78508	300	13	0	9	3	0	0	1	0	Protomyces lactucae-debilis	2
+MMRC	R	one	96821	300	0	0	0	0	0	0	0	0		0
+MMSA	S	neither	13268	300	36	2	5	9	1	0	16	3	Homo sapiens	16
+MMSA	S	one	122484	300	0	0	0	0	0	0	0	0		0
+MMSB	S	neither	32988	300	29	0	11	7	0	0	8	3	Homo sapiens	7
+MMSB	S	one	121528	300	0	0	0	0	0	0	0	0		0
+MMSC	S	neither	731074	300	27	0	13	14	0	0	0	0	Exophiala viscosa	2
+MMSC	S	one	174628	300	10	0	7	3	0	0	0	0	Talaromyces marneffei ATCC 18224	1
+MMTA	T	neither	42858	300	36	0	3	29	0	0	4	0	Homo sapiens	4
+MMTA	T	one	87058	300	0	0	0	0	0	0	0	0		0
+MMTB	T	neither	54790	300	53	0	6	46	0	0	1	0	Actinomycetota bacterium	3
+MMTB	T	one	154844	300	2	0	2	0	0	0	0	0	Zasmidium cellare ATCC 36951	1
+MMTC	T	neither	129590	300	18	1	5	11	0	0	1	0	Didymosphaeria variabile	2
+MMTC	T	one	106897	300	0	0	0	0	0	0	0	0		0

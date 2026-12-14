@@ -4,7 +4,7 @@ Stretches that are not used: what the mapping of all libraries adds
   E4 (runs of odd depth, measured on all libraries in use): 37 stretches, 3,943,843 bp; not on the list before: 159,753 bp in 10 stretches.
   E5 (copies that stay of masked stretches, still without confident mapping): 5 stretches, 957,463 bp; not on the list before: 544,511 bp in 4 stretches.
   E6 (stretches where a branch differs from the others): 7 stretches, 1,800,000 bp; not on the list before: 400,000 bp in 4 stretches.
-  After (rules E1 to E6, stage_01_genome/report_files/excluded_regions_final.bed): 201 rows, 112 stretches when merged, 14,703,641 bp (1.37% of the mapping reference; 1.37% of the haplotypes' sequences). Added: 1,084,264 bp.
+  After (rules E1 to E6, stage_01_genome/report_files/excluded_regions_round1.bed): 201 rows, 112 stretches when merged, 14,703,641 bp (1.37% of the mapping reference; 1.37% of the haplotypes' sequences). Added: 1,084,264 bp.
 
 Added stretches with bases that the list did not hold before
   E4 dec_Chr01_RagTag:29,900,000-29,940,000 (40,000 bp, 735 new; value 0.03): In a run of 40,000 bp (dec_Chr01_RagTag:29,900,000-29,940,000) where almost no reads map: a median of 0.03 of single-copy depth, measured on all libraries in use.

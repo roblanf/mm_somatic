@@ -1,0 +1,239 @@
+The contigs assembled from the unmapped reads, named: summary
+==============================================================
+
+Contigs searched: 92,160 (107,023,049 bases); of them decoys: 92,020 (106,901,606 bases)
+Windows: 93,155; with a match in megablast 19,625; only in discontiguous megablast 737; in neither 72,793
+Windows given to the second search: 1,009 of the 73,530 without a match in megablast (6,100,203 of 72,560,933 bases)
+Contigs of class `no match`: 72,633 (67,381,811 bases); of them searched twice 114 (922,122 bases), by megablast alone 72,519 (66,459,689 bases)
+
+1. All contigs searched, by class
+   reads: on the contigs in the round with decoys, all libraries together (only decoys have any)
+   class              contigs        bases   % of bases        reads   % of reads   median identity %   GC % (median)
+   no match            72,633   67,381,811         63.0    2,992,517         38.8                   -            52.5
+   fungus              15,936   36,511,216         34.1    3,291,008         42.6                78.7            54.7
+   bacterium            2,994    2,370,707          2.2       85,295          1.1                80.8            69.1
+   other eukaryote        429      582,318          0.5       75,117          1.0                85.1            35.9
+   plant                  111      120,829          0.1        8,738          0.1                89.4            45.1
+   adapter                 35       32,508          0.0    1,264,017         16.4                96.2            34.6
+   virus                   20       22,269          0.0        2,988          0.0                90.2            37.1
+   other                    2        1,391          0.0           22          0.0                98.7            41.9
+
+2. The decoys, by class
+   reads: on the contigs in the round with decoys, all libraries together (only decoys have any)
+   class              contigs        bases   % of bases        reads   % of reads   median identity %   GC % (median)
+   no match            72,509   67,295,200         63.0    2,992,517         38.8                   -            52.5
+   fungus              15,936   36,511,216         34.2    3,291,008         42.6                78.7            54.7
+   bacterium            2,994    2,370,707          2.2       85,295          1.1                80.8            69.1
+   other eukaryote        413      547,486          0.5       75,117          1.0                85.1            36.2
+   plant                  111      120,829          0.1        8,738          0.1                89.4            45.1
+   adapter                 35       32,508          0.0    1,264,017         16.4                96.2            34.6
+   virus                   20       22,269          0.0        2,988          0.0                90.2            37.1
+   other                    2        1,391          0.0           22          0.0                98.7            41.9
+
+3. The decoys: the groups and organisms that are the best match of most bases
+   plant: groups: monocots 75,901; eudicots 21,709; seed plants 16,372; flowering plants 4,223; green algae 2,081; ferns 543
+          organisms: Lolium perenne 35,481; Oryza sativa Japonica Group 13,841; Triticum aestivum 11,922; Cryptomeria japonica 10,055; Achyranthes bidentata 8,026; Pinus taeda 5,102; Actinidia deliciosa 4,223; Hordeum vulgare subsp. vulgare 4,102
+          best match is organelle DNA: mitochondrion 1,562 bases
+   fungus: groups: ascomycete fungi 36,290,856; basidiomycete fungi 59,066; rust fungi & allies 56,756; budding yeasts & allies 53,675; smut fungi & allies 24,657; fungi 19,241
+           organisms: Baudoinia panamericana UAMH 10762 4,684,543; Recurvomyces mirabilis 4,136,470; Saxophila tyrrhenica 3,383,751; Zasmidium cellare ATCC 36951 2,232,476; Cladosporium halotolerans 1,954,781; Neohortaea acidophila 1,595,747; Zymoseptoria tritici 1,453,984; Fulvia fulva 1,399,392
+           best match is organelle DNA: mitochondrion 507,354 bases
+   bacterium: groups: a-proteobacteria 1,610,313; CFB group bacteria 393,021; b-proteobacteria 85,549; bacteria 80,989; high G+C Gram-positive bacteria 76,925; proteobacteria 36,274
+              organisms: Alphaproteobacteria bacterium 136,201; Acetobacteraceae bacterium 119,239; Hymenobacter sp. BRD128 66,566; Roseiarcus sp. 59,727; Candidatus Insignibacter tubulum 55,223; Beijerinckiaceae bacterium RH AL1 47,225; Hyphomicrobiales bacterium 44,409; Methylobacterium aquaticum 36,568
+   other eukaryote: groups: wasps, ants & bees 230,023; ants 67,396; whiteflies 39,639; primates 27,541; walking sticks 25,868; hymenopterans 21,973
+                    organisms: Nasonia vitripennis 54,335; Bemisia tabaci 38,312; Leptopilina boulardi 35,488; Phymastichus coffea 33,319; Homo sapiens 26,700; Petromyzon marinus 19,891; Polyrhachis lamellidens 19,387; Ceratosolen solmsi marchali 17,285
+                    best match is organelle DNA: mitochondrion 9,320 bases
+   virus: groups: viruses 22,269
+          organisms: Bracoviriform congregatae 12,928; Eucalyptus urophylla associated virus 2,022; Diplodia scrobiculata RNA virus 1 1,933; Colorado tick fever virus 1,068; Adintovirus panthera8025 1,033; human gammaherpesvirus 4 1,003; Red Sea virus 968; Cotesia sesamiae Mombasa bracovirus 712
+   other: groups: other sequences 1,391
+          organisms: Cloning vector pCS512 844; eukaryotic synthetic construct 547
+
+4. rRNA genes: contigs with an alignment in the rRNA databases
+   contigs: 44 (decoys: 44)
+   one row per contig, longest alignment first; reads: on the contig in the round with decoys; library: the one with most of them
+   contig             bases   class             database               organism of the best match                         identity %   aligned      reads   libraries   library, its %
+   neither_029893       959   fungus            28S_fungal_sequences   Phaeothecoidea intermedia                                98.4       850      4,047          43   MMQB 17.1
+   neither_013447     1,455   fungus            28S_fungal_sequences   Neodevriesia imbrexigena                                 98.2       826      3,816          44   MMQB 20.4
+   neither_040190       816   fungus            28S_fungal_sequences   Pseudotaeniolina globosa                                 97.1       816      5,674          45   MMQB 15.1
+   neither_048587       732   fungus            28S_fungal_sequences   Neophaeomoniella eucalypti                               96.0       700        503          18   MMSC 67.8
+   neither_044372       771   fungus            28S_fungal_sequences   Lipomyces yamadae                                        83.5       679        316          20   MMSC 40.8
+   neither_019975     1,188   fungus            28S_fungal_sequences   Sphaeropsis porosa                                       88.2       672        533          28   MMQB 24.0
+   neither_059404       652   fungus            28S_fungal_sequences   Capnobotryella renispora                                 92.8       653      1,183          41   MMSC 38.4
+   neither_019125     1,214   fungus            28S_fungal_sequences   Taphrina pruni-subcordatae                               97.4       626        419          40   MMRC 6.4
+   neither_025467     1,043   fungus            ITS_RefSeq_Fungi       Protomyces inouyei                                       93.2       614        165          25   MMDA 15.8
+   neither_069586       598   fungus            28S_fungal_sequences   Lembosiniella eucalyptorum                               94.5       598        432          31   MMSC 43.1
+   neither_072697       583   fungus            28S_fungal_sequences   Saccharata capensis                                      88.7       594        111          12   MMQB 45.9
+   neither_047043       745   fungus            ITS_RefSeq_Fungi       Neophaeomoniella eucalypti                               99.7       583        589          18   MMSC 73.5
+   neither_086414       522   fungus            ITS_RefSeq_Fungi       Cladosporium ossifragi;Cladosporium antarcticum          99.6       522         83          10   MMSC 73.5
+   neither_074877       573   fungus            ITS_RefSeq_Fungi       [Exophiala] eucalyptorum                                 98.5       522         30           6   MMQB 43.3
+   neither_047155       744   fungus            ITS_RefSeq_Fungi       Antarctolichenia onofrii                                 87.6       490        469          29   MMSC 30.5
+   neither_065058       620   fungus            ITS_RefSeq_Fungi       Lembosiniella eucalyptorum                               95.6       383        386          26   MMSC 62.7
+   neither_083432       534   fungus            ITS_RefSeq_Fungi       Phaeothecoidea minutispora                               99.5       373      1,687          42   MMQB 17.0
+   neither_051318       709   fungus            28S_fungal_sequences   Saccharomycopsis fibuligera                              77.3       370         54          10   MMQB 55.6
+   neither_025525     1,042   fungus            28S_fungal_sequences   Pseudocercospora angolensis                              84.8       362         95          10   MMSC 86.3
+   neither_003092     3,337   fungus            28S_fungal_sequences   Pseudotaeniolina globosa                                 95.8       359     13,359          46   MMQB 17.4
+   neither_002385     3,977   fungus            28S_fungal_sequences   Saturnispora mendoncae                                   84.2       341      1,394          39   MMQB 21.5
+   neither_003284     3,204   fungus            28S_fungal_sequences   Pallidocercospora heimii                                 85.0       334        823          32   MMQB 31.2
+   neither_015065     1,374   fungus            28S_fungal_sequences   Zasmidium cerophilum                                     81.7       327         65           9   MMSC 80.0
+   neither_035809       870   fungus            28S_fungal_sequences   Ambrosiozyma philentoma                                  74.3       272         53           7   MMQB 56.6
+   neither_025220     1,048   fungus            28S_fungal_sequences   Peterozyma toletana                                      78.3       267        351          35   MMRC 10.0
+   neither_012523     1,507   fungus            28S_fungal_sequences   Saturnispora mendoncae                                   84.1       264        297          19   MMQB 41.1
+   neither_038062       841   fungus            28S_fungal_sequences   Teratosphaeria nubilosa                                  95.7       258         78          23   MMQB 17.9
+   neither_027267     1,006   fungus            28S_fungal_sequences   Peterozyma xylosa                                        78.0       255        124          22   MMSC 29.0
+   neither_068910       601   fungus            18S_fungal_sequences   Acremonium nigrosclerotium                               83.3       240         56          23   MMQB 19.6
+   neither_077113       562   fungus            28S_fungal_sequences   Pseudocercospora angolensis                             100.0       203      1,537          45   MMQB 16.3
+   neither_057487       665   fungus            28S_fungal_sequences   Johansonia chapadensis                                   80.7       150         41          21   MMSC 12.2
+   neither_034562       887   fungus            28S_fungal_sequences   Neodevriesia longicatenispora                            85.3       129         73          12   MMQB 41.1
+   neither_039430       825   other eukaryote   28S_fungal_sequences   Wickerhamiella pararugosa                                91.2       114         74           6   MMJC 68.9
+   neither_046849       747   fungus            28S_fungal_sequences   Pseudotaeniolina globosa                                 95.4        87        452          37   MMQB 17.9
+   neither_001154     6,700   fungus            28S_fungal_sequences   Pseudotaeniolina globosa                                 84.9        86        383          37   MMQB 12.8
+   neither_001990     4,536   fungus            28S_fungal_sequences   Dissoconium aciculare                                    84.6        78        379          23   MMDA 22.4
+   neither_079173       553   other eukaryote   28S_fungal_sequences   Allomyces arbusculus                                     94.7        76         44           6   MMJC 84.1
+   neither_015394     1,359   bacterium         28S_fungal_sequences   Fomitopsis oboensis                                      83.8        74         84          11   MMSC 56.0
+   neither_004537     2,639   fungus            ITS_RefSeq_Fungi       Heinzbutinia grandicarpa                                 98.6        71        189          30   MMQB 13.2
+   neither_081970       541   bacterium         28S_fungal_sequences   Fomitopsis oboensis                                      85.5        69         17           4   MMQC 70.6
+   neither_010523     1,657   fungus            ITS_RefSeq_Fungi       Helicogloea aseptata                                     96.4        56         52          12   MMKA 15.4
+   neither_033552       902   fungus            ITS_RefSeq_Fungi       Aureobasidium insectorum                                 92.6        54         24           8   MMKC 25.0
+   neither_063595       628   bacterium         28S_fungal_sequences   Fomitopsis oboensis                                      93.5        46         65           9   MMSC 38.5
+   neither_006812     2,091   no match          18S_fungal_sequences   Grandibotrys hyalinus                                    97.5        40        113          25   MMQB 23.9
+
+5. Sequencing adapter: the contigs that hold one (class `adapter`)
+   contigs: 35 (32,508 bases; adapter itself covers 1,735); decoys among them: 35 (32,508 bases)
+   by the adapters found: p7;truseq_read1 13; p5 8; p7 6; p5;truseq_read2 6; truseq_read2 1; p7;truseq_read1;truseq_read2 1
+   by what BLAST alone would have called them: virus 14; other eukaryote 7; bacterium 6; plant 5; no match 2; fungus 1
+   contigs with an adapter that were too short to be searched: 0
+   reads from pairs with neither end mapped that map back to them: 912,896 of 7,025,594 on all contigs (13.0%)
+   reads on them in the round with decoys: 1,264,017 of 7,719,702 on all decoys (16.4%)
+   per million reads of a library: median 199, lowest 36 (MMJA), highest 15,443 (MMNC)
+   the five libraries with most: MMNC 15,443; MMOA 1,479; MMTA 1,419; MMHA 940; MMBA 903
+
+6. The decoys of class `no match`, by length
+   second search: contigs whose windows were also given to the slower search
+   length, bases       contigs        bases   % of the reads on decoys   GC % (median)   given to the second search
+   500 to 999           53,590   36,323,642                       17.8            51.9                            0
+   1,000 to 1,999       15,340   20,334,710                       11.4            53.3                            0
+   2,000 to 4,999        3,465    9,714,726                        8.4            54.3                            0
+   5,000 to 9,999           97      645,661                        0.7            54.5                           97
+   10,000 or more           17      276,461                        0.4            54.7                           17
+   the decoys that megablast left without any match and that were given to the second search: 533 (4,283,544 bases, 451,731 reads); their class now:
+   class              decoys        bases        reads   median identity %   GC % (median)
+   fungus                406    3,229,047      339,781                71.1            54.8
+   no match              114      922,122       88,656                   -            54.5
+   other eukaryote        11       95,119       14,366                71.2            34.7
+   bacterium               2       37,256        8,928                82.6            45.8
+
+7. Reads on the decoys by class, per library, in the round with decoys
+   per million reads of a library
+   class              median     lowest             highest            the three branches with most (their libraries together)
+   fungus            1,002.6        5.3 (MMEA)     12,054.4 (MMQB)   Q 8,023.8; K 3,961.3; S 2,097.9
+   no match            608.8        4.6 (MMNB)     12,838.2 (MMJC)   Q 6,177.9; J 4,869.8; S 3,013.9
+   adapter             199.2       35.8 (MMJA)     15,443.0 (MMNC)   N 4,488.0; O 793.6; T 564.2
+   bacterium             5.3        0.1 (MMNA)        558.0 (MMQB)   Q 345.7; S 123.1; J 67.9
+   other eukaryote       6.7        0.8 (MMNA)      1,040.1 (MMJC)   J 377.8; N 40.4; A 36.7
+   plant                 2.6        0.2 (MMEA)         34.8 (MMJC)   Q 14.6; J 13.9; K 6.0
+   virus                 0.2        0.0 (MMEB)         49.7 (MMJC)   J 18.1; Q 1.6; K 0.7
+   other                 0.0        0.0 (MMAA)          0.4 (MMOB)   O 0.1; R 0.0; Q 0.0
+
+8. The decoys with reads from every one of the 48 libraries
+   Sequence of the plant that the assembly lacks would be such a decoy: spread evenly over the
+   libraries (the library with most reads has about 2% of them) and at the depth of the plant.
+   decoys: 20; by class: adapter 16; fungus 2; no match 1; other eukaryote 1
+   contig             bases   GC %      depth   library with most reads, its %   class             organism of the best match
+   neither_000001   167,455   55.4       23.1     MMQB   17.4                   fungus            Baudoinia panamericana UAMH 10762
+   neither_001813     4,856   54.6       57.3     MMJC   86.4                   no match          
+   neither_007859     1,934   29.4    3,310.7     MMNC   78.9                   adapter           Quercus suber
+   neither_008267     1,884   24.4       31.5     MMDA    5.8                   fungus            Taphrina deformans
+   neither_009220     1,777   38.1    1,936.6     MMNC   76.0                   adapter           Fargesia denudata
+   neither_010365     1,669   55.0   16,479.1     MMNC   49.0                   adapter           Oryza rufipogon
+   neither_010915     1,623   53.9      736.6     MMNC   48.2                   other eukaryote   Proasellus escolai
+   neither_035063       880   35.2    4,467.6     MMNC   42.7                   adapter           Oryza rufipogon
+   neither_043705       778   30.5    5,649.6     MMNB   32.0                   adapter           Salmonella phage TS13
+   neither_047389       742   34.6      321.9     MMNC   46.5                   adapter           Proasellus escolai
+   neither_055669       677   30.4   11,605.1     MMOA   42.9                   adapter           Candidatus Portiera aleyrodidarum
+   neither_058704       657   49.3   11,475.3     MMNC   79.8                   adapter           Severe acute respiratory syndrome coronavirus 2
+   neither_074166       576   44.4    4,859.9     MMNC   38.9                   adapter           Negativicoccus massiliensis
+   neither_074509       574   52.3      763.6     MMNC   37.2                   adapter           Proasellus escolai
+   neither_077382       561   29.1   10,426.5     MMNC   54.5                   adapter           Negativicoccus massiliensis
+   neither_080461       547   28.5   31,687.2     MMNC   51.1                   adapter           Negativicoccus massiliensis
+   neither_082564       538   33.8   17,070.7     MMEC   20.6                   adapter           Conus episcopatus
+   neither_090229       507   40.2    1,277.7     MMNC   46.7                   adapter           Proasellus escolai
+   neither_090468       506   44.9   28,819.9     MMNC   51.9                   adapter           Proasellus escolai
+   neither_091784       501   30.3    7,977.1     MMHA   82.3                   adapter           Severe acute respiratory syndrome coronavirus 2
+
+9. Where the decoys come from: for every decoy the library with most reads on it; the 8 libraries with most bases of decoys
+   reads: of pairs with neither end mapped, that map back to the contig (scripts/unmapped_contigs.py)
+   classes with at least 10 decoys in the library; organisms: the three that are the best match of most bases
+   library   class              decoys        bases   GC % (median)   the library's share of the decoy's reads, median %   organisms
+   MMQB      fungus              8,765   29,481,542            55.2                                                 21.1   Baudoinia panamericana UAMH 10762; Recurvomyces mirabilis; Saxophila tyrrhenica
+   MMQB      no match           25,310   28,425,226            54.5                                                 30.0   
+   MMQB      bacterium           1,542    1,279,941            68.8                                                 47.4   Alphaproteobacteria bacterium; Hymenobacter sp. BRD128; Candidatus Insignibacter tubulum
+   MMQB      other eukaryote        18       51,661            48.7                                                 72.4   Petromyzon marinus; Planococcus citri; Temnothorax americanus
+   MMQB      plant                  16       42,669            56.7                                                 25.3   Triticum aestivum; Oryza sativa Japonica Group; Cryptomeria japonica
+   MMSC      no match           17,129   14,201,495            49.4                                                 74.1   
+   MMSC      fungus              3,099    2,988,059            49.7                                                 70.8   Exophiala viscosa; Aureobasidium pullulans EXF-150; Neodothiora populina
+   MMSC      bacterium             668      482,372            68.5                                                 44.4   Acetobacteraceae bacterium; Alphaproteobacteria bacterium; Sphingomonas sp.
+   MMSC      other eukaryote        12       12,222            48.5                                                 82.1   Albugo laibachii Nc14; Fistularia commersonii; Thalassiosira pseudonana CCMP1335
+   MMSC      plant                  10        7,266            48.5                                                 65.5   Oryza sativa Japonica Group; Hordeum vulgare subsp. vulgare; Orobanche densiflora
+   MMQC      no match            5,983    5,170,211            54.5                                                 33.3   
+   MMQC      fungus              1,380    1,464,373            54.8                                                 30.2   Saxophila tyrrhenica; Neohortaea acidophila; Baudoinia panamericana UAMH 10762
+   MMQC      bacterium             664      501,633            70.2                                                 41.2   Acetobacteraceae bacterium; Alphaproteobacteria bacterium; Roseiarcus sp.
+   MMQC      plant                  25       20,214            41.6                                                 21.4   Lolium perenne; Cryptomeria japonica; Picea glauca
+   MMJC      no match            7,218    6,067,971            33.0                                                 98.0   
+   MMJC      other eukaryote       277      384,926            32.7                                                 96.8   Nasonia vitripennis; Leptopilina boulardi; Phymastichus coffea
+   MMJC      fungus                 23       16,224            55.9                                                 17.4   Zymoseptoria tritici IPO323; Fulvia fulva; Recurvomyces mirabilis
+   MMJC      virus                  15       15,275            36.5                                                 98.3   Bracoviriform congregatae; Adintovirus panthera8025; Cotesia sesamiae Mombasa bracovirus
+   MMJC      plant                  11       11,647            28.8                                                 97.6   Achyranthes bidentata; Coffea arabica; Eucalyptus grandis
+   MMQA      no match            2,676    2,475,080            54.7                                                 22.0   
+   MMQA      fungus                631      730,958            55.4                                                 18.0   Baudoinia panamericana UAMH 10762; Saxophila tyrrhenica; Recurvomyces mirabilis
+   MMKA      no match            1,901    1,682,652            54.6                                                 20.0   
+   MMKA      fungus                392      390,583            55.3                                                 17.9   Baudoinia panamericana UAMH 10762; Saxophila tyrrhenica; Recurvomyces mirabilis
+   MMKA      bacterium              12        7,340            67.2                                                 28.6   Gaiellales bacterium; Acetobacteraceae bacterium; Croceibacterium sp. TMG7-5b_MA50
+   MMKC      no match            1,395    1,162,209            54.4                                                 22.2   
+   MMKC      fungus                260      258,005            54.7                                                 19.3   Recurvomyces mirabilis; Baudoinia panamericana UAMH 10762; Saxophila tyrrhenica
+   MMKC      bacterium              13        8,508            64.9                                                 30.0   Paraburkholderia kirstenboschensis; Bryobacteraceae bacterium; Xenophilus aerolatus
+   MMAC      no match            1,276    1,016,724            40.7                                                 84.6   
+   MMAC      fungus                 59       44,132            55.4                                                 16.7   Recurvomyces mirabilis; Neohortaea acidophila; Baudoinia panamericana UAMH 10762
+   MMAC      other eukaryote        33       36,778            41.8                                                 89.1   Bemisia tabaci; Agulla herbsti; Tetraleurodes acaciae
+
+10. The reads on the decoys, by class: where they were in the round without decoys
+    had mapped: to the reference without decoys; mapq30: at mapping quality 30 or more; proper pair: flagged so there
+    class or organism      decoys   reads on them   had mapped       %   at mapq30       %   as a proper pair at mapq30       %
+    fungus                 15,936       3,291,008      130,905     4.0      53,600     1.6                       52,080     1.6
+    no match               72,509       2,992,517      174,934     5.8      60,156     2.0                       59,515     2.0
+    adapter                    35       1,264,017      258,714    20.5     144,044    11.4                      122,422     9.7
+    bacterium               2,994          85,295        3,742     4.4       1,556     1.8                        1,549     1.8
+    other eukaryote           413          75,117       10,314    13.7       3,485     4.6                        3,362     4.5
+    plant                     111           8,738        1,029    11.8         341     3.9                          327     3.7
+    virus                      20           2,988          282     9.4          92     3.1                           91     3.0
+    other                       2              22            1     4.5           0     0.0                            0     0.0
+    all decoys             92,020       7,719,702      579,921     7.5     263,274     3.4                      239,346     3.1
+    Homo sapiens               33           2,583          365    14.1         120     4.6                          119     4.6
+
+11. The decoys tied to one place in the reference: 10 or more of their reads have a mate that mapped,
+    and 80% or more of those mates sit in one window (columns anchored_reads, anchor and anchor_pct of the contig table)
+    libraries: with reads on the decoy in the round with decoys; top library: the one with most of them; both as medians over the decoys
+    decoys: 71 (430,219 bases); by class: fungus 43 (366,938 bases); no match 26 (58,079 bases); other eukaryote 1 (4,380 bases); bacterium 1 (822 bases)
+    sequence of the reference       class             decoys        bases        reads   GC % (median)   libraries   top library on most decoys, its % (median)
+    dec_Chr03_RagTag                no match               1        5,940        1,397            38.5           4   MMJC 99.5
+    dec_Chr04_RagTag                no match               1        1,087          131            52.4          27   MMQB 20.6
+    dec_Chr06_RagTag                fungus                 3        8,545        1,156            56.6          34   MMQB 15.9
+    dec_Chr07_RagTag                fungus                 1          782           77            52.9          27   MMQB 14.3
+    dec_Chr09_RagTag                fungus                 1       10,123        1,220            55.9          42   MMQB 17.6
+    dec_Chr11_RagTag                no match               1        1,136          456            34.5           2   MMAC 92.5
+    mito_ctg000001l                 bacterium              1          822          129            55.2          11   MMQB 39.5
+    una_h1tg000016l                 fungus                 2       16,978        2,114            54.2          41   MMQB 14.0
+    una_h1tg000016l                 no match               1        2,197          176            53.5          30   MMQB 22.7
+    una_h1tg000197l                 no match               1        3,013          353            54.9          35   MMQB 18.1
+    una_h1tg000251l                 fungus                 6       75,240       10,521            54.7          42   MMQB 17.0
+    una_h1tg000257l                 fungus                 6       57,688        7,873            55.5          42   MMQB 16.9
+    una_h1tg000257l                 no match               1        2,462          251            53.8          32   MMQB 14.3
+    una_h1tg000308l                 fungus                16      140,838       17,892            55.1          39   MMQB 16.4
+    una_h1tg000308l                 no match              15       33,171        4,048            54.1          30   MMQB 16.7
+    una_h1tg000343l                 fungus                 1       19,206        2,947            55.0          42   MMQB 17.1
+    una_h1tg000344l                 fungus                 1       14,646        1,936            55.0          43   MMQB 16.2
+    una_h2tg000145l                 fungus                 4       18,106        2,541            31.9          28   MMQB 29.7
+    vir_Chr01_RagTag                fungus                 2        4,786          589            54.4          32   MMQB 18.6
+    vir_Chr02_RagTag                no match               1        2,496          331            55.7          34   MMQB 17.5
+    vir_Chr03_RagTag                no match               1        1,614          127            35.6           2   MMJC 98.4
+    vir_Chr05_RagTag                other eukaryote        1        4,380          553            54.4          39   MMQB 17.7
+    vir_Chr05_RagTag                no match               1        3,578          454            56.9          37   MMQB 19.2
+    vir_Chr10_RagTag                no match               2        1,385        1,228            34.5          12   MMAC 80.4

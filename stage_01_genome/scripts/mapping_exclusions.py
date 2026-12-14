@@ -23,7 +23,9 @@ OUTPUT
   --added        one row per added stretch: the columns of excluded_regions.tsv, and `new_bp`,
                  the bases of the stretch that the list did not hold before
   --final-table  the list of before and the added stretches, one row per stretch and rule
-  --final-bed    the same, merged: seq, start, end, rules. This is the list for the later stages.
+  --final-bed    the same, merged: seq, start, end, rules. scripts/decoy_exclusions.py adds rule
+                 E7 to this list after the mapping with decoys, and writes the list for the
+                 later stages.
   --summary      every number
 """
 import argparse

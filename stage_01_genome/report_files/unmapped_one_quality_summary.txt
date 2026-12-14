@@ -1,0 +1,20 @@
+The pairs with one end mapped: which end did not map, and its base quality
+=========================================================================
+
+Libraries: 48. Pairs: 5,860,548 (collected after the first round of mapping).
+Low quality: a read with a mean base quality below 20.
+
+1. All libraries together
+   the unmapped end is read 2 in 5,747,962 pairs (98.1%), read 1 in 112,586
+                     reads   mean base quality, median   of low quality, %   GC, %
+   unmapped ends     5,860,548                        16.7                99.1    36.0
+     that are read 1   112,586                        18.6                70.6    38.7
+     that are read 2 5,747,962                        16.7                99.6    35.9
+   mapped ends       5,860,548                        30.2                10.3    39.9
+
+2. Per library
+   unmapped end is read 2, %:            median 98.5, lowest 90.7 (MMNC), highest 99.2 (MMRB)
+   unmapped ends, mean base quality:      median 16.7, lowest 16.5 (MMRB), highest 17.0 (MMNC)
+   unmapped ends of low quality, %:       median 99.6, lowest 90.8 (MMJC), highest 99.9 (MMNA)
+   mapped ends, mean base quality:        median 29.7, lowest 25.6 (MMPC), highest 34.4 (MMTB)
+   mapped ends of low quality, %:         median 10.5, lowest 5.6 (MMTB), highest 20.0 (MMNC)

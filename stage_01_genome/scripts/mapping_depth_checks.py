@@ -101,6 +101,9 @@ ap.add_argument("--leaf-difference", required=True, type=float)
 for o in ("masked-check", "masked-check-branches", "runs-table", "forecast-check", "sequence-table", "branch-runs",
           "leaf-table", "leaf-check", "stretch-windows", "windows", "branch-windows", "summary"):
     ap.add_argument(f"--{o}", required=True)
+ap.add_argument("--summarise-parts", nargs="*", default=[],
+                help="parts of the reference (the prefix of a sequence name) with too many sequences to list one by one in "
+                     "check 3 of the summary: one line per part instead. Every sequence is in --sequence-table")
 a = ap.parse_args()
 
 warnings.filterwarnings("ignore", message="All-NaN slice encountered")       # windows that no branch has a value for
@@ -151,7 +154,8 @@ leaves = {b: [x for x in in_use if branch_of[x] == b] for b in branches}
 # ------------------------------------------------------------------------------------- depth
 n_by_seq = read_n_bed(a.n_bed)
 win = Windows(read_windows(f"{a.depth_dir}/{libraries[0]}.Q0.regions.bed.gz"), n_by_seq)
-missing = [s for s in fai.seq if s not in set(win.small.seq)]
+with_windows = set(win.small.seq)
+missing = [s for s in fai.seq if s not in with_windows]
 if missing:
     raise SystemExit(f"the depth files have no windows for {len(missing)} sequences of --fai (first: {missing[0]})")
 seq_index = win.seq_index()
@@ -335,9 +339,27 @@ c = st[st.chromosome == "yes"]
 rc = ratio.loc[c.index]
 say(f"  Chromosomes ({len(c)}): pooled {c.pooled.min():.3f} to {c.pooled.max():.3f}. A branch's value over the median of the branches: "
     f"{np.nanmin(rc.to_numpy()):.3f} to {np.nanmax(rc.to_numpy()):.3f} over all chromosomes and branches.")
-for r in st[st.chromosome == "no"].itertuples():
+others = st[st.chromosome == "no"]
+part_of = others.seq.str.split("_", n=1).str[0]
+for r in others[~part_of.isin(a.summarise_parts)].itertuples():
     v = st.loc[r.Index, branches].astype(float)
     say(f"    {r.seq} ({r.length_bp:,} bp): pooled {r.pooled:.2f} (mapq30 {r.pooled_mapq30:.2f}); branches {v.min():.2f} ({v.idxmin()}) to {v.max():.2f} ({v.idxmax()})")
+for part in a.summarise_parts:
+    k = others[part_of == part]
+    if not len(k):
+        continue
+    w = k.length_bp.to_numpy(dtype=float)
+
+    def weighted(col):
+        x = k[col].astype(float).to_numpy()
+        ok = ~np.isnan(x)
+        return float((x[ok] * w[ok]).sum() / w[ok].sum()) if ok.any() else np.nan
+
+    per_branch = pd.Series({b: weighted(b) for b in branches})
+    say(f"    {part}: {len(k):,} sequences ({int(w.sum()):,} bp), not listed one by one (every sequence is in the table of sequences). "
+        f"Mean over their bases: pooled {weighted('pooled'):.3f} (mapq30 {weighted('pooled_mapq30'):.3f}); "
+        f"branches {per_branch.min():.3f} ({per_branch.idxmin()}) to {per_branch.max():.3f} ({per_branch.idxmax()}). "
+        f"Per sequence, pooled: median {k.pooled.astype(float).median():.2f}, highest {k.pooled.astype(float).max():.2f}")
 
 # -------------------------------------------------------- 4. stretches where a branch differs
 relw = np.vstack([to_wide(by_branch[b]["q0"]) / by_branch[b]["h"] for b in branches])

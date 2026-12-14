@@ -1,6 +1,6 @@
 # Stage 1: Genome
 
-Status on 13 December 2026: every part of this stage that is built has been run. The contigs outside the chromosomes have been checked, and the duplicates among them left out of the reference. The three libraries of one branch have been mapped as a probe. With their depth, the stretches that the reference holds more often or less often than the tree have been found, and each has been masked or listed as not to be used. The mapping reference is built, all 48 libraries are mapped to it, and the mapping has been checked. One library is no longer used.
+Status on 14 December 2026: every part of this stage that is built has been run. The contigs outside the chromosomes have been checked, and the duplicates among them left out of the reference. The three libraries of one branch have been mapped as a probe. With their depth, the stretches that the reference holds more often or less often than the tree have been found, and each has been masked or listed as not to be used. The mapping reference is built, all 48 libraries are mapped to it, and the mapping has been checked. One library is no longer used. The reads that did not map have been assembled into decoys, and all libraries have been mapped a second time, to the reference with the decoys. The decoys have been named.
 
 ## Summary
 
@@ -19,7 +19,17 @@ Status on 13 December 2026: every part of this stage that is built has been run.
 - **The masking did what it was for.** The copies that stay went from 0.55 to 1.03 of single-copy depth, and from 0.01 to 0.88 for reads at mapping quality 30 or more.
 - **Branches differ in the number of copies at seven large stretches,** and the same groups of branches come up each time: A with D; G, H and P; K with Q; L, R, S and T; N with O. One is a deletion of about 100 kb that L, R, S and T share. This is the first signal of how the stems are related.
 - **One library is not used.** Its files are labelled `MMB`, without a leaf letter, and it had been taken for the third leaf of branch B. At these stretches it has the copy numbers of L, R, S and T, not of B. Branch B has two libraries.
-- **1,084,264 bp are added to the stretches that are not used,** from the depth of all libraries: 14,703,641 bp (1.37%) are now excluded from calling.
+- **1,084,264 bp are added to the stretches that are not used,** from the depth of all libraries. That brought the stretches excluded from calling to 14,703,641 bp (1.37%).
+- **0.82% of the reads did not map** (16.9 million). Two thirds of them are in pairs of which neither end mapped, and five libraries hold half of those pairs (*Decoys from the reads that did not map*).
+- **They were assembled into 92,020 decoys, 106.9 Mbp.** None of the contigs copies the plant's genome. Most of the sequence comes from four libraries, MMQB above all.
+- **With the decoys in the reference, 0.48% of the reads do not map.** 7.7 million reads are on a decoy. In the library with most, the unmapped reads fell from 4.45% to 2.26%.
+- **The decoys took nothing from the plant.** Of 2,059 million reads, 579,921 moved from the reference to a decoy. None of them had mapped as the plant's own reads do, and two had mapped well. Depth on the chromosomes changed by 0.014% at most in a library, and every check of the first mapping gives the same result on the second.
+- **14 stretches on the haplotypes lost depth to the decoys and are no longer used** (rule E7). That adds 11,000 bp: 14,714,641 bp (1.37%) are now excluded from calling.
+- **35 of the decoys are sequencing adapter,** from read pairs with no insert. One library has most of them (MMNC, 1.5% of its reads). They stay in, and the decoys take them.
+- **Most decoys are fungal.** 34% of their bases match fungi, at a median identity of 79%, and 63% match nothing. Of the long decoys that match nothing in the first search, three quarters are fungi by a second, more sensitive one. The main fungus is the organism of the eight contigs. It is in nearly every library, and its rRNA genes are closest to *Phaeothecoidea*, of the order Mycosphaerellales (*What the decoys are*).
+- **How much of it a leaf carries follows its branch.** The leaves of branches E and N have 5 to 11 fungal reads per million, those of branch Q 5,469 to 12,054. Three libraries carry something of their own: MMSC other fungi, MMJC an insect whose best matches are parasitoid wasps, and MMAC one whose best matches are whiteflies.
+- **No decoy is sequence of the tree that the assembly lacks.** None has reads from every library, evenly, at the depth of the plant.
+- **What still does not map is of two kinds.** 6.0 million reads are second reads of poor quality whose mate maps: the plant's own, failed on the sequencer. 3.7 million are in pairs of which neither end maps. In a sample of those, 93% match nothing in the database and have the GC content of the decoys, and about 1% are human DNA, which is in 42 of the 48 libraries. No human genome is added as a decoy (*What still does not map*).
 - **Duplicates.** 2.6% of read pairs are copies of another pair. Most are made within a sequencing run. 0.44% were already in the tube, which does not settle whether the libraries are PCR-free. At most 0.16% of a library's read pairs come from another library of its run.
 
 ## What this stage does
@@ -34,14 +44,23 @@ Status on 13 December 2026: every part of this stage that is built has been run.
 | Mapping reference | `reference` | Replaces the masked stretches by N, and checks the result | Run, 13 December 2026 |
 | Mapping | `mapping` | Maps the trimmed reads of stage 0 to the mapping reference with bwa-mem2, marks duplicates, and measures depth | Run, 13 December 2026 |
 | Mapping, checked | `mapping_report` | What each library and each branch gave, depth on the masked reference, branches and leaves against each other, what is added to the stretches that are not used, and where the duplicates come from | Run, 13 December 2026 |
+| Reads that did not map | `unmapped_reads` | Collects from the mapping the read pairs with an end that did not map | Run, 13 December 2026 |
+| Assemblies | `unmapped_assembly` | Assembles them two ways, and maps the collected reads back to the contigs | Run, 13 December 2026 |
+| Contigs, described | `unmapped_describe` | One row per contig, the tests for copies of the reference, and the rule for decoys | Run, 14 December 2026 |
+| Reference with decoys | `decoy_reference` | Adds the decoys to the mapping reference | Run, 13 December 2026 |
+| Trial | `decoy_trial` | Maps two libraries to it and compares them with the first mapping | Run, 13 December 2026 |
+| Mapping with decoys | `mapping_decoys` | Maps all libraries to the reference with decoys, with the rules of `mapping` | Run, 14 December 2026 |
+| Mapping with decoys, checked | `mapping_decoys_report` | What the decoys changed, read by read and window by window, what that adds to the stretches that are not used, and the checks of `mapping_report` again | Run, 14 December 2026 |
+| Naming the decoys | `unmapped_names` | Searches the contigs against `core_nt` and the fungal rRNA databases, gives each a class, and counts the reads of every library on each class | Run, 14 December 2026 |
+| What still does not map | `unmapped_left` | Searches a sample of the reads that do not map to the reference with decoys against `core_nt`, and measures the base quality of the reads that did not map while their mate did | Run, 14 December 2026 |
 | BLAST databases | `blast_db_check` | Fetches NCBI's `core_nt` and five small BLAST databases (319 GB), and compares every file with the published copy | Run, 12 December 2026 |
 | Naming the other organism | `blast_contigs` | Searches the eight contigs of the other organism against `core_nt` and against the mitochondrial reference genomes, and looks up the class, order and family of what they match | Run, 12 December 2026 |
 | Unplaced contigs | `blast_unplaced` | Searches the 171 unplaced contigs of the two haplotypes against `core_nt` in 10 kb windows, to see whether any of them is not plant | Run, 12 December 2026 |
 | Unassigned contigs | `blast_unassigned` | The same search for all 117 unassigned contigs, and one table of all 288 contigs outside the chromosomes | Run, 12 December 2026 |
 
-The first eight parts build on each other and are run in this order. The four BLAST parts describe sequence that is not the plant's, and do not change the reference.
+The first fifteen parts build on each other and are run in this order. The naming of the decoys, the part on what still does not map and the four BLAST parts describe sequence that is not the plant's, and do not change the reference.
 
-Later parts of this stage will be added here as they are built: assembling the reads that do not map into decoys for DNA of other organisms, correcting the genome where the short reads consistently disagree with it, and masking repeats.
+Later parts of this stage will be added here as they are built: correcting the genome where the short reads consistently disagree with it, mapping all libraries to the corrected genome, and masking repeats.
 
 **Background.** The genome of the Meelup Mallee was assembled from Nanopore reads into two *haplotypes*, one from each parent species: the *decipiens*-like haplotype (`dec`) and the *virginea*-like haplotype (`vir`). Each has 11 chromosomes and some unplaced contigs. 117 contigs could not be assigned to either parent and were left out of both (*unassigned contigs*). We expected them to be sequence that is missing from the haplotypes, and planned to add them to the mapping reference as *decoys*: sequences that are not analysed, but give reads from them a correct place to map, so that those reads are not forced onto a chromosome. This stage first checks what the 117 contigs are.
 
@@ -78,6 +97,33 @@ snakemake -s stage_01_genome/Snakefile --cores 48 mapping --config 'threads={"bw
 # the mapping, checked: 152 jobs
 snakemake -s stage_01_genome/Snakefile --cores 48 mapping_report
 
+# the reads that did not map, collected: 50 jobs
+snakemake -s stage_01_genome/Snakefile --cores 48 unmapped_reads
+
+# the two assemblies, and the reads mapped back to them: 103 jobs
+snakemake -s stage_01_genome/Snakefile --cores 48 unmapped_assembly
+
+# the contigs described, and the rule for decoys: 20 jobs
+snakemake -s stage_01_genome/Snakefile --cores 48 unmapped_describe
+
+# the reference with decoys: 4 jobs
+snakemake -s stage_01_genome/Snakefile --cores 28 decoy_reference
+
+# two libraries mapped to it and compared: 21 jobs
+snakemake -s stage_01_genome/Snakefile --cores 28 decoy_trial --config 'threads={"bwa": 20, "sort": 4, "samtools": 8}'
+
+# all libraries mapped to the reference with decoys: 278 jobs
+snakemake -s stage_01_genome/Snakefile --cores 48 mapping_decoys --config 'threads={"bwa": 20, "sort": 4, "samtools": 8}'
+
+# the mapping with decoys, checked: 100 jobs
+snakemake -s stage_01_genome/Snakefile --cores 48 mapping_decoys_report
+
+# what the decoys are, by BLAST (needs the BLAST databases): 60 jobs
+snakemake -s stage_01_genome/Snakefile --cores 32 unmapped_names
+
+# what still does not map, a sample searched (needs the BLAST databases): 102 jobs
+snakemake -s stage_01_genome/Snakefile --cores 32 unmapped_left
+
 # local BLAST databases, 319 GB: 2 jobs
 snakemake -s stage_01_genome/Snakefile --cores 8 blast_db_check
 
@@ -91,7 +137,7 @@ snakemake -s stage_01_genome/Snakefile --cores 40 blast_unplaced
 snakemake -s stage_01_genome/Snakefile --cores 40 blast_unassigned
 ```
 
-- **Job counts** are for the commands run in this order, 539 jobs in all. A command also runs any earlier step that it needs and that has not been run.
+- **Job counts** are for the commands run in this order. A command also runs any earlier step that it needs and that has not been run.
 - **The probe's thread setting** lets two mapping jobs run at once on 40 cores. The default in `config.yaml` (22 threads for bwa-mem2) is for the mapping of all libraries on 52 cores; on 48 cores it was run with 20, which again gives two mapping jobs at once. The number of threads does not change the result. On the command line the target comes before `--config`.
 - **On our server** each command is prefixed with `numactl --physcpubind=48-87 --preferred=0`, which holds it to 40 cores of one CPU socket, and the two mapping commands with `numactl --cpunodebind=0 --preferred=0`.
 
@@ -113,9 +159,9 @@ snakemake -s stage_01_genome/Snakefile --cores 40 blast_unassigned
 
 The assembly files are described in `notes/mm_genome_summary.md`.
 
-**Software:** minimap2 2.31, Mash 2.3, barrnap 0.9, tidk 0.5.0, BLAST 2.17.0, TaxonKit 0.20.0, bedtools 2.31.1, SeqKit 2.14.0, samtools 1.24, gfastats 1.3.11, bwa-mem2 2.3, mosdepth 0.3.14, Snakemake 9.27.2 and Python 3.14 with pandas, NumPy and Matplotlib, all pinned in `environment.yml`. The mapping part also uses MultiQC 1.35.
+**Software:** minimap2 2.31, Mash 2.3, barrnap 0.9, tidk 0.5.0, BLAST 2.17.0, TaxonKit 0.20.0, bedtools 2.31.1, SeqKit 2.14.0, samtools 1.24, gfastats 1.3.11, bwa-mem2 2.3, mosdepth 0.3.14, MEGAHIT 1.2.9, Snakemake 9.27.2 and Python 3.14 with pandas, NumPy and Matplotlib, all pinned in `environment.yml`. The mapping part also uses MultiQC 1.35.
 
-**Outputs:** alignments, sketches, the references, the mapped reads (one CRAM file per library, 91 GB) and logs go to `results/stage_01_genome/`, which is not tracked by git. The small tables and the figures used in this report go to `stage_01_genome/report_files/`, which is tracked.
+**Outputs:** alignments, sketches, the references, the mapped reads (one CRAM file per library and round, 91 GB for each round), the assemblies of the unmapped reads and logs go to `results/stage_01_genome/`, which is not tracked by git. The small tables and the figures used in this report go to `stage_01_genome/report_files/`, which is tracked.
 
 **Time:**
 
@@ -129,6 +175,14 @@ The assembly files are described in `notes/mm_genome_summary.md`.
 | `reference` | 16 seconds | 8 | |
 | `mapping` | 5 hours 26 minutes | 48 | 7 minutes for the bwa-mem2 index, then two mapping jobs at a time |
 | `mapping_report` | 15 minutes | 48 | The three passes over each CRAM file. The tables and figures alone take 3 minutes on 8 cores |
+| `unmapped_reads` | 2 minutes | 48 | |
+| `unmapped_assembly` | 21 minutes for `neither`, 46 minutes for `either` | 24 each | MEGAHIT. `either` is slower because the mates that mapped bring plant sequence at high depth into the assembly |
+| `unmapped_describe` | 3 minutes for each assembly | 8 | |
+| `decoy_reference` and `decoy_trial` | 57 minutes | 28 | 8 minutes for the bwa-mem2 index, then the mapping of two libraries |
+| `mapping_decoys` | 5 hours 53 minutes | 48 | The 46 libraries that were not in the trial, two mapping jobs at a time |
+| `mapping_decoys_report` | 16 minutes | 48 | Looking up, in the CRAM file of round 1, every read that is on a decoy in round 2. The tables alone take 6 minutes on 8 cores |
+| `unmapped_names` | 6 hours 50 minutes | 32 | megablast of the 93,155 windows (107 Mbp) took 2 hours 19 minutes, and the second search of 1,009 windows (6.1 Mbp) 4 hours 30 minutes. The tables and the figure take 1 minute |
+| `unmapped_left` | 12 minutes | 32 | 6 minutes to draw the sample from the 48 CRAM files, 4.5 minutes for megablast of the 28,800 reads (with the database already in memory), 1 minute for the base qualities |
 
 Fetching the BLAST databases took 57 minutes in 8 streams, and checking them 1.5 minutes. The BLAST of the eight contigs of the other organism took 19 minutes on 32 threads. The searches of the contigs outside the chromosomes took:
 
@@ -1142,7 +1196,8 @@ The list of *Copy number* (rules E1 to E3) was decided before the mapping, from 
 
 - **Before:** 13,619,377 bp in 106 stretches. **After:** 14,703,641 bp in 112 stretches, 1.37% of the mapping reference. Added: 1,084,264 bp.
 - **Why E6.** Where branches have different numbers of copies, a difference between branches in the reads is no evidence of a point mutation.
-- **The later stages use [`report_files/excluded_regions_final.bed`](report_files/excluded_regions_final.bed).** The added stretches, each with its reason, are in [`report_files/excluded_after_mapping.tsv`](report_files/excluded_after_mapping.tsv), and the numbers in [`report_files/excluded_after_mapping_summary.txt`](report_files/excluded_after_mapping_summary.txt).
+- **The list after this mapping is [`report_files/excluded_regions_round1.bed`](report_files/excluded_regions_round1.bed).** The added stretches, each with its reason, are in [`report_files/excluded_after_mapping.tsv`](report_files/excluded_after_mapping.tsv), and the numbers in [`report_files/excluded_after_mapping_summary.txt`](report_files/excluded_after_mapping_summary.txt).
+- **The later stages use [`report_files/excluded_regions_final.bed`](report_files/excluded_regions_final.bed),** which also holds what the mapping with decoys added (rule E7, *What the decoys changed*).
 
 ### Where the duplicates come from
 
@@ -1171,6 +1226,388 @@ At most about one read pair in 600 of a library comes from another library of it
 
 Every number of the last five parts is in [`report_files/mapping_depth_summary.txt`](report_files/mapping_depth_summary.txt) or in the tables named above.
 
+## Decoys from the reads that did not map
+
+On 13 and 14 December 2026 the reads that did not map were collected and assembled, the contigs were added to the mapping reference as decoys, and all 48 libraries were mapped again. *Round 1* is the mapping of the section above, to the mapping reference (`round1`). *Round 2* is the mapping to the same reference with the decoys added (`round2`).
+
+The reference of round 1 is inside the new one unchanged: the same sequences, names, coordinates and masked stretches. No read is removed at any step. A decoy only gives a read that is not the plant's a better place to map than the plant's genome.
+
+### Method
+
+- **Collect.** From every CRAM file of round 1, the read pairs with an end that did not map (`samtools view --rf 12`, then `samtools collate` and `samtools fastq`). They are kept in two classes: pairs of which neither end mapped (`neither`), and pairs of which one end mapped (`one`, both reads kept). The counts are checked against `samtools flagstat`.
+- **Assemble, two ways.** MEGAHIT 1.2.9 with its own list of k-mer lengths, the reads of all 48 libraries together, contigs of 500 bases or more. Assembly `neither` uses the pairs of class `neither` only. Assembly `either` uses both classes. The library that is not used is included: its reads are as good as any for finding DNA that is not the plant's.
+- **Describe every contig** (`scripts/unmapped_contigs.py`): length, GC, low-complexity sequence (dustmasker), rRNA genes (barrnap), the reads of every library that map back to it (bwa-mem2), and where the mapped mates of its reads sit.
+- **Test every contig for copies of the reference,** two ways. The contig is cut into pieces of 150 bases every 50 bases, and the pieces are mapped to the mapping reference like reads; a *copy piece* has at least 100 bases aligned with no more than 2% differences. And the duplicate rule of this stage is applied (minimap2 against the unmasked reference).
+- **The rule for decoys.** A contig is a decoy unless it is shorter than 500 bases, is a duplicate, is more than 50% low-complexity sequence, or is shorter than 500 bases once its copy stretches are taken out. Copy stretches inside a decoy are replaced by N. The rule is written out in the first lines of the script.
+- **The reference with decoys** is the file of round 1, byte for byte, followed by the decoys, named `umr_<number>` (checked with `cmp`).
+- **Map** with the rules of round 1, unchanged.
+- **Compare the two rounds** (`scripts/round_moved_library.py`, `scripts/round_compare.py`). Every read that is on a decoy in round 2 is looked up in the CRAM file of round 1. Depth is compared in every 1,000 bp window, for all reads and for reads at mapping quality 30 or more.
+- **Repeat the checks of round 1** on round 2, and set every table against the one of round 1 (`scripts/round_tables_diff.py`).
+- **Two libraries first.** Before the 46 others, MMEA (fewest unmapped reads) and MMQB (most) were mapped and compared as a trial. They gave what all 48 give below.
+
+### The reads that did not map
+
+| All 48 libraries | Reads | Share of reads |
+|---|---|---|
+| Reads | 2,059,361,538 | |
+| Did not map | 16,916,736 | 0.821% |
+| In pairs of which neither end mapped | 11,056,188 (5,528,094 pairs) | 0.537% |
+| With a mate that mapped | 5,860,548 | 0.285% |
+
+| Per library, % of its reads | Median | Lowest | Highest |
+|---|---|---|---|
+| Did not map | 0.560 | 0.254 (MMEA) | 4.448 (MMQB) |
+| Neither end mapped | 0.287 | 0.008 (MMNA) | 4.170 (MMQB) |
+| Mate mapped | 0.278 | 0.212 (MMRC) | 0.463 (MMNC) |
+
+- **The counts agree** with `samtools flagstat`, and between the files written, in 48 of 48 libraries.
+- **Five libraries hold 49.0% of the pairs of which neither end mapped:** MMQB (975,736 pairs), MMSC (611,579), MMJC (540,391), MMQC (346,202) and MMNC (234,498).
+- **The pairs with one end mapped look like poor reads, not like the edges of missing sequence.** Their share is nearly the same in every library (0.21% to 0.46%). Their mapped ends are spread like all mapped reads: 2.87 per 1,000 mapped reads on the `dec` chromosomes, 2.88 on the `vir` chromosomes, 2.51 on the chloroplast, 3.09 on the mitochondrion and 2.41 on PhiX. Only the unassigned contigs have more (4.76). The end that did not map is nearly always the second read, at poor base quality (*What still does not map*).
+
+The numbers are in [`report_files/unmapped_reads_summary.txt`](report_files/unmapped_reads_summary.txt), per library in [`report_files/unmapped_reads.tsv`](report_files/unmapped_reads.tsv), and the mapped ends per part of the reference in [`report_files/unmapped_mapped_ends.tsv`](report_files/unmapped_mapped_ends.tsv).
+
+### Two assemblies
+
+| | `neither` | `either` |
+|---|---|---|
+| Read pairs assembled | 5,528,094 | 11,388,642 |
+| Contigs | 92,160 | 139,004 |
+| Bases | 107,023,049 | 138,175,312 |
+| Longest contig | 167,455 | 167,754 |
+| N50 | 1,222 | 949 |
+| GC | 52.1% | 48.9% |
+| Contigs with a stretch that copies the reference | 0 | 52,993 (35,145,439 bp, 25.4% of the bases) |
+| Duplicates by the rule of this stage | 0 | 14,542 (10,126,674 bp) |
+| Decoys by the rule | 92,020 (106,901,606 bp) | 86,010 (101,264,620 bp) |
+| Reads of class `neither` that map back to the decoys | 63.46% | 54.56% |
+| The same, lowest library | 35.3% (MMGB) | 4.1% (MMNC) |
+| Forecast: unmapped reads that will map to the decoys | 42.2% | 35.9% |
+
+- **The assembly of the pairs of which neither end mapped holds no plant sequence.** None of its 92,160 contigs has a copy stretch. Of its 2,186,414 pieces, 274 map to the reference at all. minimap2 finds no alignment to the unmasked reference.
+- **Adding the pairs with one end mapped adds plant sequence and little else.** A quarter of the bases of `either` copy the reference. The rule for decoys takes them out again, and what is left is a smaller set of decoys that catches fewer reads.
+- **Decision, 14 December 2026: the decoys are those of `neither`** (`unmapped.decoy_set`).
+
+The summaries are [`report_files/unmapped_contigs_neither_summary.txt`](report_files/unmapped_contigs_neither_summary.txt) and [`report_files/unmapped_contigs_either_summary.txt`](report_files/unmapped_contigs_either_summary.txt).
+
+### The decoys
+
+**The length cut.** The plan was to keep contigs of 1,000 bases or more. The cut was set to 500 (`unmapped.decoy_min_bp`), for two reasons. No contig of any length copies the reference, so the short ones cost the plant nothing that the tests can see. And they catch a third more of the reads:
+
+| Contigs of at least | Decoys | Bases | Reads of class `neither` that map back |
+|---|---|---|---|
+| 500 bases (used) | 92,020 | 106,901,606 | 63.46% |
+| 1,000 | 27,593 | 63,024,390 | 43.48% |
+| 2,000 | 7,389 | 36,015,033 | 31.20% |
+| 5,000 | 1,745 | 19,891,196 | 21.42% |
+
+Whether the short decoys take anything from the plant is tested below, on the mapping itself.
+
+- **Left out:** 140 contigs of low-complexity sequence (121,443 bp). No contig is left out for another reason, and no decoy has a masked stretch.
+- **Most decoys are short and shallow.** The DNA that is not the plant's is at low depth, so it assembles in small pieces: the median depth of a decoy is 4.2×, with the reads of all libraries together (5% of the decoys are below 2.5×, 5% above 15.6×). The median GC of a decoy is 53.2%, against 39.6% for the plant's genome.
+- **Most of the sequence comes from few libraries.** For every decoy, the library with most reads on it was found. MMQB is that library for 59.3 Mbp of decoys, MMSC for 17.7 Mbp, MMQC for 7.2 Mbp and MMJC for 6.5 Mbp (figure below). 5,695 decoys have reads from one library only, and 20 from all 48.
+- **46 decoys carry rRNA genes** (barrnap). What they match is in *What the decoys are*.
+- **71 decoys (430,219 bp) are tied to one place in the reference:** at least ten of their reads have a mate that mapped, and 80% or more of those mates sit in one window of 10 kb. For 54 of them the place is one of the unassigned contigs of the other organism, so these decoys are more of that organism's genome. For 16 it is a place on a chromosome, and for one the mitochondrion. Each such place is in the column `anchor` of the contig table. A place on a chromosome is where a read of another organism finds something similar in the plant, which is the case the decoys are for.
+
+One row per contig, with every measure and the decision, is in [`report_files/unmapped_contigs_neither.tsv.gz`](report_files/unmapped_contigs_neither.tsv.gz). There a contig is named `neither_<number>`; the decoy `umr_<number>` is the same contig.
+
+### Adapter among the decoys
+
+35 decoys (32,508 bp) hold the sequence of an Illumina adapter (`unmapped.adapters`, exact matches, rule `unm_adapter`).
+
+- **They come from read pairs with no insert,** which are adapter from the first base: the adapter, the index of the library, the end that binds the flow cell, then a run of A.
+- **Stage 0 cannot see them.** It finds adapter by the overlap of the two reads of a pair, and such a pair has none. Reads with an insert are trimmed.
+- **In round 2 these 35 decoys hold 1,264,017 reads,** 16.4% of all reads on decoys. Per library that is 199 reads per million (median), from 36 (MMJA) to 15,443 (MMNC, 1.5% of its reads). Two more libraries are above 1,000 per million (MMOA and MMTA).
+- **Decision, 14 December 2026: these read pairs stay in.** They hold no sequence of the genome, and the decoys take them.
+- **In a database search they look like something else.** Many database entries carry adapter, so a contig of adapter finds short, near-perfect matches to unrelated organisms. The naming table therefore gives every contig with an adapter the class `adapter`, whatever its matches.
+
+The matches are in [`report_files/unmapped_contigs_neither_adapter.tsv`](report_files/unmapped_contigs_neither_adapter.tsv).
+
+### The reference with decoys
+
+| Part | Sequences | Bases | Of them N |
+|---|---|---|---|
+| `dec` | 14 | 556,033,901 | 8,441,174 |
+| `vir` | 12 | 514,031,223 | 777,198 |
+| Chloroplast | 1 | 160,190 | 0 |
+| Mitochondrion | 3 | 457,928 | 0 |
+| Unassigned contigs | 10 | 1,162,870 | 103,076 |
+| PhiX | 1 | 5,386 | 0 |
+| Decoys from unmapped reads (`umr`) | 92,020 | 106,901,606 | 0 |
+| Total | 92,061 | 1,178,753,104 | 9,321,448 |
+
+The first six rows are the mapping reference of round 1. The table is [`report_files/reference_round2.tsv`](report_files/reference_round2.tsv).
+
+### What the decoys changed
+
+| All 48 libraries | Round 1 | Round 2 |
+|---|---|---|
+| Reads in the CRAM files | 2,059,361,538 | 2,059,361,538 |
+| Reads that did not map | 16,916,736 (0.821%) | 9,783,572 (0.475%) |
+| Reads on a decoy from unmapped reads | | 7,719,702 (0.375%) |
+
+| Per library | Median | Lowest | Highest |
+|---|---|---|---|
+| Did not map, round 1 | 0.560% | 0.254% (MMEA) | 4.448% (MMQB) |
+| Did not map, round 2 | 0.349% | 0.248% (MMEA) | 2.572% (MMSC) |
+| On a decoy | 0.208% | 0.006% (MMNA) | 2.291% (MMQB) |
+| Mapped in round 1 and on a decoy in round 2, per million reads | 134 | 13 (MMNA) | 3,437 (MMNC) |
+| Depth of the chromosomes, round 2 over round 1 | 0.99999 | 0.99986 (MMJC) | 1.00000 (MMNA) |
+| The same at mapping quality 30 or more | 0.99998 | 0.99889 (MMNC) | 0.99999 (MMEA) |
+
+![Three panels, one mark per library: reads that did not map in both rounds, reads on a decoy, and the decoys each library gave](report_files/decoys_libraries.png)
+
+*Top: the share of a library's reads that did not map, without the decoys (open) and with them (filled), on a log scale. Middle: the reads on a decoy, by where they were in round 1. Bottom: the bases of decoys for which the library holds more reads than any other library. The numbers are in [`report_files/decoys_libraries.tsv`](report_files/decoys_libraries.tsv).*
+
+- **No read was lost.** Every CRAM file of round 2 holds exactly the reads of round 1, in 48 of 48 libraries.
+- **The forecast held.** Mapping the collected reads back to the contigs forecast 7,138,651 reads on decoys. Round 2 has 7,719,702 (per library 1.03 to 1.28 times the forecast).
+- **Nearly all reads on a decoy had not mapped before:** 7,019,107 in pairs of which neither end had mapped, and 120,674 with a mate that had.
+- **579,921 reads had mapped in round 1** (282 per million reads). They are sorted by how they had mapped:
+
+| How the read had mapped in round 1 | Reads |
+|---|---|
+| *Perfect:* in a proper pair, the whole read aligned, no difference from the reference | 0 |
+| *Good:* mapping quality 30 or more, at most 10 bases clipped, differences in at most 2% of the aligned bases | 2 |
+| *Poor:* the rest | 579,919 |
+| Of the poor: a part of the read had mapped well (50 bases or more, at mapping quality 30 or more, with at most 2% differences) | 7,176 |
+
+- **The decoys took no read that had mapped as the plant's own reads do.** A decoy that held plant sequence would draw perfect reads. There are none.
+- **7,176 reads are part plant and part something else** (3.5 per million reads). Of them 6,711 are now on a decoy that holds adapter: the something else is adapter, and 4,339 of them are in MMNC (median of the libraries: 35). The plant part of such a read is still in the CRAM file of round 2, as a supplementary alignment.
+- **Nearly half of the reads that moved went to the adapter decoys:** 258,714 of the 579,921. Before, short stretches of them had been aligned to the plant.
+- **Depth on the chromosomes is unchanged.** The largest loss in a library is 0.014% (MMJC), and at mapping quality 30 or more 0.111% (MMNC, the library with most adapter). The single-copy depth of the pool is 246.45× (round 1: 246.46×), and 235.77× at mapping quality 30 or more (235.79×).
+
+**Where depth changed.** The pooled depth of the 47 libraries in use was compared in the 1,052,486 windows of 1,000 bp on the chromosomes. The change is given in units of single-copy depth.
+
+| Windows that lost at least | All reads | Mapping quality 30 or more |
+|---|---|---|
+| 0.02 | 27 | 4 |
+| 0.05 | 15 | 1 |
+| 0.1 | 10 | 0 |
+| 0.2 | 7 | 0 |
+
+- **Nearly every window is unchanged.** 99.98% of the windows changed by between −0.008 and +0.005. No window gained 0.05 or more.
+- **26 stretches lost 0.05 or more** (43,386 bp, neighbouring windows joined). 14 of them are on the haplotypes (15,000 bp), 11 on two unassigned contigs of the other organism, and one is PhiX.
+- **On the haplotypes the loss is in reads of low mapping quality.** At mapping quality 30 or more, the largest loss of a stretch on a haplotype is 0.060. Eight of the 14 are on chromosome 2 of `dec`, three of them in its first 162 kb. Of the 15,000 bp, 4,000 were already on the list of stretches that are not used, and 11,000 are new.
+- **Not every lost read went to a decoy.** The window with the largest loss (0.311, on chromosome 8 of `vir`) lost 120 reads to decoys, too few for that loss. Reads that fit several places equally well are placed by bwa-mem2 at one of them, and a change of the reference can change the place. Such reads have mapping quality 0.
+- **Decision, 14 December 2026: these 14 stretches are not used** (rule E7, `scripts/decoy_exclusions.py`). Reads were placed there in round 1 that are on a decoy or at another place in round 2, so reads are not placed there with confidence. The rule takes every stretch on a haplotype that lost 0.05 of single-copy depth or more (`unmapped.stretch_threshold`). The 12 stretches on other sequences are left out, because nothing is called there.
+
+| | Stretches | Bases |
+|---|---|---|
+| The list after round 1 (rules E1 to E6) | 112 | 14,703,641 |
+| Rule E7 | 14 | 15,000, of which 11,000 were not on the list |
+| The list for the later stages (rules E1 to E7) | 123 | 14,714,641 (1.37% of the mapping reference) |
+
+The added stretches, each with its reason, are in [`report_files/excluded_after_decoys.tsv`](report_files/excluded_after_decoys.tsv), the numbers in [`report_files/excluded_after_decoys_summary.txt`](report_files/excluded_after_decoys_summary.txt), and the list for the later stages is [`report_files/excluded_regions_final.bed`](report_files/excluded_regions_final.bed).
+
+The stretches are in [`report_files/decoys_changed_stretches.tsv`](report_files/decoys_changed_stretches.tsv), the windows in [`report_files/decoys_changed_windows.tsv.gz`](report_files/decoys_changed_windows.tsv.gz), and every number in [`report_files/decoys_mapping_summary.txt`](report_files/decoys_mapping_summary.txt).
+
+**Split pairs.** In round 2, 96,373 reads on a decoy have their mate on a sequence that is not a decoy. In 5,763 of these pairs both ends are at mapping quality 30 or more and the mate is on a haplotype (at most 867 in one library). They have not been looked at further, and they will not be used for calling: only reads that map as a proper pair are (*What it means for the next steps*).
+
+### The checks of round 1, repeated
+
+The scripts of *Mapping all libraries* were run again on round 2, with the same settings.
+
+| Measure, per library | Round 1 | Round 2 |
+|---|---|---|
+| Mapped, median | 99.44% | 99.65% |
+| Mapped, lowest | 95.55% (MMQB) | 97.43% (MMSC) |
+| Properly paired, median | 98.90% | 99.07% |
+| Duplicates, median | 2.90% | 2.92% |
+| Duplicates, highest | 3.62% (MMHB) | 4.44% (MMNC) |
+| Mismatches per 100 mapped bases, median | 0.316 | 0.319 |
+| Single-copy depth, median | 5.26× | 5.26× |
+| Alignments on the decoys from unmapped reads | | 0.22% (0.01% in MMNA to 2.36% in MMQB) |
+
+- **Every row of every check is in both rounds,** and no verdict changed: the 16 copies that stay, the 37 runs of odd depth, the 46 forecast runs, the 30 runs where a branch differs, the 7 stretches, and the check of the 48 leaves. The largest change of a relative depth is 0.01, and of a leaf's difference from its branch 0.003. At three runs of odd depth, the number of branches in the same class changed by one.
+- **MMNC's numbers moved most,** and for one reason. Its read pairs with no insert now map, to a few short decoys. There they count as duplicates of each other (3.01% to 4.44% of its reads), have their mates on another sequence (0.25% to 1.83%) and often have mapping quality 0 (6.56% to 7.89% of its mapped reads).
+- **The decoys are nearly empty in most branches.** Over all their bases the relative depth of the pool is 0.032. Per branch it runs from 0.000 (E) to 0.150 (Q).
+- **The organelles did not change:** the chloroplast is at 234 times single-copy depth (125 to 526) and the mitochondrion at 30 (19 to 48), as in round 1.
+
+The comparison, row by row, is [`report_files/mapping_round2_against_round1.txt`](report_files/mapping_round2_against_round1.txt). The tables of round 2 are [`report_files/mapping_round2_libraries.tsv`](report_files/mapping_round2_libraries.tsv) and [`report_files/mapping_round2_branches.tsv`](report_files/mapping_round2_branches.tsv), and the summaries [`report_files/mapping_round2_summary.txt`](report_files/mapping_round2_summary.txt) and [`report_files/mapping_round2_depth_summary.txt`](report_files/mapping_round2_depth_summary.txt).
+
+### What the decoys are
+
+Naming does not decide which contig is a decoy. It says what the decoys are, and so which organisms are in which leaves.
+
+- **The search.** Every decoy is cut into windows of 10 kb and searched against NCBI's `core_nt` with megablast (93,155 windows, 107 Mbp), and against the three databases of fungal rRNA genes. This is the search of *Are the contigs outside the chromosomes plant?*, with the same settings.
+- **megablast gave a match for 19,625 of the 93,155 windows.** 72.6 Mbp are left without one.
+- **A second, more sensitive search** (discontiguous megablast) followed for the contigs outside the chromosomes. For the decoys it cannot cover everything that megablast leaves without a match: it took 4 hours 21 minutes for 3.7 Mbp there. **Decision, 14 December 2026:** it is run on the windows without a match of the contigs of 5,000 bases or more (`unmapped.second_search_min_len`): 1,009 windows of 859 contigs, 6.1 Mbp. The long contigs are the deepest organisms, and they hold most reads per base. The naming table says for every contig whether it had the second search (`second_search`).
+- **The second search gave a match for 737 of its 1,009 windows.**
+- **The class of a decoy** is the class of organism that matches most of its matched bases: plant, fungus, bacterium, archaeon, virus, other eukaryote or other (`scripts/blast_classes.py`). A decoy with no match in any window is of class `no match`. A decoy that holds adapter is of class `adapter`, whatever it matches.
+
+| Class | Decoys | Bases | Share of the bases | Reads on them in round 2 | Share of the reads on decoys | Identity to the best match, median | GC, median |
+|---|---|---|---|---|---|---|---|
+| No match | 72,509 | 67,295,200 | 63.0% | 2,992,517 | 38.8% | | 52.5% |
+| Fungus | 15,936 | 36,511,216 | 34.2% | 3,291,008 | 42.6% | 78.7% | 54.7% |
+| Bacterium | 2,994 | 2,370,707 | 2.2% | 85,295 | 1.1% | 80.8% | 69.1% |
+| Other eukaryote | 413 | 547,486 | 0.5% | 75,117 | 1.0% | 85.1% | 36.2% |
+| Plant | 111 | 120,829 | 0.1% | 8,738 | 0.1% | 89.4% | 45.1% |
+| Adapter | 35 | 32,508 | 0.0% | 1,264,017 | 16.4% | | 34.6% |
+| Virus | 20 | 22,269 | 0.0% | 2,988 | 0.0% | 90.2% | 37.1% |
+| Other (synthetic constructs) | 2 | 1,391 | 0.0% | 22 | 0.0% | 98.7% | 41.9% |
+| All | 92,020 | 106,901,606 | | 7,719,702 | | | |
+
+**Fungi, and the organism of the eight contigs.**
+
+- **Fungi hold a third of the bases and more reads than any other class.** Nearly all of it is ascomycete (36.3 of 36.5 Mbp). The median identity to the best match is 78.7%: no close relative is in the database.
+- **The best matches are those of the eight contigs of the other organism** (*Naming the other organism*): *Baudoinia panamericana* (4.7 Mbp), *Recurvomyces mirabilis* (4.1 Mbp), *Saxophila tyrrhenica* (3.4 Mbp), *Zasmidium cellare* (2.2 Mbp), *Cladosporium halotolerans* (2.0 Mbp) and *Neohortaea acidophila* (1.6 Mbp). All but *Cladosporium* are of the order Mycosphaerellales in the NCBI taxonomy.
+- **54 decoys are more of that organism's genome.** They are tied to the eight contigs by read pairs (*The decoys*): 36 are fungus by their matches (0.34 Mbp) and 18 have no match (0.04 Mbp). Grouped by the contig they are tied to, their reads come from 28 to 43 libraries (medians), and MMQB is always the library with most, with 14% to 30% of the reads.
+- **Most of the fungal sequence has that same spread over the libraries.** MMQB is the library with most reads for 29.5 of the 36.5 Mbp, at 55.2% GC, and it holds a median of 21% of such a decoy's reads. So one fungus, or a few that are alike, is in nearly every library.
+- **44 decoys align to a database of fungal rRNA genes,** the genes by which fungi are named, which the eight contigs lack. The table has those with an alignment of 350 bases or more at 95% identity or more.
+
+| Decoy | Bases | Gene | Best match | Identity | Aligned bases | Reads in round 2 | Libraries with reads | Library with most, its share |
+|---|---|---|---|---|---|---|---|---|
+| `neither_029893` | 959 | 28S | *Phaeothecoidea intermedia* | 98.4% | 850 | 4,047 | 43 | MMQB, 17.1% |
+| `neither_013447` | 1,455 | 28S | *Neodevriesia imbrexigena* | 98.2% | 826 | 3,816 | 44 | MMQB, 20.4% |
+| `neither_040190` | 816 | 28S | *Pseudotaeniolina globosa* | 97.1% | 816 | 5,674 | 45 | MMQB, 15.1% |
+| `neither_083432` | 534 | ITS | *Phaeothecoidea minutispora* | 99.5% | 373 | 1,687 | 42 | MMQB, 17.0% |
+| `neither_003092` | 3,337 | 28S | *Pseudotaeniolina globosa* | 95.8% | 359 | 13,359 | 46 | MMQB, 17.4% |
+| `neither_048587` | 732 | 28S | *Neophaeomoniella eucalypti* | 96.0% | 700 | 503 | 18 | MMSC, 67.8% |
+| `neither_047043` | 745 | ITS | *Neophaeomoniella eucalypti* | 99.7% | 583 | 589 | 18 | MMSC, 73.5% |
+| `neither_086414` | 522 | ITS | *Cladosporium ossifragi* or *C. antarcticum* | 99.6% | 522 | 83 | 10 | MMSC, 73.5% |
+| `neither_065058` | 620 | ITS | *Lembosiniella eucalyptorum* | 95.6% | 383 | 386 | 26 | MMSC, 62.7% |
+| `neither_074877` | 573 | ITS | *[Exophiala] eucalyptorum* | 98.5% | 522 | 30 | 6 | MMQB, 43.3% |
+| `neither_019125` | 1,214 | 28S | *Taphrina pruni-subcordatae* | 97.4% | 626 | 419 | 40 | MMRC, 6.4% |
+
+- **The first five rows have the spread of the eight contigs** (42 to 46 libraries, MMQB 15% to 20%), so they are the rRNA genes of that fungus or of its like. The closest are *Phaeothecoidea* (99.5% over 373 bases of the ITS region, 98.4% over 850 bases of the 28S gene), *Neodevriesia* and *Pseudotaeniolina*. In the NCBI taxonomy the first two are Mycosphaerellales (families Teratosphaeriaceae and Neodevriesiaceae) and the third is Capnodiales. This agrees with the order that BLAST gave for the eight contigs, and narrows it: the closest genus is *Phaeothecoidea*. Three different best matches may mean more than one fungus.
+- **The species stays open.** The alignments are short pieces of the genes, and the contigs were not sorted into genomes.
+- **MMSC has other fungi** (rows six to nine): *Neophaeomoniella eucalypti* at 99.7% over 583 bases of the ITS region, a *Cladosporium*, and *Lembosiniella eucalyptorum*.
+- **A relative of *Taphrina* is in 40 libraries at similar levels** (last row: the library with most has 6.4% of the reads).
+
+**The decoys without a match.**
+
+- **They are 63% of the bases, with 38.8% of the reads on decoys.** Their GC is 52.5% (median), like the fungi (54.7%) and unlike the plant (39.6%).
+- **The second search names three quarters of the long ones as fungi.** megablast left 533 decoys of 5,000 bases or more without any match (4.28 Mbp). After the second search 406 of them are fungus (3.23 Mbp, median identity 71.1%), 11 other eukaryote, 2 bacterium, and 114 (0.92 Mbp) still have no match.
+- **So most decoys without a match are probably fungi too,** more distant from anything in the database than megablast can find. That is not shown for the 72,395 shorter ones (66.4 Mbp), which did not have the second search.
+- **Two libraries are exceptions:** the decoys without a match of MMJC (33.0% GC) and MMAC (40.7% GC) go with insect matches (below).
+
+| Length of the decoy, bases | Decoys without a match | Bases | Share of the reads on decoys | GC, median | Second search |
+|---|---|---|---|---|---|
+| 500 to 999 | 53,590 | 36,323,642 | 17.8% | 51.9% | no |
+| 1,000 to 1,999 | 15,340 | 20,334,710 | 11.4% | 53.3% | no |
+| 2,000 to 4,999 | 3,465 | 9,714,726 | 8.4% | 54.3% | no |
+| 5,000 to 9,999 | 97 | 645,661 | 0.7% | 54.5% | yes |
+| 10,000 or more | 17 | 276,461 | 0.4% | 54.7% | yes |
+
+**Which library gives what.** For every decoy the library with most reads on it was found (*The decoys*). The table has the larger classes of the five libraries that stand out.
+
+| Library with most reads | Class | Decoys | Bases | GC, median | That library's share of the decoy's reads, median | Best matches |
+|---|---|---|---|---|---|---|
+| MMQB | Fungus | 8,765 | 29,481,542 | 55.2% | 21.1% | *Baudoinia panamericana*, *Recurvomyces mirabilis*, *Saxophila tyrrhenica* |
+| | No match | 25,310 | 28,425,226 | 54.5% | 30.0% | |
+| | Bacterium | 1,542 | 1,279,941 | 68.8% | 47.4% | Alphaproteobacteria, *Hymenobacter* |
+| MMQC | No match | 5,983 | 5,170,211 | 54.5% | 33.3% | |
+| | Fungus | 1,380 | 1,464,373 | 54.8% | 30.2% | *Saxophila tyrrhenica*, *Neohortaea acidophila*, *Baudoinia panamericana* |
+| | Bacterium | 664 | 501,633 | 70.2% | 41.2% | Acetobacteraceae, Alphaproteobacteria, *Roseiarcus* |
+| MMSC | No match | 17,129 | 14,201,495 | 49.4% | 74.1% | |
+| | Fungus | 3,099 | 2,988,059 | 49.7% | 70.8% | *Exophiala viscosa*, *Aureobasidium pullulans*, *Neodothiora populina* |
+| | Bacterium | 668 | 482,372 | 68.5% | 44.4% | Acetobacteraceae, Alphaproteobacteria, *Sphingomonas* |
+| MMJC | No match | 7,218 | 6,067,971 | 33.0% | 98.0% | |
+| | Other eukaryote | 277 | 384,926 | 32.7% | 96.8% | *Nasonia vitripennis*, *Leptopilina boulardi*, *Phymastichus coffea* |
+| | Virus | 15 | 15,275 | 36.5% | 98.3% | *Bracoviriform congregatae*, *Cotesia sesamiae* Mombasa bracovirus |
+| MMAC | No match | 1,276 | 1,016,724 | 40.7% | 84.6% | |
+| | Other eukaryote | 33 | 36,778 | 41.8% | 89.1% | *Bemisia tabaci*, *Agulla herbsti*, *Tetraleurodes acaciae* |
+
+- **MMQB and MMQC: the widespread fungus, and bacteria.** These libraries hold only a fifth to a third of the reads of their fungal and unmatched decoys, because the same organisms are in most other libraries. MMQA, MMKA and MMKC give the same matches at the same GC. The bacteria are at 69% to 70% GC, mostly Alphaproteobacteria.
+- **MMSC has organisms of its own:** 17.2 Mbp at 49% to 50% GC, of which it holds 71% to 74% of the reads. The fungal matches are of other orders than the widespread fungus (*Exophiala*: Chaetothyriales; *Aureobasidium* and *Neodothiora*: Dothideales).
+- **MMJC carried an insect.** 277 decoys at 32.7% GC match insects, with parasitoid wasps of three families as the best matches, and 15 match bracoviruses, which parasitoid wasps carry in their own genomes. MMJC holds 97% to 98% of their reads. The 6.1 Mbp of its decoys without a match have the same GC and the same library, so they are most likely the same insect, with no close relative in the database. A gall wasp in the leaf, or a parasitoid of one, would fit. The data do not say.
+- **MMAC carried another insect:** 1.0 Mbp without a match at 40.7% GC, and 33 decoys whose best matches are whiteflies (*Bemisia tabaci*, *Tetraleurodes acaciae*).
+- **33 decoys are human** (26,700 bp, 2,583 reads): the human DNA of *What still does not map*, where it was deep enough to assemble.
+- **The 111 decoys of class `plant` are not the tree's.** The best matches are grasses and conifers, with ryegrass (*Lolium perenne*, 35 kb) first, as pollen on a leaf would give. Others are probably not plant at all: those of MMQB have the GC of the fungus (56.7%), and those of MMJC that of the insect (28.8%), so they are likely sequence of those organisms inside a plant entry of the database. All 111 together hold 8,738 reads.
+
+**The load follows the branch.**
+
+![Five panels, one per class of decoy, one mark per library in the order of the branches: reads on the decoys of that class per million reads of the library, on a log scale](report_files/decoys_classes.png)
+
+*One panel per class of decoy that holds at least 0.5% of the reads on decoys (`unmapped.figure_min_share_pct`). In each panel one mark per library, in the order of the branches: its reads on the decoys of that class, per million of its reads. The log scale is the same in all panels, and the library with most is labelled. The numbers are in [`report_files/unmapped_contigs_neither_names_by_library.tsv`](report_files/unmapped_contigs_neither_names_by_library.tsv).*
+
+| Class | Reads per million reads of a library, median | Lowest | Highest | The three branches with most |
+|---|---|---|---|---|
+| Fungus | 1,003 | 5.3 (MMEA) | 12,054 (MMQB) | Q, K, S |
+| No match | 609 | 4.6 (MMNB) | 12,838 (MMJC) | Q, J, S |
+| Adapter | 199 | 36 (MMJA) | 15,443 (MMNC) | N, O, T |
+| Bacterium | 5.3 | 0.1 (MMNA) | 558 (MMQB) | Q, S, J |
+| Other eukaryote | 6.7 | 0.8 (MMNA) | 1,040 (MMJC) | J, N, A |
+
+- **The three leaves of a branch carry similar amounts of fungus.** The six libraries of branches E and N have 5 to 11 fungal reads per million. The three of Q have 5,469 to 12,054, and the three of K 2,463 to 5,232. That is a range of a thousandfold between branches.
+- **The insects and the fungi of MMSC are in one leaf each,** not in the other two leaves of the branch.
+- **Adapter follows the library,** not the branch (*Adapter among the decoys*).
+
+**Decoys with reads from every library.** Sequence of the tree that the assembly lacks would be a decoy with reads from all 48 libraries, spread evenly (about 2% in each), at the depth of the plant (single-copy depth of the pool: 246×).
+
+- **20 decoys have reads from all 48 libraries. None is of that kind.** 16 are adapter. One is the longest contig of the widespread fungus (167 kb, 17.4% of its reads from MMQB). One has no match, with 86.4% of its reads from MMJC. One is most likely adapter too: it has the best match of four adapter decoys on that list, and 48.2% of its reads are from MMNC, the library with most adapter.
+- **The last is spread nearly evenly:** 1,884 bases at 24.4% GC, with 5.8% of its reads in the library with most. Its depth is 31.5× with all libraries together, an eighth of the plant's, and its best match is the fungus *Taphrina deformans*. It goes with the *Taphrina*-like rRNA gene above.
+- **So no decoy is plant sequence missing from the assembly.**
+
+**Where the reads on the decoys were in round 1, by class.** *What the decoys changed* shows that 579,921 reads moved from the plant to a decoy. Here they are by the class of the decoy.
+
+| Class of the decoy | Reads on the decoys | Had mapped in round 1 | Share | As a proper pair at mapping quality 30 or more | Share |
+|---|---|---|---|---|---|
+| Fungus | 3,291,008 | 130,905 | 4.0% | 52,080 | 1.6% |
+| No match | 2,992,517 | 174,934 | 5.8% | 59,515 | 2.0% |
+| Adapter | 1,264,017 | 258,714 | 20.5% | 122,422 | 9.7% |
+| Bacterium | 85,295 | 3,742 | 4.4% | 1,549 | 1.8% |
+| Other eukaryote | 75,117 | 10,314 | 13.7% | 3,362 | 4.5% |
+| Plant | 8,738 | 1,029 | 11.8% | 327 | 3.7% |
+| Virus | 2,988 | 282 | 9.4% | 91 | 3.0% |
+| All decoys | 7,719,702 | 579,921 | 7.5% | 239,346 | 3.1% |
+| Of the other eukaryotes, human | 2,583 | 365 | 14.1% | 119 | 4.6% |
+
+- **Without the decoys, 4% to 20% of these reads mapped to the plant,** depending on the class, and 2% to 10% did so as a proper pair at mapping quality 30 or more.
+- **They map by a part of the read.** Only two of the 579,921 had mapped at that quality with at most 10 bases clipped and at most 2% differences (*What the decoys changed*).
+- **This is what to expect of the DNA that has no decoy:** human DNA, and every organism that is too rare in the reads to assemble. A like share of its reads is on the plant in round 2. Mapping quality and the proper-pair flag do not remove them. A filter on clipping can (*What it means for the next steps*).
+
+One row per contig is in [`report_files/unmapped_contigs_neither_names.tsv.gz`](report_files/unmapped_contigs_neither_names.tsv.gz), and every number of this part in [`report_files/unmapped_contigs_neither_names_summary.txt`](report_files/unmapped_contigs_neither_names_summary.txt). The orders and families are from the NCBI taxonomy of 1 December 2026, looked up with TaxonKit.
+
+### What still does not map
+
+9,783,572 reads (0.475%) do not map to the reference with decoys either. They are of two kinds, and each was checked in its own way.
+
+| Kind | Reads in round 2 | Share of all reads |
+|---|---|---|
+| A read that did not map, with a mate that did | 6,044,946 | 0.294% |
+| Reads in pairs of which neither end mapped | 3,738,626 | 0.182% |
+
+**The reads with a mapped mate are second reads of poor quality.** For the 5,860,548 such pairs of round 1, the base quality of both reads was measured (`seqkit fx2tab -q`, rule `unm_one_quality`). A read is *of low quality* if its mean base quality is below 20 (`unmapped.low_quality`).
+
+| | Reads | Mean base quality, median | Of low quality | GC |
+|---|---|---|---|---|
+| The ends that did not map | 5,860,548 | 16.7 | 99.1% | 36.0% |
+| Their mates, which mapped | 5,860,548 | 30.2 | 10.3% | 39.9% |
+
+- **In 98.1% of these pairs the end that did not map is read 2** (per library 90.7% to 99.2%).
+- **This holds in every library:** between 90.8% and 99.9% of the ends that did not map are of low quality.
+- **So these are reads of the plant in which the second read failed on the sequencer.** Stage 0 keeps them because its filter removes a pair only when more than 40% of the bases of a read are below Q15, and these reads stay just under that.
+- **Nothing is missing from the reference on this evidence.** Sequence that the assembly lacks would give unmapped reads of good quality with mapped mates. Those are at most 0.9% of these reads.
+
+The table per library is [`report_files/unmapped_one_quality.tsv`](report_files/unmapped_one_quality.tsv), and the numbers are in [`report_files/unmapped_one_quality_summary.txt`](report_files/unmapped_one_quality_summary.txt).
+
+**The pairs of which neither end mapped: a sample, searched.** From every library, 300 reads of each kind were drawn at random from the CRAM file of round 2 (`unmapped.left_sample_reads`, 28,800 reads in all) and searched against `core_nt` with megablast, with the settings of the other searches. Each library's result was then multiplied by its number of such reads, to give an estimate for all reads (rule `unm_left_table`).
+
+| Best match, reads in pairs of which neither end mapped | Reads in the sample (of 14,400) | Estimate for all such reads | Share of them | Per million of all reads |
+|---|---|---|---|---|
+| No match | 12,426 | 3,475,941 | 93.0% | 1,688 |
+| Bacterium | 760 | 146,547 | 3.9% | 71 |
+| Fungus | 289 | 61,286 | 1.6% | 30 |
+| Other eukaryote | 684 | 42,734 | 1.1% | 21 |
+| Plant | 136 | 6,851 | 0.2% | 3 |
+| Other (synthetic constructs) | 93 | 4,843 | 0.1% | 2 |
+| Virus, archaeon | 12 | 423 | 0.0% | 0.2 |
+
+- **Most of what is left has no close relative in the database.** The reads without a match have a GC content of 49.7% (median), like the decoys (53.2%) and unlike the plant (39.6%). They are of the same kinds of organism as the decoys, at too low a depth to assemble.
+- **Human DNA is in 42 of the 48 libraries.** 604 sampled reads match *Homo sapiens* at 100% identity. Scaled to all reads that is about 33,000 reads, 16 per million. MMRA has most: 72 of its 300 sampled reads. In the six libraries of branches E and N, which carry little else, 8% to 21% of the sampled reads are human.
+- **Other traces of the laboratory:** the skin bacterium *Cutibacterium acnes* (93 sampled reads, at 100% identity), mouse (33 reads in 9 libraries), and *Escherichia coli* (22 reads in 12 libraries).
+- **The sample of the reads with a mapped mate finds nothing:** 34 of 14,400 have a match. Their GC content is 35.8%, and 9.0% of them are half or more one base. This fits reads that failed (above).
+- **Decision, 14 December 2026: no human genome is added to the reference as a decoy.** The human reads that do not map are about 5 Mbp in all libraries together. Not every human read stays unmapped: of the 2,583 reads on the 33 decoys that are human, 365 (14.1%) had mapped to the plant in round 1, 119 of them as a proper pair at mapping quality 30 or more (*What the decoys are*). A like share of the human reads without a decoy is to be expected on the plant now. Such reads are left to the filters at calling (*What it means for the next steps*).
+
+The table per library is [`report_files/unmapped_left_sample.tsv`](report_files/unmapped_left_sample.tsv), and the numbers are in [`report_files/unmapped_left_sample_summary.txt`](report_files/unmapped_left_sample_summary.txt).
+
+### What this cannot show
+
+- **What the unmatched reads are.** 3.5 million reads in pairs of which neither end maps have no match in the database either. Their GC content says they are not the plant's, and no more than that.
+- **Foreign DNA that resembles the plant.** A read of another organism that fits the plant's genome better than any decoy still maps to the plant. The decoys lower that risk only for the organisms that were assembled.
+- **What the decoys without a match are.** 67.3 Mbp of decoys match nothing. Their GC, and the second search of the long ones, point to fungi. For the short ones that is not shown.
+- **Whether a decoy is one organism, and which species.** Contigs were not sorted into genomes, so the widespread fungus may be several. The rRNA matches are pieces of at most 850 bases.
+
 ## BLAST databases
 
 To name the other organism, and later the contigs that will be assembled from unmapped reads, the workflow keeps local copies of NCBI's ready-made BLAST databases. A search sent to NCBI's own servers (`blastn -remote`) was tried first: one 50 kb contig against `nt` gave no answer in 15 minutes.
@@ -1187,7 +1624,7 @@ To name the other organism, and later the contigs that will be assembled from un
 - **Fetched** by rule `blast_db` with `update_blastdb.pl --source aws --decompress --num_threads 8`, from the copy that NCBI keeps at Amazon (folder `2026-10-22-01-05-01`). NCBI's own server sent one file at a time at 2 to 10 MB per second. The Amazon copy came in 8 streams at about 90 MB per second.
 - **Checked** by rule `blast_db_check` (`scripts/check_blast_db.py`), because `update_blastdb.pl` does not check what it fetches from a cloud copy, and `blastdbcmd -info` does not notice a file that was cut short (tested on a small database). Every one of the 882 files is present and has the size of the published file, and each database has the published numbers of sequences and bases. The result is in [`report_files/blast_databases.tsv`](report_files/blast_databases.tsv).
 - **Size.** The folder takes 319 GB, nearly all of it `core_nt`. NCBI's description of `core_nt` gives 306 GB, which is not the sum of its files.
-- **Not searched yet.** The three databases of fungal rRNA genes are for the contigs from unmapped reads. The other-organism contigs here have no rRNA genes.
+- **The three databases of fungal rRNA genes** were searched with the decoys (*What the decoys are*). The other-organism contigs here have no rRNA genes.
 
 ## What it means for the next steps
 
@@ -1198,9 +1635,15 @@ To name the other organism, and later the contigs that will be assembled from un
 5. **Changes in the number of copies become their own analysis:** a scan in 10 kb windows for smaller ones, and a comparison of the groups of branches that they give with the groups that point mutations give.
 6. **Not yet repeated on all branches:** the depth test of the 62 near-identical pairs and of the 274 stretches that a left-out duplicate repeats (columns `other_sequence`, `start` and `end` of `report_files/duplicate_contigs.tsv`). Both were tested on the probe only.
 7. **Whether the libraries are PCR-free stays open,** so no later step relies on the absence of polymerase errors.
-8. **More of the other organism is expected among the unmapped reads.** Eight contigs of 0.53 Mbp are a small part of a fungal genome. The planned assembly of the unmapped reads from all libraries should recover more of it, and whatever else is in MMSC and MMJC. If it recovers the fungus's rDNA, the three databases of fungal rRNA genes can name it more closely.
-9. **The 1,809 differences between the duplicate contigs and what they repeat are a test set** for the accuracy of the assembly and for the correction step.
-10. **The findings go to the next version of the assembly.** The false copies on chromosomes 3 and 5, the two contigs that belong in their place, and the smaller cases have been passed on. When the assembly changes, this stage is run again from the new files (next section).
+8. **The alignments of round 2 are the ones to go on with.** The correction of the genome is measured on them. After the correction all libraries are mapped a third time, and the later stages use that third mapping.
+9. **The decoys stay in the reference through the correction and the third mapping.** They are never corrected and nothing is called on them.
+10. **Mutations are called from well-mapped reads only** (decided 14 December 2026). A read counts if it and its mate map as a proper pair, and its mapping quality is not low. The thresholds are set in the calling stage. No read is taken out of the CRAM files.
+11. **That filter removes the read pairs with one end on a decoy** (96,373 reads on a decoy have their mate elsewhere), and the pairs of which the second read failed (0.29% of all reads). Both stay in the data and are not used for calling.
+12. **How hard to filter on clipping is decided in round 3** (decided 14 December 2026): from the distribution of clipping in the reads of the third mapping, and a plot of the severity of the filter against the data that it keeps. Mapping quality and the proper-pair flag do not remove foreign reads on their own. Of the 579,921 reads that moved to a decoy, 239,346 had mapped as a proper pair at mapping quality 30 or more, and two had mapped at that quality with at most 10 bases clipped and at most 2% differences.
+13. **Second reads of poor quality are in the data,** and stage 0 keeps them. Second reads that are only somewhat better than those that failed do map. When the disagreements with the genome are measured, they are counted for first and second reads apart, and by base quality.
+14. **The decoys are named as far as the database allows** (*What the decoys are*). The organism of the eight contigs is the fungus that is in nearly every library, and its rRNA genes are closest to *Phaeothecoidea*. Still open: its species, and what the decoys without a match are. Neither is needed for calling, because nothing is called on a decoy.
+15. **The 1,809 differences between the duplicate contigs and what they repeat are a test set** for the accuracy of the assembly and for the correction step.
+16. **The findings go to the next version of the assembly.** The false copies on chromosomes 3 and 5, the two contigs that belong in their place, and the smaller cases have been passed on. When the assembly changes, this stage is run again from the new files (next section).
 
 ## How to re-run with a new genome
 
@@ -1208,8 +1651,8 @@ The assembly will be improved, and this stage will then be run again from the ne
 
 - **No rule or script names a sequence or a position.** Which contigs are left out, which stretches are masked and which are excluded all follow from rules applied to the files.
 - **Every threshold is in `config.yaml`**, with a comment that says what it does.
-- **Every decision is written to a table with its reason** (`duplicate_contigs.tsv`, `masked_regions.tsv`, `excluded_regions.tsv`, `excluded_after_mapping.tsv`).
-- **The rules are written out once, in words,** at the top of the script that applies them: `scripts/find_duplicates.py` for the duplicate contigs, `scripts/copies_candidates.py` and `scripts/decide_masks.py` for what is masked and what is excluded, `scripts/mapping_depth_checks.py` and `scripts/mapping_exclusions.py` for the checks of the mapping and what they add to the excluded stretches.
+- **Every decision is written to a table with its reason** (`duplicate_contigs.tsv`, `masked_regions.tsv`, `excluded_regions.tsv`, `excluded_after_mapping.tsv`, `excluded_after_decoys.tsv`, and for the decoys `unmapped_contigs_neither.tsv.gz`).
+- **The rules are written out once, in words,** at the top of the script that applies them: `scripts/find_duplicates.py` for the duplicate contigs, `scripts/copies_candidates.py` and `scripts/decide_masks.py` for what is masked and what is excluded, `scripts/mapping_depth_checks.py` and `scripts/mapping_exclusions.py` for the checks of the mapping and what they add to the excluded stretches, `scripts/unmapped_contigs.py` for the decoys, `scripts/decoy_exclusions.py` for what the mapping with decoys adds to the excluded stretches.
 
 **What the workflow expects of the genome files:**
 
@@ -1224,9 +1667,9 @@ The assembly will be improved, and this stage will then be run again from the ne
 
 1. **Keep the old state.** Commit, and tag the commit (for example `genome-v1`), so that the old report and its tables can be found again. The new run overwrites the files of `report_files/`.
 2. **Set the new files.** Put them in `raw_data/` under new names, and set them in `stage_01_genome/config.yaml` (`reference.parts` and `unassigned.fasta`) and in `stage_00_read_qc/config.yaml` (`genome`, and `genome_bp`, the summed length of the two haplotype files).
-3. **Give the two references new names** (`reference.unmasked` and `reference.name`, for example `round2` and `round3`), so that the old references and what was mapped to them are not overwritten.
+3. **Give the three references new names** (`reference.unmasked`, `reference.name` and `unmapped.decoy_reference`, now `round0`, `round1` and `round2`), so that the old references and what was mapped to them are not overwritten. The results of the unmapped reads are kept in a folder named after `reference.name`, so they are not overwritten either.
 4. **Move the results that depend on the genome out of the way:** the folders `contigs/`, `unplaced/`, `duplicates/` and `copies/` of `results/stage_01_genome/`. Keep `blastdb/` and `taxdump/`, which do not depend on the genome and take 319 GB.
-5. **Run the targets in the order of *How to reproduce it*,** from `contigs` to `reference`, and look at each before starting the next. Then come `mapping` and `mapping_report`. Stage 0 comes first only for its `mash` target, which compares the reads with the assembly. Its trimmed reads do not depend on the genome.
+5. **Run the targets in the order of *How to reproduce it*,** from `contigs` to `reference`, and look at each before starting the next. Then come `mapping` and `mapping_report`, and then the targets of the decoys, from `unmapped_reads` to `mapping_decoys_report`, with `unmapped_names` and `unmapped_left` last. The decoys are assembled anew from the reads that do not map to the new reference: the old decoys are not carried over. Stage 0 comes first only for its `mash` target, which compares the reads with the assembly. Its trimmed reads do not depend on the genome.
 6. **Check each step** (table below).
 7. **Rewrite this report from the new report files.** Every number in it is in a file of `report_files/` that its section names. The sequence names and positions in the text describe the present assembly.
 
@@ -1249,6 +1692,20 @@ The assembly will be improved, and this stage will then be run again from the ne
 | | check 2 | The measured runs of odd depth are mostly those of the forecast |
 | | check 5, `mapping_leaf_check.tsv` | Every library in use agrees with its branch. One that does not is looked at, and goes into `config/libraries_not_used.tsv` if it is not a leaf of that branch. `mapping_report` is then run again |
 | | `excluded_after_mapping_summary.txt` | The mapping adds little to the excluded stretches |
+| `unmapped_reads` | `unmapped_reads_summary.txt` | The counts agree with `samtools flagstat` in every library |
+| `unmapped_describe` | `unmapped_contigs_<assembly>_summary.txt`, part 3 | Few or no contigs of the assembly `neither` copy the reference. If many do, look at why before going on |
+| | part 4 | What the rule for decoys leaves out, and what other length cuts would give |
+| `decoy_reference` | The rule `build_decoy_reference` | It stops with an error unless the reference with decoys begins with the mapping reference, byte for byte |
+| `decoy_trial` | `results/stage_01_genome/qc/map/<reference with decoys>/compare_<mapping reference>/trial/` | Two libraries first: no read lost, and no read that had mapped perfectly is on a decoy |
+| `mapping_decoys_report` | `decoys_mapping_summary.txt`, part 1 | Every library keeps its reads. Of the reads that moved from the reference to a decoy, none or nearly none had mapped perfectly or well |
+| | parts 3 and 4 | Few windows lose depth, and those that do lose reads of low mapping quality |
+| | `excluded_after_decoys_summary.txt` | Rule E7 adds little to the excluded stretches. If it adds much, the decoys draw reads from the plant: look at which decoys before going on |
+| | `mapping_<reference with decoys>_against_<mapping reference>.txt` | Every check of the first mapping gives the same rows and the same verdicts |
+| `unmapped_names` | `unmapped_contigs_<assembly>_names_summary.txt`, part 8 | No decoy has reads from every library, spread evenly, at the depth of the plant. One that does is sequence of the plant that the assembly lacks |
+| | part 2 | Few decoys are of class `plant`, and their best matches are not eucalypts |
+| | part 10 | The share of the reads on decoys that had mapped to the plant as a proper pair at mapping quality 30 or more. These are the reads that only a filter on clipping keeps out, for organisms without a decoy |
+| `unmapped_left` | `unmapped_one_quality_summary.txt` | Nearly all reads that did not map while their mate did are of low quality. If many are of good quality, sequence of the plant may be missing from the assembly |
+| | `unmapped_left_sample_summary.txt`, part 3 | No organism with a genome in the database holds a large share of the reads that are left. If one does, look at it before going on. No genome from a database is among the decoys: for human DNA that was decided on 14 December 2026 (*What still does not map*) |
 
 **Settings that depend on the genome or on the data:**
 
@@ -1264,10 +1721,17 @@ The assembly will be improved, and this stage will then be run again from the ne
 | `mapping_report.leaf_difference` | 0.25 | Between the largest difference of a leaf that agrees with its branch (0.21) and the smallest difference that counted against a leaf (0.27) | The leaves are shallower, or the stretches change |
 | `mapping_report.stays_min_mapq30` | 0.7 | The same number as `copies.run_low`: a copy that stays with less confident depth than this is treated like a run of low depth | |
 | `mapping_report.exclusion_rules` | E4, E5, E6 | The three rules that add to the excluded stretches after the mapping | A rule is to be switched off |
+| `unmapped.decoy_set` | `neither` | The assembly of the pairs of which neither end mapped holds no plant sequence, and its decoys catch more reads | Part 3 of its summary shows copies of the reference |
+| `unmapped.decoy_min_bp` | 500 | No contig copies the reference at any length, and short contigs catch a third more reads | The mapping with decoys shows well-mapped reads moving to decoys |
+| `unmapped.stretch_threshold`, `unmapped.exclusion_rules` | 0.05, E7 | A stretch that lost this share of single-copy depth to the decoys is not used. It is six times the largest change among 99.98% of the windows (0.008) | Rule E7 is to be switched off, or depth is much lower and windows are noisier |
+| `unmapped.trial_libraries` | MMEA, MMQB | The libraries with the fewest and the most unmapped reads | Take the two extremes of `unmapped_reads.tsv` |
+| `unmapped.adapters` | Illumina TruSeq | The adapters of these libraries | The libraries were made with another kit |
+| `unmapped.second_search_min_len` | 5,000 | The slower search is run on the windows without a match of contigs of this length or more only: 6.1 of 72.6 Mbp | There are far fewer decoys, and all of them can be searched |
 
 **Three cautions for the mapping.**
 
-- **A change to what the masks depend on maps everything again.** Snakemake repeats a job when its script or its command has changed. `scripts/copies_lib.py`, `scripts/decide_masks.py` and the rules that map the probe lead to the masked stretches, so a change to any of them rebuilds the mapping reference and maps all libraries again (5.5 hours). That is why the rules E4 to E6 are in a script of their own. Run `snakemake -n` before any real run and read what it plans.
+- **The decoys depend on the data, not only on the genome.** Which DNA is not the plant's depends on the leaves that were sequenced, so numbers of this report such as 92,020 decoys will change with a new genome only as far as the unmapped reads change.
+- **A change to what the masks depend on maps everything again.** Snakemake repeats a job when its script or its command has changed. `scripts/copies_lib.py`, `scripts/decide_masks.py` and the rules that map the probe lead to the masked stretches, so a change to any of them rebuilds the mapping reference and maps all libraries again, twice (5.5 and 6 hours). The same holds for `scripts/unmapped_contigs.py` and the rules before it, which lead to the decoys: a change there maps all libraries again to the reference with decoys. That is why the rules E4 to E6, and everything that only describes the decoys, are in scripts of their own. Run `snakemake -n` before any real run and read what it plans.
 - **The libraries that are not used do not follow from the genome.** `config/libraries_not_used.tsv` stays as it is. The library in it is mapped all the same, so that the check that shows why it is left out can be repeated.
 - **Mismatches per read cycle** need `samtools stats --ref-seq`, which the `mapping` target does not use. The `mapping_report` target runs it as a pass of its own. At a full re-run the two can be joined.
 
@@ -1291,6 +1755,18 @@ The assembly will be improved, and this stage will then be run again from the ne
 | `scripts/duplicate_origin.py` | Where the duplicates come from, and the read pairs in the wrong library. Its first lines give the reasoning |
 | `scripts/mapping_figures.py` | The four figures of *Mapping all libraries* |
 | `scripts/depth_lib.py` | Used by the mapping scripts: windows, single-copy depth and runs. It repeats two functions of `copies_lib.py`, so that a change here does not map everything again |
+| `scripts/unmapped_reads_table.py` | The reads that did not map, per library, with the check against `samtools flagstat`, and where the mapped ends of the half-mapped pairs sit |
+| `scripts/unmapped_contigs.py` | One row per contig assembled from the unmapped reads, the two tests for copies of the reference, and the rule for decoys. Its first lines state the rule and describe every column |
+| `scripts/unmapped_contig_names.py` | What the contigs are: the class of each from its BLAST matches, its rRNA matches, and the class `adapter`; the reads of every library on each class; where the reads on the decoys were in round 1; the decoys tied to a place in the reference. Its first lines define the classes |
+| `scripts/decoys_classes_figure.py` | The figure of *What the decoys are* |
+| `scripts/blast_classes.py` | Used by the script above and the one below: the class of a BLAST match (plant, fungus, bacterium and so on) from BLAST's labels of the organism |
+| `scripts/unmapped_left_sample.py` | The sample of reads that do not map in round 2: the class of each read's best match, per library, and the estimate for all such reads |
+| `scripts/unmapped_one_quality.py` | The pairs with one end mapped: which end did not map, and the base quality of both |
+| `scripts/round_moved_library.py` | For one library: the reads that are on a decoy in round 2, and where each was in round 1. Its first lines define perfect, good and poor |
+| `scripts/round_compare.py` | The two rounds compared: reads per library, and depth in every window. Its first lines describe every column |
+| `scripts/round_tables_diff.py` | Sets the tables of the same checks in the two rounds against each other, row by row |
+| `scripts/decoy_exclusions.py` | The rule E7: what the mapping with decoys adds to the stretches that are not used. Its first lines state the rule |
+| `scripts/decoys_figures.py` | The figure of *What the decoys changed* |
 | `scripts/check_blast_db.py` | Compares the local BLAST databases with the published copy |
 | `scripts/blast_summary.py` | Summary of the BLAST searches of the other-organism contigs |
 | `scripts/unplaced_blast_summary.py` | Summary of the BLAST searches of the unplaced and of the unassigned contigs, per window and per contig. Its first lines describe the columns of its tables |
@@ -1307,7 +1783,7 @@ The assembly will be improved, and this stage will then be run again from the ne
 | `report_files/masked_regions.tsv` | One row per masked stretch: where, the rule, the copy that stays, how much the two differ, copies in the tree, and the reason in words. In all tables of *Copy number*, `start` and `end` are as in a BED file |
 | `report_files/masked_regions.bed` | The masked bases. The mapping reference is made from this file |
 | `report_files/excluded_regions.tsv` | One row per excluded stretch and rule, with the reason in words |
-| `report_files/excluded_regions.bed` | The excluded bases as decided before the mapping, merged, without what is masked. `excluded_regions_final.bed` (below) is the list with what the mapping added |
+| `report_files/excluded_regions.bed` | The excluded bases as decided before the mapping, merged, without what is masked. `excluded_regions_final.bed` (below) is the list with what the two mappings added |
 | `report_files/near_identical_pairs.tsv` | The 62 pairs: the two stretches, how much they differ, whether each touches a gap or a sequence end, depth, copies in the tree, and the decision |
 | `report_files/pieces_between_gaps.tsv` | The 12 pieces: what matches each, whether it is a duplicate, depth, and the decision |
 | `report_files/duplicate_contigs_depth.tsv` | The depth test of the 274 left-out duplicates: the stretch that each repeats, its depth, copies in the tree, and the decision |
@@ -1328,9 +1804,28 @@ The assembly will be improved, and this stage will then be run again from the ne
 | `report_files/mapping_branch_stretches_windows.tsv` | The seven stretches and their flanks in 10 kb windows: relative depth of every branch |
 | `report_files/mapping_depth_summary.txt` | Every number quoted in the five depth parts of *Mapping all libraries* |
 | `report_files/excluded_after_mapping.tsv`, `report_files/excluded_after_mapping_summary.txt` | The stretches that rules E4 to E6 add, each with its reason, and the totals |
-| `report_files/excluded_regions_final.tsv`, `report_files/excluded_regions_final.bed` | All excluded stretches, rules E1 to E6: one row per stretch and rule, and merged. The later stages use the BED file |
+| `report_files/excluded_regions_round1.tsv`, `report_files/excluded_regions_round1.bed` | The excluded stretches after the first mapping, rules E1 to E6: one row per stretch and rule, and merged |
+| `report_files/excluded_after_decoys.tsv`, `report_files/excluded_after_decoys_summary.txt` | The stretches that rule E7 adds after the mapping with decoys, each with its reason, and the totals |
+| `report_files/excluded_regions_final.tsv`, `report_files/excluded_regions_final.bed` | All excluded stretches, rules E1 to E7: one row per stretch and rule, and merged. The later stages use the BED file |
 | `report_files/duplicate_origin_libraries.tsv`, `report_files/duplicate_origin_runs.tsv`, `report_files/duplicate_origin_summary.txt` | Copies per library and where their clusters were, read pairs in the wrong library per run, and every number quoted in *Where the duplicates come from* |
 | `report_files/mapping_libraries.png`, `report_files/mapping_stays.png`, `report_files/mapping_depth.png`, `report_files/mapping_branches.png` | The four figures of *Mapping all libraries* |
+| `report_files/unmapped_reads.tsv`, `report_files/unmapped_mapped_ends.tsv`, `report_files/unmapped_reads_summary.txt` | The reads that did not map in round 1, per library; the mapped ends of the half-mapped pairs per part of the reference; and every number quoted in *The reads that did not map* |
+| `report_files/unmapped_contigs_neither_summary.txt`, `report_files/unmapped_contigs_either_summary.txt` | Every number quoted in *Two assemblies* and *The decoys*, for each assembly, with what other length cuts would give |
+| `report_files/unmapped_contigs_neither.tsv.gz` | One row per contig of the assembly that gives the decoys (92,160): length, GC, low complexity, rRNA genes, reads per kind, depth, libraries and branches with reads, the place its reads are tied to, the copy tests, and whether it is a decoy. The decoy `umr_<number>` is the contig `neither_<number>` |
+| `report_files/unmapped_contigs_neither_adapter.tsv` | The adapter sequences found in the contigs: contig, adapter, strand and position |
+| `report_files/unmapped_contigs_neither_names.tsv.gz` | One row per contig searched (92,160): its class, the windows matched by each search, group and organism of the best match, identity, organelle, adapter, rRNA match, the reads on it in round 2, and how many of them had mapped in round 1 |
+| `report_files/unmapped_contigs_neither_names_by_library.tsv` | One row per library: its reads on the decoys of each class, and the same per million of its reads |
+| `report_files/unmapped_contigs_neither_names_summary.txt` | Every number quoted in *What the decoys are* |
+| `report_files/decoys_classes.png` | The figure of *What the decoys are* |
+| `report_files/unmapped_left_sample.tsv`, `report_files/unmapped_left_sample_summary.txt` | The sample of reads that do not map in round 2, per library and kind: reads by the class of their best match; and every number quoted in *What still does not map* about the sample |
+| `report_files/unmapped_one_quality.tsv`, `report_files/unmapped_one_quality_summary.txt` | The pairs with one end mapped, per library: how often the end that did not map is read 2, and base quality and GC of both ends; and the numbers quoted |
+| `report_files/reference_round2.tsv` | Sequences, bases and N in each part of the reference with decoys |
+| `report_files/decoys_libraries.tsv` | One row per library: reads and unmapped reads in both rounds, reads on decoys by where they were in round 1 and how they had mapped, split pairs, and depth of the chromosomes in both rounds |
+| `report_files/decoys_changed_windows.tsv.gz`, `report_files/decoys_changed_stretches.tsv` | The windows whose pooled depth changed by 0.02 of single-copy depth or more, and the stretches that lost 0.05 or more |
+| `report_files/decoys_mapping_summary.txt` | Every number quoted in *What the decoys changed* |
+| `report_files/decoys_libraries.png` | The figure of *What the decoys changed* |
+| `report_files/mapping_round2_libraries.tsv`, `report_files/mapping_round2_branches.tsv`, `report_files/mapping_round2_summary.txt`, `report_files/mapping_round2_depth_summary.txt` | The tables and summaries of *Mapping all libraries*, made again from round 2 |
+| `report_files/mapping_round2_against_round1.txt` | Every check table of round 2 against the one of round 1: rows in both, and the largest change of every column |
 | `report_files/blast_databases.tsv` | The BLAST databases: version, files, size, sequences and bases, published and found |
 | `report_files/other_organism_blast.tsv` | The ten best database sequences for each other-organism contig in each search, with organism, class, order and family |
 | `report_files/other_organism_blast_summary.txt` | Every number quoted in *Naming the other organism* |

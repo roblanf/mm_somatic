@@ -1,0 +1,70 @@
+Assembly `either` of the reads that did not map: summary
+========================================================
+
+1. The contigs
+   contigs 139,004; bases 138,175,312; longest 167,754; N50 949; GC 48.9%
+   marked as a closed circle by MEGAHIT: 103
+   by length:            contigs        bases   reads neither   reads one_unmapped   reads one_mapped
+   0 to 999              109,462   72,551,071       2,333,184              116,638          1,938,575
+   1,000 to 1,999         22,351   29,438,323       1,157,002               17,810            285,225
+   2,000 to 4,999          5,443   15,537,748       1,040,040                5,772             47,713
+   5,000 to 9,999          1,079    7,323,062         726,246                2,863             65,123
+   10,000 and more           669   13,325,108       1,678,754                6,443            285,225
+
+2. Reads that map back to the contigs, % of the collected reads of that kind (all libraries together)
+                                      neither   one_unmapped   one_mapped
+   all contigs                          62.73           2.55        44.74
+   contigs of 500 bases or more         62.73           2.55        44.74
+   decoys                               54.56           0.62         0.72
+   collected: 11,056,188 reads of kind neither, 5,860,548 of kind one_unmapped and as many of kind one_mapped
+   per library, reads of kind neither on the decoys, % of its reads of that kind: median 59.8, lowest 4.1 (MMNC), highest 84.9 (MMKA)
+   forecast for the next round of mapping: 6,068,328 of the 16,916,736 reads that did not map (35.9%) map to the decoys
+
+3. Copies of reference sequence
+   copy piece: at least 100 bases aligned with no more than 2% differences
+   contigs with a copy stretch: 52,993 of 139,004; bases in copy stretches: 35,145,439 (25.4% of all bases)
+   contigs that are a copy for 90% or more: 42,899; for 10% to 90%: 10,071; below 10% but some: 23
+   by the part of the reference that most of a contig's copy pieces map to:
+     dec      contigs   26,936   bases in copy stretches   17,607,745
+     vir      contigs   25,988   bases in copy stretches   16,947,211
+     mito     contigs       35   bases in copy stretches      443,103
+     pltd     contigs        5   bases in copy stretches      134,694
+     una      contigs       28   bases in copy stretches        7,159
+     phix     contigs        1   bases in copy stretches        5,527
+   duplicates by the rule for contigs outside the chromosomes (at least 90% matched at no more than 1% divergence): 14,542 contigs, 10,126,674 bases
+   pieces that map to the reference at all: 723,527 of 2,833,498 (25.5%)
+
+4. The rule for decoys
+   decoys: 86,010 contigs, 101,264,620 bases, of which 29,048 are masked as copy stretches (101,235,572 left)
+   decoys with a masked stretch: 122
+   left out, short                        0 contigs             0 bases   reads neither          0
+   left out, duplicate               14,542 contigs    10,126,674 bases   reads neither      8,822
+   left out, low_complexity             131 contigs       111,158 bases   reads neither      8,893
+   left out, short_after_masking     38,321 contigs    26,672,860 bases   reads neither    885,807
+   what other values of --min-bp would give, the other rules unchanged:
+     at least     decoys         bases   reads neither on them, % of collected   reads one_unmapped, %
+          500     86,010   101,264,620                   54.56                                    0.62
+        1,000     25,762    60,137,540                   40.96                                    0.37
+        2,000      6,973    35,091,248                   31.11                                    0.22
+        5,000      1,711    20,023,484                   21.72                                    0.12
+
+5. The decoys: libraries and branches
+   decoys with reads from one library only: 4,964; from 2 to 9: 55,341; from 10 or more: 25,705; from all 48: 9
+   decoys of which one library holds 90% or more of the reads: 10,200 (8,565,242 bases)
+   bases of decoys by the library with most reads on them (ten largest):
+     MMQB     57,295,567
+     MMSC     16,059,638
+     MMQC      6,553,928
+     MMJC      6,181,775
+     MMQA      3,133,504
+     MMKA      2,023,708
+     MMKC      1,365,091
+     MMAC      1,016,988
+     MMBC        939,333
+     MMRC        832,854
+   decoys with rRNA genes: 109
+   depth of the decoys (reads of all libraries together): median 4.3, 5% 2.6, 95% 15.9
+   GC of the decoys: 5% 31.2, median 53.2, 95% 59.8
+
+6. Anchors: contigs whose reads have their mates in the reference
+   contigs with 10 or more anchored reads of which 80% or more have their mate in one window of 10 kb: 74 (467,274 bases); of them decoys: 70
