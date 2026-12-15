@@ -1,6 +1,6 @@
 # Stage 1: Genome
 
-Status on 14 December 2026: every part of this stage that is built has been run. The contigs outside the chromosomes have been checked, and the duplicates among them left out of the reference. The three libraries of one branch have been mapped as a probe. With their depth, the stretches that the reference holds more often or less often than the tree have been found, and each has been masked or listed as not to be used. The mapping reference is built, all 48 libraries are mapped to it, and the mapping has been checked. One library is no longer used. The reads that did not map have been assembled into decoys, and all libraries have been mapped a second time, to the reference with the decoys. The decoys have been named.
+Status on 15 December 2026: every part of this stage that is built has been run, except the last, which is running. The contigs outside the chromosomes have been checked, and the duplicates among them left out of the reference. The three libraries of one branch have been mapped as a probe. With their depth, the stretches that the reference holds more often or less often than the tree have been found, and each has been masked or listed as not to be used. The mapping reference is built, all 48 libraries are mapped to it, and the mapping has been checked. One library is no longer used. The reads that did not map have been assembled into decoys, and all libraries have been mapped a second time, to the reference with the decoys. The decoys have been named. Where the reads disagree with the reference has been measured, read by read and position by position. The reference has been corrected at 79,527 sites, by a rule decided on 15 December 2026 (*The reference, corrected*). The third mapping, of all libraries to the corrected reference, was started on 15 December 2026 and is running. It is not checked or described here yet.
 
 ## Summary
 
@@ -31,6 +31,24 @@ Status on 14 December 2026: every part of this stage that is built has been run.
 - **No decoy is sequence of the tree that the assembly lacks.** None has reads from every library, evenly, at the depth of the plant.
 - **What still does not map is of two kinds.** 6.0 million reads are second reads of poor quality whose mate maps: the plant's own, failed on the sequencer. 3.7 million are in pairs of which neither end maps. In a sample of those, 93% match nothing in the database and have the GC content of the decoys, and about 1% are human DNA, which is in 42 of the 48 libraries. No human genome is added as a decoy (*What still does not map*).
 - **Duplicates.** 2.6% of read pairs are copies of another pair. Most are made within a sequencing run. 0.44% were already in the tube, which does not settle whether the libraries are PCR-free. At most 0.16% of a library's read pairs come from another library of its run.
+- **Where the reads disagree with the reference has been measured** (*Where the reads disagree with the genome*). Every cutoff that the correction and the calling need is shown as a curve against what it keeps or changes. The cutoffs of the correction were decided from these curves. Those of the calling are open until the third mapping is measured (*What it means for the next steps*).
+- **Mapping quality, pairing and clipping together keep 90.3% of the reads.** Mapping quality decides most, and in steps: cutoffs of 1, 30 and 60 keep 95.0%, 92.1% and 79.7%. 97.8% of the reads have no clipped base. The clipped ones are 2.4% of the reads and bring errors far out of proportion.
+- **The reference has very few wrong bases.** In the 975 Mbp of normal depth, 115 substitutions have 90% or more of the reads against the reference.
+- **Its errors are runs of one base that are a base short,** the known weakness of Nanopore reads. At 145,523 runs most reads show another length, nearly always a longer one: a fifth of all runs of 10 bases, and half of all runs of 12.
+- **No single cutoff on the share of reads fits those runs,** because short reads lose bases in long runs too. At a run of 9 that is wrong in the reference, 97% of the reads agree on the longer run. At a run of 11 it is 90%, and at 14 it is 79%.
+- **The k-mers of the reads say the same without any mapping.** They confirm the wrong bases, and the runs of 9 to 12 at any share from 50% up. From 14 bases they cannot tell. By Merqury the reference has a quality value of 56.3, a measure that does not see the short runs.
+- **14,275 sites differ cleanly among branches,** and they are found here without a caller. They fall into the groups of branches that the changes in copy number gave. At 2,444 of them the reference has the allele of a minority of the branches, with groups that exclude each other: the reference is not the image of one stem. By the base changes, the reference has the mutated base at those sites.
+- **The disagreements are spread evenly** over the 22 chromosomes and along them. There is no region to set aside.
+- **The organelles have no wrong base, and the same short runs.** At 5,000 to 60,000 reads, the share of the reads that agree at a wrong run is what it is at 230 reads: it is the reads' error, and not a lack of depth. The mitochondrion differs among branches at 16 sites, mostly in the groups of the chromosomes. The chloroplast differs at none.
+- **The reference is corrected at 79,527 sites** (*The reference, corrected*). A site is changed if at least 90% of the reads do not show the reference, at least 50% agree on one alternative, and its depth is between a quarter and double the usual depth. Length changes in short repeats are left as they are. It is one rule for every kind of change, and for the organelles.
+- **Nearly all changes make a run of one base longer.** 78,935 are length changes in runs of one base, 421 are other insertions and deletions, and 171 are substitutions. The reference is 133,338 bp longer.
+- **The changes are spread evenly:** 69 to 84 per Mbp on every chromosome. The chloroplast has 10 and the mitochondrion 9.
+- **Everything about the correction is inferred from the reads.** A change is a site at which the reads pass the rule. Where stems differ, the corrected reference has the allele that most sampled stems show: at 71 of the 171 substitutions, one or two branches keep the old base.
+- **The new reference was checked three ways.** The changes were made a second time in separate code, with the same result. The chain file, which moves positions from the old reference to the new one, was tested with liftOver on 1.2 million positions. And the k-mers of the reads fit the new reference better: the quality value by Merqury went from 56.3 to 58.0, and more than a third of the runs of k-mers that the reads rarely have are gone.
+- **The lower limit on depth was lowered from a half to a quarter** after a first run. At half, 9,462 sites that pass both shares were left, most of them runs in ordinary sequence: beside a run fewer reads are counted, so these sites have a median depth of 0.74 of the usual depth. At a quarter, 675 are left (*The lower limit on depth*).
+- **200 changes lie beside a site that was left,** within 20 bases, although at least half of the reads do not show the reference there either. At 19 changes the new sequence has a k-mer that no read has, and all 19 are of that sort. They are left as they are, and judged when the calls are made.
+- **Changes in long runs cannot be checked.** 8,060 changes are in runs of 14 bases or more, which the k-mers cannot judge. 722 of them make the run shorter, the direction of the short reads' own error, among them 79 of the 82 in runs of 20 bases or more.
+- **All libraries are being mapped a third time,** to the corrected reference.
 
 ## What this stage does
 
@@ -53,14 +71,22 @@ Status on 14 December 2026: every part of this stage that is built has been run.
 | Mapping with decoys, checked | `mapping_decoys_report` | What the decoys changed, read by read and window by window, what that adds to the stretches that are not used, and the checks of `mapping_report` again | Run, 14 December 2026 |
 | Naming the decoys | `unmapped_names` | Searches the contigs against `core_nt` and the fungal rRNA databases, gives each a class, and counts the reads of every library on each class | Run, 14 December 2026 |
 | What still does not map | `unmapped_left` | Searches a sample of the reads that do not map to the reference with decoys against `core_nt`, and measures the base quality of the reads that did not map while their mate did | Run, 14 December 2026 |
+| Reads, tallied | `read_classes` | Tallies every alignment of the mapping with decoys by everything a read filter could use, and every position where clipped reads pile up. Nothing is filtered | Run, 14 December 2026 |
+| Pileups | `pileups` | `bcftools mpileup` with the reads of each branch as one sample: on the whole nuclear genome under one setting of the read filters, and on a quarter of it under seventeen others | Run, 14 December 2026 |
+| Sites | `disagreement_sites` | The positions where the reads disagree with the reference: kind, share of the reads, what each branch says, depth, and the count at every cutoff | Run, 15 December 2026 |
+| Organelles | `organelles` | The same for the chloroplast and the mitochondrion, with their own depth limit, on all read pairs and on random shares of them | Run, 15 December 2026 |
+| K-mers | `kmers` | A check that does not go through the mapping: the 21-mers of all reads against the reference (meryl, Merqury, Merfin) | Run, 15 December 2026 |
+| Pileups for the correction | `correction_pileups` | `bcftools mpileup` on the whole of the two haplotypes and on the organelles, with the reads that the rule of the correction counts | Run, 15 December 2026 |
+| Correction | `correction` | Applies the rule, makes the changes, writes the chain file, and checks the corrected reference: against a second making of the changes, with liftOver, and with the k-mers of the reads | Run, 15 December 2026 |
+| Mapping to the corrected reference | `mapping_corrected` | Maps all libraries to the corrected reference, with the rules of `mapping` | Started 15 December 2026, running |
 | BLAST databases | `blast_db_check` | Fetches NCBI's `core_nt` and five small BLAST databases (319 GB), and compares every file with the published copy | Run, 12 December 2026 |
 | Naming the other organism | `blast_contigs` | Searches the eight contigs of the other organism against `core_nt` and against the mitochondrial reference genomes, and looks up the class, order and family of what they match | Run, 12 December 2026 |
 | Unplaced contigs | `blast_unplaced` | Searches the 171 unplaced contigs of the two haplotypes against `core_nt` in 10 kb windows, to see whether any of them is not plant | Run, 12 December 2026 |
 | Unassigned contigs | `blast_unassigned` | The same search for all 117 unassigned contigs, and one table of all 288 contigs outside the chromosomes | Run, 12 December 2026 |
 
-The first fifteen parts build on each other and are run in this order. The naming of the decoys, the part on what still does not map and the four BLAST parts describe sequence that is not the plant's, and do not change the reference.
+The first fifteen parts build on each other and are run in this order. The naming of the decoys, the part on what still does not map and the four BLAST parts describe sequence that is not the plant's, and do not change the reference. The five parts from `read_classes` to `kmers` measure where the reads disagree with the reference. They read the alignments of the mapping with decoys and change nothing. `correction_pileups` and `correction` make the corrected reference from the same alignments, and `mapping_corrected` maps all libraries to it.
 
-Later parts of this stage will be added here as they are built: correcting the genome where the short reads consistently disagree with it, mapping all libraries to the corrected genome, and masking repeats.
+Later parts of this stage will be added here as they are built: the checks of the third mapping, the same measurements on it, and masking repeats.
 
 **Background.** The genome of the Meelup Mallee was assembled from Nanopore reads into two *haplotypes*, one from each parent species: the *decipiens*-like haplotype (`dec`) and the *virginea*-like haplotype (`vir`). Each has 11 chromosomes and some unplaced contigs. 117 contigs could not be assigned to either parent and were left out of both (*unassigned contigs*). We expected them to be sequence that is missing from the haplotypes, and planned to add them to the mapping reference as *decoys*: sequences that are not analysed, but give reads from them a correct place to map, so that those reads are not forced onto a chromosome. This stage first checks what the 117 contigs are.
 
@@ -124,6 +150,30 @@ snakemake -s stage_01_genome/Snakefile --cores 32 unmapped_names
 # what still does not map, a sample searched (needs the BLAST databases): 102 jobs
 snakemake -s stage_01_genome/Snakefile --cores 32 unmapped_left
 
+# every alignment tallied, and the positions where clipped reads pile up: 51 jobs
+snakemake -s stage_01_genome/Snakefile --cores 40 read_classes
+
+# the pileups, central setting on the whole genome and seventeen others on a quarter: 3,654 jobs
+snakemake -s stage_01_genome/Snakefile --cores 48 --resources merge=8 pileups
+
+# the sites, described: 7 jobs
+snakemake -s stage_01_genome/Snakefile --cores 8 disagreement_sites
+
+# the organelles: 12 jobs
+snakemake -s stage_01_genome/Snakefile --cores 8 --resources merge=1 organelles
+
+# the k-mers of the reads against the reference, with its own software: 58 jobs
+snakemake -s stage_01_genome/Snakefile --cores 40 kmers --sdm conda
+
+# the pileups for the correction, the two haplotypes and the organelles: 1,165 jobs
+snakemake -s stage_01_genome/Snakefile --cores 48 --resources merge=8 correction_pileups
+
+# the corrected reference, the chain file and the checks, with their own software: 16 jobs
+snakemake -s stage_01_genome/Snakefile --cores 48 correction --sdm conda
+
+# all libraries mapped to the corrected reference: 291 jobs
+snakemake -s stage_01_genome/Snakefile --cores 48 mapping_corrected --config 'threads={"bwa": 20, "sort": 4, "samtools": 8}'
+
 # local BLAST databases, 319 GB: 2 jobs
 snakemake -s stage_01_genome/Snakefile --cores 8 blast_db_check
 
@@ -139,7 +189,10 @@ snakemake -s stage_01_genome/Snakefile --cores 40 blast_unassigned
 
 - **Job counts** are for the commands run in this order. A command also runs any earlier step that it needs and that has not been run.
 - **The probe's thread setting** lets two mapping jobs run at once on 40 cores. The default in `config.yaml` (22 threads for bwa-mem2) is for the mapping of all libraries on 52 cores; on 48 cores it was run with 20, which again gives two mapping jobs at once. The number of threads does not change the result. On the command line the target comes before `--config`.
-- **On our server** each command is prefixed with `numactl --physcpubind=48-87 --preferred=0`, which holds it to 40 cores of one CPU socket, and the two mapping commands with `numactl --cpunodebind=0 --preferred=0`.
+- **On our server** each command is prefixed with `numactl --physcpubind=48-87 --preferred=0`, which holds it to 40 cores of one CPU socket, and the three mapping commands and the two of the correction with `numactl --cpunodebind=0 --preferred=0`.
+- **`--resources merge=8`** lets at most eight jobs read the CRAM files of all libraries at once. Each of them merges the alignments of one 2 Mbp chunk, and every setting of the read filters then reads that one file.
+- **The `kmers` and `correction` targets build their software themselves** (`--sdm conda`): both from `stage_01_genome/envs/kmers.yaml`, and `correction` also from `stage_01_genome/envs/liftover.yaml`. On the command line the target comes before `--sdm`.
+- **`correction_pileups` merges the alignments of every chunk again** (548 of its jobs), because the merged files of the `pileups` target are deleted when that target is done.
 
 **Inputs**, all set in `stage_01_genome/config.yaml`:
 
@@ -159,7 +212,7 @@ snakemake -s stage_01_genome/Snakefile --cores 40 blast_unassigned
 
 The assembly files are described in `notes/mm_genome_summary.md`.
 
-**Software:** minimap2 2.31, Mash 2.3, barrnap 0.9, tidk 0.5.0, BLAST 2.17.0, TaxonKit 0.20.0, bedtools 2.31.1, SeqKit 2.14.0, samtools 1.24, gfastats 1.3.11, bwa-mem2 2.3, mosdepth 0.3.14, MEGAHIT 1.2.9, Snakemake 9.27.2 and Python 3.14 with pandas, NumPy and Matplotlib, all pinned in `environment.yml`. The mapping part also uses MultiQC 1.35.
+**Software:** minimap2 2.31, Mash 2.3, barrnap 0.9, tidk 0.5.0, BLAST 2.17.0, TaxonKit 0.20.0, bedtools 2.31.1, SeqKit 2.14.0, samtools 1.24, gfastats 1.3.11, bwa-mem2 2.3, mosdepth 0.3.14, MEGAHIT 1.2.9, Snakemake 9.27.2 and Python 3.14 with pandas, NumPy and Matplotlib, all pinned in `environment.yml`. The mapping part also uses MultiQC 1.35. The pileups use bcftools 1.24, also pinned there. The k-mer part uses meryl 1.4.2, Merqury 1.4.1, Merfin 1.1 and GenomeScope 2.1.0, pinned in `stage_01_genome/envs/kmers.yaml`: installed beside the other tools they would bring their own awk and sed, which every other rule would then use. The correction uses bcftools and SeqKit, and tests its chain file with UCSC liftOver 502, pinned in `stage_01_genome/envs/liftover.yaml`.
 
 **Outputs:** alignments, sketches, the references, the mapped reads (one CRAM file per library and round, 91 GB for each round), the assemblies of the unmapped reads and logs go to `results/stage_01_genome/`, which is not tracked by git. The small tables and the figures used in this report go to `stage_01_genome/report_files/`, which is tracked.
 
@@ -183,6 +236,14 @@ The assembly files are described in `notes/mm_genome_summary.md`.
 | `mapping_decoys_report` | 16 minutes | 48 | Looking up, in the CRAM file of round 1, every read that is on a decoy in round 2. The tables alone take 6 minutes on 8 cores |
 | `unmapped_names` | 6 hours 50 minutes | 32 | megablast of the 93,155 windows (107 Mbp) took 2 hours 19 minutes, and the second search of 1,009 windows (6.1 Mbp) 4 hours 30 minutes. The tables and the figure take 1 minute |
 | `unmapped_left` | 12 minutes | 32 | 6 minutes to draw the sample from the 48 CRAM files, 4.5 minutes for megablast of the 28,800 reads (with the database already in memory), 1 minute for the base qualities |
+| `read_classes` | 42 minutes | 40 | One pass over each CRAM file. The tables and figures alone take 2 minutes |
+| `pileups` | 43 minutes for the central setting, 2 hours 11 minutes for the seventeen others | 34, then 30 | Merging the alignments of each chunk once, then `bcftools mpileup` under every setting |
+| `disagreement_sites` | 3 minutes | 6 | Reading the pileups of all settings |
+| `organelles` | 3 hours 20 minutes | 2 | The two pileups of all read pairs, 1 hour 55 minutes and 1 hour 13 minutes: one process each, at up to 80,000 reads per position. The rest takes 12 minutes |
+| `kmers` | 3 hours | 16 to 24 | 2 hours 36 minutes to count the k-mers of the 47 libraries, two at a time. Then 8 minutes to add them up, 4 minutes for Merqury, 10 minutes per haplotype for the count at every position, 2 minutes for Merfin |
+| `correction_pileups` | 43 minutes | 48 | Merging the alignments of each chunk, then `bcftools mpileup` on each |
+| `correction` | 15 minutes | 48 | The k-mers of the reads in the new reference: 10 minutes per haplotype for the count at every position, 3.5 minutes for Merqury. Applying the rule, making the changes and checking the new reference take 1.5 minutes |
+| `mapping_corrected` | running | 48 | |
 
 Fetching the BLAST databases took 57 minutes in 8 streams, and checking them 1.5 minutes. The BLAST of the eight contigs of the other organism took 19 minutes on 32 threads. The searches of the contigs outside the chromosomes took:
 
@@ -2107,6 +2168,245 @@ The numbers are in [`report_files/organelles_summary.txt`](report_files/organell
 - **What the differences in the mitochondrion are.** They are listed, and they follow the stems. Whether each is a change of one base or the edge of a rearrangement was not looked at.
 - **Sites that the pileup does not list.** A position is listed with 5 reads and 2% of the reads against the reference. That is far below any cutoff for the correction, and it is not a rule for calling.
 
+## The reference, corrected
+
+The reference of round 2 was changed at the sites where the short reads of the tree consistently show another sequence. The result is the reference of round 3 (`results/stage_01_genome/ref/round3/ref.fa`). The rule was decided on 15 December 2026, from the measurements of the section above. All libraries are mapped to the new reference next.
+
+**Everything here is inferred from the reads.** A *change* is a site at which the reads pass the rule below. The corrected reference is the sequence that most reads of the sampled branches show. Where the stems differ, it now carries the allele that most of the sampled stems have. That is not the sequence of the stem that was assembled, and it is not known to be the sequence that the tree started from.
+
+### The rule
+
+A site is changed to its alternative if all of this holds:
+
+1. At least **90%** of the reads counted at the site do not show the reference.
+2. At least **50%** of them show the alternative, and no other allele has as many reads.
+3. The site is a substitution, a length change in a run of one base, or another insertion or deletion. Length changes in short repeats are left as they are.
+4. The depth of the site is between **a quarter and double** the usual depth.
+5. It does not touch the same bases of the reference as another site that passes.
+
+The words are those of the measurement (*Where the reads disagree with the genome*):
+
+- **A site** is one position of the pileup, with the alternative that most reads show there. A substitution and an insertion or deletion at the same position are two sites.
+- **The reads counted** are the reads that map as a proper pair with at most 10% of the read clipped, at any mapping quality. A base counts from base quality 20.
+- **The depth of a site** is the number of reads counted as a base at its position. For an insertion or deletion that is the base before it, because fewer reads are counted for or against a length change than cover the place.
+- **The usual depth** is the median depth of the positions that are not N: of the 22 chromosomes for every sequence of a haplotype, and of the sequence itself for the chloroplast and each sequence of the mitochondrion.
+- **Two changes touch the same bases** if the records of the two changes overlap in the reference. The record of an insertion or deletion holds the base before it. Of such a group none is made.
+
+**What is corrected:** the chromosomes and the unplaced sequences of the two haplotypes, with the stretches that are excluded from calling, and the organelles. The masked stretches are N and have no reads. The unassigned contigs, PhiX and the decoys are copied as they are.
+
+**The decisions** (15 December 2026), each with the measurement that it rests on:
+
+| Question | Decision | Why |
+|---|---|---|
+| The share of reads at which the genome is changed | 90% against the reference, and 50% that agree on one alternative | At a run that is too short in the reference, the reads that do not show the reference spread over two or three lengths. Asking 90% for one of them leaves the longer runs uncorrected |
+| A rule of their own for runs of one base | No. One rule for every kind of change | A stricter cutoff does not make the changed runs more certain: the k-mers support the same share of them under every cutoff |
+| What the branches are asked | Nothing. A condition that no branch keeps the reference was looked at and left out | It adds a condition for little. *What the branches show*, below, says what that leaves in |
+| Depth | 0.25 to 2 times the usual depth | Limits that are multiplicative. The lower limit was 0.5 in a first run and was lowered the same day, because it cut into ordinary runs (*The lower limit on depth*, below) |
+| Length changes in short repeats | Left as they are | The k-mers do not support them. There is no point in changing something that we are unsure of into something else that we are unsure of |
+| The organelles | The same rule, with their own usual depth | The inverted repeat of the chloroplast has no read above mapping quality 0, so the reads are counted at any mapping quality |
+| Which reads are counted | Proper pairs with at most 10% of the read clipped, at any mapping quality | An arbitrary cutoff, and a round one. The list of sites hardly depends on it (*The read filters and the sites*). A cutoff on mapping quality was left out: where the reference is wrong the reads map less well, the organelles need it off, and it moves under 2% of the changes (*The correction and mapping quality*) |
+| The read filters for calling | Open until the third mapping | The reads of round 2 are clipped and misaligned around the runs that are corrected here |
+| Which stems the assembly came from | Not needed | The correction moves the reference towards the sequence that most sampled stems share, whichever stem was assembled |
+| Changes beside a site that was left | Made like any other | The genome and the reads will still hold errors, and not all can be found here. Such sites are judged when the calls are made (*The k-mers, before and after*) |
+| Changes that make a long run shorter | Made like any other, for now | One rule for every change. Nothing here can check them, and long runs are left out of calling. With the lower limit on depth at a quarter there are more of them, so this is looked at again (*What this cannot show*) |
+
+- **No cutoff on mapping quality is used for the correction.** The central setting of the measurement asked for mapping quality 30. Both were piled up on the whole genome, so the choice is one line of the config (`correction.reads`), and *The correction and mapping quality*, below, shows what it changes.
+
+### Method (correction)
+
+The rules are the last part of [`Snakefile`](Snakefile), and the numbers are in `config.yaml` under `correction`.
+
+- **The pileup.** `bcftools mpileup` with the options of the measurement (*Method* of the section above), with the reads counted as the rule says: the haplotypes in the 548 chunks of 2 Mbp, the organelles in pieces of 10 kb with their limit of 100,000 reads per position ([`scripts/correction_pileup.sh`](scripts/correction_pileup.sh)). Beside every insertion or deletion it also writes the depth of the base before it.
+- **The rule.** [`scripts/correction_sites.py`](scripts/correction_sites.py) applies the tests in the order above to every site at which at least half of the reads do not show the reference, and writes for each site which test it fails first. A site at which the reference is N is never changed.
+- **The changes.** `bcftools norm` writes every site that passes in its shortest form, and stops if an allele does not match the reference. [`scripts/correction_overlaps.py`](scripts/correction_overlaps.py) takes out the changes that touch the same bases. The plugin `bcftools +remove-overlaps` was tried for that first. On a test it missed an overlap at the last base of a deletion, and two records at one position.
+- **The new reference.** `bcftools consensus` makes the changes and writes the chain file. The rule stops unless it reports every change as made and none as left out.
+- **The checks,** the k-mers and the tables: [`scripts/correction_check.py`](scripts/correction_check.py), [`scripts/correction_kmers.py`](scripts/correction_kmers.py), [`scripts/correction_report.py`](scripts/correction_report.py).
+
+### What was changed
+
+**79,527 changes on 28 sequences.** 99.3% of them are length changes in runs of one base, and nearly all of those make the run longer. Every change is one record of [`report_files/correction_changes.vcf.gz`](report_files/correction_changes.vcf.gz), with the reads counted, the two shares, the depth, and what each branch shows.
+
+![Three panels. Left: changes in runs of one base by the length of the run, most at 10 and 11 bases. Middle: depth of the sites that pass the two shares, with the limits at 0.25 and 2. Right: changes per Mbp on each of the 22 chromosomes, between 69 and 84.](report_files/correction_changes.png)
+
+| Kind | Changes | Insertions | Bases inserted | Deletions | Bases deleted |
+|---|---|---|---|---|---|
+| Substitution | 171 | | | | |
+| Length change in a run of one base | 78,935 | 77,873 | 134,476 | 1,062 | 1,451 |
+| Other insertion or deletion | 421 | 279 | 557 | 142 | 244 |
+| All | 79,527 | 78,152 | 135,033 | 1,204 | 1,695 |
+
+- **The reference is 133,338 bp longer.** It had 1,178,753,104 bp and has 1,178,886,442. The 9,321,448 N are as they were ([`report_files/reference_round3.tsv`](report_files/reference_round3.tsv)).
+- **171 bases were replaced,** 170 of them on the chromosomes, which have 1,052 million bases that are not N.
+- **The runs are runs of A or T** (98.9%), with a median length of 11 bases in the old reference. 5% are shorter than 9 bases, and 95% have at most 14.
+- **Short runs were one base short, long runs two.** Up to 12 bases, most changed runs gain one base. From 13 bases, more gain two than one.
+
+| Length of the run in the old reference | Changes | One base longer | Two bases longer | Three or more longer | Shorter |
+|---|---|---|---|---|---|
+| Under 9 bases | 1,682 | 1,380 | 143 | 140 | 19 |
+| 9 to 12 | 61,048 | 38,042 | 13,211 | 9,601 | 194 |
+| 13 | 8,145 | 2,423 | 4,236 | 1,359 | 127 |
+| 14 to 19 | 7,978 | 1,144 | 4,873 | 1,318 | 643 |
+| 20 or more | 82 | 0 | 1 | 2 | 79 |
+
+The table by single lengths is [`report_files/correction_runs.tsv`](report_files/correction_runs.tsv).
+
+**How the sites fell out,** test by test ([`report_files/correction_funnel.tsv`](report_files/correction_funnel.tsv)):
+
+| Test, in the order of the rule | Sites left |
+|---|---|
+| At least half of the reads do not show the reference (the sites that were looked at) | 180,571 |
+| The reference is not N | 180,567 |
+| 90% of the reads do not show the reference | 82,150 |
+| 50% show one alternative | 81,596 |
+| Not a length change in a short repeat | 80,228 |
+| Depth at least a quarter of the usual depth | 79,553 |
+| Depth at most double the usual depth | 79,527 |
+| Does not touch another change | 79,527 |
+
+- **The usual depth is 237 reads** on the haplotypes, so the limits are 59 and 474 reads. It is 60,405 reads on the chloroplast, and 7,328, 8,262 and 6,163 on the three sequences of the mitochondrion ([`report_files/correction_usual_depth.tsv`](report_files/correction_usual_depth.tsv)).
+- **The two shares decide.** Of the 180,567 sites looked at, 81,596 pass both.
+- **1,368 length changes in short repeats** pass both shares and are left as they are.
+- **675 sites that pass both shares have less than a quarter of the usual depth,** and 26 have more than double. 153 of the 675 are substitutions: of the 335 substitutions that pass both shares, nearly half are at that depth.
+- **No change touches another,** so none was taken out for that ([`report_files/correction_overlaps.tsv`](report_files/correction_overlaps.tsv) has no rows).
+
+### The lower limit on depth
+
+The lower limit was half the usual depth in a first run, and was lowered to a quarter on the same day (15 December 2026). This is why.
+
+- **The first run made 70,740 changes and left 9,462 sites for low depth** that pass both shares. 9,167 of those were runs of one base.
+- **They were ordinary runs, not runs in stretches of odd depth.** The sites of the haplotypes that pass both shares have a median depth of 0.74 of the usual depth, not 1, and the class with most sites is 0.7 to 0.8 ([`report_files/correction_depth_of_sites.tsv`](report_files/correction_depth_of_sites.tsv)). 9,371 of the sites under 0.5 are in the haplotypes outside the stretches that are not used.
+- **Fewer reads are counted beside a run, the fewer the longer the run.** The median depth of the runs that pass both shares is 0.86 at a run of 9 bases, 0.75 at 11, 0.66 at 13 and 0.53 at 16. It also falls with the number of bases that the change adds or takes away: 0.83 for one base, 0.67 for two, 0.51 for five or more. So at a run, half the usual depth is not a sign of a stretch that the reference holds twice.
+- **What the limit is there for lies lower.** Sites at which the few reads present come from elsewhere show among the substitutions: 111 of the 335 that pass both shares are under 0.1 of the usual depth.
+
+What the k-mers of the reads say about the sites of each class of depth (Merfin, as in *The k-mers of the reads*; [`report_files/correction_depth_and_kmers.tsv`](report_files/correction_depth_and_kmers.tsv)):
+
+| Relative depth | Sites that pass both shares | Changed | Runs of 9 to 12 bases | Merfin keeps the alternative, of those it was asked about | Substitutions | Merfin keeps the alternative, of those it was asked about |
+|---|---|---|---|---|---|---|
+| Under 0.1 | 198 | no | 20 | 40.0% | 111 | 49.5% |
+| 0.1 to 0.25 | 477 | no | 232 | 51.1% | 42 | 71.4% |
+| 0.25 to 0.5 | 8,787 | yes, since the limit was lowered | 4,959 | 66.2% | 36 | 61.1% |
+| 0.5 to 2 | 70,740 | yes | 56,089 | 82.3% | 135 | 90.9% |
+| Over 2 | 26 | no | 6 | 3 of 3 | 11 | 27.3% |
+
+- **A limit of 0.25 takes in 8,787 of the 9,462 sites.** The k-mers support two thirds of the runs of 9 to 12 bases among them, against 82% of the runs that the first run changed. Part of that difference may be the test: Merfin judges with fewer k-mers where depth is low.
+- **The 675 sites under 0.25 stay as they are.** Among them, Merfin keeps the alternative at half of the runs of 9 to 12 bases that it was asked about (123 of 245).
+- **The upper limit stays at 2.** 26 sites are above it.
+- **The lower limit also let in long runs.** Of the 82 changes in runs of 20 bases or more, 71 have a depth between 0.25 and 0.5, and so have 2,312 of the 7,978 changes in runs of 14 to 19 bases. The k-mers cannot check runs of that length (*What this cannot show*, below).
+
+### Where the changes are
+
+![The 22 chromosomes, the decipiens-like ones on the left and the virginea-like ones on the right. Bars: length changes in runs of one base per Mbp, between about 50 and 100 everywhere, and none in the masked stretches. Marks below the bars: each substitution and each other insertion or deletion.](report_files/correction_chromosomes.png)
+
+| Where | Changes |
+|---|---|
+| Chromosomes, outside the stretches that are not used | 78,617 |
+| Chromosomes, in a stretch that is excluded from calling | 415 |
+| Unplaced sequences of the haplotypes | 476 |
+| Chloroplast | 10 |
+| Mitochondrion | 9 |
+
+- **The changes are spread evenly.** The chromosomes of the *decipiens*-like haplotype have 72.6 changes per Mbp that is not N, and those of the *virginea*-like haplotype 77.7. The lowest chromosome has 69.4 and the highest 83.9.
+- **Along the chromosomes too.** A window of 1 Mbp has a median of 75 changes. 5% of the windows have fewer than 52, and 95% have at most 98. The most is 126. Of the 1,050 full windows, 8 have no change, and 7 of those are masked or excluded for nine tenths of their length or more.
+- **Per sequence:** [`report_files/correction_by_sequence.tsv`](report_files/correction_by_sequence.tsv), with the length of every sequence before and after. Per window: [`report_files/correction_windows.tsv`](report_files/correction_windows.tsv). Positions in both are those of the old reference.
+
+### What the branches show at the changes
+
+The rule does not ask the branches. This is what that leaves in ([`report_files/correction_branches.tsv`](report_files/correction_branches.tsv)). A branch *agrees* if at least 90% of its reads show the alternative, *keeps the reference* if at least 90% show the reference, and is *mixed* in between. It is not judged with fewer than 8 reads.
+
+| Kind | Changes | Every branch agrees | Every branch that is judged agrees | No branch keeps the reference, some are mixed | One branch keeps the reference | Two branches keep it |
+|---|---|---|---|---|---|---|
+| Substitution | 171 | 9 | 48 | 43 | 31 | 40 |
+| Run of one base, haplotypes | 78,916 | 1,381 | 4,082 | 73,396 | 54 | 3 |
+| Other insertion or deletion | 421 | 15 | 89 | 317 | 0 | 0 |
+| Run of one base, organelles | 19 | 11 | 0 | 8 | 0 | 0 |
+
+- **At 128 changes (0.16%) a branch keeps the reference.** No change has three or more such branches.
+- **71 of them are substitutions, of 171.** The branches that keep the reference are K and Q (19 sites), L and R (14), K alone (10), Q, S, and S with T (7 each), T (4), L (2) and R (1) ([`report_files/correction_branches_keep_reference.tsv`](report_files/correction_branches_keep_reference.tsv)). These are the groups of stems that the reference sided with in the measurement (*What the branches say*).
+- **At these sites the reads show two alleles in the tree.** The old reference had the allele of one or two branches. The new one has the allele that the other branches show. Nothing is lost for the calling: in the third mapping, the one or two branches differ from the reference there, where before all the others did.
+- **Most changed runs have a mixed branch.** A branch has about 15 reads at a site, and short reads lose a base in a long run often enough that few branches reach 90% for one length.
+
+### The correction and mapping quality
+
+The correction counts reads at any mapping quality. The central setting of the measurement asked for mapping quality 30 or more. Both pileups cover the whole genome ([`report_files/correction_and_central_setting.tsv`](report_files/correction_and_central_setting.tsv)).
+
+- **Of the 79,508 changes in the haplotypes, 78,154 pass both shares under the central setting too.** 853 are listed there with a share that does not pass, and 501 are not listed there.
+- **The other way round, 79,627 sites pass both shares under the central setting.** 78,154 of them are changed. 627 are below the lower limit on depth, and 785 have less than 90% of the reads against the reference once reads of low mapping quality count. The other 61 fail another test.
+- **So the cutoff on mapping quality moves under 2% of the changes.**
+- **Why it is left out.** Where the reference is wrong, reads map less well, so a cutoff would take out reads at the very sites that the correction is for. The inverted repeat of the chloroplast has no read above mapping quality 0. And the share of 90% already keeps out the places where reads of two copies are mixed: the 785 sites above are left as they are.
+
+### The organelles, corrected
+
+- **19 changes: 10 in the chloroplast and 9 in the mitochondrion.** All make a run of A or T of 10 to 14 bases longer: 15 by one base, 3 by two and 1 by three. No base is replaced.
+- **All 19 sites that pass both shares are changed.** None is below a quarter of the usual depth of its sequence.
+- **The chloroplast has 160,203 bp** (13 more). The two changed sequences of the mitochondrion have 355,152 bp (6 more) and 79,432 bp (5 more).
+
+### Checks of the new reference
+
+All 11 checks pass ([`report_files/correction_checks.txt`](report_files/correction_checks.txt)).
+
+- **The changes were made twice.** `bcftools consensus` wrote the new reference. [`scripts/correction_check.py`](scripts/correction_check.py) makes the changes again from the same list, in its own code. All 28 changed sequences come out the same, base for base.
+- **Nothing else changed.** The other 92,033 sequences are the same in the old and the new reference, and the new one has the same 92,061 sequences in the same order.
+- **The lengths fit.** Every changed sequence has its old length plus the bases inserted minus the bases deleted.
+- **The chain file was tested with liftOver** (UCSC), a tool that had no part in making it. 1,231,318 positions of the old reference were moved: one in every 1,000 of each changed sequence, and every base in and beside a change. All 1,229,623 positions that are not deleted land where the list of changes says, and hold the old base there, or the alternative at the 171 substitutions. The 1,695 deleted bases are not moved.
+- **The 12 runs of N** of the old reference, moved by liftOver, are the 12 runs of N of the new one.
+
+### The k-mers, before and after
+
+A check that does not go through the mapping: the 21-mers of the reads, looked up in the old and in the new haplotypes ([`report_files/correction_kmers.tsv`](report_files/correction_kmers.tsv)). A k-mer of the reference counts as found if the reads have it at least so many times. A *low run* is a row of consecutive k-mers that the reads have fewer than 50 times.
+
+| A k-mer is found from | Quality value before | After | K-mers not found before | After | Low runs with a k-mer under that count, before | After |
+|---|---|---|---|---|---|---|
+| 1 read | 56.31 | 57.96 | 52,131 | 35,609 | 8,676 | 4,337 |
+| 5 reads | 50.62 | 52.34 | 192,986 | 130,026 | 30,509 | 15,082 |
+| 20 reads | 45.64 | 47.48 | 608,295 | 397,607 | 99,445 | 47,359 |
+| 50 reads | 42.19 | 43.25 | 1,343,690 | 1,054,399 | 199,284 | 125,310 |
+
+- **The new reference fits the k-mers of the reads better,** at every count. More than a third of all low runs are gone.
+- **Most of what is left was not touched.** The quality value still does not see the long runs, and the correction left the short repeats and the sites of very low depth as they were.
+
+Change by change, was there a low run over the change before, and is there one after ([`report_files/correction_kmers_changes.tsv`](report_files/correction_kmers_changes.tsv))?
+
+| Kind | Changes in the haplotypes | Low run before, none after | None before, none after | Low run after too | Low run after only |
+|---|---|---|---|---|---|
+| Substitution | 171 | 135 | 28 | 8 | 0 |
+| Run of one base, under 9 bases | 1,682 | 1,384 | 297 | 1 | 0 |
+| Run of 9 to 12 bases | 61,031 | 46,951 | 14,068 | 12 | 0 |
+| Run of 13 bases | 8,145 | 3,062 | 5,077 | 6 | 0 |
+| Run of 14 to 19 bases | 7,976 | 307 | 7,664 | 4 | 1 |
+| Run of 20 bases or more | 82 | 1 | 81 | 0 | 0 |
+| Other insertion or deletion | 421 | 283 | 96 | 38 | 4 |
+| All | 79,508 | 52,123 | 27,311 | 69 | 5 |
+
+- **52,123 changes (66%) remove a low run.** The k-mers of the reads did not fit the old sequence there, and they fit the new one.
+- **27,311 changes had no low run before or after.** The k-mers say nothing about them, for or against. Most are long runs, where a 21-mer has too few bases left for the sequence beside the run, as in the measurement.
+- **74 changes have a low run over them after the correction.** They are listed in [`report_files/correction_kmers_low_after.tsv`](report_files/correction_kmers_low_after.tsv). At 19 of them the new sequence has a k-mer that no read has at all. 14 of those 19 are insertions or deletions outside runs, most of them an insertion of two bases, and at 11 the old sequence had no such k-mer.
+- **Those 19 are changes that were half made.** Each lies within 15 bases of a second site at which at least half of the reads also do not show the reference, and which did not pass: at 11 of them a substitution at 62% to 88% on the very next base (column `site_not_changed_not_reference_pct` of the table named in the next point). The pileup wrote one difference as two sites. One passed and the other did not, so the new sequence is one that no read shows. They were made all the same, because the rule looks at one site at a time.
+- **How many changes are of that sort.** 84 changes lie within 1 base of a site that was not changed although at least half of the reads do not show the reference there, and 200 within 20 bases ([`report_files/correction_beside_a_site_not_changed.tsv`](report_files/correction_beside_a_site_not_changed.tsv)). It is the insertions and deletions outside runs: 73 of the 421 within 1 base, against 5 of the 78,935 changes in runs. In 112 of the 200 the site beside is a substitution at less than 90%.
+- **They are left as they are** (decided 15 December 2026). Even a change that is half made takes a difference between the reads and the reference away. The site beside it will show in the third mapping at a high share in every branch, and is judged when the calls are made.
+
+### The chain file
+
+[`report_files/correction_round2_to_round3.chain.gz`](report_files/correction_round2_to_round3.chain.gz) moves positions of the old reference to the new one. It is in the chain format of UCSC, written by `bcftools consensus`, and holds all 92,061 sequences, with those that did not change mapped onto themselves.
+
+```bash
+liftOver -minMatch=1 positions_round2.bed correction_round2_to_round3.chain positions_round3.bed not_moved.bed
+```
+
+- **liftOver is in its own environment** (`stage_01_genome/envs/liftover.yaml`, version 502), which Snakemake builds with `--sdm conda`.
+- **A stretch that holds a deleted base is not moved whole** with `-minMatch=1`. Move its first and its last base and join them again.
+- **The lists of stretches of this report are in positions of the old reference:** `masked_regions.bed`, `excluded_regions_final.bed` and every table before this section. They are moved with the chain file when the third mapping is checked.
+
+### What this cannot show (correction)
+
+- **Whether a change is right.** A change is a site at which the reads pass a rule. The k-mers support two thirds of the changes, speak against 19, and say nothing about the rest.
+- **Half-made changes.** 200 changes lie within 20 bases of a site at which at least half of the reads also do not show the reference and which was left. A sixth of the insertions and deletions outside runs are of that sort (73 of 421 within 1 base). The rule has no test for it, by decision (*The k-mers, before and after*).
+- **The long runs.** 8,060 changes are in runs of 14 bases or more, where the k-mers cannot check them. 643 of the 7,978 changes in runs of 14 to 19 bases make the run shorter, and 79 of the 82 in runs of 20 bases or more do. Short reads lose bases in a run, more of them the longer the run, and from about 20 bases most of their disagreements with the reference are towards a shorter run (*Runs of one base*). So a change that makes a long run shorter goes the way of the reads' own error. The reads do cross these runs, and at each of these sites 90% or more of them do not show the reference, which the reads do at few long runs (at 31 of the 3,132 runs of 20 bases in the measurement). What is less sure is the new length: at least half of the reads agree on it, not all.
+- **What a second round would add.** The reads were aligned to the old reference, with its runs too short. Sites that only show once the reads are aligned to the new one are not corrected here. The measurement is run again on the third mapping.
+- **The sites of very low depth.** 675 sites that pass both shares were left because their depth is under a quarter of the usual depth. Whether the reference is wrong there is not known.
+- **The short repeats.** 1,368 length changes in short repeats pass both shares and were left.
+- **The sequence that the tree started from.** Where stems differ, the new reference has the allele of most sampled stems. That depends on which stems were sampled.
+- **Structure.** Nothing longer than the aligner opens as a gap is changed.
+
 ## BLAST databases
 
 To name the other organism, and later the contigs that will be assembled from unmapped reads, the workflow keeps local copies of NCBI's ready-made BLAST databases. A search sent to NCBI's own servers (`blastn -remote`) was tried first: one 50 kb contig against `nt` gave no answer in 15 minutes.
@@ -2134,15 +2434,33 @@ To name the other organism, and later the contigs that will be assembled from un
 5. **Changes in the number of copies become their own analysis:** a scan in 10 kb windows for smaller ones, and a comparison of the groups of branches that they give with the groups that point mutations give.
 6. **Not yet repeated on all branches:** the depth test of the 62 near-identical pairs and of the 274 stretches that a left-out duplicate repeats (columns `other_sequence`, `start` and `end` of `report_files/duplicate_contigs.tsv`). Both were tested on the probe only.
 7. **Whether the libraries are PCR-free stays open,** so no later step relies on the absence of polymerase errors.
-8. **The alignments of round 2 are the ones to go on with.** The correction of the genome is measured on them. After the correction all libraries are mapped a third time, and the later stages use that third mapping.
+8. **The later stages use the third mapping,** of all libraries to the corrected reference. The alignments of round 2 are the ones that the correction was measured on and made from.
 9. **The decoys stay in the reference through the correction and the third mapping.** They are never corrected and nothing is called on them.
 10. **Mutations are called from well-mapped reads only** (decided 14 December 2026). A read counts if it and its mate map as a proper pair, and its mapping quality is not low. The thresholds are set in the calling stage. No read is taken out of the CRAM files.
 11. **That filter removes the read pairs with one end on a decoy** (96,373 reads on a decoy have their mate elsewhere), and the pairs of which the second read failed (0.29% of all reads). Both stay in the data and are not used for calling.
-12. **How hard to filter on clipping is decided in round 3** (decided 14 December 2026): from the distribution of clipping in the reads of the third mapping, and a plot of the severity of the filter against the data that it keeps. Mapping quality and the proper-pair flag do not remove foreign reads on their own. Of the 579,921 reads that moved to a decoy, 239,346 had mapped as a proper pair at mapping quality 30 or more, and two had mapped at that quality with at most 10 bases clipped and at most 2% differences.
+12. **How hard to filter on clipping is decided in round 3** (decided 14 December 2026): from the distribution of clipping in the reads of the third mapping, and a plot of the severity of the filter against the data that it keeps. The same plots from the alignments of round 2 are in *Which reads* and *The read filters and the sites*. Mapping quality and the proper-pair flag do not remove foreign reads on their own. Of the 579,921 reads that moved to a decoy, 239,346 had mapped as a proper pair at mapping quality 30 or more, and two had mapped at that quality with at most 10 bases clipped and at most 2% differences.
 13. **Second reads of poor quality are in the data,** and stage 0 keeps them. Second reads that are only somewhat better than those that failed do map. When the disagreements with the genome are measured, they are counted for first and second reads apart, and by base quality.
 14. **The decoys are named as far as the database allows** (*What the decoys are*). The organism of the eight contigs is the fungus that is in nearly every library, and its rRNA genes are closest to *Phaeothecoidea*. Still open: its species, and what the decoys without a match are. Neither is needed for calling, because nothing is called on a decoy.
 15. **The 1,809 differences between the duplicate contigs and what they repeat are a test set** for the accuracy of the assembly and for the correction step.
 16. **The findings go to the next version of the assembly.** The false copies on chromosomes 3 and 5, the two contigs that belong in their place, and the smaller cases have been passed on. When the assembly changes, this stage is run again from the new files (next section).
+17. **The genome is corrected** (15 December 2026, *The reference, corrected*). Items 18 to 22, 28 and 29 were the open questions of the correction. Each now gives the decision and what it did. Items 23 to 26 are the decisions that the calling needs. They stay open until the third mapping is measured.
+18. **Decided: a site is changed if at least 90% of the reads do not show the reference and at least 50% agree on one alternative.** 82,150 sites pass the first share, and 81,596 of them the second. A cutoff of 90% for one alternative would have left the longer runs uncorrected, because the reads spread over two or three lengths there.
+19. **Decided: runs of one base get no rule of their own.** One rule for every kind of change. 78,935 of the 79,527 changes are in runs of one base: 61,048 in runs of 9 to 12 bases, which the k-mers can check, and 8,060 in runs of 14 bases or more, which they cannot.
+20. **Decided: the branches are asked nothing.** At 128 changes (0.16%) one or two branches keep the reference (*What the branches show at the changes*).
+21. **Where the reads show two alleles in the tree, the corrected reference has the one that passes the rule.** That is the allele of most sampled stems: at 71 of the 171 substitutions, one or two branches keep the old base. Sites at which fewer than 90% of the reads differ from the reference are as they were. Which stems the assembly came from is not needed for this (decided 15 December 2026).
+22. **Decided: a site is changed at 0.25 to 2 times the usual depth.** The lower limit was 0.5 in a first run, which left 9,462 sites that pass both shares, most of them ordinary runs, and it was lowered the same day (*The lower limit on depth*). Now 675 sites that pass both shares are left because their depth is under a quarter, and 26 because it is over double. For an insertion or deletion the depth is that of the base before it.
+23. **Open: mapping quality at calling.** Cutoffs of 1, 20, 30 and 40 list nearly the same sites and keep 94.2%, 93.8%, 91.7% and 91.5% of the positions at normal depth. A cutoff of 60 loses 12.6% of the reads with the alternative at the clean differences among branches.
+24. **Open: clipping at calling.** Reads without a clipped base keep 99.5% of the reads with the alternative at the clean differences among branches. A cutoff of 5% lets in 13% more substitutions at a low share than that, a cutoff of 10% lets in 27% more, and any clipping 86% more.
+25. **Open: base quality at calling.** A cutoff of 30 in place of 20 costs 2.7% of the reads with the alternative at the clean differences and removes a third of the substitutions at a low share. Adjusting base qualities for alignment (BAQ) removes 61% of them for 1.1% of those reads. BAQ is tested again on the third mapping, because many of those sites sit beside runs that the correction changes.
+26. **Open: from what length a run of one base is left out of calling.** Short reads lose a base in a run at a rate that is measured here: 3% of the reads at a run of 10, 8% at 12, 16% at 15. A length change in a long run is the most common error of the reads, and it grows with the length of the run.
+27. **The indel model of bcftools is the current one** (`--indels-cns`). The older model does not list the runs that the k-mers confirm.
+28. **Not followed up here:** the 811 positions away from runs and repeats where clipped reads pile up, 40 of them in some branches only. They go to the analysis of structure. Length changes in short repeats are not corrected (decided 15 December 2026), because the k-mers do not support them: 1,368 of them pass both shares of the rule and were left.
+29. **Decided: the organelles are corrected by the same rule,** with the reads counted at any mapping quality (as for the haplotypes) and the depth of each organelle sequence as its usual depth. That made 19 changes, all of them runs of A or T made longer. The 16 sites at which the mitochondrion differs among branches go to the organelle track of the calling.
+30. **After the correction, the same measurements are run on the third mapping.** Three things should fall if the correction worked: the clipped ends that pile up at runs, the substitutions at a low share beside runs, and the low k-mer runs.
+31. **Lists of positions are moved to the new reference with the chain file** before they are used with the third mapping: `masked_regions.bed`, `excluded_regions_final.bed`, and any position quoted in the sections before *The reference, corrected*. The first and the last base of a stretch are moved one by one (*The chain file*).
+32. **Decided: changes beside a site that was left are made like any other** (15 December 2026). 200 changes lie within 20 bases of a site at which at least half of the reads do not show the reference and which did not pass, 84 of them within 1 base. At 19 the new sequence has a k-mer that no read has. The genome and the reads will still hold errors, and such sites are judged when the calls are made.
+33. **Open: the changes that make a long run shorter.** They are made like any other for now. 79 of the 82 changes in runs of 20 bases or more make the run shorter, and so do 643 of the 7,978 in runs of 14 to 19 bases. That is the direction of the reads' own error, and the k-mers cannot check runs from 14 bases. Lowering the limit on depth brought in 71 of the 82. Long runs are left out of calling (item 26), so the choice matters for the mapping only.
+34. **The sites left for very low depth.** 675 sites pass both shares and have less than a quarter of the usual depth, 153 of them substitutions. They are left as they are.
 
 ## How to re-run with a new genome
 
@@ -2150,8 +2468,8 @@ The assembly will be improved, and this stage will then be run again from the ne
 
 - **No rule or script names a sequence or a position.** Which contigs are left out, which stretches are masked and which are excluded all follow from rules applied to the files.
 - **Every threshold is in `config.yaml`**, with a comment that says what it does.
-- **Every decision is written to a table with its reason** (`duplicate_contigs.tsv`, `masked_regions.tsv`, `excluded_regions.tsv`, `excluded_after_mapping.tsv`, `excluded_after_decoys.tsv`, and for the decoys `unmapped_contigs_neither.tsv.gz`).
-- **The rules are written out once, in words,** at the top of the script that applies them: `scripts/find_duplicates.py` for the duplicate contigs, `scripts/copies_candidates.py` and `scripts/decide_masks.py` for what is masked and what is excluded, `scripts/mapping_depth_checks.py` and `scripts/mapping_exclusions.py` for the checks of the mapping and what they add to the excluded stretches, `scripts/unmapped_contigs.py` for the decoys, `scripts/decoy_exclusions.py` for what the mapping with decoys adds to the excluded stretches.
+- **Every decision is written to a table with its reason** (`duplicate_contigs.tsv`, `masked_regions.tsv`, `excluded_regions.tsv`, `excluded_after_mapping.tsv`, `excluded_after_decoys.tsv`, for the decoys `unmapped_contigs_neither.tsv.gz`, and for the correction `correction_changes.vcf.gz`, with `correction_funnel.tsv` for the sites that were not changed).
+- **The rules are written out once, in words,** at the top of the script that applies them: `scripts/find_duplicates.py` for the duplicate contigs, `scripts/copies_candidates.py` and `scripts/decide_masks.py` for what is masked and what is excluded, `scripts/mapping_depth_checks.py` and `scripts/mapping_exclusions.py` for the checks of the mapping and what they add to the excluded stretches, `scripts/unmapped_contigs.py` for the decoys, `scripts/decoy_exclusions.py` for what the mapping with decoys adds to the excluded stretches, `scripts/correction_sites.py` for the correction.
 
 **What the workflow expects of the genome files:**
 
@@ -2166,9 +2484,9 @@ The assembly will be improved, and this stage will then be run again from the ne
 
 1. **Keep the old state.** Commit, and tag the commit (for example `genome-v1`), so that the old report and its tables can be found again. The new run overwrites the files of `report_files/`.
 2. **Set the new files.** Put them in `raw_data/` under new names, and set them in `stage_01_genome/config.yaml` (`reference.parts` and `unassigned.fasta`) and in `stage_00_read_qc/config.yaml` (`genome`, and `genome_bp`, the summed length of the two haplotype files).
-3. **Give the three references new names** (`reference.unmasked`, `reference.name` and `unmapped.decoy_reference`, now `round0`, `round1` and `round2`), so that the old references and what was mapped to them are not overwritten. The results of the unmapped reads are kept in a folder named after `reference.name`, so they are not overwritten either.
+3. **Give the four references new names** (`reference.unmasked`, `reference.name`, `unmapped.decoy_reference` and `correction.reference`, now `round0`, `round1`, `round2` and `round3`), so that the old references and what was mapped to them are not overwritten. The results of the unmapped reads are kept in a folder named after `reference.name`, so they are not overwritten either.
 4. **Move the results that depend on the genome out of the way:** the folders `contigs/`, `unplaced/`, `duplicates/` and `copies/` of `results/stage_01_genome/`. Keep `blastdb/` and `taxdump/`, which do not depend on the genome and take 319 GB.
-5. **Run the targets in the order of *How to reproduce it*,** from `contigs` to `reference`, and look at each before starting the next. Then come `mapping` and `mapping_report`, and then the targets of the decoys, from `unmapped_reads` to `mapping_decoys_report`, with `unmapped_names` and `unmapped_left` last. The decoys are assembled anew from the reads that do not map to the new reference: the old decoys are not carried over. Stage 0 comes first only for its `mash` target, which compares the reads with the assembly. Its trimmed reads do not depend on the genome.
+5. **Run the targets in the order of *How to reproduce it*,** from `contigs` to `reference`, and look at each before starting the next. Then come `mapping` and `mapping_report`, and then the targets of the decoys, from `unmapped_reads` to `mapping_decoys_report`, with `unmapped_names` and `unmapped_left` last, and then the five targets that measure the new reference before it is corrected: `read_classes`, `pileups`, `disagreement_sites`, `organelles` and `kmers`. Read those measurements before going on: the rule of the correction was decided from the errors of this assembly, runs of one base that are too short, and a new assembly may have others. Then come `correction_pileups`, `correction` and `mapping_corrected`. The decoys are assembled anew from the reads that do not map to the new reference: the old decoys are not carried over. Stage 0 comes first only for its `mash` target, which compares the reads with the assembly. Its trimmed reads do not depend on the genome.
 6. **Check each step** (table below).
 7. **Rewrite this report from the new report files.** Every number in it is in a file of `report_files/` that its section names. The sequence names and positions in the text describe the present assembly.
 
@@ -2205,6 +2523,24 @@ The assembly will be improved, and this stage will then be run again from the ne
 | | part 10 | The share of the reads on decoys that had mapped to the plant as a proper pair at mapping quality 30 or more. These are the reads that only a filter on clipping keeps out, for organisms without a decoy |
 | `unmapped_left` | `unmapped_one_quality_summary.txt` | Nearly all reads that did not map while their mate did are of low quality. If many are of good quality, sequence of the plant may be missing from the assembly |
 | | `unmapped_left_sample_summary.txt`, part 3 | No organism with a genome in the database holds a large share of the reads that are left. If one does, look at it before going on. No genome from a database is among the decoys: for human DNA that was decided on 14 December 2026 (*What still does not map*) |
+| `read_classes` | `reads_filters_summary.txt` | The libraries behave alike, and mapping quality still falls in a few steps. The round numbers used for the cutoffs sit on the flat parts between the steps |
+| `disagreement_sites` | `disagreements_summary.txt`, part 1 | The single-copy depth is what the data should give, and most positions have normal depth |
+| | part 7, `disagreements_runs.png` | The share of the runs of 10 to 14 bases at which most reads show another length. This is the test of whether a new assembly still has its long runs too short |
+| | part 6 | The sites where branches differ still fall into few patterns, and the patterns are the groups of branches of *Branches differ in the number of copies* |
+| | `disagreements_along_summary.txt` | No chromosome and no window stands out |
+| | `disagreements_spectrum_summary.txt`, parts 1 and 5 | Which groups of branches the reference sides with against the rest, and whether those sites are mostly T to C. A new assembly from other tissue changes this |
+| `organelles` | `organelles_summary.txt`, part 1 | The deepest position is under `organelles.max_depth`. The positions without a read under the central setting are the inverted repeat of the chloroplast and the repeats of the mitochondrion |
+| `kmers` | `kmers_summary.txt`, part 1, `kmers.png` | GenomeScope's count for a k-mer on one haplotype is at the first peak of the k-mers of the reads. Merfin's answers depend on it |
+| | part 2 | The tally of positions and Merqury count the same k-mers as found (difference 0) |
+| | part 6 | The length of run from which Merfin's answer no longer depends on the share of the reads: from there on the k-mers cannot tell |
+| `correction` | The rule `cor_apply` | It stops with an error unless `bcftools consensus` reports every change of the list as made and none as left out |
+| | `correction_checks.txt` | Every check passes. The workflow stops if one does not |
+| | `correction_summary.txt`, part 2 | Which test of the rule leaves out how many sites. If the limits on depth leave out many, look at the usual depth in part 1 |
+| | part 9, `correction_overlaps.tsv` | Few or no changes are left out because they touch another |
+| | part 8, `correction_chromosomes.png` | No chromosome and no window stands out |
+| | `correction_kmers.tsv` | The quality value is higher after the correction at every count, and the low runs are fewer |
+| | `correction_kmers_low_after.tsv`, part 10 | Few changes after which the new sequence has a k-mer that no read has, and few beside a site that was left |
+| `mapping_corrected` | `samtools quickcheck` on the CRAM files, and the MultiQC page | One CRAM file per library, none cut short |
 
 **Settings that depend on the genome or on the data:**
 
@@ -2225,12 +2561,30 @@ The assembly will be improved, and this stage will then be run again from the ne
 | `unmapped.stretch_threshold`, `unmapped.exclusion_rules` | 0.05, E7 | A stretch that lost this share of single-copy depth to the decoys is not used. It is six times the largest change among 99.98% of the windows (0.008) | Rule E7 is to be switched off, or depth is much lower and windows are noisier |
 | `unmapped.trial_libraries` | MMEA, MMQB | The libraries with the fewest and the most unmapped reads | Take the two extremes of `unmapped_reads.tsv` |
 | `unmapped.adapters` | Illumina TruSeq | The adapters of these libraries | The libraries were made with another kit |
+| `disagreements.central` | Mapping quality 30, proper pair, at most 10% clipped, base quality 20 | A starting point for the measurement, not a decision | The read filters are decided: set it to them, so that the tables describe the reads that are used |
+| `disagreements.max_depth` | 5,000 | Twenty times the single-copy depth of 230 reads | There are many more libraries |
+| `disagreements.ladder_every` | 4 | Every setting but the central one is run on one chunk in four, which gave 3,112 clean differences among branches to count on | The genome is much smaller |
+| `disagreements.branch_min_reads` | 8 | A branch has about 14 reads at a site | Depth per branch is much lower or higher |
+| `disagreements.depth_low`, `disagreements.depth_high` | 0.5, 1.5 | What the tables call normal depth. Both are shown as cutoffs in `disagreements_depth.png` | The limits are decided |
+| `organelles.max_depth` | 100,000 | Above the depth of the chloroplast: 60,405 reads at the median position and 80,129 at the deepest | The organelles are deeper: the first line of part 1 of `organelles_summary.txt` gives the deepest position |
+| `kmers.low_count` | 50 | Under a quarter of the count of a k-mer on one haplotype (225), and below the lowest point of the k-mer counts between errors and the first peak (81) | Depth changes: set it against the new `kmers.png` |
+| `kmers.merfin_min_share` | 10 | Merfin is asked about every site at which 10% or more of the reads do not show the reference | |
+| `kmers.rules_compared`, `kmers.rules_run_lengths` | 50, 90, 95 and 99% of the reads for one alternative; 90% and 95% against the reference with 50% for one alternative; runs split at 9, 13, 14 and 20 bases | The cutoffs under discussion, and the lengths at which the answer of the k-mers changes. For the comparison only | Other rules are under discussion: add them |
+| `correction.reads` | Proper pair, at most 10% clipped, any mapping quality, base quality 20 | Decided 15 December 2026. It must be a setting that `pileups` has measured | The decision changes. A cutoff on mapping quality moved under 2% of the changes here |
+| `correction.min_not_reference_pct`, `correction.min_one_alternative_pct` | 90, 50 | Decided 15 December 2026, from the runs that are too short in this assembly: the reads that do not show the reference spread over two or three lengths | The new assembly has other errors: read `disagreements_runs.png` and `disagreements_two_shares.tsv` first |
+| `correction.depth_low`, `correction.depth_high` | 0.25, 2 | Decided 15 December 2026. The depth of a run reads low (median 0.74 of the usual depth here), so a lower limit of 0.5 left out ordinary runs | The depth beside runs is different: part 11 of `correction_summary.txt`, and `correction_depth_and_kmers.tsv` for what the k-mers say below each limit in `correction.depth_lower_tried` |
+| `correction.kinds` | Substitution, run of one base, other insertion or deletion | Length changes in short repeats are left out, because the k-mers do not support them | The k-mers support them in the new assembly (`kmers_sites.tsv`) |
+| `correction.organelle_piece_bp` | 10,000 | The organelles are piled up in pieces, because one process at up to 100,000 reads per position takes hours | |
+| `correction.chain_test_every_bp` | 1,000 | One test position in every 1,000 of each changed sequence, and every base in and beside a change: 1.2 million positions | |
+| `correction.kmer_counts`, `correction.near_bp` | 1, 5, 20 and 50 reads; 1 and 20 bases | For the tables of the k-mers before and after, and of the changes beside a site that was left. They change no sequence | |
 | `unmapped.second_search_min_len` | 5,000 | The slower search is run on the windows without a match of contigs of this length or more only: 6.1 of 72.6 Mbp | There are far fewer decoys, and all of them can be searched |
 
-**Three cautions for the mapping.**
+**Cautions for the mapping.**
 
 - **The decoys depend on the data, not only on the genome.** Which DNA is not the plant's depends on the leaves that were sequenced, so numbers of this report such as 92,020 decoys will change with a new genome only as far as the unmapped reads change.
 - **A change to what the masks depend on maps everything again.** Snakemake repeats a job when its script or its command has changed. `scripts/copies_lib.py`, `scripts/decide_masks.py` and the rules that map the probe lead to the masked stretches, so a change to any of them rebuilds the mapping reference and maps all libraries again, twice (5.5 and 6 hours). The same holds for `scripts/unmapped_contigs.py` and the rules before it, which lead to the decoys: a change there maps all libraries again to the reference with decoys. That is why the rules E4 to E6, and everything that only describes the decoys, are in scripts of their own. Run `snakemake -n` before any real run and read what it plans.
+- **A changed setting does not always run a rule again.** Snakemake runs a rule again when its command, its parameters or its inputs have changed. The numbers of the rule of the correction are parameters of `cor_sites`, so a change to one of them makes the corrected reference again. Most other numbers of `config.yaml` are written straight into the command of their rule, and a change to one of those is not noticed: run that rule again with `--forcerun`.
+- **A change to what the correction depends on maps everything a third time.** `scripts/correction_pileup.sh`, `scripts/correction_sites.py`, `scripts/correction_overlaps.py`, the rules from `cor_pileup` to `cor_apply` and the settings of `correction` that the rule uses lead to the corrected reference. The tables, the checks and the figures are in scripts of their own (`correction_check.py`, `correction_kmers.py`, `correction_report.py`), which can be changed freely.
 - **The libraries that are not used do not follow from the genome.** `config/libraries_not_used.tsv` stays as it is. The library in it is mapped all the same, so that the check that shows why it is left out can be repeated.
 - **Mismatches per read cycle** need `samtools stats --ref-seq`, which the `mapping` target does not use. The `mapping_report` target runs it as a pass of its own. At a full re-run the two can be joined.
 
@@ -2271,6 +2625,27 @@ The assembly will be improved, and this stage will then be run again from the ne
 | `scripts/unplaced_blast_summary.py` | Summary of the BLAST searches of the unplaced and of the unassigned contigs, per window and per contig. Its first lines describe the columns of its tables |
 | `scripts/contig_blast_table.py` | Writes the table of all contigs outside the chromosomes shown in this report |
 | `scripts/blast_tools.py` | Used by both summaries: reads BLAST's output and adds up the alignments of a contig per database sequence. Its first lines define the measures |
+| `scripts/read_classes.awk` | One pass over the alignments of a library: every alignment put in a class by what a read filter could use, and every clipped end written down. Its first lines describe the classes |
+| `scripts/read_filters.py` | The reads that every cutoff keeps: the tables, the summary and the two figures of *Which reads* |
+| `scripts/clip_breaks.py` | The positions where clipped ends pile up, their share of the depth, and what the reference is there |
+| `scripts/pileup_setting.sh` | One chunk of the reference under one setting of the read filters: `bcftools mpileup` with the reads of a branch as one sample. Its first lines describe the arguments and what bcftools does not count |
+| `scripts/disagreement_sites.py` | The sites: kind, the two shares, what each branch says, depth, and the count at every cutoff and under every setting. Its first lines define every word used in *Where the reads disagree with the genome* |
+| `scripts/disagreement_figures.py` | The six figures of the sites |
+| `scripts/disagreement_depth.py` | The two limits on depth as cutoffs: the table, the summary and the figure of *The depth of a site* |
+| `scripts/disagreement_along.py` | The sites in windows along every chromosome and per chromosome: the tables, the summary and the figure of *Where along the chromosomes* |
+| `scripts/disagreement_spectrum.py` | Which base changes the substitution sites are, by class of site and by which branches show the alternative. Its first lines define the words |
+| `scripts/organelle_sites.py` | The pileups of the organelles side by side: all read pairs and random shares of them, under two mapping quality cutoffs |
+| `scripts/kmer_low_runs.awk` | The read count of the k-mer at every position of a haplotype, tallied, and the runs of k-mers with a low count |
+| `scripts/kmer_candidates.py` | The sites that Merfin is asked about, as a VCF file |
+| `scripts/kmer_checks.py` | The k-mers of the reads against the reference: quality values, low runs, and the sites of the pileup laid over both. Its first lines define the words |
+| `scripts/correction_pileup.sh` | One chunk of the haplotypes or one piece of an organelle, piled up with the reads that the rule of the correction counts, with the depth of the base before every insertion or deletion |
+| `scripts/correction_sites.py` | The rule of the correction: every site at which at least half of the reads do not show the reference, the tests in turn, and for each site the first test that it fails. Its first lines state the rule and define its words |
+| `scripts/correction_overlaps.py` | Takes out the changes that touch the same bases of the reference as another change. Its first lines say when two changes touch |
+| `scripts/correction_check.py` | The checks of the corrected reference and of the chain file: the changes made a second time, the sequences without a change, the lengths, and what liftOver does with the test positions |
+| `scripts/correction_kmers.py` | The k-mers of the reads in the reference before and after: quality values, low runs, and for every change whether a low run lies over it |
+| `scripts/correction_report.py` | The tables, the summary and the two figures of *The reference, corrected* |
+| `envs/kmers.yaml` | The software of the `kmers` target and of the k-mer check of the correction, which Snakemake installs on its own (`--sdm conda`) |
+| `envs/liftover.yaml` | UCSC liftOver, for the test of the chain file. Installed the same way |
 | `report_files/unassigned_contigs.tsv` | One row per contig: length, GC, group, whether it is in the reference (the same answer as the duplicate rule gives), the stretch of chromosome it copies and its differences from it, and the other measurements. `start` and `end` are as in a BED file: start counted from 0, end not included |
 | `report_files/unassigned_contigs_summary.txt` | Every number quoted in *Left-out contigs* |
 | `report_files/unassigned_read_screen.tsv` | One row per contig: share of 21-mers found and 21-mer depth in each library screened |
@@ -2332,3 +2707,35 @@ The assembly will be improved, and this stage will then be run again from the ne
 | `report_files/unplaced_blast_windows.tsv`, `report_files/unassigned_blast_windows.tsv` | The same per 10 kb window, with the best match and the best match that is not a plant |
 | `report_files/unplaced_blast_summary.txt`, `report_files/unassigned_blast_summary.txt` | Every number quoted in *Are the contigs outside the chromosomes plant?* |
 | `report_files/contig_blast_table.md` | The table of all 288 contigs shown in that section |
+| `report_files/reads_filters_summary.txt`, `report_files/reads_filters_libraries.tsv`, `report_files/reads_sequence_classes.tsv` | Every number quoted in *Which reads*; and the reads that pass each central filter, per library and per class of sequence |
+| `report_files/reads_cutoffs.tsv.gz`, `report_files/reads_clipped.tsv` | The reads and bases kept at every value of every cutoff, pooled and per library; and the reads by clipped share, with what else is known about them |
+| `report_files/reads_cutoffs.png`, `report_files/reads_clipped.png` | The two figures of *Which reads* |
+| `report_files/clip_breaks_summary.txt`, `report_files/clip_breaks_histogram.tsv`, `report_files/clip_breaks.png` | Every number quoted in *Where clipped reads pile up*, the breaks by share of the depth and by what the reference is there, and the figure |
+| `report_files/disagreements_summary.txt` | Every number quoted about the sites, in nine parts |
+| `report_files/disagreements_by_share.tsv.gz`, `report_files/disagreements_cutoffs.tsv.gz` | Sites at every whole percent of share, per setting, kind and group; and sites at or above every cutoff from 50% to 100%, with and without the conditions on branches and depth |
+| `report_files/disagreements_bands.tsv`, `report_files/disagreements_two_shares.tsv` | Sites per band of share by kind, what the branches say, depth and distance to the next site; and sites by both shares at once |
+| `report_files/disagreements_runs.tsv` | One row per length of run of one base: runs in the chromosomes, sites, and sites by share and by direction of the change |
+| `report_files/disagreements_branch_patterns.tsv` | The patterns of branches at the sites where the branches differ, with their counts |
+| `report_files/disagreements_settings.tsv` | One row per setting of the read filters: its options, positions by depth, sites by share, and the reads at the clean differences among branches |
+| `report_files/disagreements_depth.tsv`, `report_files/disagreements_depth_summary.txt` | Positions and sites of each class by relative depth, and every number quoted in *The depth of a site* |
+| `report_files/kmers_summary.txt`, `report_files/kmers_qv.tsv`, `report_files/kmers_low_runs.tsv`, `report_files/kmers_sites.tsv`, `report_files/kmers_run_lengths.tsv`, `report_files/kmers_rules.tsv` | Every number quoted in *The k-mers of the reads*; the quality value per haplotype and chromosome at every threshold; the low runs by lowest count; the sites of the pileup by kind, share and length of run: in a low run, and what Merfin says; and the same for the sites that each rule for changing the reference would change |
+| `report_files/kmers.png`, `report_files/kmers_genomescope.png` | The figure of *The k-mers of the reads*, and GenomeScope's fit to the k-mer counts of the reads |
+| `report_files/disagreements_windows.tsv`, `report_files/disagreements_by_sequence.tsv`, `report_files/disagreements_along_summary.txt` | Sites of each class in windows of 1 Mbp and per chromosome, and every number quoted in *Where along the chromosomes* |
+| `report_files/organelles_summary.txt`, `report_files/organelles_sites.tsv` | Every number quoted in *The organelles*; and every listed site of the chloroplast and the mitochondrion in every run (two settings, three shares of the read pairs), with the share of the alternative in each branch |
+| `report_files/disagreements_spectrum_summary.txt`, `report_files/disagreements_spectrum.tsv`, `report_files/disagreements_spectrum_patterns.tsv` | The base changes of the substitution sites: the numbers quoted, every class of site by depth and share, and the clean differences by which branches show the alternative |
+| `report_files/disagreements_share.png`, `report_files/disagreements_cutoffs.png`, `report_files/disagreements_runs.png`, `report_files/disagreements_bands.png`, `report_files/disagreements_branches.png`, `report_files/disagreements_depth.png`, `report_files/disagreements_along.png`, `report_files/disagreements_read_filters.png` | The eight figures of the sites |
+| `report_files/correction_changes.vcf.gz`, `report_files/correction_changes.vcf.gz.tbi` | Every change, in positions of the old reference: one record each, with the reads counted, the two shares, the depth, the kind, and the reads of every branch |
+| `report_files/correction_round2_to_round3.chain.gz` | The chain file: moves positions of the old reference to the corrected one (*The chain file*) |
+| `report_files/correction_summary.txt` | Every number quoted in *The reference, corrected*, in twelve parts |
+| `report_files/correction_depth_of_sites.tsv` | The sites that pass the two shares and are of a kind that is changed, by relative depth in classes of 0.1: per kind, in and outside the stretches that are not used, and how many were changed |
+| `report_files/correction_depth_and_kmers.tsv` | The same sites in classes of depth split at the limits of the rule and at the lower limits that were tried, per kind and length of run: how many were changed, how many Merfin was asked about, and at how many it keeps the alternative |
+| `report_files/correction_funnel.tsv`, `report_files/correction_usual_depth.tsv`, `report_files/correction_overlaps.tsv` | Sites left after each test of the rule; the usual depth of the haplotypes and of each organelle sequence; and the changes left out because they touch another (none) |
+| `report_files/correction_by_kind.tsv`, `report_files/correction_runs.tsv` | Changes by kind, with bases inserted and deleted; and changes in runs of one base by the length of the run and by how much it changes |
+| `report_files/correction_by_sequence.tsv`, `report_files/correction_windows.tsv` | Changes per sequence, with its length before and after, and per window of 1 Mbp. Positions are those of the old reference |
+| `report_files/correction_branches.tsv`, `report_files/correction_branches_keep_reference.tsv` | What the branches show at the changes, by kind; and the branches that keep the reference, with the number of changes at which they do |
+| `report_files/correction_and_central_setting.tsv` | The sites of the correction set against the sites that pass the two shares under the central setting of the measurement (mapping quality 30) |
+| `report_files/correction_beside_a_site_not_changed.tsv` | One row per change that lies within 20 bases of a site that was not changed although at least half of the reads do not show the reference there: the distance, the kind of that site, its share, and the test it failed |
+| `report_files/correction_checks.txt` | The 11 checks of the corrected reference and of the chain file, each with its result |
+| `report_files/correction_kmers.tsv`, `report_files/correction_kmers_changes.tsv`, `report_files/correction_kmers_low_after.tsv` | The k-mers of the reads before and after: quality value, k-mers not found and low runs at each count; the changes by whether a low run lay over them before and after; and the 74 changes with a low run after |
+| `report_files/correction_changes.png`, `report_files/correction_chromosomes.png` | The two figures of *The reference, corrected* |
+| `report_files/reference_round3.tsv` | Sequences, bases and N in each part of the corrected reference |
