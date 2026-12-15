@@ -6,6 +6,9 @@ exploration/
 # Confidential field records: never committed
 notes_private/
 
+# The stem map: not committed until Rob has checked with colleagues that it can be published
+notes/mm_stem_map.png
+
 # Workflow output and Snakemake bookkeeping: never committed
 results/
 .snakemake/
