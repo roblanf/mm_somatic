@@ -1,0 +1,48 @@
+The depth of a position against what the reads show there
+===========================================================
+
+Chromosomes of the haplotypes, central setting, excluded stretches counted: 1,052,473,483 positions that are not N.
+Single-copy depth: 230. Relative depth is the reads counted at a position over that number,
+in classes 0.05 wide. The other tables call a depth of 0.5 to 1.5 normal.
+
+1. Sites of each class, and where they are
+   class                                    sites    below 0.5     normal    above 1.5
+   positions                            1,052,473,483        7.35%     92.60%        0.05%
+   substitutions, 90% or more                     331       60.73%     35.95%        3.32%
+   indels, 90% or more                         39,465        4.50%     95.48%        0.02%
+   clean differences among branches            12,592        0.00%     99.98%        0.02%
+   other substitutions, 10 to 90%              58,851       62.67%     36.99%        0.34%
+
+2. Sites per Mbp of positions, in bands of relative depth
+   relative depth        positions       substitutions, 90% or more              indels, 90% or more   clean differences among branch   other substitutions, 10 to 90%
+   0 to 0.25            49,303,014                             3.27                             6.43                             0.00                           346.92
+   0.25 to 0.5          28,031,522                             1.43                            51.98                             0.00                           705.46
+   0.5 to 0.75          69,916,537                             0.29                           106.53                             0.16                           164.10
+   0.75 to 1.25        868,603,490                             0.11                            34.59                            13.53                            11.61
+   1.25 to 1.5          36,050,719                             0.17                             5.30                            22.97                             5.99
+   1.5 to 2                224,429                             8.91                            17.82                            13.37                           360.92
+   2 or more               343,772                            26.18                            14.54                             0.00                           351.98
+
+3. What a lower limit keeps (%), with the upper limit at 1.5
+   lower limit                         positions       substitutions, 90% or more              indels, 90% or more   clean differences among branch   other substitutions, 10 to 90%
+   0                                       99.95                            96.68                            99.98                            99.98                            99.66
+   0.25                                    95.26                            48.04                            99.17                            99.98                            70.59
+   0.4                                     93.84                            39.27                            97.68                            99.98                            48.44
+   0.5                                     92.60                            35.95                            95.48                            99.98                            36.99
+   0.6                                     90.93                            34.14                            91.41                            99.98                            27.70
+   0.7                                     88.24                            32.02                            83.43                            99.98                            20.53
+   0.75                                    85.96                            29.91                            76.61                            99.89                            17.50
+   0.8                                     82.90                            29.61                            68.42                            99.60                            15.07
+
+4. What an upper limit keeps (%), with the lower limit at 0.5
+   upper limit                         positions       substitutions, 90% or more              indels, 90% or more   clean differences among branch   other substitutions, 10 to 90%
+   1.25                                    89.17                            34.14                            95.00                            93.40                            36.62
+   1.3                                     91.24                            34.74                            95.32                            97.47                            36.78
+   1.4                                     92.48                            35.65                            95.47                            99.75                            36.94
+   1.5                                     92.60                            35.95                            95.48                            99.98                            36.99
+   1.75                                    92.61                            36.25                            95.48                           100.00                            37.07
+   2                                       92.62                            36.56                            95.49                           100.00                            37.13
+   none                                    92.65                            39.27                            95.50                           100.00                            37.33
+
+   A branch judges a site with 8 reads or more, so a clean difference needs 8 reads in every branch:
+   there are none at a depth where the branches have fewer, whatever the lower limit.

@@ -1,0 +1,322 @@
+Where the reads disagree with the reference, position by position
+==================================================================
+
+Central setting: q30_pp_c10_b20. Samples (branches): 16. Single-copy depth (median reads per position of the
+chromosomes, central setting): 230. A branch judges a site with 8 reads or more, and agrees or keeps
+the reference at a share of 0.9 or more. Shares are in whole percent, rounded down.
+
+1. Positions of the chromosomes by depth, central setting
+   positions that are not N                       1,052,473,483
+   with at least one read                         1,027,706,665  (97.65%)
+   depth 0.5 to 1.5 of single-copy (normal)          974,580,736  (92.60%)
+   lower                                             77,334,536  (7.35%)
+   higher                                               558,211  (0.05%)
+
+2. Sites listed under the central setting, by group
+   group                sites   substitutions   run of one base   short repeat   other indel
+   chromosomes        517,328         200,374           231,799         59,334        25,821
+   stretches            3,122           1,682             1,007            246           187
+   una                  8,683           7,918                83             20           662
+   unplaced             3,717           1,908             1,322            336           151
+
+3. Sites of the chromosomes (outside masked and excluded stretches) at or above each cutoff, central setting
+   share = reads that show one alternative
+   share at least    substitutions   run of one base   short repeat   other indel       all   per Mbp
+      50%                    8,656           145,523          5,466         2,010   161,655     153.6
+      60%                    6,671           134,138          3,959         1,502   146,270     139.0
+      70%                    5,348           115,820          2,823         1,155   125,146     118.9
+      80%                    2,078            83,266          1,648           761    87,753      83.4
+      90%                      303            38,244            751           339    39,637      37.7
+      95%                      146            14,491            280           160    15,077      14.3
+      99%                      116             1,987             59            66     2,228       2.1
+     100%                      113               849             31            52     1,045       1.0
+   share = reads that do not show the reference
+   share at least    substitutions   run of one base   short repeat   other indel       all   per Mbp
+      50%                    8,732           155,409          9,825         2,420   176,386     167.6
+      60%                    6,716           149,607          7,743         1,791   165,857     157.6
+      70%                    5,370           140,823          5,595         1,375   153,163     145.5
+      80%                    2,095           122,264          3,122           926   128,407     122.0
+      90%                      311            78,525          1,403           444    80,683      76.7
+      95%                      153            39,562            681           233    40,629      38.6
+      99%                      124             6,779            105            80     7,088       6.7
+     100%                      122             2,533             49            60     2,764       2.6
+
+4. The same with the branches asked: every one of the 16 branches has 8 reads or more and a share of the
+   alternative of 0.9 or more (share of the pool = reads that show one alternative)
+   share at least    substitutions   run of one base   short repeat   other indel       all
+      50%                        9             1,325             16            13     1,363
+      60%                        9             1,325             16            13     1,363
+      70%                        9             1,325             16            13     1,363
+      80%                        9             1,325             16            13     1,363
+      90%                        9             1,325             16            13     1,363
+      95%                        9             1,324             16            13     1,362
+      99%                        6               560              9            11       586
+     100%                        5               231              5             8       249
+   A softer question: no branch with 8 reads or more keeps the reference (a share of the reference of 0.9 or more);
+   and the depth of the site is normal. Sites of all kinds at or above each cutoff:
+   share at least    measure            no condition   no branch keeps the reference   depth normal   both
+      50%            not_reference          176,386                         164,477        118,726   108,299
+      60%            not_reference          165,857                         156,162        116,146   107,272
+      70%            not_reference          153,163                         145,628        113,130   105,899
+      80%            not_reference          128,407                         125,856        101,946   99,448
+      90%            not_reference           80,683                          80,555         69,567   69,439
+      95%            not_reference           40,629                          40,629         36,227   36,227
+      99%            not_reference            7,088                           7,088          6,359    6,359
+     100%            not_reference            2,764                           2,764          2,241    2,241
+      50%            one_alternative        161,655                         151,145        115,550   106,026
+      60%            one_alternative        146,270                         137,679        112,293   104,186
+      70%            one_alternative        125,146                         118,378        104,804   98,210
+      80%            one_alternative         87,753                          85,513         79,542   77,326
+      90%            one_alternative         39,637                          39,534         37,731   37,628
+      95%            one_alternative         15,077                          15,077         14,392   14,392
+      99%            one_alternative          2,228                           2,228          1,990    1,990
+     100%            one_alternative          1,045                           1,045            831      831
+   Other ways of asking the branches, for the sites with a share of 90% or more (one alternative, all kinds):
+   every branch has at least k reads and a share of the alternative of at least y
+   k \ y        0.5       0.6       0.7       0.8       0.9         1
+     1       38,277    36,829    31,906    18,534     3,444       886
+     5       29,752    29,178    26,097    15,786     2,937       678
+     8       11,081    10,976    10,209     6,603     1,363       249
+    10        2,734     2,722     2,606     1,853       454        72
+
+5. What the sites in each band of share are (chromosomes, share = reads that show one alternative)
+   band (%)              sites   every branch agrees   branches differ   some branch mixed   keeps reference   no branch judges   depth normal
+   10 to under 50      175,381        188 ( 0.1%)    16,468 ( 9.4%)    121,252 (69.1%)     4,672 ( 2.7%)     32,801 (18.7%)     53.5%
+   50 to under 90      122,018      1,164 ( 1.0%)     5,407 ( 4.4%)    104,373 (85.5%)       132 ( 0.1%)     10,942 ( 9.0%)     63.8%
+   90 to under 95       24,560        321 ( 1.3%)        62 ( 0.3%)     23,955 (97.5%)         0 ( 0.0%)        222 ( 0.9%)     95.0%
+   95 to under 99       12,849      2,662 (20.7%)         0 ( 0.0%)     10,113 (78.7%)         0 ( 0.0%)         74 ( 0.6%)     96.5%
+   99 to under 100       1,183        996 (84.2%)         0 ( 0.0%)        187 (15.8%)         0 ( 0.0%)          0 ( 0.0%)     98.0%
+   100                   1,045        888 (85.0%)         0 ( 0.0%)          0 ( 0.0%)         0 ( 0.0%)        157 (15.0%)     79.5%
+   by kind
+   band (%)              substitutions   run of one base   short repeat   other indel
+   10 to under 50               58,789            56,246         42,262        18,084
+   50 to under 90                8,353           107,279          4,715         1,671
+   90 to under 95                  157            23,753            471           179
+   95 to under 99                   30            12,504            221            94
+   99 to under 100                   3             1,138             28            14
+   100                             113               849             31            52
+   substitutions only, by what the branches say
+   band (%)              sites   every branch agrees   branches differ   some branch mixed   keeps reference   no branch judges
+   10 to under 50       58,789                    51            13,413              28,128             2,504             14,693
+   50 to under 90        8,353                    76             4,520                 975                59              2,723
+   90 to under 95          157                     8                50                  45                 0                 54
+   95 to under 99           30                     9                 0                   8                 0                 13
+   99 to under 100           3                     3                 0                   0                 0                  0
+   100                     113                    30                 0                   0                 0                 83
+   by distance to the next site of the same band or a higher one
+   band (%)                 within 10     within 100    within 1000      over 1000
+   10 to under 50              58,793         19,948         42,189         54,451
+   50 to under 90              22,721          9,873         40,840         48,584
+   90 to under 95               1,288          1,478         10,567         11,227
+   95 to under 99                 477            745          5,766          5,861
+   99 to under 100                 46             62            503            572
+   100                             70             57            462            456
+
+6. Sites where the branches differ: every branch judges, each is A (agrees) or R (keeps the reference), both occur
+   chromosomes: 14,275 sites, 12,573 of them substitutions
+   branches with the alternative    sites   substitutions
+        1                           3,807      3,471
+        2                           3,231      2,785
+        3                           2,550      2,159
+        4                             935        824
+        5                               2          0
+        6                               1          1
+        7                           1,287      1,151
+        8                               2          2
+        9                             218        185
+       10                               2          2
+       11                               1          1
+       12                           1,359      1,191
+       13                             550        510
+       14                             326        291
+       15                               4          0
+   the 20 most common patterns (branches in the order A B D E G H J K L N O P Q R S T)
+   RRRRRRAARRRRARRR     1,496 sites     1,266 substitutions   median share  18.5%
+   AAAAAAAARAAAARRR     1,357 sites     1,190 substitutions   median share  75.1%
+   AAAAAARRRRRARRRR     1,287 sites     1,151 substitutions   median share  43.3%
+   RRRRRRRRRARRRRRR     1,116 sites       984 substitutions   median share   7.2%
+   RRRRRRRRRAARRRRR     1,008 sites       885 substitutions   median share  13.5%
+   RRRRAARRRRRARRRR       865 sites       731 substitutions   median share  17.3%
+   RRRRRRRRRRARRRRR       688 sites       648 substitutions   median share   6.2%
+   RRRRRRRRRRRRRRAA       632 sites       570 substitutions   median share  12.1%
+   RRRRRRRRARRRRARR       607 sites       502 substitutions   median share  12.4%
+   RRRRRRRRARRRRAAA       602 sites       530 substitutions   median share  24.6%
+   AAAAAARRAAAARAAA       548 sites       510 substitutions   median share  81.2%
+   RRRARRRRRRRRRRRR       523 sites       466 substitutions   median share   7.0%
+   RARRRRRRRRRRRRRR       509 sites       495 substitutions   median share   4.9%
+   RRRRRRARRRRRRRRR       448 sites       413 substitutions   median share   6.1%
+   RRRRRRRARRRRARRR       448 sites       377 substitutions   median share  12.5%
+   ARARRRRRRRRRRRRR       444 sites       374 substitutions   median share  14.1%
+   AAAARRRRRRRRRRRR       332 sites       293 substitutions   median share  25.9%
+   RRRRRARRRRRRRRRR       225 sites       186 substitutions   median share   6.7%
+   AAAAAARRRAAARRRR       214 sites       185 substitutions   median share  57.0%
+   ARAARRRRRRRRRRRR       186 sites       160 substitutions   median share  20.8%
+
+7. Length changes in runs of one base, by length of the run in the reference (chromosomes; share = one alternative)
+   run   runs in the reference     sites   under 50%   50 to 90%   90 to 95%   95 to 99%   99% or more   not reference 90% or more   50% or more, of the runs
+     3           43,009,986     1,311       1,128          83          22          26            52           100                  0.000%
+     4           14,610,856       771         666          35           3          13            54            70                  0.001%
+     5            4,901,545       860         449          40          16          60           295           372                  0.008%
+     6            1,597,127       805         418          48          26          87           226           339                  0.024%
+     7              666,023       780         487          98          20          59           116           207                  0.044%
+     8              262,709     1,400         634         246          53         217           250           592                  0.292%
+     9              154,477     7,564       1,210       1,169         866       3,871           448         5,765                  4.113%
+    10              140,246    32,118       5,992       9,286      10,195       6,257           388        22,751                 18.629%
+    11               69,165    41,271      16,269      15,801       7,551       1,531           119        18,531                 36.148%
+    12               46,901    38,929      15,993      18,929       3,681         308            18        13,421                 48.903%
+    13               32,628    30,044      11,043      17,919       1,023          56             3         8,120                 58.235%
+    14               25,040    23,450       7,842      15,361         229          14             4         4,512                 62.332%
+    15               19,208    17,636       6,222      11,362          48           3             1         2,110                 59.423%
+    16               14,247    12,634       5,103       7,518           9           2             2           909                 52.860%
+    17                9,773     8,331       3,853       4,474           4           0             0           349                 45.820%
+    18                6,504     5,157       2,741       2,410           4           0             2           170                 37.146%
+    19                4,358     3,116       1,964       1,148           1           0             3            88                 26.434%
+    20                3,132     2,071       1,494         576           1           0             0            31                 18.423%
+    21                2,290     1,353       1,021         332           0           0             0            27                 14.498%
+    22                1,774       903         715         188           0           0             0            25                 10.598%
+    23                1,336       593         470         122           1           0             0            19                  9.207%
+    24                  974       346         297          49           0           0             0             3                  5.031%
+    25                  709       183         151          31           0           0             1             4                  4.513%
+    26                  593        81          53          27           0           0             1             4                  4.722%
+    27                  486        34          29           5           0           0             0             0                  1.029%
+    28                  371        26          15           9           0           0             2             3                  2.965%
+    29                  292        14           9           5           0           0             0             0                  1.712%
+    30+               1,493        18           8           8           0           0             2             3                  0.670%
+   the sites with a share of 50% or more: do the reads show a longer run or a shorter one, and by how much
+   run       sites   reads show a longer run   a shorter run   the change is one base
+     3         183         159 ( 86.9%)              24         155 ( 84.7%)
+     4         105          87 ( 82.9%)              18         100 ( 95.2%)
+     5         411         399 ( 97.1%)              12         371 ( 90.3%)
+     6         387         375 ( 96.9%)              12         371 ( 95.9%)
+     7         293         258 ( 88.1%)              35         257 ( 87.7%)
+     8         766         709 ( 92.6%)              57         555 ( 72.5%)
+     9       6,354       6,270 ( 98.7%)              84       5,284 ( 83.2%)
+    10      26,126      25,947 ( 99.3%)             179      18,794 ( 71.9%)
+    11      25,002      24,652 ( 98.6%)             350      16,269 ( 65.1%)
+    12      22,936      22,441 ( 97.8%)             495      14,459 ( 63.0%)
+    13      19,001      18,444 ( 97.1%)             557      11,940 ( 62.8%)
+    14      15,608      15,087 ( 96.7%)             521      10,252 ( 65.7%)
+    15      11,414      10,914 ( 95.6%)             500       7,602 ( 66.6%)
+    16       7,531       6,883 ( 91.4%)             648       5,108 ( 67.8%)
+    17       4,478       3,750 ( 83.7%)             728       3,098 ( 69.2%)
+    18       2,416       1,778 ( 73.6%)             638       1,694 ( 70.1%)
+    19       1,152         729 ( 63.3%)             423         794 ( 68.9%)
+    20         577         272 ( 47.1%)             305         384 ( 66.6%)
+    21         332          94 ( 28.3%)             238         227 ( 68.4%)
+    22         188          43 ( 22.9%)             145         104 ( 55.3%)
+    23         123          14 ( 11.4%)             109          59 ( 48.0%)
+    24          49           6 ( 12.2%)              43          23 ( 46.9%)
+    25          32           2 (  6.2%)              30          16 ( 50.0%)
+    26          28           0 (  0.0%)              28           3 ( 10.7%)
+    27           5           0 (  0.0%)               5           0 (  0.0%)
+    28          11           1 (  9.1%)              10           0 (  0.0%)
+    29           5           0 (  0.0%)               5           0 (  0.0%)
+    30+         10           1 ( 10.0%)               9           0 (  0.0%)
+   all     145,523     139,315 ( 95.7%)           6,208      97,919 ( 67.3%)
+   the sites of normal depth at which 50% or more of the reads show a run one base longer than the reference:
+   how far the reads agree, by length of the run. The reads that show the reference length there are mostly reads
+   that came out one base short, which happens more often the longer the run
+   run       sites   share of reads that show the longer run: median   10% of sites below   90% of sites below   reads that show the reference length: median
+     3         111                                              95.9%                 78.0%                100.0%                                           4.1%
+     4          71                                             100.0%                 81.9%                100.0%                                           0.0%
+     5         326                                             100.0%                 96.7%                100.0%                                           0.0%
+     6         301                                              99.5%                 95.8%                100.0%                                           0.5%
+     7         192                                              99.1%                 78.7%                100.0%                                           0.9%
+     8         450                                              98.7%                 76.1%                 99.6%                                           1.3%
+     9       4,809                                              97.0%                 93.4%                 98.7%                                           3.0%
+    10      17,411                                              93.7%                 86.7%                 96.8%                                           5.7%
+    11      14,756                                              90.1%                 82.4%                 94.7%                                           8.1%
+    12      12,722                                              86.7%                 78.4%                 92.4%                                          10.4%
+    13       9,904                                              82.6%                 73.8%                 89.6%                                          13.2%
+    14       7,408                                              79.1%                 70.2%                 86.7%                                          15.7%
+    15       4,220                                              75.2%                 65.8%                 83.3%                                          18.5%
+    16       1,714                                              71.9%                 61.9%                 80.7%                                          21.2%
+    17         490                                              67.9%                 58.6%                 78.8%                                          24.0%
+    18         109                                              63.5%                 53.7%                 75.2%                                          27.1%
+
+8. The two shares at once (chromosomes): rows are the share of reads that do not show the reference,
+   columns the share of reads that show one alternative. A site far below the diagonal is one where the
+   reads agree that the reference is wrong but not on what is right.
+   substitution
+   not reference \ one alternative          under 10    10 to under 50    50 to under 90    90 to under 95    95 to under 99   99 to under 100               100             all
+   under 10                                   132,432                 0                 0                 0                 0                 0                 0         132,432
+   10 to under 50                                 497            58,713                 0                 0                 0                 0                 0          59,210
+   50 to under 90                                   0                76             8,345                 0                 0                 0                 0           8,421
+   90 to under 95                                   0                 0                 3               155                 0                 0                 0             158
+   95 to under 99                                   0                 0                 0                 1                28                 0                 0              29
+   99 to under 100                                  0                 0                 0                 0                 0                 2                 0               2
+   100                                              0                 0                 5                 1                 2                 1               113             122
+   run of one base
+   not reference \ one alternative          under 10    10 to under 50    50 to under 90    90 to under 95    95 to under 99   99 to under 100               100             all
+   under 10                                    29,587                 0                 0                 0                 0                 0                 0          29,587
+   10 to under 50                                 443            46,360                 0                 0                 0                 0                 0          46,803
+   50 to under 90                                   0             9,482            67,402                 0                 0                 0                 0          76,884
+   90 to under 95                                   0               255            18,531            20,177                 0                 0                 0          38,963
+   95 to under 99                                   0               128            18,123             2,030            12,502                 0                 0          32,783
+   99 to under 100                                  0                10             2,049             1,049                 0             1,138                 0           4,246
+   100                                              0                11             1,174               497                 2                 0               849           2,533
+   short repeat
+   not reference \ one alternative          under 10    10 to under 50    50 to under 90    90 to under 95    95 to under 99   99 to under 100               100             all
+   under 10                                    11,573                 0                 0                 0                 0                 0                 0          11,573
+   10 to under 50                                  33            37,903                 0                 0                 0                 0                 0          37,936
+   50 to under 90                                   0             4,306             4,116                 0                 0                 0                 0           8,422
+   90 to under 95                                   0                36               225               461                 0                 0                 0             722
+   95 to under 99                                   0                15               334                 6               221                 0                 0             576
+   99 to under 100                                  0                 2                24                 2                 0                28                 0              56
+   100                                              0                 0                16                 2                 0                 0                31              49
+   other indel
+   not reference \ one alternative          under 10    10 to under 50    50 to under 90    90 to under 95    95 to under 99   99 to under 100               100             all
+   under 10                                     5,700                 0                 0                 0                 0                 0                 0           5,700
+   10 to under 50                                  27            17,674                 0                 0                 0                 0                 0          17,701
+   50 to under 90                                   0               401             1,575                 0                 0                 0                 0           1,976
+   90 to under 95                                   0                 8                39               164                 0                 0                 0             211
+   95 to under 99                                   0                 1                50                 9                93                 0                 0             153
+   99 to under 100                                  0                 0                 1                 5                 0                14                 0              20
+   100                                              0                 0                 6                 1                 1                 0                52              60
+
+9. Every setting: positions of the chromosomes with normal depth, and sites of the chromosomes by share,
+   on the sample of chunks on which every setting was run (264.2 Mbp of the chromosomes that are not N,
+   25.1% of them; share = reads that show one alternative; s substitutions, i indels)
+   setting                 varied            normal depth    s under 10    s 10 to 90   s 90 or more    i under 10    i 10 to 90   i 90 or more   90 or more, not in central   central only
+   q30_pp_c10_b20          central               91.70%        33,188        16,872             73        11,798        57,526          9,660              0                          0
+   q0_pp_c10_b20           min_mapq              97.92%        38,042        17,706             66        12,005        58,428          9,693            201                        176
+   q1_pp_c10_b20           min_mapq              94.19%        35,440        17,593             72        11,951        58,126          9,737            183                        103
+   q20_pp_c10_b20          min_mapq              93.84%        33,917        17,091             72        11,826        57,723          9,706            111                         67
+   q40_pp_c10_b20          min_mapq              91.45%        32,718        16,702             71        11,744        57,249          9,627             60                        101
+   q60_pp_c10_b20          min_mapq              80.20%        27,459        14,923             80        10,971        53,971          9,027            375                      1,041
+   q30_ap_c10_b20          proper_pair           91.72%        33,439        16,892             77        11,807        57,499          9,663             81                         74
+   q30_pp_c0_b20           max_clip_pct          91.42%        26,270        15,491             88        11,395        57,448          9,676            661                        631
+   q30_pp_c5_b20           max_clip_pct          91.57%        29,592        16,016             79        11,625        57,346          9,717            444                        378
+   q30_pp_c20_b20          max_clip_pct          91.84%        38,002        17,905             79        11,907        57,324          9,565            371                        462
+   q30_pp_c50_b20          max_clip_pct          92.06%        45,633        19,077             78        12,253        56,436          9,416            542                        781
+   q30_pp_c100_b20         max_clip_pct          92.12%        48,067        18,839             74        12,206        55,704          9,335            570                        896
+   q30_pp_c10_b1           min_base_quality      92.11%     1,532,138        81,244             49        12,586        56,974          9,651              8                         42
+   q30_pp_c10_b13          min_base_quality      92.07%     1,215,570        65,035             52        12,536        56,978          9,652              7                         36
+   q30_pp_c10_b30          min_base_quality      91.32%        22,379        14,788             93        11,424        55,001         10,188            567                         14
+   q30_pp_c10_b20_baq      baq                   91.56%        13,404         8,612             51        11,733        57,365          9,670             20                         60
+   q30_pp_c10_b20_legacy   indel_model           91.70%        33,188        16,872             73        37,408        54,908            443             33                      9,367
+   q0_ap_c100_b20          unfiltered            98.38%        57,719        21,086             56        12,394        56,002          9,231            726                      1,177
+
+   The same settings against the clean differences among branches: the 3,112 substitutions of the sample of chunks at which,
+   under the central setting, every branch judges and each agrees or keeps the reference. `listed`: still listed with the
+   same alternative. `reads with the alternative`: at those sites, as a share of what the central setting counts there.
+   `other low-share substitutions`: the substitutions under 10% that are not among them.
+   setting                 varied            listed            reads with the alternative   all reads at those sites   other low-share substitutions
+   q30_pp_c10_b20          central           3,112 (100.0%)                      100.0%                    100.0%                          32,282
+   q0_pp_c10_b20           min_mapq          3,112 (100.0%)                      100.8%                    100.7%                          37,137
+   q1_pp_c10_b20           min_mapq          3,112 (100.0%)                      100.7%                    100.6%                          34,535
+   q20_pp_c10_b20          min_mapq          3,112 (100.0%)                      100.6%                    100.5%                          33,012
+   q40_pp_c10_b20          min_mapq          3,112 (100.0%)                       99.7%                     99.8%                          31,810
+   q60_pp_c10_b20          min_mapq          3,018 ( 97.0%)                       87.4%                     89.6%                          26,592
+   q30_ap_c10_b20          proper_pair       3,112 (100.0%)                      100.3%                    100.3%                          32,533
+   q30_pp_c0_b20           max_clip_pct      3,112 (100.0%)                       99.5%                     99.5%                          25,363
+   q30_pp_c5_b20           max_clip_pct      3,112 (100.0%)                       99.8%                     99.8%                          28,686
+   q30_pp_c20_b20          max_clip_pct      3,112 (100.0%)                      100.1%                    100.1%                          37,095
+   q30_pp_c50_b20          max_clip_pct      3,112 (100.0%)                      100.2%                    100.2%                          44,726
+   q30_pp_c100_b20         max_clip_pct      3,112 (100.0%)                      100.3%                    100.3%                          47,161
+   q30_pp_c10_b1           min_base_quality  3,112 (100.0%)                      103.5%                    103.6%                       1,531,222
+   q30_pp_c10_b13          min_base_quality  3,112 (100.0%)                      103.4%                    103.5%                       1,214,655
+   q30_pp_c10_b30          min_base_quality  3,112 (100.0%)                       97.3%                     97.3%                          21,478
+   q30_pp_c10_b20_baq      baq               3,112 (100.0%)                       98.9%                     99.7%                          12,490
+   q30_pp_c10_b20_legacy   indel_model       3,112 (100.0%)                      100.0%                    100.0%                          32,282
+   q0_ap_c100_b20          unfiltered        3,112 (100.0%)                      101.4%                    101.4%                          56,814

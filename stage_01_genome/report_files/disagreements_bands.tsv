@@ -1,0 +1,2026 @@
+measure	group	band_pct	kind	branches_say	depth_class	next_site	sites
+not_reference	chromosomes	10 to under 50	other indel	branches differ	low	over 1000	11
+not_reference	chromosomes	10 to under 50	other indel	branches differ	low	within 10	64
+not_reference	chromosomes	10 to under 50	other indel	branches differ	low	within 100	7
+not_reference	chromosomes	10 to under 50	other indel	branches differ	low	within 1000	10
+not_reference	chromosomes	10 to under 50	other indel	branches differ	normal	over 1000	254
+not_reference	chromosomes	10 to under 50	other indel	branches differ	normal	within 10	136
+not_reference	chromosomes	10 to under 50	other indel	branches differ	normal	within 100	42
+not_reference	chromosomes	10 to under 50	other indel	branches differ	normal	within 1000	190
+not_reference	chromosomes	10 to under 50	other indel	every branch agrees	low	within 10	12
+not_reference	chromosomes	10 to under 50	other indel	every branch agrees	low	within 100	3
+not_reference	chromosomes	10 to under 50	other indel	every branch agrees	low	within 1000	1
+not_reference	chromosomes	10 to under 50	other indel	every branch keeps the reference	low	over 1000	26
+not_reference	chromosomes	10 to under 50	other indel	every branch keeps the reference	low	within 10	582
+not_reference	chromosomes	10 to under 50	other indel	every branch keeps the reference	low	within 100	75
+not_reference	chromosomes	10 to under 50	other indel	every branch keeps the reference	low	within 1000	22
+not_reference	chromosomes	10 to under 50	other indel	every branch keeps the reference	normal	over 1000	8
+not_reference	chromosomes	10 to under 50	other indel	every branch keeps the reference	normal	within 10	12
+not_reference	chromosomes	10 to under 50	other indel	every branch keeps the reference	normal	within 100	5
+not_reference	chromosomes	10 to under 50	other indel	every branch keeps the reference	normal	within 1000	5
+not_reference	chromosomes	10 to under 50	other indel	no branch judges	low	over 1000	254
+not_reference	chromosomes	10 to under 50	other indel	no branch judges	low	within 10	4018
+not_reference	chromosomes	10 to under 50	other indel	no branch judges	low	within 100	748
+not_reference	chromosomes	10 to under 50	other indel	no branch judges	low	within 1000	207
+not_reference	chromosomes	10 to under 50	other indel	some branch mixed	high	within 1000	2
+not_reference	chromosomes	10 to under 50	other indel	some branch mixed	low	over 1000	69
+not_reference	chromosomes	10 to under 50	other indel	some branch mixed	low	within 10	6020
+not_reference	chromosomes	10 to under 50	other indel	some branch mixed	low	within 100	817
+not_reference	chromosomes	10 to under 50	other indel	some branch mixed	low	within 1000	55
+not_reference	chromosomes	10 to under 50	other indel	some branch mixed	normal	over 1000	92
+not_reference	chromosomes	10 to under 50	other indel	some branch mixed	normal	within 10	3471
+not_reference	chromosomes	10 to under 50	other indel	some branch mixed	normal	within 100	426
+not_reference	chromosomes	10 to under 50	other indel	some branch mixed	normal	within 1000	57
+not_reference	chromosomes	10 to under 50	run of one base	branches differ	low	over 1000	26
+not_reference	chromosomes	10 to under 50	run of one base	branches differ	low	within 10	24
+not_reference	chromosomes	10 to under 50	run of one base	branches differ	low	within 100	17
+not_reference	chromosomes	10 to under 50	run of one base	branches differ	low	within 1000	19
+not_reference	chromosomes	10 to under 50	run of one base	branches differ	normal	over 1000	760
+not_reference	chromosomes	10 to under 50	run of one base	branches differ	normal	within 10	47
+not_reference	chromosomes	10 to under 50	run of one base	branches differ	normal	within 100	101
+not_reference	chromosomes	10 to under 50	run of one base	branches differ	normal	within 1000	640
+not_reference	chromosomes	10 to under 50	run of one base	every branch agrees	low	over 1000	3
+not_reference	chromosomes	10 to under 50	run of one base	every branch agrees	low	within 10	11
+not_reference	chromosomes	10 to under 50	run of one base	every branch agrees	low	within 100	3
+not_reference	chromosomes	10 to under 50	run of one base	every branch agrees	low	within 1000	6
+not_reference	chromosomes	10 to under 50	run of one base	every branch keeps the reference	low	over 1000	211
+not_reference	chromosomes	10 to under 50	run of one base	every branch keeps the reference	low	within 10	278
+not_reference	chromosomes	10 to under 50	run of one base	every branch keeps the reference	low	within 100	208
+not_reference	chromosomes	10 to under 50	run of one base	every branch keeps the reference	low	within 1000	187
+not_reference	chromosomes	10 to under 50	run of one base	every branch keeps the reference	normal	over 1000	4
+not_reference	chromosomes	10 to under 50	run of one base	every branch keeps the reference	normal	within 10	2
+not_reference	chromosomes	10 to under 50	run of one base	every branch keeps the reference	normal	within 100	2
+not_reference	chromosomes	10 to under 50	run of one base	every branch keeps the reference	normal	within 1000	5
+not_reference	chromosomes	10 to under 50	run of one base	no branch judges	low	over 1000	1588
+not_reference	chromosomes	10 to under 50	run of one base	no branch judges	low	within 10	2314
+not_reference	chromosomes	10 to under 50	run of one base	no branch judges	low	within 100	1658
+not_reference	chromosomes	10 to under 50	run of one base	no branch judges	low	within 1000	1343
+not_reference	chromosomes	10 to under 50	run of one base	some branch mixed	high	over 1000	1
+not_reference	chromosomes	10 to under 50	run of one base	some branch mixed	high	within 10	3
+not_reference	chromosomes	10 to under 50	run of one base	some branch mixed	high	within 100	2
+not_reference	chromosomes	10 to under 50	run of one base	some branch mixed	high	within 1000	5
+not_reference	chromosomes	10 to under 50	run of one base	some branch mixed	low	over 1000	3233
+not_reference	chromosomes	10 to under 50	run of one base	some branch mixed	low	within 10	2044
+not_reference	chromosomes	10 to under 50	run of one base	some branch mixed	low	within 100	1590
+not_reference	chromosomes	10 to under 50	run of one base	some branch mixed	low	within 1000	2866
+not_reference	chromosomes	10 to under 50	run of one base	some branch mixed	normal	over 1000	14132
+not_reference	chromosomes	10 to under 50	run of one base	some branch mixed	normal	within 10	682
+not_reference	chromosomes	10 to under 50	run of one base	some branch mixed	normal	within 100	1493
+not_reference	chromosomes	10 to under 50	run of one base	some branch mixed	normal	within 1000	11295
+not_reference	chromosomes	10 to under 50	short repeat	branches differ	low	over 1000	38
+not_reference	chromosomes	10 to under 50	short repeat	branches differ	low	within 10	8
+not_reference	chromosomes	10 to under 50	short repeat	branches differ	low	within 100	16
+not_reference	chromosomes	10 to under 50	short repeat	branches differ	low	within 1000	29
+not_reference	chromosomes	10 to under 50	short repeat	branches differ	normal	over 1000	316
+not_reference	chromosomes	10 to under 50	short repeat	branches differ	normal	within 10	17
+not_reference	chromosomes	10 to under 50	short repeat	branches differ	normal	within 100	43
+not_reference	chromosomes	10 to under 50	short repeat	branches differ	normal	within 1000	228
+not_reference	chromosomes	10 to under 50	short repeat	every branch agrees	low	over 1000	10
+not_reference	chromosomes	10 to under 50	short repeat	every branch agrees	low	within 100	7
+not_reference	chromosomes	10 to under 50	short repeat	every branch agrees	low	within 1000	11
+not_reference	chromosomes	10 to under 50	short repeat	every branch keeps the reference	low	over 1000	135
+not_reference	chromosomes	10 to under 50	short repeat	every branch keeps the reference	low	within 10	50
+not_reference	chromosomes	10 to under 50	short repeat	every branch keeps the reference	low	within 100	72
+not_reference	chromosomes	10 to under 50	short repeat	every branch keeps the reference	low	within 1000	160
+not_reference	chromosomes	10 to under 50	short repeat	every branch keeps the reference	normal	over 1000	35
+not_reference	chromosomes	10 to under 50	short repeat	every branch keeps the reference	normal	within 10	1
+not_reference	chromosomes	10 to under 50	short repeat	every branch keeps the reference	normal	within 100	4
+not_reference	chromosomes	10 to under 50	short repeat	every branch keeps the reference	normal	within 1000	34
+not_reference	chromosomes	10 to under 50	short repeat	no branch judges	low	over 1000	297
+not_reference	chromosomes	10 to under 50	short repeat	no branch judges	low	within 10	232
+not_reference	chromosomes	10 to under 50	short repeat	no branch judges	low	within 100	252
+not_reference	chromosomes	10 to under 50	short repeat	no branch judges	low	within 1000	269
+not_reference	chromosomes	10 to under 50	short repeat	some branch mixed	high	within 1000	1
+not_reference	chromosomes	10 to under 50	short repeat	some branch mixed	low	over 1000	1684
+not_reference	chromosomes	10 to under 50	short repeat	some branch mixed	low	within 10	368
+not_reference	chromosomes	10 to under 50	short repeat	some branch mixed	low	within 100	906
+not_reference	chromosomes	10 to under 50	short repeat	some branch mixed	low	within 1000	1779
+not_reference	chromosomes	10 to under 50	short repeat	some branch mixed	normal	over 1000	16177
+not_reference	chromosomes	10 to under 50	short repeat	some branch mixed	normal	within 10	221
+not_reference	chromosomes	10 to under 50	short repeat	some branch mixed	normal	within 100	1582
+not_reference	chromosomes	10 to under 50	short repeat	some branch mixed	normal	within 1000	12954
+not_reference	chromosomes	10 to under 50	substitution	branches differ	low	over 1000	144
+not_reference	chromosomes	10 to under 50	substitution	branches differ	low	within 10	59
+not_reference	chromosomes	10 to under 50	substitution	branches differ	low	within 100	68
+not_reference	chromosomes	10 to under 50	substitution	branches differ	low	within 1000	83
+not_reference	chromosomes	10 to under 50	substitution	branches differ	normal	over 1000	7842
+not_reference	chromosomes	10 to under 50	substitution	branches differ	normal	within 10	284
+not_reference	chromosomes	10 to under 50	substitution	branches differ	normal	within 100	630
+not_reference	chromosomes	10 to under 50	substitution	branches differ	normal	within 1000	4316
+not_reference	chromosomes	10 to under 50	substitution	every branch agrees	low	over 1000	19
+not_reference	chromosomes	10 to under 50	substitution	every branch agrees	low	within 10	8
+not_reference	chromosomes	10 to under 50	substitution	every branch agrees	low	within 100	7
+not_reference	chromosomes	10 to under 50	substitution	every branch agrees	low	within 1000	16
+not_reference	chromosomes	10 to under 50	substitution	every branch keeps the reference	low	over 1000	255
+not_reference	chromosomes	10 to under 50	substitution	every branch keeps the reference	low	within 10	1603
+not_reference	chromosomes	10 to under 50	substitution	every branch keeps the reference	low	within 100	512
+not_reference	chromosomes	10 to under 50	substitution	every branch keeps the reference	low	within 1000	126
+not_reference	chromosomes	10 to under 50	substitution	every branch keeps the reference	normal	over 1000	11
+not_reference	chromosomes	10 to under 50	substitution	every branch keeps the reference	normal	within 10	13
+not_reference	chromosomes	10 to under 50	substitution	every branch keeps the reference	normal	within 100	13
+not_reference	chromosomes	10 to under 50	substitution	every branch keeps the reference	normal	within 1000	13
+not_reference	chromosomes	10 to under 50	substitution	no branch judges	low	over 1000	854
+not_reference	chromosomes	10 to under 50	substitution	no branch judges	low	within 10	10106
+not_reference	chromosomes	10 to under 50	substitution	no branch judges	low	within 100	3275
+not_reference	chromosomes	10 to under 50	substitution	no branch judges	low	within 1000	572
+not_reference	chromosomes	10 to under 50	substitution	some branch mixed	high	over 1000	1
+not_reference	chromosomes	10 to under 50	substitution	some branch mixed	high	within 10	14
+not_reference	chromosomes	10 to under 50	substitution	some branch mixed	high	within 100	21
+not_reference	chromosomes	10 to under 50	substitution	some branch mixed	high	within 1000	10
+not_reference	chromosomes	10 to under 50	substitution	some branch mixed	low	over 1000	293
+not_reference	chromosomes	10 to under 50	substitution	some branch mixed	low	within 10	12735
+not_reference	chromosomes	10 to under 50	substitution	some branch mixed	low	within 100	2399
+not_reference	chromosomes	10 to under 50	substitution	some branch mixed	low	within 1000	257
+not_reference	chromosomes	10 to under 50	substitution	some branch mixed	normal	over 1000	997
+not_reference	chromosomes	10 to under 50	substitution	some branch mixed	normal	within 10	9970
+not_reference	chromosomes	10 to under 50	substitution	some branch mixed	normal	within 100	1019
+not_reference	chromosomes	10 to under 50	substitution	some branch mixed	normal	within 1000	665
+not_reference	chromosomes	100	other indel	every branch agrees	low	over 1000	3
+not_reference	chromosomes	100	other indel	every branch agrees	low	within 10	3
+not_reference	chromosomes	100	other indel	every branch agrees	low	within 100	2
+not_reference	chromosomes	100	other indel	every branch agrees	low	within 1000	3
+not_reference	chromosomes	100	other indel	every branch agrees	normal	over 1000	9
+not_reference	chromosomes	100	other indel	every branch agrees	normal	within 10	5
+not_reference	chromosomes	100	other indel	every branch agrees	normal	within 100	3
+not_reference	chromosomes	100	other indel	every branch agrees	normal	within 1000	19
+not_reference	chromosomes	100	other indel	no branch judges	low	over 1000	1
+not_reference	chromosomes	100	other indel	no branch judges	low	within 10	3
+not_reference	chromosomes	100	other indel	no branch judges	low	within 100	2
+not_reference	chromosomes	100	other indel	no branch judges	low	within 1000	2
+not_reference	chromosomes	100	other indel	some branch mixed	low	over 1000	1
+not_reference	chromosomes	100	other indel	some branch mixed	normal	over 1000	2
+not_reference	chromosomes	100	other indel	some branch mixed	normal	within 100	1
+not_reference	chromosomes	100	other indel	some branch mixed	normal	within 1000	1
+not_reference	chromosomes	100	run of one base	every branch agrees	low	over 1000	22
+not_reference	chromosomes	100	run of one base	every branch agrees	low	within 10	3
+not_reference	chromosomes	100	run of one base	every branch agrees	low	within 100	8
+not_reference	chromosomes	100	run of one base	every branch agrees	low	within 1000	21
+not_reference	chromosomes	100	run of one base	every branch agrees	normal	over 1000	347
+not_reference	chromosomes	100	run of one base	every branch agrees	normal	within 10	16
+not_reference	chromosomes	100	run of one base	every branch agrees	normal	within 100	26
+not_reference	chromosomes	100	run of one base	every branch agrees	normal	within 1000	369
+not_reference	chromosomes	100	run of one base	no branch judges	low	over 1000	69
+not_reference	chromosomes	100	run of one base	no branch judges	low	within 10	7
+not_reference	chromosomes	100	run of one base	no branch judges	low	within 100	17
+not_reference	chromosomes	100	run of one base	no branch judges	low	within 1000	53
+not_reference	chromosomes	100	run of one base	some branch mixed	low	over 1000	81
+not_reference	chromosomes	100	run of one base	some branch mixed	low	within 10	20
+not_reference	chromosomes	100	run of one base	some branch mixed	low	within 100	21
+not_reference	chromosomes	100	run of one base	some branch mixed	low	within 1000	70
+not_reference	chromosomes	100	run of one base	some branch mixed	normal	over 1000	686
+not_reference	chromosomes	100	run of one base	some branch mixed	normal	within 10	79
+not_reference	chromosomes	100	run of one base	some branch mixed	normal	within 100	39
+not_reference	chromosomes	100	run of one base	some branch mixed	normal	within 1000	579
+not_reference	chromosomes	100	short repeat	every branch agrees	low	within 100	2
+not_reference	chromosomes	100	short repeat	every branch agrees	normal	over 1000	13
+not_reference	chromosomes	100	short repeat	every branch agrees	normal	within 10	2
+not_reference	chromosomes	100	short repeat	every branch agrees	normal	within 100	1
+not_reference	chromosomes	100	short repeat	every branch agrees	normal	within 1000	8
+not_reference	chromosomes	100	short repeat	no branch judges	low	over 1000	1
+not_reference	chromosomes	100	short repeat	no branch judges	low	within 100	3
+not_reference	chromosomes	100	short repeat	no branch judges	low	within 1000	1
+not_reference	chromosomes	100	short repeat	some branch mixed	low	over 1000	1
+not_reference	chromosomes	100	short repeat	some branch mixed	low	within 1000	1
+not_reference	chromosomes	100	short repeat	some branch mixed	normal	over 1000	7
+not_reference	chromosomes	100	short repeat	some branch mixed	normal	within 10	1
+not_reference	chromosomes	100	short repeat	some branch mixed	normal	within 1000	8
+not_reference	chromosomes	100	substitution	every branch agrees	low	over 1000	3
+not_reference	chromosomes	100	substitution	every branch agrees	low	within 10	6
+not_reference	chromosomes	100	substitution	every branch agrees	low	within 100	2
+not_reference	chromosomes	100	substitution	every branch agrees	low	within 1000	1
+not_reference	chromosomes	100	substitution	every branch agrees	normal	over 1000	10
+not_reference	chromosomes	100	substitution	every branch agrees	normal	within 10	6
+not_reference	chromosomes	100	substitution	every branch agrees	normal	within 100	2
+not_reference	chromosomes	100	substitution	every branch agrees	normal	within 1000	2
+not_reference	chromosomes	100	substitution	no branch judges	low	over 1000	23
+not_reference	chromosomes	100	substitution	no branch judges	low	within 10	29
+not_reference	chromosomes	100	substitution	no branch judges	low	within 100	13
+not_reference	chromosomes	100	substitution	no branch judges	low	within 1000	25
+not_reference	chromosomes	50 to under 90	other indel	branches differ	low	over 1000	5
+not_reference	chromosomes	50 to under 90	other indel	branches differ	low	within 10	22
+not_reference	chromosomes	50 to under 90	other indel	branches differ	low	within 100	2
+not_reference	chromosomes	50 to under 90	other indel	branches differ	low	within 1000	4
+not_reference	chromosomes	50 to under 90	other indel	branches differ	normal	over 1000	78
+not_reference	chromosomes	50 to under 90	other indel	branches differ	normal	within 10	43
+not_reference	chromosomes	50 to under 90	other indel	branches differ	normal	within 100	6
+not_reference	chromosomes	50 to under 90	other indel	branches differ	normal	within 1000	37
+not_reference	chromosomes	50 to under 90	other indel	every branch agrees	low	over 1000	4
+not_reference	chromosomes	50 to under 90	other indel	every branch agrees	low	within 10	26
+not_reference	chromosomes	50 to under 90	other indel	every branch agrees	low	within 100	1
+not_reference	chromosomes	50 to under 90	other indel	every branch agrees	low	within 1000	3
+not_reference	chromosomes	50 to under 90	other indel	every branch agrees	normal	within 10	5
+not_reference	chromosomes	50 to under 90	other indel	every branch keeps the reference	low	over 1000	2
+not_reference	chromosomes	50 to under 90	other indel	every branch keeps the reference	low	within 10	7
+not_reference	chromosomes	50 to under 90	other indel	every branch keeps the reference	low	within 1000	1
+not_reference	chromosomes	50 to under 90	other indel	no branch judges	low	over 1000	24
+not_reference	chromosomes	50 to under 90	other indel	no branch judges	low	within 10	369
+not_reference	chromosomes	50 to under 90	other indel	no branch judges	low	within 100	34
+not_reference	chromosomes	50 to under 90	other indel	no branch judges	low	within 1000	27
+not_reference	chromosomes	50 to under 90	other indel	some branch mixed	low	over 1000	23
+not_reference	chromosomes	50 to under 90	other indel	some branch mixed	low	within 10	587
+not_reference	chromosomes	50 to under 90	other indel	some branch mixed	low	within 100	18
+not_reference	chromosomes	50 to under 90	other indel	some branch mixed	low	within 1000	27
+not_reference	chromosomes	50 to under 90	other indel	some branch mixed	normal	over 1000	11
+not_reference	chromosomes	50 to under 90	other indel	some branch mixed	normal	within 10	587
+not_reference	chromosomes	50 to under 90	other indel	some branch mixed	normal	within 100	9
+not_reference	chromosomes	50 to under 90	other indel	some branch mixed	normal	within 1000	14
+not_reference	chromosomes	50 to under 90	run of one base	branches differ	low	over 1000	9
+not_reference	chromosomes	50 to under 90	run of one base	branches differ	low	within 10	11
+not_reference	chromosomes	50 to under 90	run of one base	branches differ	low	within 100	8
+not_reference	chromosomes	50 to under 90	run of one base	branches differ	low	within 1000	10
+not_reference	chromosomes	50 to under 90	run of one base	branches differ	normal	over 1000	200
+not_reference	chromosomes	50 to under 90	run of one base	branches differ	normal	within 10	19
+not_reference	chromosomes	50 to under 90	run of one base	branches differ	normal	within 100	28
+not_reference	chromosomes	50 to under 90	run of one base	branches differ	normal	within 1000	179
+not_reference	chromosomes	50 to under 90	run of one base	every branch agrees	low	over 1000	182
+not_reference	chromosomes	50 to under 90	run of one base	every branch agrees	low	within 10	234
+not_reference	chromosomes	50 to under 90	run of one base	every branch agrees	low	within 100	157
+not_reference	chromosomes	50 to under 90	run of one base	every branch agrees	low	within 1000	148
+not_reference	chromosomes	50 to under 90	run of one base	every branch agrees	normal	over 1000	1
+not_reference	chromosomes	50 to under 90	run of one base	every branch agrees	normal	within 100	1
+not_reference	chromosomes	50 to under 90	run of one base	every branch keeps the reference	low	over 1000	30
+not_reference	chromosomes	50 to under 90	run of one base	every branch keeps the reference	low	within 10	25
+not_reference	chromosomes	50 to under 90	run of one base	every branch keeps the reference	low	within 100	11
+not_reference	chromosomes	50 to under 90	run of one base	every branch keeps the reference	low	within 1000	19
+not_reference	chromosomes	50 to under 90	run of one base	no branch judges	low	over 1000	3059
+not_reference	chromosomes	50 to under 90	run of one base	no branch judges	low	within 10	2905
+not_reference	chromosomes	50 to under 90	run of one base	no branch judges	low	within 100	2571
+not_reference	chromosomes	50 to under 90	run of one base	no branch judges	low	within 1000	2733
+not_reference	chromosomes	50 to under 90	run of one base	some branch mixed	high	over 1000	1
+not_reference	chromosomes	50 to under 90	run of one base	some branch mixed	high	within 10	1
+not_reference	chromosomes	50 to under 90	run of one base	some branch mixed	high	within 100	1
+not_reference	chromosomes	50 to under 90	run of one base	some branch mixed	high	within 1000	1
+not_reference	chromosomes	50 to under 90	run of one base	some branch mixed	low	over 1000	7872
+not_reference	chromosomes	50 to under 90	run of one base	some branch mixed	low	within 10	8446
+not_reference	chromosomes	50 to under 90	run of one base	some branch mixed	low	within 100	3352
+not_reference	chromosomes	50 to under 90	run of one base	some branch mixed	low	within 1000	6674
+not_reference	chromosomes	50 to under 90	run of one base	some branch mixed	normal	over 1000	17005
+not_reference	chromosomes	50 to under 90	run of one base	some branch mixed	normal	within 10	4635
+not_reference	chromosomes	50 to under 90	run of one base	some branch mixed	normal	within 100	2009
+not_reference	chromosomes	50 to under 90	run of one base	some branch mixed	normal	within 1000	14347
+not_reference	chromosomes	50 to under 90	short repeat	branches differ	low	over 1000	21
+not_reference	chromosomes	50 to under 90	short repeat	branches differ	low	within 10	5
+not_reference	chromosomes	50 to under 90	short repeat	branches differ	low	within 100	5
+not_reference	chromosomes	50 to under 90	short repeat	branches differ	low	within 1000	14
+not_reference	chromosomes	50 to under 90	short repeat	branches differ	normal	over 1000	97
+not_reference	chromosomes	50 to under 90	short repeat	branches differ	normal	within 10	12
+not_reference	chromosomes	50 to under 90	short repeat	branches differ	normal	within 100	8
+not_reference	chromosomes	50 to under 90	short repeat	branches differ	normal	within 1000	76
+not_reference	chromosomes	50 to under 90	short repeat	every branch agrees	low	over 1000	33
+not_reference	chromosomes	50 to under 90	short repeat	every branch agrees	low	within 10	9
+not_reference	chromosomes	50 to under 90	short repeat	every branch agrees	low	within 100	11
+not_reference	chromosomes	50 to under 90	short repeat	every branch agrees	low	within 1000	42
+not_reference	chromosomes	50 to under 90	short repeat	every branch agrees	normal	within 1000	2
+not_reference	chromosomes	50 to under 90	short repeat	every branch keeps the reference	low	over 1000	11
+not_reference	chromosomes	50 to under 90	short repeat	every branch keeps the reference	low	within 10	1
+not_reference	chromosomes	50 to under 90	short repeat	every branch keeps the reference	low	within 100	5
+not_reference	chromosomes	50 to under 90	short repeat	every branch keeps the reference	low	within 1000	11
+not_reference	chromosomes	50 to under 90	short repeat	every branch keeps the reference	normal	over 1000	1
+not_reference	chromosomes	50 to under 90	short repeat	no branch judges	low	over 1000	155
+not_reference	chromosomes	50 to under 90	short repeat	no branch judges	low	within 10	46
+not_reference	chromosomes	50 to under 90	short repeat	no branch judges	low	within 100	79
+not_reference	chromosomes	50 to under 90	short repeat	no branch judges	low	within 1000	136
+not_reference	chromosomes	50 to under 90	short repeat	some branch mixed	low	over 1000	1117
+not_reference	chromosomes	50 to under 90	short repeat	some branch mixed	low	within 10	268
+not_reference	chromosomes	50 to under 90	short repeat	some branch mixed	low	within 100	339
+not_reference	chromosomes	50 to under 90	short repeat	some branch mixed	low	within 1000	1057
+not_reference	chromosomes	50 to under 90	short repeat	some branch mixed	normal	over 1000	2338
+not_reference	chromosomes	50 to under 90	short repeat	some branch mixed	normal	within 10	264
+not_reference	chromosomes	50 to under 90	short repeat	some branch mixed	normal	within 100	309
+not_reference	chromosomes	50 to under 90	short repeat	some branch mixed	normal	within 1000	1950
+not_reference	chromosomes	50 to under 90	substitution	branches differ	high	over 1000	1
+not_reference	chromosomes	50 to under 90	substitution	branches differ	low	over 1000	54
+not_reference	chromosomes	50 to under 90	substitution	branches differ	low	within 10	28
+not_reference	chromosomes	50 to under 90	substitution	branches differ	low	within 100	17
+not_reference	chromosomes	50 to under 90	substitution	branches differ	low	within 1000	39
+not_reference	chromosomes	50 to under 90	substitution	branches differ	normal	over 1000	2591
+not_reference	chromosomes	50 to under 90	substitution	branches differ	normal	within 10	106
+not_reference	chromosomes	50 to under 90	substitution	branches differ	normal	within 100	214
+not_reference	chromosomes	50 to under 90	substitution	branches differ	normal	within 1000	1475
+not_reference	chromosomes	50 to under 90	substitution	every branch agrees	low	over 1000	24
+not_reference	chromosomes	50 to under 90	substitution	every branch agrees	low	within 10	22
+not_reference	chromosomes	50 to under 90	substitution	every branch agrees	low	within 100	14
+not_reference	chromosomes	50 to under 90	substitution	every branch agrees	low	within 1000	11
+not_reference	chromosomes	50 to under 90	substitution	every branch agrees	normal	within 10	1
+not_reference	chromosomes	50 to under 90	substitution	every branch agrees	normal	within 100	2
+not_reference	chromosomes	50 to under 90	substitution	every branch agrees	normal	within 1000	3
+not_reference	chromosomes	50 to under 90	substitution	every branch keeps the reference	low	over 1000	23
+not_reference	chromosomes	50 to under 90	substitution	every branch keeps the reference	low	within 10	18
+not_reference	chromosomes	50 to under 90	substitution	every branch keeps the reference	low	within 100	3
+not_reference	chromosomes	50 to under 90	substitution	every branch keeps the reference	low	within 1000	15
+not_reference	chromosomes	50 to under 90	substitution	no branch judges	low	over 1000	545
+not_reference	chromosomes	50 to under 90	substitution	no branch judges	low	within 10	1513
+not_reference	chromosomes	50 to under 90	substitution	no branch judges	low	within 100	375
+not_reference	chromosomes	50 to under 90	substitution	no branch judges	low	within 1000	349
+not_reference	chromosomes	50 to under 90	substitution	some branch mixed	high	over 1000	1
+not_reference	chromosomes	50 to under 90	substitution	some branch mixed	high	within 10	3
+not_reference	chromosomes	50 to under 90	substitution	some branch mixed	high	within 100	4
+not_reference	chromosomes	50 to under 90	substitution	some branch mixed	high	within 1000	1
+not_reference	chromosomes	50 to under 90	substitution	some branch mixed	low	over 1000	10
+not_reference	chromosomes	50 to under 90	substitution	some branch mixed	low	within 10	413
+not_reference	chromosomes	50 to under 90	substitution	some branch mixed	low	within 100	39
+not_reference	chromosomes	50 to under 90	substitution	some branch mixed	low	within 1000	11
+not_reference	chromosomes	50 to under 90	substitution	some branch mixed	normal	over 1000	96
+not_reference	chromosomes	50 to under 90	substitution	some branch mixed	normal	within 10	287
+not_reference	chromosomes	50 to under 90	substitution	some branch mixed	normal	within 100	50
+not_reference	chromosomes	50 to under 90	substitution	some branch mixed	normal	within 1000	63
+not_reference	chromosomes	90 to under 95	other indel	branches differ	normal	within 10	1
+not_reference	chromosomes	90 to under 95	other indel	every branch agrees	low	over 1000	1
+not_reference	chromosomes	90 to under 95	other indel	every branch agrees	low	within 10	3
+not_reference	chromosomes	90 to under 95	other indel	every branch agrees	low	within 100	2
+not_reference	chromosomes	90 to under 95	other indel	every branch agrees	low	within 1000	2
+not_reference	chromosomes	90 to under 95	other indel	every branch agrees	normal	within 10	1
+not_reference	chromosomes	90 to under 95	other indel	no branch judges	low	over 1000	6
+not_reference	chromosomes	90 to under 95	other indel	no branch judges	low	within 10	7
+not_reference	chromosomes	90 to under 95	other indel	no branch judges	low	within 100	3
+not_reference	chromosomes	90 to under 95	other indel	no branch judges	low	within 1000	4
+not_reference	chromosomes	90 to under 95	other indel	some branch mixed	low	over 1000	6
+not_reference	chromosomes	90 to under 95	other indel	some branch mixed	low	within 10	19
+not_reference	chromosomes	90 to under 95	other indel	some branch mixed	low	within 100	3
+not_reference	chromosomes	90 to under 95	other indel	some branch mixed	low	within 1000	3
+not_reference	chromosomes	90 to under 95	other indel	some branch mixed	normal	over 1000	29
+not_reference	chromosomes	90 to under 95	other indel	some branch mixed	normal	within 10	91
+not_reference	chromosomes	90 to under 95	other indel	some branch mixed	normal	within 100	11
+not_reference	chromosomes	90 to under 95	other indel	some branch mixed	normal	within 1000	19
+not_reference	chromosomes	90 to under 95	run of one base	branches differ	normal	over 1000	1
+not_reference	chromosomes	90 to under 95	run of one base	branches differ	normal	within 100	1
+not_reference	chromosomes	90 to under 95	run of one base	branches differ	normal	within 1000	8
+not_reference	chromosomes	90 to under 95	run of one base	every branch agrees	low	over 1000	132
+not_reference	chromosomes	90 to under 95	run of one base	every branch agrees	low	within 10	79
+not_reference	chromosomes	90 to under 95	run of one base	every branch agrees	low	within 100	65
+not_reference	chromosomes	90 to under 95	run of one base	every branch agrees	low	within 1000	106
+not_reference	chromosomes	90 to under 95	run of one base	every branch agrees	normal	over 1000	15
+not_reference	chromosomes	90 to under 95	run of one base	every branch agrees	normal	within 10	9
+not_reference	chromosomes	90 to under 95	run of one base	every branch agrees	normal	within 100	11
+not_reference	chromosomes	90 to under 95	run of one base	every branch agrees	normal	within 1000	18
+not_reference	chromosomes	90 to under 95	run of one base	no branch judges	low	over 1000	262
+not_reference	chromosomes	90 to under 95	run of one base	no branch judges	low	within 10	100
+not_reference	chromosomes	90 to under 95	run of one base	no branch judges	low	within 100	191
+not_reference	chromosomes	90 to under 95	run of one base	no branch judges	low	within 1000	248
+not_reference	chromosomes	90 to under 95	run of one base	some branch mixed	low	over 1000	1827
+not_reference	chromosomes	90 to under 95	run of one base	some branch mixed	low	within 10	1127
+not_reference	chromosomes	90 to under 95	run of one base	some branch mixed	low	within 100	739
+not_reference	chromosomes	90 to under 95	run of one base	some branch mixed	low	within 1000	1592
+not_reference	chromosomes	90 to under 95	run of one base	some branch mixed	normal	over 1000	14783
+not_reference	chromosomes	90 to under 95	run of one base	some branch mixed	normal	within 10	2605
+not_reference	chromosomes	90 to under 95	run of one base	some branch mixed	normal	within 100	1604
+not_reference	chromosomes	90 to under 95	run of one base	some branch mixed	normal	within 1000	13440
+not_reference	chromosomes	90 to under 95	short repeat	branches differ	normal	over 1000	1
+not_reference	chromosomes	90 to under 95	short repeat	every branch agrees	low	over 1000	4
+not_reference	chromosomes	90 to under 95	short repeat	every branch agrees	low	within 100	2
+not_reference	chromosomes	90 to under 95	short repeat	every branch agrees	low	within 1000	2
+not_reference	chromosomes	90 to under 95	short repeat	every branch agrees	normal	over 1000	1
+not_reference	chromosomes	90 to under 95	short repeat	every branch agrees	normal	within 1000	1
+not_reference	chromosomes	90 to under 95	short repeat	no branch judges	low	over 1000	5
+not_reference	chromosomes	90 to under 95	short repeat	no branch judges	low	within 10	2
+not_reference	chromosomes	90 to under 95	short repeat	no branch judges	low	within 100	1
+not_reference	chromosomes	90 to under 95	short repeat	no branch judges	low	within 1000	3
+not_reference	chromosomes	90 to under 95	short repeat	some branch mixed	low	over 1000	45
+not_reference	chromosomes	90 to under 95	short repeat	some branch mixed	low	within 10	8
+not_reference	chromosomes	90 to under 95	short repeat	some branch mixed	low	within 100	8
+not_reference	chromosomes	90 to under 95	short repeat	some branch mixed	low	within 1000	38
+not_reference	chromosomes	90 to under 95	short repeat	some branch mixed	normal	over 1000	306
+not_reference	chromosomes	90 to under 95	short repeat	some branch mixed	normal	within 10	21
+not_reference	chromosomes	90 to under 95	short repeat	some branch mixed	normal	within 100	42
+not_reference	chromosomes	90 to under 95	short repeat	some branch mixed	normal	within 1000	232
+not_reference	chromosomes	90 to under 95	substitution	branches differ	normal	over 1000	29
+not_reference	chromosomes	90 to under 95	substitution	branches differ	normal	within 10	4
+not_reference	chromosomes	90 to under 95	substitution	branches differ	normal	within 100	5
+not_reference	chromosomes	90 to under 95	substitution	branches differ	normal	within 1000	14
+not_reference	chromosomes	90 to under 95	substitution	every branch agrees	low	within 10	1
+not_reference	chromosomes	90 to under 95	substitution	every branch agrees	low	within 100	2
+not_reference	chromosomes	90 to under 95	substitution	every branch agrees	low	within 1000	2
+not_reference	chromosomes	90 to under 95	substitution	every branch agrees	normal	over 1000	2
+not_reference	chromosomes	90 to under 95	substitution	every branch agrees	normal	within 1000	1
+not_reference	chromosomes	90 to under 95	substitution	no branch judges	low	over 1000	21
+not_reference	chromosomes	90 to under 95	substitution	no branch judges	low	within 10	18
+not_reference	chromosomes	90 to under 95	substitution	no branch judges	low	within 100	8
+not_reference	chromosomes	90 to under 95	substitution	no branch judges	low	within 1000	7
+not_reference	chromosomes	90 to under 95	substitution	some branch mixed	high	within 100	2
+not_reference	chromosomes	90 to under 95	substitution	some branch mixed	low	over 1000	2
+not_reference	chromosomes	90 to under 95	substitution	some branch mixed	low	within 10	4
+not_reference	chromosomes	90 to under 95	substitution	some branch mixed	low	within 100	2
+not_reference	chromosomes	90 to under 95	substitution	some branch mixed	normal	over 1000	13
+not_reference	chromosomes	90 to under 95	substitution	some branch mixed	normal	within 10	5
+not_reference	chromosomes	90 to under 95	substitution	some branch mixed	normal	within 100	1
+not_reference	chromosomes	90 to under 95	substitution	some branch mixed	normal	within 1000	15
+not_reference	chromosomes	95 to under 99	other indel	every branch agrees	low	within 10	4
+not_reference	chromosomes	95 to under 99	other indel	every branch agrees	low	within 100	1
+not_reference	chromosomes	95 to under 99	other indel	every branch agrees	normal	over 1000	6
+not_reference	chromosomes	95 to under 99	other indel	every branch agrees	normal	within 10	10
+not_reference	chromosomes	95 to under 99	other indel	every branch agrees	normal	within 100	1
+not_reference	chromosomes	95 to under 99	other indel	every branch agrees	normal	within 1000	4
+not_reference	chromosomes	95 to under 99	other indel	no branch judges	low	within 10	2
+not_reference	chromosomes	95 to under 99	other indel	no branch judges	low	within 100	1
+not_reference	chromosomes	95 to under 99	other indel	no branch judges	low	within 1000	2
+not_reference	chromosomes	95 to under 99	other indel	some branch mixed	low	over 1000	3
+not_reference	chromosomes	95 to under 99	other indel	some branch mixed	low	within 10	3
+not_reference	chromosomes	95 to under 99	other indel	some branch mixed	low	within 1000	1
+not_reference	chromosomes	95 to under 99	other indel	some branch mixed	normal	over 1000	32
+not_reference	chromosomes	95 to under 99	other indel	some branch mixed	normal	within 10	49
+not_reference	chromosomes	95 to under 99	other indel	some branch mixed	normal	within 100	9
+not_reference	chromosomes	95 to under 99	other indel	some branch mixed	normal	within 1000	25
+not_reference	chromosomes	95 to under 99	run of one base	every branch agrees	low	over 1000	109
+not_reference	chromosomes	95 to under 99	run of one base	every branch agrees	low	within 10	41
+not_reference	chromosomes	95 to under 99	run of one base	every branch agrees	low	within 100	63
+not_reference	chromosomes	95 to under 99	run of one base	every branch agrees	low	within 1000	111
+not_reference	chromosomes	95 to under 99	run of one base	every branch agrees	normal	over 1000	1104
+not_reference	chromosomes	95 to under 99	run of one base	every branch agrees	normal	within 10	54
+not_reference	chromosomes	95 to under 99	run of one base	every branch agrees	normal	within 100	122
+not_reference	chromosomes	95 to under 99	run of one base	every branch agrees	normal	within 1000	1109
+not_reference	chromosomes	95 to under 99	run of one base	no branch judges	low	over 1000	126
+not_reference	chromosomes	95 to under 99	run of one base	no branch judges	low	within 10	32
+not_reference	chromosomes	95 to under 99	run of one base	no branch judges	low	within 100	66
+not_reference	chromosomes	95 to under 99	run of one base	no branch judges	low	within 1000	110
+not_reference	chromosomes	95 to under 99	run of one base	some branch mixed	low	over 1000	1056
+not_reference	chromosomes	95 to under 99	run of one base	some branch mixed	low	within 10	469
+not_reference	chromosomes	95 to under 99	run of one base	some branch mixed	low	within 100	349
+not_reference	chromosomes	95 to under 99	run of one base	some branch mixed	low	within 1000	1051
+not_reference	chromosomes	95 to under 99	run of one base	some branch mixed	normal	over 1000	12176
+not_reference	chromosomes	95 to under 99	run of one base	some branch mixed	normal	within 10	2281
+not_reference	chromosomes	95 to under 99	run of one base	some branch mixed	normal	within 100	1057
+not_reference	chromosomes	95 to under 99	run of one base	some branch mixed	normal	within 1000	11297
+not_reference	chromosomes	95 to under 99	short repeat	every branch agrees	low	over 1000	2
+not_reference	chromosomes	95 to under 99	short repeat	every branch agrees	low	within 100	1
+not_reference	chromosomes	95 to under 99	short repeat	every branch agrees	low	within 1000	1
+not_reference	chromosomes	95 to under 99	short repeat	every branch agrees	normal	over 1000	19
+not_reference	chromosomes	95 to under 99	short repeat	every branch agrees	normal	within 100	4
+not_reference	chromosomes	95 to under 99	short repeat	every branch agrees	normal	within 1000	17
+not_reference	chromosomes	95 to under 99	short repeat	no branch judges	low	over 1000	1
+not_reference	chromosomes	95 to under 99	short repeat	no branch judges	low	within 100	1
+not_reference	chromosomes	95 to under 99	short repeat	no branch judges	low	within 1000	3
+not_reference	chromosomes	95 to under 99	short repeat	some branch mixed	low	over 1000	23
+not_reference	chromosomes	95 to under 99	short repeat	some branch mixed	low	within 10	5
+not_reference	chromosomes	95 to under 99	short repeat	some branch mixed	low	within 100	4
+not_reference	chromosomes	95 to under 99	short repeat	some branch mixed	low	within 1000	9
+not_reference	chromosomes	95 to under 99	short repeat	some branch mixed	normal	over 1000	229
+not_reference	chromosomes	95 to under 99	short repeat	some branch mixed	normal	within 10	26
+not_reference	chromosomes	95 to under 99	short repeat	some branch mixed	normal	within 100	24
+not_reference	chromosomes	95 to under 99	short repeat	some branch mixed	normal	within 1000	207
+not_reference	chromosomes	95 to under 99	substitution	every branch agrees	low	within 10	4
+not_reference	chromosomes	95 to under 99	substitution	every branch agrees	low	within 100	1
+not_reference	chromosomes	95 to under 99	substitution	every branch agrees	normal	over 1000	1
+not_reference	chromosomes	95 to under 99	substitution	every branch agrees	normal	within 10	2
+not_reference	chromosomes	95 to under 99	substitution	no branch judges	low	over 1000	3
+not_reference	chromosomes	95 to under 99	substitution	no branch judges	low	within 10	6
+not_reference	chromosomes	95 to under 99	substitution	no branch judges	low	within 100	1
+not_reference	chromosomes	95 to under 99	substitution	no branch judges	low	within 1000	2
+not_reference	chromosomes	95 to under 99	substitution	some branch mixed	low	over 1000	1
+not_reference	chromosomes	95 to under 99	substitution	some branch mixed	low	within 10	4
+not_reference	chromosomes	95 to under 99	substitution	some branch mixed	low	within 1000	1
+not_reference	chromosomes	95 to under 99	substitution	some branch mixed	normal	within 10	2
+not_reference	chromosomes	95 to under 99	substitution	some branch mixed	normal	within 100	1
+not_reference	chromosomes	99 to under 100	other indel	every branch agrees	low	within 1000	1
+not_reference	chromosomes	99 to under 100	other indel	every branch agrees	normal	over 1000	3
+not_reference	chromosomes	99 to under 100	other indel	every branch agrees	normal	within 10	2
+not_reference	chromosomes	99 to under 100	other indel	every branch agrees	normal	within 100	5
+not_reference	chromosomes	99 to under 100	other indel	every branch agrees	normal	within 1000	3
+not_reference	chromosomes	99 to under 100	other indel	some branch mixed	normal	over 1000	3
+not_reference	chromosomes	99 to under 100	other indel	some branch mixed	normal	within 100	1
+not_reference	chromosomes	99 to under 100	other indel	some branch mixed	normal	within 1000	2
+not_reference	chromosomes	99 to under 100	run of one base	every branch agrees	low	over 1000	7
+not_reference	chromosomes	99 to under 100	run of one base	every branch agrees	low	within 10	1
+not_reference	chromosomes	99 to under 100	run of one base	every branch agrees	low	within 100	7
+not_reference	chromosomes	99 to under 100	run of one base	every branch agrees	low	within 1000	3
+not_reference	chromosomes	99 to under 100	run of one base	every branch agrees	normal	over 1000	452
+not_reference	chromosomes	99 to under 100	run of one base	every branch agrees	normal	within 10	30
+not_reference	chromosomes	99 to under 100	run of one base	every branch agrees	normal	within 100	45
+not_reference	chromosomes	99 to under 100	run of one base	every branch agrees	normal	within 1000	411
+not_reference	chromosomes	99 to under 100	run of one base	some branch mixed	low	over 1000	76
+not_reference	chromosomes	99 to under 100	run of one base	some branch mixed	low	within 10	18
+not_reference	chromosomes	99 to under 100	run of one base	some branch mixed	low	within 100	18
+not_reference	chromosomes	99 to under 100	run of one base	some branch mixed	low	within 1000	71
+not_reference	chromosomes	99 to under 100	run of one base	some branch mixed	normal	over 1000	1548
+not_reference	chromosomes	99 to under 100	run of one base	some branch mixed	normal	within 10	178
+not_reference	chromosomes	99 to under 100	run of one base	some branch mixed	normal	within 100	102
+not_reference	chromosomes	99 to under 100	run of one base	some branch mixed	normal	within 1000	1279
+not_reference	chromosomes	99 to under 100	short repeat	every branch agrees	normal	over 1000	17
+not_reference	chromosomes	99 to under 100	short repeat	every branch agrees	normal	within 10	1
+not_reference	chromosomes	99 to under 100	short repeat	every branch agrees	normal	within 1000	6
+not_reference	chromosomes	99 to under 100	short repeat	some branch mixed	low	over 1000	2
+not_reference	chromosomes	99 to under 100	short repeat	some branch mixed	low	within 10	1
+not_reference	chromosomes	99 to under 100	short repeat	some branch mixed	low	within 1000	1
+not_reference	chromosomes	99 to under 100	short repeat	some branch mixed	normal	over 1000	14
+not_reference	chromosomes	99 to under 100	short repeat	some branch mixed	normal	within 10	3
+not_reference	chromosomes	99 to under 100	short repeat	some branch mixed	normal	within 1000	11
+not_reference	chromosomes	99 to under 100	substitution	every branch agrees	normal	within 10	1
+not_reference	chromosomes	99 to under 100	substitution	every branch agrees	normal	within 1000	1
+not_reference	stretches	10 to under 50	other indel	branches differ	low	over 1000	1
+not_reference	stretches	10 to under 50	other indel	branches differ	low	within 10	1
+not_reference	stretches	10 to under 50	other indel	branches differ	low	within 100	1
+not_reference	stretches	10 to under 50	other indel	branches differ	normal	within 10	1
+not_reference	stretches	10 to under 50	other indel	every branch keeps the reference	low	over 1000	1
+not_reference	stretches	10 to under 50	other indel	every branch keeps the reference	low	within 10	8
+not_reference	stretches	10 to under 50	other indel	no branch judges	low	within 10	19
+not_reference	stretches	10 to under 50	other indel	no branch judges	low	within 100	12
+not_reference	stretches	10 to under 50	other indel	no branch judges	low	within 1000	3
+not_reference	stretches	10 to under 50	other indel	some branch mixed	high	over 1000	2
+not_reference	stretches	10 to under 50	other indel	some branch mixed	high	within 10	2
+not_reference	stretches	10 to under 50	other indel	some branch mixed	low	over 1000	2
+not_reference	stretches	10 to under 50	other indel	some branch mixed	low	within 10	27
+not_reference	stretches	10 to under 50	other indel	some branch mixed	low	within 100	7
+not_reference	stretches	10 to under 50	other indel	some branch mixed	low	within 1000	1
+not_reference	stretches	10 to under 50	other indel	some branch mixed	normal	over 1000	3
+not_reference	stretches	10 to under 50	other indel	some branch mixed	normal	within 10	19
+not_reference	stretches	10 to under 50	other indel	some branch mixed	normal	within 100	5
+not_reference	stretches	10 to under 50	other indel	some branch mixed	normal	within 1000	2
+not_reference	stretches	10 to under 50	run of one base	branches differ	low	over 1000	1
+not_reference	stretches	10 to under 50	run of one base	branches differ	normal	within 1000	2
+not_reference	stretches	10 to under 50	run of one base	every branch agrees	low	within 10	2
+not_reference	stretches	10 to under 50	run of one base	every branch keeps the reference	low	over 1000	2
+not_reference	stretches	10 to under 50	run of one base	every branch keeps the reference	low	within 100	1
+not_reference	stretches	10 to under 50	run of one base	every branch keeps the reference	low	within 1000	3
+not_reference	stretches	10 to under 50	run of one base	no branch judges	low	over 1000	33
+not_reference	stretches	10 to under 50	run of one base	no branch judges	low	within 10	13
+not_reference	stretches	10 to under 50	run of one base	no branch judges	low	within 100	8
+not_reference	stretches	10 to under 50	run of one base	no branch judges	low	within 1000	28
+not_reference	stretches	10 to under 50	run of one base	some branch mixed	high	over 1000	5
+not_reference	stretches	10 to under 50	run of one base	some branch mixed	high	within 10	1
+not_reference	stretches	10 to under 50	run of one base	some branch mixed	high	within 100	2
+not_reference	stretches	10 to under 50	run of one base	some branch mixed	high	within 1000	6
+not_reference	stretches	10 to under 50	run of one base	some branch mixed	low	over 1000	25
+not_reference	stretches	10 to under 50	run of one base	some branch mixed	low	within 10	10
+not_reference	stretches	10 to under 50	run of one base	some branch mixed	low	within 100	8
+not_reference	stretches	10 to under 50	run of one base	some branch mixed	low	within 1000	13
+not_reference	stretches	10 to under 50	run of one base	some branch mixed	normal	over 1000	33
+not_reference	stretches	10 to under 50	run of one base	some branch mixed	normal	within 10	3
+not_reference	stretches	10 to under 50	run of one base	some branch mixed	normal	within 100	6
+not_reference	stretches	10 to under 50	run of one base	some branch mixed	normal	within 1000	31
+not_reference	stretches	10 to under 50	short repeat	branches differ	normal	within 1000	1
+not_reference	stretches	10 to under 50	short repeat	every branch keeps the reference	low	over 1000	4
+not_reference	stretches	10 to under 50	short repeat	no branch judges	low	over 1000	5
+not_reference	stretches	10 to under 50	short repeat	no branch judges	low	within 1000	2
+not_reference	stretches	10 to under 50	short repeat	some branch mixed	high	over 1000	1
+not_reference	stretches	10 to under 50	short repeat	some branch mixed	high	within 1000	4
+not_reference	stretches	10 to under 50	short repeat	some branch mixed	low	over 1000	24
+not_reference	stretches	10 to under 50	short repeat	some branch mixed	low	within 10	4
+not_reference	stretches	10 to under 50	short repeat	some branch mixed	low	within 100	4
+not_reference	stretches	10 to under 50	short repeat	some branch mixed	low	within 1000	9
+not_reference	stretches	10 to under 50	short repeat	some branch mixed	normal	over 1000	48
+not_reference	stretches	10 to under 50	short repeat	some branch mixed	normal	within 10	1
+not_reference	stretches	10 to under 50	short repeat	some branch mixed	normal	within 100	2
+not_reference	stretches	10 to under 50	short repeat	some branch mixed	normal	within 1000	29
+not_reference	stretches	10 to under 50	substitution	branches differ	low	over 1000	4
+not_reference	stretches	10 to under 50	substitution	branches differ	low	within 1000	3
+not_reference	stretches	10 to under 50	substitution	branches differ	normal	over 1000	20
+not_reference	stretches	10 to under 50	substitution	branches differ	normal	within 10	2
+not_reference	stretches	10 to under 50	substitution	branches differ	normal	within 1000	8
+not_reference	stretches	10 to under 50	substitution	every branch agrees	low	over 1000	3
+not_reference	stretches	10 to under 50	substitution	every branch agrees	low	within 1000	1
+not_reference	stretches	10 to under 50	substitution	every branch keeps the reference	low	over 1000	14
+not_reference	stretches	10 to under 50	substitution	every branch keeps the reference	low	within 10	11
+not_reference	stretches	10 to under 50	substitution	every branch keeps the reference	low	within 100	6
+not_reference	stretches	10 to under 50	substitution	every branch keeps the reference	low	within 1000	8
+not_reference	stretches	10 to under 50	substitution	no branch judges	low	over 1000	29
+not_reference	stretches	10 to under 50	substitution	no branch judges	low	within 10	88
+not_reference	stretches	10 to under 50	substitution	no branch judges	low	within 100	30
+not_reference	stretches	10 to under 50	substitution	no branch judges	low	within 1000	16
+not_reference	stretches	10 to under 50	substitution	some branch mixed	high	over 1000	14
+not_reference	stretches	10 to under 50	substitution	some branch mixed	high	within 10	38
+not_reference	stretches	10 to under 50	substitution	some branch mixed	high	within 100	47
+not_reference	stretches	10 to under 50	substitution	some branch mixed	high	within 1000	14
+not_reference	stretches	10 to under 50	substitution	some branch mixed	low	over 1000	7
+not_reference	stretches	10 to under 50	substitution	some branch mixed	low	within 10	63
+not_reference	stretches	10 to under 50	substitution	some branch mixed	low	within 100	19
+not_reference	stretches	10 to under 50	substitution	some branch mixed	low	within 1000	6
+not_reference	stretches	10 to under 50	substitution	some branch mixed	normal	over 1000	15
+not_reference	stretches	10 to under 50	substitution	some branch mixed	normal	within 10	37
+not_reference	stretches	10 to under 50	substitution	some branch mixed	normal	within 100	49
+not_reference	stretches	10 to under 50	substitution	some branch mixed	normal	within 1000	9
+not_reference	stretches	100	other indel	every branch agrees	low	within 10	1
+not_reference	stretches	100	other indel	every branch agrees	normal	within 10	1
+not_reference	stretches	100	other indel	every branch agrees	normal	within 1000	1
+not_reference	stretches	100	other indel	no branch judges	low	over 1000	1
+not_reference	stretches	100	other indel	no branch judges	low	within 10	1
+not_reference	stretches	100	run of one base	every branch agrees	low	within 1000	1
+not_reference	stretches	100	run of one base	every branch agrees	normal	over 1000	3
+not_reference	stretches	100	run of one base	every branch agrees	normal	within 1000	1
+not_reference	stretches	100	run of one base	no branch judges	low	over 1000	14
+not_reference	stretches	100	run of one base	no branch judges	low	within 10	1
+not_reference	stretches	100	run of one base	no branch judges	low	within 1000	5
+not_reference	stretches	100	run of one base	some branch mixed	low	over 1000	1
+not_reference	stretches	100	run of one base	some branch mixed	normal	over 1000	1
+not_reference	stretches	100	run of one base	some branch mixed	normal	within 100	1
+not_reference	stretches	100	run of one base	some branch mixed	normal	within 1000	1
+not_reference	stretches	100	substitution	every branch agrees	low	within 10	1
+not_reference	stretches	100	substitution	every branch agrees	low	within 1000	1
+not_reference	stretches	100	substitution	every branch agrees	normal	within 10	1
+not_reference	stretches	100	substitution	every branch agrees	normal	within 1000	1
+not_reference	stretches	100	substitution	no branch judges	low	over 1000	2
+not_reference	stretches	100	substitution	no branch judges	low	within 10	6
+not_reference	stretches	100	substitution	no branch judges	low	within 100	1
+not_reference	stretches	100	substitution	no branch judges	low	within 1000	1
+not_reference	stretches	50 to under 90	other indel	branches differ	low	over 1000	1
+not_reference	stretches	50 to under 90	other indel	branches differ	low	within 10	1
+not_reference	stretches	50 to under 90	other indel	branches differ	normal	over 1000	1
+not_reference	stretches	50 to under 90	other indel	every branch agrees	low	within 10	1
+not_reference	stretches	50 to under 90	other indel	no branch judges	low	over 1000	2
+not_reference	stretches	50 to under 90	other indel	no branch judges	low	within 10	4
+not_reference	stretches	50 to under 90	other indel	no branch judges	low	within 1000	2
+not_reference	stretches	50 to under 90	other indel	some branch mixed	high	within 10	1
+not_reference	stretches	50 to under 90	other indel	some branch mixed	high	within 100	1
+not_reference	stretches	50 to under 90	other indel	some branch mixed	low	over 1000	1
+not_reference	stretches	50 to under 90	other indel	some branch mixed	low	within 10	8
+not_reference	stretches	50 to under 90	other indel	some branch mixed	low	within 1000	1
+not_reference	stretches	50 to under 90	other indel	some branch mixed	normal	within 10	1
+not_reference	stretches	50 to under 90	run of one base	branches differ	low	within 100	1
+not_reference	stretches	50 to under 90	run of one base	branches differ	normal	over 1000	2
+not_reference	stretches	50 to under 90	run of one base	branches differ	normal	within 1000	2
+not_reference	stretches	50 to under 90	run of one base	every branch agrees	low	over 1000	2
+not_reference	stretches	50 to under 90	run of one base	every branch agrees	low	within 10	4
+not_reference	stretches	50 to under 90	run of one base	every branch agrees	low	within 100	1
+not_reference	stretches	50 to under 90	run of one base	no branch judges	low	over 1000	77
+not_reference	stretches	50 to under 90	run of one base	no branch judges	low	within 10	22
+not_reference	stretches	50 to under 90	run of one base	no branch judges	low	within 100	16
+not_reference	stretches	50 to under 90	run of one base	no branch judges	low	within 1000	40
+not_reference	stretches	50 to under 90	run of one base	some branch mixed	high	over 1000	3
+not_reference	stretches	50 to under 90	run of one base	some branch mixed	high	within 10	1
+not_reference	stretches	50 to under 90	run of one base	some branch mixed	high	within 100	4
+not_reference	stretches	50 to under 90	run of one base	some branch mixed	high	within 1000	12
+not_reference	stretches	50 to under 90	run of one base	some branch mixed	low	over 1000	38
+not_reference	stretches	50 to under 90	run of one base	some branch mixed	low	within 10	30
+not_reference	stretches	50 to under 90	run of one base	some branch mixed	low	within 100	17
+not_reference	stretches	50 to under 90	run of one base	some branch mixed	low	within 1000	30
+not_reference	stretches	50 to under 90	run of one base	some branch mixed	normal	over 1000	42
+not_reference	stretches	50 to under 90	run of one base	some branch mixed	normal	within 10	14
+not_reference	stretches	50 to under 90	run of one base	some branch mixed	normal	within 100	9
+not_reference	stretches	50 to under 90	run of one base	some branch mixed	normal	within 1000	44
+not_reference	stretches	50 to under 90	short repeat	branches differ	low	over 1000	1
+not_reference	stretches	50 to under 90	short repeat	every branch agrees	low	over 1000	1
+not_reference	stretches	50 to under 90	short repeat	no branch judges	low	over 1000	4
+not_reference	stretches	50 to under 90	short repeat	no branch judges	low	within 10	2
+not_reference	stretches	50 to under 90	short repeat	no branch judges	low	within 100	2
+not_reference	stretches	50 to under 90	short repeat	no branch judges	low	within 1000	1
+not_reference	stretches	50 to under 90	short repeat	some branch mixed	high	over 1000	1
+not_reference	stretches	50 to under 90	short repeat	some branch mixed	high	within 1000	2
+not_reference	stretches	50 to under 90	short repeat	some branch mixed	low	over 1000	4
+not_reference	stretches	50 to under 90	short repeat	some branch mixed	low	within 10	3
+not_reference	stretches	50 to under 90	short repeat	some branch mixed	low	within 100	2
+not_reference	stretches	50 to under 90	short repeat	some branch mixed	low	within 1000	4
+not_reference	stretches	50 to under 90	short repeat	some branch mixed	normal	over 1000	16
+not_reference	stretches	50 to under 90	short repeat	some branch mixed	normal	within 10	1
+not_reference	stretches	50 to under 90	short repeat	some branch mixed	normal	within 100	1
+not_reference	stretches	50 to under 90	short repeat	some branch mixed	normal	within 1000	12
+not_reference	stretches	50 to under 90	substitution	branches differ	low	over 1000	1
+not_reference	stretches	50 to under 90	substitution	branches differ	low	within 10	1
+not_reference	stretches	50 to under 90	substitution	branches differ	low	within 100	1
+not_reference	stretches	50 to under 90	substitution	branches differ	normal	over 1000	9
+not_reference	stretches	50 to under 90	substitution	branches differ	normal	within 1000	10
+not_reference	stretches	50 to under 90	substitution	every branch agrees	low	over 1000	1
+not_reference	stretches	50 to under 90	substitution	every branch keeps the reference	low	over 1000	1
+not_reference	stretches	50 to under 90	substitution	every branch keeps the reference	low	within 10	1
+not_reference	stretches	50 to under 90	substitution	every branch keeps the reference	low	within 1000	1
+not_reference	stretches	50 to under 90	substitution	no branch judges	low	over 1000	7
+not_reference	stretches	50 to under 90	substitution	no branch judges	low	within 10	13
+not_reference	stretches	50 to under 90	substitution	no branch judges	low	within 100	5
+not_reference	stretches	50 to under 90	substitution	no branch judges	low	within 1000	3
+not_reference	stretches	50 to under 90	substitution	some branch mixed	high	over 1000	7
+not_reference	stretches	50 to under 90	substitution	some branch mixed	high	within 10	7
+not_reference	stretches	50 to under 90	substitution	some branch mixed	high	within 100	14
+not_reference	stretches	50 to under 90	substitution	some branch mixed	high	within 1000	8
+not_reference	stretches	50 to under 90	substitution	some branch mixed	low	over 1000	3
+not_reference	stretches	50 to under 90	substitution	some branch mixed	low	within 10	4
+not_reference	stretches	50 to under 90	substitution	some branch mixed	low	within 100	2
+not_reference	stretches	50 to under 90	substitution	some branch mixed	low	within 1000	3
+not_reference	stretches	50 to under 90	substitution	some branch mixed	normal	within 10	1
+not_reference	stretches	50 to under 90	substitution	some branch mixed	normal	within 100	1
+not_reference	stretches	50 to under 90	substitution	some branch mixed	normal	within 1000	1
+not_reference	stretches	90 to under 95	other indel	no branch judges	low	over 1000	1
+not_reference	stretches	90 to under 95	run of one base	every branch agrees	low	over 1000	3
+not_reference	stretches	90 to under 95	run of one base	every branch agrees	low	within 100	2
+not_reference	stretches	90 to under 95	run of one base	every branch agrees	low	within 1000	2
+not_reference	stretches	90 to under 95	run of one base	no branch judges	low	over 1000	20
+not_reference	stretches	90 to under 95	run of one base	no branch judges	low	within 10	1
+not_reference	stretches	90 to under 95	run of one base	no branch judges	low	within 1000	5
+not_reference	stretches	90 to under 95	run of one base	some branch mixed	high	over 1000	6
+not_reference	stretches	90 to under 95	run of one base	some branch mixed	high	within 1000	4
+not_reference	stretches	90 to under 95	run of one base	some branch mixed	low	over 1000	5
+not_reference	stretches	90 to under 95	run of one base	some branch mixed	low	within 10	8
+not_reference	stretches	90 to under 95	run of one base	some branch mixed	low	within 100	3
+not_reference	stretches	90 to under 95	run of one base	some branch mixed	low	within 1000	4
+not_reference	stretches	90 to under 95	run of one base	some branch mixed	normal	over 1000	25
+not_reference	stretches	90 to under 95	run of one base	some branch mixed	normal	within 10	6
+not_reference	stretches	90 to under 95	run of one base	some branch mixed	normal	within 100	5
+not_reference	stretches	90 to under 95	run of one base	some branch mixed	normal	within 1000	19
+not_reference	stretches	90 to under 95	short repeat	some branch mixed	low	within 100	1
+not_reference	stretches	90 to under 95	short repeat	some branch mixed	normal	over 1000	2
+not_reference	stretches	90 to under 95	substitution	every branch agrees	low	within 1000	1
+not_reference	stretches	90 to under 95	substitution	some branch mixed	high	within 10	3
+not_reference	stretches	90 to under 95	substitution	some branch mixed	high	within 100	1
+not_reference	stretches	90 to under 95	substitution	some branch mixed	low	within 100	1
+not_reference	stretches	90 to under 95	substitution	some branch mixed	normal	within 1000	1
+not_reference	stretches	95 to under 99	other indel	no branch judges	low	within 10	1
+not_reference	stretches	95 to under 99	run of one base	every branch agrees	high	within 1000	1
+not_reference	stretches	95 to under 99	run of one base	every branch agrees	low	over 1000	2
+not_reference	stretches	95 to under 99	run of one base	every branch agrees	low	within 1000	2
+not_reference	stretches	95 to under 99	run of one base	every branch agrees	normal	over 1000	1
+not_reference	stretches	95 to under 99	run of one base	every branch agrees	normal	within 1000	3
+not_reference	stretches	95 to under 99	run of one base	no branch judges	low	over 1000	7
+not_reference	stretches	95 to under 99	run of one base	no branch judges	low	within 100	1
+not_reference	stretches	95 to under 99	run of one base	no branch judges	low	within 1000	1
+not_reference	stretches	95 to under 99	run of one base	some branch mixed	high	within 1000	4
+not_reference	stretches	95 to under 99	run of one base	some branch mixed	low	over 1000	4
+not_reference	stretches	95 to under 99	run of one base	some branch mixed	low	within 10	3
+not_reference	stretches	95 to under 99	run of one base	some branch mixed	low	within 100	4
+not_reference	stretches	95 to under 99	run of one base	some branch mixed	low	within 1000	7
+not_reference	stretches	95 to under 99	run of one base	some branch mixed	normal	over 1000	26
+not_reference	stretches	95 to under 99	run of one base	some branch mixed	normal	within 10	6
+not_reference	stretches	95 to under 99	run of one base	some branch mixed	normal	within 100	2
+not_reference	stretches	95 to under 99	run of one base	some branch mixed	normal	within 1000	28
+not_reference	stretches	95 to under 99	short repeat	some branch mixed	normal	over 1000	1
+not_reference	stretches	95 to under 99	substitution	every branch agrees	high	within 100	1
+not_reference	stretches	95 to under 99	substitution	some branch mixed	high	within 100	2
+not_reference	stretches	95 to under 99	substitution	some branch mixed	high	within 1000	2
+not_reference	stretches	95 to under 99	substitution	some branch mixed	low	within 1000	1
+not_reference	stretches	95 to under 99	substitution	some branch mixed	normal	within 100	1
+not_reference	stretches	99 to under 100	run of one base	every branch agrees	normal	over 1000	2
+not_reference	stretches	99 to under 100	run of one base	every branch agrees	normal	within 1000	2
+not_reference	stretches	99 to under 100	run of one base	some branch mixed	high	within 1000	1
+not_reference	stretches	99 to under 100	run of one base	some branch mixed	normal	over 1000	3
+not_reference	stretches	99 to under 100	run of one base	some branch mixed	normal	within 1000	3
+not_reference	una	10 to under 50	other indel	branches differ	normal	within 100	1
+not_reference	una	10 to under 50	other indel	every branch keeps the reference	low	within 10	1
+not_reference	una	10 to under 50	other indel	every branch keeps the reference	low	within 1000	1
+not_reference	una	10 to under 50	other indel	no branch judges	low	over 1000	1
+not_reference	una	10 to under 50	other indel	no branch judges	low	within 10	53
+not_reference	una	10 to under 50	other indel	no branch judges	low	within 100	18
+not_reference	una	10 to under 50	other indel	no branch judges	low	within 1000	1
+not_reference	una	10 to under 50	other indel	some branch mixed	high	over 1000	1
+not_reference	una	10 to under 50	other indel	some branch mixed	high	within 1000	1
+not_reference	una	10 to under 50	other indel	some branch mixed	low	within 10	20
+not_reference	una	10 to under 50	other indel	some branch mixed	low	within 100	9
+not_reference	una	10 to under 50	other indel	some branch mixed	low	within 1000	1
+not_reference	una	10 to under 50	other indel	some branch mixed	normal	within 100	1
+not_reference	una	10 to under 50	run of one base	every branch keeps the reference	low	within 10	1
+not_reference	una	10 to under 50	run of one base	no branch judges	low	within 10	6
+not_reference	una	10 to under 50	run of one base	no branch judges	low	within 100	2
+not_reference	una	10 to under 50	run of one base	some branch mixed	high	within 10	1
+not_reference	una	10 to under 50	run of one base	some branch mixed	high	within 1000	1
+not_reference	una	10 to under 50	run of one base	some branch mixed	low	within 10	2
+not_reference	una	10 to under 50	run of one base	some branch mixed	low	within 100	2
+not_reference	una	10 to under 50	short repeat	no branch judges	low	within 10	2
+not_reference	una	10 to under 50	short repeat	no branch judges	low	within 100	2
+not_reference	una	10 to under 50	short repeat	some branch mixed	low	within 10	1
+not_reference	una	10 to under 50	substitution	every branch keeps the reference	low	over 1000	1
+not_reference	una	10 to under 50	substitution	every branch keeps the reference	low	within 10	43
+not_reference	una	10 to under 50	substitution	every branch keeps the reference	low	within 100	13
+not_reference	una	10 to under 50	substitution	every branch keeps the reference	low	within 1000	3
+not_reference	una	10 to under 50	substitution	no branch judges	low	over 1000	5
+not_reference	una	10 to under 50	substitution	no branch judges	low	within 10	1391
+not_reference	una	10 to under 50	substitution	no branch judges	low	within 100	589
+not_reference	una	10 to under 50	substitution	no branch judges	low	within 1000	83
+not_reference	una	10 to under 50	substitution	some branch mixed	high	over 1000	1
+not_reference	una	10 to under 50	substitution	some branch mixed	high	within 1000	1
+not_reference	una	10 to under 50	substitution	some branch mixed	low	over 1000	4
+not_reference	una	10 to under 50	substitution	some branch mixed	low	within 10	675
+not_reference	una	10 to under 50	substitution	some branch mixed	low	within 100	328
+not_reference	una	10 to under 50	substitution	some branch mixed	low	within 1000	57
+not_reference	una	100	other indel	every branch agrees	low	within 10	26
+not_reference	una	100	other indel	every branch agrees	low	within 100	7
+not_reference	una	100	other indel	every branch agrees	low	within 1000	5
+not_reference	una	100	other indel	no branch judges	low	within 10	232
+not_reference	una	100	other indel	no branch judges	low	within 100	46
+not_reference	una	100	other indel	no branch judges	low	within 1000	15
+not_reference	una	100	run of one base	every branch agrees	low	within 10	2
+not_reference	una	100	run of one base	every branch agrees	low	within 1000	4
+not_reference	una	100	run of one base	no branch judges	low	within 10	12
+not_reference	una	100	run of one base	no branch judges	low	within 100	11
+not_reference	una	100	run of one base	no branch judges	low	within 1000	4
+not_reference	una	100	run of one base	some branch mixed	low	within 10	1
+not_reference	una	100	short repeat	no branch judges	low	over 1000	1
+not_reference	una	100	short repeat	no branch judges	low	within 10	3
+not_reference	una	100	short repeat	no branch judges	low	within 100	4
+not_reference	una	100	substitution	every branch agrees	low	within 10	49
+not_reference	una	100	substitution	every branch agrees	low	within 100	19
+not_reference	una	100	substitution	every branch agrees	low	within 1000	5
+not_reference	una	100	substitution	no branch judges	low	over 1000	1
+not_reference	una	100	substitution	no branch judges	low	within 10	708
+not_reference	una	100	substitution	no branch judges	low	within 100	81
+not_reference	una	100	substitution	no branch judges	low	within 1000	16
+not_reference	una	100	substitution	some branch mixed	low	within 100	1
+not_reference	una	50 to under 90	other indel	every branch agrees	low	within 10	2
+not_reference	una	50 to under 90	other indel	every branch agrees	low	within 100	1
+not_reference	una	50 to under 90	other indel	no branch judges	low	within 10	98
+not_reference	una	50 to under 90	other indel	no branch judges	low	within 100	31
+not_reference	una	50 to under 90	other indel	no branch judges	low	within 1000	1
+not_reference	una	50 to under 90	other indel	some branch mixed	high	within 100	2
+not_reference	una	50 to under 90	other indel	some branch mixed	low	within 10	7
+not_reference	una	50 to under 90	other indel	some branch mixed	low	within 100	2
+not_reference	una	50 to under 90	other indel	some branch mixed	normal	within 10	3
+not_reference	una	50 to under 90	run of one base	no branch judges	low	within 10	10
+not_reference	una	50 to under 90	run of one base	no branch judges	low	within 100	8
+not_reference	una	50 to under 90	run of one base	no branch judges	low	within 1000	1
+not_reference	una	50 to under 90	run of one base	some branch mixed	low	within 100	1
+not_reference	una	50 to under 90	run of one base	some branch mixed	normal	within 1000	1
+not_reference	una	50 to under 90	short repeat	every branch agrees	low	within 10	1
+not_reference	una	50 to under 90	short repeat	no branch judges	low	within 10	1
+not_reference	una	50 to under 90	short repeat	no branch judges	low	within 100	3
+not_reference	una	50 to under 90	substitution	every branch agrees	low	within 10	43
+not_reference	una	50 to under 90	substitution	every branch agrees	low	within 100	27
+not_reference	una	50 to under 90	substitution	every branch agrees	low	within 1000	1
+not_reference	una	50 to under 90	substitution	no branch judges	low	over 1000	4
+not_reference	una	50 to under 90	substitution	no branch judges	low	within 10	1781
+not_reference	una	50 to under 90	substitution	no branch judges	low	within 100	724
+not_reference	una	50 to under 90	substitution	no branch judges	low	within 1000	54
+not_reference	una	50 to under 90	substitution	some branch mixed	high	within 10	7
+not_reference	una	50 to under 90	substitution	some branch mixed	high	within 100	11
+not_reference	una	50 to under 90	substitution	some branch mixed	high	within 1000	6
+not_reference	una	50 to under 90	substitution	some branch mixed	low	over 1000	1
+not_reference	una	50 to under 90	substitution	some branch mixed	low	within 10	444
+not_reference	una	50 to under 90	substitution	some branch mixed	low	within 100	199
+not_reference	una	50 to under 90	substitution	some branch mixed	low	within 1000	17
+not_reference	una	50 to under 90	substitution	some branch mixed	normal	within 10	2
+not_reference	una	50 to under 90	substitution	some branch mixed	normal	within 100	5
+not_reference	una	50 to under 90	substitution	some branch mixed	normal	within 1000	1
+not_reference	una	90 to under 95	other indel	every branch agrees	low	within 100	1
+not_reference	una	90 to under 95	other indel	no branch judges	low	within 10	38
+not_reference	una	90 to under 95	other indel	no branch judges	low	within 100	13
+not_reference	una	90 to under 95	other indel	no branch judges	low	within 1000	3
+not_reference	una	90 to under 95	other indel	some branch mixed	high	within 1000	1
+not_reference	una	90 to under 95	other indel	some branch mixed	low	within 1000	1
+not_reference	una	90 to under 95	run of one base	no branch judges	low	within 10	1
+not_reference	una	90 to under 95	run of one base	no branch judges	low	within 100	4
+not_reference	una	90 to under 95	run of one base	no branch judges	low	within 1000	2
+not_reference	una	90 to under 95	run of one base	some branch mixed	low	within 1000	1
+not_reference	una	90 to under 95	short repeat	no branch judges	low	within 100	1
+not_reference	una	90 to under 95	substitution	every branch agrees	low	over 1000	1
+not_reference	una	90 to under 95	substitution	every branch agrees	low	within 10	14
+not_reference	una	90 to under 95	substitution	every branch agrees	low	within 100	11
+not_reference	una	90 to under 95	substitution	every branch agrees	low	within 1000	3
+not_reference	una	90 to under 95	substitution	no branch judges	low	within 10	184
+not_reference	una	90 to under 95	substitution	no branch judges	low	within 100	84
+not_reference	una	90 to under 95	substitution	no branch judges	low	within 1000	10
+not_reference	una	90 to under 95	substitution	some branch mixed	low	within 10	15
+not_reference	una	90 to under 95	substitution	some branch mixed	low	within 100	6
+not_reference	una	90 to under 95	substitution	some branch mixed	low	within 1000	1
+not_reference	una	95 to under 99	other indel	every branch agrees	low	within 10	4
+not_reference	una	95 to under 99	other indel	every branch agrees	low	within 1000	3
+not_reference	una	95 to under 99	other indel	no branch judges	low	within 10	4
+not_reference	una	95 to under 99	other indel	no branch judges	low	within 100	2
+not_reference	una	95 to under 99	other indel	no branch judges	low	within 1000	1
+not_reference	una	95 to under 99	other indel	some branch mixed	low	within 1000	1
+not_reference	una	95 to under 99	run of one base	every branch agrees	low	within 100	1
+not_reference	una	95 to under 99	run of one base	every branch agrees	low	within 1000	1
+not_reference	una	95 to under 99	run of one base	no branch judges	low	within 10	1
+not_reference	una	95 to under 99	short repeat	no branch judges	low	within 1000	1
+not_reference	una	95 to under 99	substitution	every branch agrees	low	within 10	7
+not_reference	una	95 to under 99	substitution	every branch agrees	low	within 100	9
+not_reference	una	95 to under 99	substitution	no branch judges	low	within 10	28
+not_reference	una	95 to under 99	substitution	no branch judges	low	within 100	13
+not_reference	una	95 to under 99	substitution	no branch judges	low	within 1000	3
+not_reference	una	95 to under 99	substitution	some branch mixed	low	within 10	7
+not_reference	una	95 to under 99	substitution	some branch mixed	low	within 100	1
+not_reference	unplaced	10 to under 50	other indel	branches differ	low	within 100	1
+not_reference	unplaced	10 to under 50	other indel	branches differ	normal	over 1000	1
+not_reference	unplaced	10 to under 50	other indel	every branch keeps the reference	low	within 10	2
+not_reference	unplaced	10 to under 50	other indel	every branch keeps the reference	low	within 100	1
+not_reference	unplaced	10 to under 50	other indel	no branch judges	low	over 1000	2
+not_reference	unplaced	10 to under 50	other indel	no branch judges	low	within 10	23
+not_reference	unplaced	10 to under 50	other indel	no branch judges	low	within 100	3
+not_reference	unplaced	10 to under 50	other indel	some branch mixed	high	within 10	4
+not_reference	unplaced	10 to under 50	other indel	some branch mixed	low	over 1000	1
+not_reference	unplaced	10 to under 50	other indel	some branch mixed	low	within 10	34
+not_reference	unplaced	10 to under 50	other indel	some branch mixed	low	within 100	7
+not_reference	unplaced	10 to under 50	other indel	some branch mixed	normal	over 1000	1
+not_reference	unplaced	10 to under 50	other indel	some branch mixed	normal	within 10	14
+not_reference	unplaced	10 to under 50	other indel	some branch mixed	normal	within 100	6
+not_reference	unplaced	10 to under 50	other indel	some branch mixed	normal	within 1000	1
+not_reference	unplaced	10 to under 50	run of one base	branches differ	normal	over 1000	3
+not_reference	unplaced	10 to under 50	run of one base	branches differ	normal	within 100	1
+not_reference	unplaced	10 to under 50	run of one base	branches differ	normal	within 1000	1
+not_reference	unplaced	10 to under 50	run of one base	every branch keeps the reference	low	within 10	1
+not_reference	unplaced	10 to under 50	run of one base	every branch keeps the reference	low	within 100	2
+not_reference	unplaced	10 to under 50	run of one base	no branch judges	low	over 1000	7
+not_reference	unplaced	10 to under 50	run of one base	no branch judges	low	within 10	10
+not_reference	unplaced	10 to under 50	run of one base	no branch judges	low	within 100	8
+not_reference	unplaced	10 to under 50	run of one base	no branch judges	low	within 1000	9
+not_reference	unplaced	10 to under 50	run of one base	some branch mixed	low	over 1000	18
+not_reference	unplaced	10 to under 50	run of one base	some branch mixed	low	within 10	14
+not_reference	unplaced	10 to under 50	run of one base	some branch mixed	low	within 100	7
+not_reference	unplaced	10 to under 50	run of one base	some branch mixed	low	within 1000	14
+not_reference	unplaced	10 to under 50	run of one base	some branch mixed	normal	over 1000	86
+not_reference	unplaced	10 to under 50	run of one base	some branch mixed	normal	within 10	5
+not_reference	unplaced	10 to under 50	run of one base	some branch mixed	normal	within 100	3
+not_reference	unplaced	10 to under 50	run of one base	some branch mixed	normal	within 1000	65
+not_reference	unplaced	10 to under 50	short repeat	branches differ	low	over 1000	1
+not_reference	unplaced	10 to under 50	short repeat	branches differ	normal	over 1000	3
+not_reference	unplaced	10 to under 50	short repeat	every branch agrees	low	over 1000	1
+not_reference	unplaced	10 to under 50	short repeat	every branch keeps the reference	low	within 1000	2
+not_reference	unplaced	10 to under 50	short repeat	no branch judges	low	over 1000	1
+not_reference	unplaced	10 to under 50	short repeat	no branch judges	low	within 10	1
+not_reference	unplaced	10 to under 50	short repeat	no branch judges	low	within 1000	1
+not_reference	unplaced	10 to under 50	short repeat	some branch mixed	low	over 1000	16
+not_reference	unplaced	10 to under 50	short repeat	some branch mixed	low	within 100	4
+not_reference	unplaced	10 to under 50	short repeat	some branch mixed	low	within 1000	10
+not_reference	unplaced	10 to under 50	short repeat	some branch mixed	normal	over 1000	92
+not_reference	unplaced	10 to under 50	short repeat	some branch mixed	normal	within 10	1
+not_reference	unplaced	10 to under 50	short repeat	some branch mixed	normal	within 100	6
+not_reference	unplaced	10 to under 50	short repeat	some branch mixed	normal	within 1000	70
+not_reference	unplaced	10 to under 50	substitution	branches differ	low	over 1000	8
+not_reference	unplaced	10 to under 50	substitution	branches differ	low	within 100	1
+not_reference	unplaced	10 to under 50	substitution	branches differ	low	within 1000	3
+not_reference	unplaced	10 to under 50	substitution	branches differ	normal	over 1000	93
+not_reference	unplaced	10 to under 50	substitution	branches differ	normal	within 10	3
+not_reference	unplaced	10 to under 50	substitution	branches differ	normal	within 100	3
+not_reference	unplaced	10 to under 50	substitution	branches differ	normal	within 1000	36
+not_reference	unplaced	10 to under 50	substitution	every branch agrees	low	within 1000	1
+not_reference	unplaced	10 to under 50	substitution	every branch keeps the reference	low	over 1000	4
+not_reference	unplaced	10 to under 50	substitution	every branch keeps the reference	low	within 10	10
+not_reference	unplaced	10 to under 50	substitution	every branch keeps the reference	low	within 100	3
+not_reference	unplaced	10 to under 50	substitution	every branch keeps the reference	low	within 1000	4
+not_reference	unplaced	10 to under 50	substitution	no branch judges	low	over 1000	12
+not_reference	unplaced	10 to under 50	substitution	no branch judges	low	within 10	79
+not_reference	unplaced	10 to under 50	substitution	no branch judges	low	within 100	31
+not_reference	unplaced	10 to under 50	substitution	no branch judges	low	within 1000	7
+not_reference	unplaced	10 to under 50	substitution	some branch mixed	high	within 10	30
+not_reference	unplaced	10 to under 50	substitution	some branch mixed	high	within 100	32
+not_reference	unplaced	10 to under 50	substitution	some branch mixed	high	within 1000	5
+not_reference	unplaced	10 to under 50	substitution	some branch mixed	low	over 1000	2
+not_reference	unplaced	10 to under 50	substitution	some branch mixed	low	within 10	84
+not_reference	unplaced	10 to under 50	substitution	some branch mixed	low	within 100	24
+not_reference	unplaced	10 to under 50	substitution	some branch mixed	low	within 1000	5
+not_reference	unplaced	10 to under 50	substitution	some branch mixed	normal	over 1000	9
+not_reference	unplaced	10 to under 50	substitution	some branch mixed	normal	within 10	99
+not_reference	unplaced	10 to under 50	substitution	some branch mixed	normal	within 100	55
+not_reference	unplaced	10 to under 50	substitution	some branch mixed	normal	within 1000	7
+not_reference	unplaced	100	other indel	every branch agrees	normal	over 1000	1
+not_reference	unplaced	100	run of one base	every branch agrees	normal	over 1000	1
+not_reference	unplaced	100	run of one base	some branch mixed	low	over 1000	1
+not_reference	unplaced	100	run of one base	some branch mixed	normal	over 1000	3
+not_reference	unplaced	100	run of one base	some branch mixed	normal	within 1000	2
+not_reference	unplaced	100	substitution	every branch agrees	normal	within 100	1
+not_reference	unplaced	100	substitution	no branch judges	low	over 1000	1
+not_reference	unplaced	100	substitution	no branch judges	low	within 10	3
+not_reference	unplaced	50 to under 90	other indel	branches differ	normal	over 1000	1
+not_reference	unplaced	50 to under 90	other indel	branches differ	normal	within 1000	1
+not_reference	unplaced	50 to under 90	other indel	no branch judges	low	within 10	1
+not_reference	unplaced	50 to under 90	other indel	no branch judges	low	within 100	1
+not_reference	unplaced	50 to under 90	other indel	some branch mixed	low	within 10	2
+not_reference	unplaced	50 to under 90	other indel	some branch mixed	low	within 1000	1
+not_reference	unplaced	50 to under 90	other indel	some branch mixed	normal	within 10	4
+not_reference	unplaced	50 to under 90	run of one base	branches differ	normal	within 100	1
+not_reference	unplaced	50 to under 90	run of one base	branches differ	normal	within 1000	1
+not_reference	unplaced	50 to under 90	run of one base	every branch agrees	low	over 1000	2
+not_reference	unplaced	50 to under 90	run of one base	every branch agrees	low	within 10	1
+not_reference	unplaced	50 to under 90	run of one base	no branch judges	low	over 1000	13
+not_reference	unplaced	50 to under 90	run of one base	no branch judges	low	within 10	19
+not_reference	unplaced	50 to under 90	run of one base	no branch judges	low	within 100	14
+not_reference	unplaced	50 to under 90	run of one base	no branch judges	low	within 1000	9
+not_reference	unplaced	50 to under 90	run of one base	some branch mixed	low	over 1000	29
+not_reference	unplaced	50 to under 90	run of one base	some branch mixed	low	within 10	48
+not_reference	unplaced	50 to under 90	run of one base	some branch mixed	low	within 100	18
+not_reference	unplaced	50 to under 90	run of one base	some branch mixed	low	within 1000	37
+not_reference	unplaced	50 to under 90	run of one base	some branch mixed	normal	over 1000	122
+not_reference	unplaced	50 to under 90	run of one base	some branch mixed	normal	within 10	29
+not_reference	unplaced	50 to under 90	run of one base	some branch mixed	normal	within 100	11
+not_reference	unplaced	50 to under 90	run of one base	some branch mixed	normal	within 1000	74
+not_reference	unplaced	50 to under 90	short repeat	every branch agrees	normal	over 1000	1
+not_reference	unplaced	50 to under 90	short repeat	no branch judges	low	over 1000	1
+not_reference	unplaced	50 to under 90	short repeat	no branch judges	low	within 10	1
+not_reference	unplaced	50 to under 90	short repeat	no branch judges	low	within 1000	1
+not_reference	unplaced	50 to under 90	short repeat	some branch mixed	low	over 1000	4
+not_reference	unplaced	50 to under 90	short repeat	some branch mixed	low	within 100	1
+not_reference	unplaced	50 to under 90	short repeat	some branch mixed	low	within 1000	11
+not_reference	unplaced	50 to under 90	short repeat	some branch mixed	normal	over 1000	20
+not_reference	unplaced	50 to under 90	short repeat	some branch mixed	normal	within 100	2
+not_reference	unplaced	50 to under 90	short repeat	some branch mixed	normal	within 1000	9
+not_reference	unplaced	50 to under 90	substitution	branches differ	low	over 1000	2
+not_reference	unplaced	50 to under 90	substitution	branches differ	low	within 100	1
+not_reference	unplaced	50 to under 90	substitution	branches differ	low	within 1000	1
+not_reference	unplaced	50 to under 90	substitution	branches differ	normal	over 1000	37
+not_reference	unplaced	50 to under 90	substitution	branches differ	normal	within 10	4
+not_reference	unplaced	50 to under 90	substitution	branches differ	normal	within 100	3
+not_reference	unplaced	50 to under 90	substitution	branches differ	normal	within 1000	15
+not_reference	unplaced	50 to under 90	substitution	every branch agrees	low	within 1000	1
+not_reference	unplaced	50 to under 90	substitution	every branch keeps the reference	low	over 1000	3
+not_reference	unplaced	50 to under 90	substitution	no branch judges	low	over 1000	3
+not_reference	unplaced	50 to under 90	substitution	no branch judges	low	within 10	12
+not_reference	unplaced	50 to under 90	substitution	no branch judges	low	within 100	3
+not_reference	unplaced	50 to under 90	substitution	no branch judges	low	within 1000	1
+not_reference	unplaced	50 to under 90	substitution	some branch mixed	high	within 10	1
+not_reference	unplaced	50 to under 90	substitution	some branch mixed	high	within 100	9
+not_reference	unplaced	50 to under 90	substitution	some branch mixed	low	within 10	2
+not_reference	unplaced	50 to under 90	substitution	some branch mixed	normal	over 1000	2
+not_reference	unplaced	50 to under 90	substitution	some branch mixed	normal	within 10	3
+not_reference	unplaced	50 to under 90	substitution	some branch mixed	normal	within 100	4
+not_reference	unplaced	90 to under 95	other indel	some branch mixed	low	within 10	1
+not_reference	unplaced	90 to under 95	run of one base	every branch agrees	low	within 1000	1
+not_reference	unplaced	90 to under 95	run of one base	no branch judges	low	within 100	1
+not_reference	unplaced	90 to under 95	run of one base	no branch judges	low	within 1000	3
+not_reference	unplaced	90 to under 95	run of one base	some branch mixed	low	over 1000	13
+not_reference	unplaced	90 to under 95	run of one base	some branch mixed	low	within 10	5
+not_reference	unplaced	90 to under 95	run of one base	some branch mixed	low	within 100	5
+not_reference	unplaced	90 to under 95	run of one base	some branch mixed	low	within 1000	6
+not_reference	unplaced	90 to under 95	run of one base	some branch mixed	normal	over 1000	107
+not_reference	unplaced	90 to under 95	run of one base	some branch mixed	normal	within 10	18
+not_reference	unplaced	90 to under 95	run of one base	some branch mixed	normal	within 100	7
+not_reference	unplaced	90 to under 95	run of one base	some branch mixed	normal	within 1000	69
+not_reference	unplaced	90 to under 95	short repeat	some branch mixed	low	within 1000	1
+not_reference	unplaced	90 to under 95	short repeat	some branch mixed	normal	over 1000	2
+not_reference	unplaced	90 to under 95	short repeat	some branch mixed	normal	within 1000	5
+not_reference	unplaced	95 to under 99	other indel	some branch mixed	normal	within 10	1
+not_reference	unplaced	95 to under 99	run of one base	every branch agrees	low	within 10	1
+not_reference	unplaced	95 to under 99	run of one base	every branch agrees	low	within 1000	2
+not_reference	unplaced	95 to under 99	run of one base	every branch agrees	normal	over 1000	9
+not_reference	unplaced	95 to under 99	run of one base	every branch agrees	normal	within 100	1
+not_reference	unplaced	95 to under 99	run of one base	every branch agrees	normal	within 1000	5
+not_reference	unplaced	95 to under 99	run of one base	no branch judges	low	over 1000	2
+not_reference	unplaced	95 to under 99	run of one base	some branch mixed	low	over 1000	7
+not_reference	unplaced	95 to under 99	run of one base	some branch mixed	low	within 10	3
+not_reference	unplaced	95 to under 99	run of one base	some branch mixed	low	within 100	4
+not_reference	unplaced	95 to under 99	run of one base	some branch mixed	low	within 1000	6
+not_reference	unplaced	95 to under 99	run of one base	some branch mixed	normal	over 1000	76
+not_reference	unplaced	95 to under 99	run of one base	some branch mixed	normal	within 10	11
+not_reference	unplaced	95 to under 99	run of one base	some branch mixed	normal	within 100	10
+not_reference	unplaced	95 to under 99	run of one base	some branch mixed	normal	within 1000	66
+not_reference	unplaced	95 to under 99	short repeat	every branch agrees	normal	over 1000	2
+not_reference	unplaced	95 to under 99	short repeat	some branch mixed	normal	over 1000	4
+not_reference	unplaced	95 to under 99	short repeat	some branch mixed	normal	within 1000	2
+not_reference	unplaced	99 to under 100	run of one base	every branch agrees	normal	over 1000	2
+not_reference	unplaced	99 to under 100	run of one base	every branch agrees	normal	within 1000	1
+not_reference	unplaced	99 to under 100	run of one base	some branch mixed	normal	over 1000	11
+not_reference	unplaced	99 to under 100	run of one base	some branch mixed	normal	within 10	2
+not_reference	unplaced	99 to under 100	run of one base	some branch mixed	normal	within 100	1
+not_reference	unplaced	99 to under 100	run of one base	some branch mixed	normal	within 1000	6
+not_reference	unplaced	99 to under 100	short repeat	some branch mixed	normal	within 1000	1
+one_alternative	chromosomes	10 to under 50	other indel	branches differ	low	over 1000	11
+one_alternative	chromosomes	10 to under 50	other indel	branches differ	low	within 10	66
+one_alternative	chromosomes	10 to under 50	other indel	branches differ	low	within 100	7
+one_alternative	chromosomes	10 to under 50	other indel	branches differ	low	within 1000	10
+one_alternative	chromosomes	10 to under 50	other indel	branches differ	normal	over 1000	255
+one_alternative	chromosomes	10 to under 50	other indel	branches differ	normal	within 10	136
+one_alternative	chromosomes	10 to under 50	other indel	branches differ	normal	within 100	42
+one_alternative	chromosomes	10 to under 50	other indel	branches differ	normal	within 1000	189
+one_alternative	chromosomes	10 to under 50	other indel	every branch agrees	low	over 1000	1
+one_alternative	chromosomes	10 to under 50	other indel	every branch agrees	low	within 10	17
+one_alternative	chromosomes	10 to under 50	other indel	every branch agrees	low	within 100	3
+one_alternative	chromosomes	10 to under 50	other indel	every branch agrees	low	within 1000	1
+one_alternative	chromosomes	10 to under 50	other indel	every branch keeps the reference	low	over 1000	26
+one_alternative	chromosomes	10 to under 50	other indel	every branch keeps the reference	low	within 10	585
+one_alternative	chromosomes	10 to under 50	other indel	every branch keeps the reference	low	within 100	75
+one_alternative	chromosomes	10 to under 50	other indel	every branch keeps the reference	low	within 1000	22
+one_alternative	chromosomes	10 to under 50	other indel	every branch keeps the reference	normal	over 1000	8
+one_alternative	chromosomes	10 to under 50	other indel	every branch keeps the reference	normal	within 10	11
+one_alternative	chromosomes	10 to under 50	other indel	every branch keeps the reference	normal	within 100	5
+one_alternative	chromosomes	10 to under 50	other indel	every branch keeps the reference	normal	within 1000	5
+one_alternative	chromosomes	10 to under 50	other indel	no branch judges	low	over 1000	260
+one_alternative	chromosomes	10 to under 50	other indel	no branch judges	low	within 10	4109
+one_alternative	chromosomes	10 to under 50	other indel	no branch judges	low	within 100	753
+one_alternative	chromosomes	10 to under 50	other indel	no branch judges	low	within 1000	216
+one_alternative	chromosomes	10 to under 50	other indel	some branch mixed	high	within 1000	2
+one_alternative	chromosomes	10 to under 50	other indel	some branch mixed	low	over 1000	82
+one_alternative	chromosomes	10 to under 50	other indel	some branch mixed	low	within 10	6178
+one_alternative	chromosomes	10 to under 50	other indel	some branch mixed	low	within 100	824
+one_alternative	chromosomes	10 to under 50	other indel	some branch mixed	low	within 1000	65
+one_alternative	chromosomes	10 to under 50	other indel	some branch mixed	normal	over 1000	93
+one_alternative	chromosomes	10 to under 50	other indel	some branch mixed	normal	within 10	3542
+one_alternative	chromosomes	10 to under 50	other indel	some branch mixed	normal	within 100	427
+one_alternative	chromosomes	10 to under 50	other indel	some branch mixed	normal	within 1000	58
+one_alternative	chromosomes	10 to under 50	run of one base	branches differ	low	over 1000	26
+one_alternative	chromosomes	10 to under 50	run of one base	branches differ	low	within 10	25
+one_alternative	chromosomes	10 to under 50	run of one base	branches differ	low	within 100	17
+one_alternative	chromosomes	10 to under 50	run of one base	branches differ	low	within 1000	19
+one_alternative	chromosomes	10 to under 50	run of one base	branches differ	normal	over 1000	762
+one_alternative	chromosomes	10 to under 50	run of one base	branches differ	normal	within 10	47
+one_alternative	chromosomes	10 to under 50	run of one base	branches differ	normal	within 100	101
+one_alternative	chromosomes	10 to under 50	run of one base	branches differ	normal	within 1000	638
+one_alternative	chromosomes	10 to under 50	run of one base	every branch agrees	low	over 1000	17
+one_alternative	chromosomes	10 to under 50	run of one base	every branch agrees	low	within 10	23
+one_alternative	chromosomes	10 to under 50	run of one base	every branch agrees	low	within 100	11
+one_alternative	chromosomes	10 to under 50	run of one base	every branch agrees	low	within 1000	16
+one_alternative	chromosomes	10 to under 50	run of one base	every branch keeps the reference	low	over 1000	223
+one_alternative	chromosomes	10 to under 50	run of one base	every branch keeps the reference	low	within 10	283
+one_alternative	chromosomes	10 to under 50	run of one base	every branch keeps the reference	low	within 100	212
+one_alternative	chromosomes	10 to under 50	run of one base	every branch keeps the reference	low	within 1000	196
+one_alternative	chromosomes	10 to under 50	run of one base	every branch keeps the reference	normal	over 1000	4
+one_alternative	chromosomes	10 to under 50	run of one base	every branch keeps the reference	normal	within 10	1
+one_alternative	chromosomes	10 to under 50	run of one base	every branch keeps the reference	normal	within 100	2
+one_alternative	chromosomes	10 to under 50	run of one base	every branch keeps the reference	normal	within 1000	5
+one_alternative	chromosomes	10 to under 50	run of one base	no branch judges	low	over 1000	2887
+one_alternative	chromosomes	10 to under 50	run of one base	no branch judges	low	within 10	3552
+one_alternative	chromosomes	10 to under 50	run of one base	no branch judges	low	within 100	2667
+one_alternative	chromosomes	10 to under 50	run of one base	no branch judges	low	within 1000	2436
+one_alternative	chromosomes	10 to under 50	run of one base	some branch mixed	high	over 1000	1
+one_alternative	chromosomes	10 to under 50	run of one base	some branch mixed	high	within 10	3
+one_alternative	chromosomes	10 to under 50	run of one base	some branch mixed	high	within 100	3
+one_alternative	chromosomes	10 to under 50	run of one base	some branch mixed	high	within 1000	5
+one_alternative	chromosomes	10 to under 50	run of one base	some branch mixed	low	over 1000	4413
+one_alternative	chromosomes	10 to under 50	run of one base	some branch mixed	low	within 10	3630
+one_alternative	chromosomes	10 to under 50	run of one base	some branch mixed	low	within 100	2223
+one_alternative	chromosomes	10 to under 50	run of one base	some branch mixed	low	within 1000	3791
+one_alternative	chromosomes	10 to under 50	run of one base	some branch mixed	normal	over 1000	14252
+one_alternative	chromosomes	10 to under 50	run of one base	some branch mixed	normal	within 10	847
+one_alternative	chromosomes	10 to under 50	run of one base	some branch mixed	normal	within 100	1553
+one_alternative	chromosomes	10 to under 50	run of one base	some branch mixed	normal	within 1000	11355
+one_alternative	chromosomes	10 to under 50	short repeat	branches differ	low	over 1000	41
+one_alternative	chromosomes	10 to under 50	short repeat	branches differ	low	within 10	9
+one_alternative	chromosomes	10 to under 50	short repeat	branches differ	low	within 100	16
+one_alternative	chromosomes	10 to under 50	short repeat	branches differ	low	within 1000	34
+one_alternative	chromosomes	10 to under 50	short repeat	branches differ	normal	over 1000	316
+one_alternative	chromosomes	10 to under 50	short repeat	branches differ	normal	within 10	17
+one_alternative	chromosomes	10 to under 50	short repeat	branches differ	normal	within 100	43
+one_alternative	chromosomes	10 to under 50	short repeat	branches differ	normal	within 1000	228
+one_alternative	chromosomes	10 to under 50	short repeat	every branch agrees	low	over 1000	18
+one_alternative	chromosomes	10 to under 50	short repeat	every branch agrees	low	within 100	8
+one_alternative	chromosomes	10 to under 50	short repeat	every branch agrees	low	within 1000	22
+one_alternative	chromosomes	10 to under 50	short repeat	every branch keeps the reference	low	over 1000	140
+one_alternative	chromosomes	10 to under 50	short repeat	every branch keeps the reference	low	within 10	51
+one_alternative	chromosomes	10 to under 50	short repeat	every branch keeps the reference	low	within 100	73
+one_alternative	chromosomes	10 to under 50	short repeat	every branch keeps the reference	low	within 1000	166
+one_alternative	chromosomes	10 to under 50	short repeat	every branch keeps the reference	normal	over 1000	36
+one_alternative	chromosomes	10 to under 50	short repeat	every branch keeps the reference	normal	within 10	1
+one_alternative	chromosomes	10 to under 50	short repeat	every branch keeps the reference	normal	within 100	4
+one_alternative	chromosomes	10 to under 50	short repeat	every branch keeps the reference	normal	within 1000	34
+one_alternative	chromosomes	10 to under 50	short repeat	no branch judges	low	over 1000	363
+one_alternative	chromosomes	10 to under 50	short repeat	no branch judges	low	within 10	253
+one_alternative	chromosomes	10 to under 50	short repeat	no branch judges	low	within 100	282
+one_alternative	chromosomes	10 to under 50	short repeat	no branch judges	low	within 1000	330
+one_alternative	chromosomes	10 to under 50	short repeat	some branch mixed	high	within 1000	1
+one_alternative	chromosomes	10 to under 50	short repeat	some branch mixed	low	over 1000	2469
+one_alternative	chromosomes	10 to under 50	short repeat	some branch mixed	low	within 10	511
+one_alternative	chromosomes	10 to under 50	short repeat	some branch mixed	low	within 100	1117
+one_alternative	chromosomes	10 to under 50	short repeat	some branch mixed	low	within 1000	2490
+one_alternative	chromosomes	10 to under 50	short repeat	some branch mixed	normal	over 1000	17330
+one_alternative	chromosomes	10 to under 50	short repeat	some branch mixed	normal	within 10	338
+one_alternative	chromosomes	10 to under 50	short repeat	some branch mixed	normal	within 100	1703
+one_alternative	chromosomes	10 to under 50	short repeat	some branch mixed	normal	within 1000	13818
+one_alternative	chromosomes	10 to under 50	substitution	branches differ	low	over 1000	144
+one_alternative	chromosomes	10 to under 50	substitution	branches differ	low	within 10	59
+one_alternative	chromosomes	10 to under 50	substitution	branches differ	low	within 100	68
+one_alternative	chromosomes	10 to under 50	substitution	branches differ	low	within 1000	83
+one_alternative	chromosomes	10 to under 50	substitution	branches differ	normal	over 1000	7840
+one_alternative	chromosomes	10 to under 50	substitution	branches differ	normal	within 10	284
+one_alternative	chromosomes	10 to under 50	substitution	branches differ	normal	within 100	627
+one_alternative	chromosomes	10 to under 50	substitution	branches differ	normal	within 1000	4308
+one_alternative	chromosomes	10 to under 50	substitution	every branch agrees	low	over 1000	19
+one_alternative	chromosomes	10 to under 50	substitution	every branch agrees	low	within 10	9
+one_alternative	chromosomes	10 to under 50	substitution	every branch agrees	low	within 100	7
+one_alternative	chromosomes	10 to under 50	substitution	every branch agrees	low	within 1000	16
+one_alternative	chromosomes	10 to under 50	substitution	every branch keeps the reference	low	over 1000	251
+one_alternative	chromosomes	10 to under 50	substitution	every branch keeps the reference	low	within 10	1583
+one_alternative	chromosomes	10 to under 50	substitution	every branch keeps the reference	low	within 100	495
+one_alternative	chromosomes	10 to under 50	substitution	every branch keeps the reference	low	within 1000	125
+one_alternative	chromosomes	10 to under 50	substitution	every branch keeps the reference	normal	over 1000	11
+one_alternative	chromosomes	10 to under 50	substitution	every branch keeps the reference	normal	within 10	13
+one_alternative	chromosomes	10 to under 50	substitution	every branch keeps the reference	normal	within 100	13
+one_alternative	chromosomes	10 to under 50	substitution	every branch keeps the reference	normal	within 1000	13
+one_alternative	chromosomes	10 to under 50	substitution	no branch judges	low	over 1000	868
+one_alternative	chromosomes	10 to under 50	substitution	no branch judges	low	within 10	10042
+one_alternative	chromosomes	10 to under 50	substitution	no branch judges	low	within 100	3206
+one_alternative	chromosomes	10 to under 50	substitution	no branch judges	low	within 1000	577
+one_alternative	chromosomes	10 to under 50	substitution	some branch mixed	high	over 1000	1
+one_alternative	chromosomes	10 to under 50	substitution	some branch mixed	high	within 10	13
+one_alternative	chromosomes	10 to under 50	substitution	some branch mixed	high	within 100	21
+one_alternative	chromosomes	10 to under 50	substitution	some branch mixed	high	within 1000	10
+one_alternative	chromosomes	10 to under 50	substitution	some branch mixed	low	over 1000	291
+one_alternative	chromosomes	10 to under 50	substitution	some branch mixed	low	within 10	12632
+one_alternative	chromosomes	10 to under 50	substitution	some branch mixed	low	within 100	2342
+one_alternative	chromosomes	10 to under 50	substitution	some branch mixed	low	within 1000	250
+one_alternative	chromosomes	10 to under 50	substitution	some branch mixed	normal	over 1000	992
+one_alternative	chromosomes	10 to under 50	substitution	some branch mixed	normal	within 10	9923
+one_alternative	chromosomes	10 to under 50	substitution	some branch mixed	normal	within 100	998
+one_alternative	chromosomes	10 to under 50	substitution	some branch mixed	normal	within 1000	655
+one_alternative	chromosomes	100	other indel	every branch agrees	low	over 1000	2
+one_alternative	chromosomes	100	other indel	every branch agrees	low	within 10	3
+one_alternative	chromosomes	100	other indel	every branch agrees	low	within 100	2
+one_alternative	chromosomes	100	other indel	every branch agrees	low	within 1000	2
+one_alternative	chromosomes	100	other indel	every branch agrees	normal	over 1000	9
+one_alternative	chromosomes	100	other indel	every branch agrees	normal	within 10	5
+one_alternative	chromosomes	100	other indel	every branch agrees	normal	within 100	3
+one_alternative	chromosomes	100	other indel	every branch agrees	normal	within 1000	19
+one_alternative	chromosomes	100	other indel	no branch judges	low	over 1000	1
+one_alternative	chromosomes	100	other indel	no branch judges	low	within 10	3
+one_alternative	chromosomes	100	other indel	no branch judges	low	within 100	1
+one_alternative	chromosomes	100	other indel	no branch judges	low	within 1000	2
+one_alternative	chromosomes	100	run of one base	every branch agrees	low	over 1000	16
+one_alternative	chromosomes	100	run of one base	every branch agrees	low	within 10	1
+one_alternative	chromosomes	100	run of one base	every branch agrees	low	within 1000	18
+one_alternative	chromosomes	100	run of one base	every branch agrees	normal	over 1000	345
+one_alternative	chromosomes	100	run of one base	every branch agrees	normal	within 10	16
+one_alternative	chromosomes	100	run of one base	every branch agrees	normal	within 100	25
+one_alternative	chromosomes	100	run of one base	every branch agrees	normal	within 1000	366
+one_alternative	chromosomes	100	run of one base	no branch judges	low	over 1000	34
+one_alternative	chromosomes	100	run of one base	no branch judges	low	within 10	5
+one_alternative	chromosomes	100	run of one base	no branch judges	low	within 100	5
+one_alternative	chromosomes	100	run of one base	no branch judges	low	within 1000	18
+one_alternative	chromosomes	100	short repeat	every branch agrees	low	within 100	2
+one_alternative	chromosomes	100	short repeat	every branch agrees	normal	over 1000	13
+one_alternative	chromosomes	100	short repeat	every branch agrees	normal	within 10	2
+one_alternative	chromosomes	100	short repeat	every branch agrees	normal	within 100	1
+one_alternative	chromosomes	100	short repeat	every branch agrees	normal	within 1000	8
+one_alternative	chromosomes	100	short repeat	no branch judges	low	over 1000	1
+one_alternative	chromosomes	100	short repeat	no branch judges	low	within 100	3
+one_alternative	chromosomes	100	short repeat	no branch judges	low	within 1000	1
+one_alternative	chromosomes	100	substitution	every branch agrees	low	over 1000	3
+one_alternative	chromosomes	100	substitution	every branch agrees	low	within 10	5
+one_alternative	chromosomes	100	substitution	every branch agrees	low	within 100	2
+one_alternative	chromosomes	100	substitution	every branch agrees	low	within 1000	1
+one_alternative	chromosomes	100	substitution	every branch agrees	normal	over 1000	9
+one_alternative	chromosomes	100	substitution	every branch agrees	normal	within 10	6
+one_alternative	chromosomes	100	substitution	every branch agrees	normal	within 100	2
+one_alternative	chromosomes	100	substitution	every branch agrees	normal	within 1000	2
+one_alternative	chromosomes	100	substitution	no branch judges	low	over 1000	23
+one_alternative	chromosomes	100	substitution	no branch judges	low	within 10	24
+one_alternative	chromosomes	100	substitution	no branch judges	low	within 100	11
+one_alternative	chromosomes	100	substitution	no branch judges	low	within 1000	25
+one_alternative	chromosomes	50 to under 90	other indel	branches differ	low	over 1000	5
+one_alternative	chromosomes	50 to under 90	other indel	branches differ	low	within 10	20
+one_alternative	chromosomes	50 to under 90	other indel	branches differ	low	within 100	2
+one_alternative	chromosomes	50 to under 90	other indel	branches differ	low	within 1000	4
+one_alternative	chromosomes	50 to under 90	other indel	branches differ	normal	over 1000	78
+one_alternative	chromosomes	50 to under 90	other indel	branches differ	normal	within 10	43
+one_alternative	chromosomes	50 to under 90	other indel	branches differ	normal	within 100	6
+one_alternative	chromosomes	50 to under 90	other indel	branches differ	normal	within 1000	37
+one_alternative	chromosomes	50 to under 90	other indel	every branch agrees	low	over 1000	4
+one_alternative	chromosomes	50 to under 90	other indel	every branch agrees	low	within 10	21
+one_alternative	chromosomes	50 to under 90	other indel	every branch agrees	low	within 100	1
+one_alternative	chromosomes	50 to under 90	other indel	every branch agrees	low	within 1000	4
+one_alternative	chromosomes	50 to under 90	other indel	every branch agrees	normal	within 10	5
+one_alternative	chromosomes	50 to under 90	other indel	every branch keeps the reference	low	over 1000	2
+one_alternative	chromosomes	50 to under 90	other indel	every branch keeps the reference	low	within 10	4
+one_alternative	chromosomes	50 to under 90	other indel	every branch keeps the reference	low	within 1000	1
+one_alternative	chromosomes	50 to under 90	other indel	no branch judges	low	over 1000	20
+one_alternative	chromosomes	50 to under 90	other indel	no branch judges	low	within 10	281
+one_alternative	chromosomes	50 to under 90	other indel	no branch judges	low	within 100	29
+one_alternative	chromosomes	50 to under 90	other indel	no branch judges	low	within 1000	21
+one_alternative	chromosomes	50 to under 90	other indel	some branch mixed	low	over 1000	16
+one_alternative	chromosomes	50 to under 90	other indel	some branch mixed	low	within 10	413
+one_alternative	chromosomes	50 to under 90	other indel	some branch mixed	low	within 100	17
+one_alternative	chromosomes	50 to under 90	other indel	some branch mixed	low	within 1000	19
+one_alternative	chromosomes	50 to under 90	other indel	some branch mixed	normal	over 1000	39
+one_alternative	chromosomes	50 to under 90	other indel	some branch mixed	normal	within 10	532
+one_alternative	chromosomes	50 to under 90	other indel	some branch mixed	normal	within 100	11
+one_alternative	chromosomes	50 to under 90	other indel	some branch mixed	normal	within 1000	36
+one_alternative	chromosomes	50 to under 90	run of one base	branches differ	low	over 1000	9
+one_alternative	chromosomes	50 to under 90	run of one base	branches differ	low	within 10	10
+one_alternative	chromosomes	50 to under 90	run of one base	branches differ	low	within 100	8
+one_alternative	chromosomes	50 to under 90	run of one base	branches differ	low	within 1000	10
+one_alternative	chromosomes	50 to under 90	run of one base	branches differ	normal	over 1000	200
+one_alternative	chromosomes	50 to under 90	run of one base	branches differ	normal	within 10	18
+one_alternative	chromosomes	50 to under 90	run of one base	branches differ	normal	within 100	28
+one_alternative	chromosomes	50 to under 90	run of one base	branches differ	normal	within 1000	180
+one_alternative	chromosomes	50 to under 90	run of one base	every branch agrees	low	over 1000	267
+one_alternative	chromosomes	50 to under 90	run of one base	every branch agrees	low	within 10	279
+one_alternative	chromosomes	50 to under 90	run of one base	every branch agrees	low	within 100	211
+one_alternative	chromosomes	50 to under 90	run of one base	every branch agrees	low	within 1000	212
+one_alternative	chromosomes	50 to under 90	run of one base	every branch agrees	normal	over 1000	1
+one_alternative	chromosomes	50 to under 90	run of one base	every branch agrees	normal	within 100	2
+one_alternative	chromosomes	50 to under 90	run of one base	every branch agrees	normal	within 1000	1
+one_alternative	chromosomes	50 to under 90	run of one base	every branch keeps the reference	low	over 1000	20
+one_alternative	chromosomes	50 to under 90	run of one base	every branch keeps the reference	low	within 10	15
+one_alternative	chromosomes	50 to under 90	run of one base	every branch keeps the reference	low	within 100	5
+one_alternative	chromosomes	50 to under 90	run of one base	every branch keeps the reference	low	within 1000	12
+one_alternative	chromosomes	50 to under 90	run of one base	no branch judges	low	over 1000	2107
+one_alternative	chromosomes	50 to under 90	run of one base	no branch judges	low	within 10	1759
+one_alternative	chromosomes	50 to under 90	run of one base	no branch judges	low	within 100	1789
+one_alternative	chromosomes	50 to under 90	run of one base	no branch judges	low	within 1000	1967
+one_alternative	chromosomes	50 to under 90	run of one base	some branch mixed	high	over 1000	1
+one_alternative	chromosomes	50 to under 90	run of one base	some branch mixed	high	within 10	1
+one_alternative	chromosomes	50 to under 90	run of one base	some branch mixed	high	within 1000	1
+one_alternative	chromosomes	50 to under 90	run of one base	some branch mixed	low	over 1000	9532
+one_alternative	chromosomes	50 to under 90	run of one base	some branch mixed	low	within 10	8292
+one_alternative	chromosomes	50 to under 90	run of one base	some branch mixed	low	within 100	3623
+one_alternative	chromosomes	50 to under 90	run of one base	some branch mixed	low	within 1000	8289
+one_alternative	chromosomes	50 to under 90	run of one base	some branch mixed	normal	over 1000	30845
+one_alternative	chromosomes	50 to under 90	run of one base	some branch mixed	normal	within 10	8322
+one_alternative	chromosomes	50 to under 90	run of one base	some branch mixed	normal	within 100	3003
+one_alternative	chromosomes	50 to under 90	run of one base	some branch mixed	normal	within 1000	26260
+one_alternative	chromosomes	50 to under 90	short repeat	branches differ	low	over 1000	18
+one_alternative	chromosomes	50 to under 90	short repeat	branches differ	low	within 10	4
+one_alternative	chromosomes	50 to under 90	short repeat	branches differ	low	within 100	5
+one_alternative	chromosomes	50 to under 90	short repeat	branches differ	low	within 1000	9
+one_alternative	chromosomes	50 to under 90	short repeat	branches differ	normal	over 1000	97
+one_alternative	chromosomes	50 to under 90	short repeat	branches differ	normal	within 10	12
+one_alternative	chromosomes	50 to under 90	short repeat	branches differ	normal	within 100	8
+one_alternative	chromosomes	50 to under 90	short repeat	branches differ	normal	within 1000	76
+one_alternative	chromosomes	50 to under 90	short repeat	every branch agrees	low	over 1000	29
+one_alternative	chromosomes	50 to under 90	short repeat	every branch agrees	low	within 10	9
+one_alternative	chromosomes	50 to under 90	short repeat	every branch agrees	low	within 100	10
+one_alternative	chromosomes	50 to under 90	short repeat	every branch agrees	low	within 1000	30
+one_alternative	chromosomes	50 to under 90	short repeat	every branch agrees	normal	within 1000	2
+one_alternative	chromosomes	50 to under 90	short repeat	every branch keeps the reference	low	over 1000	6
+one_alternative	chromosomes	50 to under 90	short repeat	every branch keeps the reference	low	within 100	3
+one_alternative	chromosomes	50 to under 90	short repeat	every branch keeps the reference	low	within 1000	5
+one_alternative	chromosomes	50 to under 90	short repeat	no branch judges	low	over 1000	93
+one_alternative	chromosomes	50 to under 90	short repeat	no branch judges	low	within 10	24
+one_alternative	chromosomes	50 to under 90	short repeat	no branch judges	low	within 100	51
+one_alternative	chromosomes	50 to under 90	short repeat	no branch judges	low	within 1000	78
+one_alternative	chromosomes	50 to under 90	short repeat	some branch mixed	low	over 1000	406
+one_alternative	chromosomes	50 to under 90	short repeat	some branch mixed	low	within 10	128
+one_alternative	chromosomes	50 to under 90	short repeat	some branch mixed	low	within 100	134
+one_alternative	chromosomes	50 to under 90	short repeat	some branch mixed	low	within 1000	385
+one_alternative	chromosomes	50 to under 90	short repeat	some branch mixed	normal	over 1000	1453
+one_alternative	chromosomes	50 to under 90	short repeat	some branch mixed	normal	within 10	180
+one_alternative	chromosomes	50 to under 90	short repeat	some branch mixed	normal	within 100	212
+one_alternative	chromosomes	50 to under 90	short repeat	some branch mixed	normal	within 1000	1248
+one_alternative	chromosomes	50 to under 90	substitution	branches differ	high	over 1000	1
+one_alternative	chromosomes	50 to under 90	substitution	branches differ	low	over 1000	54
+one_alternative	chromosomes	50 to under 90	substitution	branches differ	low	within 10	28
+one_alternative	chromosomes	50 to under 90	substitution	branches differ	low	within 100	16
+one_alternative	chromosomes	50 to under 90	substitution	branches differ	low	within 1000	39
+one_alternative	chromosomes	50 to under 90	substitution	branches differ	normal	over 1000	2590
+one_alternative	chromosomes	50 to under 90	substitution	branches differ	normal	within 10	106
+one_alternative	chromosomes	50 to under 90	substitution	branches differ	normal	within 100	214
+one_alternative	chromosomes	50 to under 90	substitution	branches differ	normal	within 1000	1472
+one_alternative	chromosomes	50 to under 90	substitution	every branch agrees	low	over 1000	24
+one_alternative	chromosomes	50 to under 90	substitution	every branch agrees	low	within 10	21
+one_alternative	chromosomes	50 to under 90	substitution	every branch agrees	low	within 100	14
+one_alternative	chromosomes	50 to under 90	substitution	every branch agrees	low	within 1000	11
+one_alternative	chromosomes	50 to under 90	substitution	every branch agrees	normal	within 10	1
+one_alternative	chromosomes	50 to under 90	substitution	every branch agrees	normal	within 100	2
+one_alternative	chromosomes	50 to under 90	substitution	every branch agrees	normal	within 1000	3
+one_alternative	chromosomes	50 to under 90	substitution	every branch keeps the reference	low	over 1000	23
+one_alternative	chromosomes	50 to under 90	substitution	every branch keeps the reference	low	within 10	18
+one_alternative	chromosomes	50 to under 90	substitution	every branch keeps the reference	low	within 100	3
+one_alternative	chromosomes	50 to under 90	substitution	every branch keeps the reference	low	within 1000	15
+one_alternative	chromosomes	50 to under 90	substitution	no branch judges	low	over 1000	536
+one_alternative	chromosomes	50 to under 90	substitution	no branch judges	low	within 10	1475
+one_alternative	chromosomes	50 to under 90	substitution	no branch judges	low	within 100	373
+one_alternative	chromosomes	50 to under 90	substitution	no branch judges	low	within 1000	339
+one_alternative	chromosomes	50 to under 90	substitution	some branch mixed	high	over 1000	1
+one_alternative	chromosomes	50 to under 90	substitution	some branch mixed	high	within 10	2
+one_alternative	chromosomes	50 to under 90	substitution	some branch mixed	high	within 100	4
+one_alternative	chromosomes	50 to under 90	substitution	some branch mixed	high	within 1000	1
+one_alternative	chromosomes	50 to under 90	substitution	some branch mixed	low	over 1000	11
+one_alternative	chromosomes	50 to under 90	substitution	some branch mixed	low	within 10	411
+one_alternative	chromosomes	50 to under 90	substitution	some branch mixed	low	within 100	39
+one_alternative	chromosomes	50 to under 90	substitution	some branch mixed	low	within 1000	10
+one_alternative	chromosomes	50 to under 90	substitution	some branch mixed	normal	over 1000	96
+one_alternative	chromosomes	50 to under 90	substitution	some branch mixed	normal	within 10	287
+one_alternative	chromosomes	50 to under 90	substitution	some branch mixed	normal	within 100	50
+one_alternative	chromosomes	50 to under 90	substitution	some branch mixed	normal	within 1000	63
+one_alternative	chromosomes	90 to under 95	other indel	branches differ	normal	within 10	1
+one_alternative	chromosomes	90 to under 95	other indel	every branch agrees	low	over 1000	1
+one_alternative	chromosomes	90 to under 95	other indel	every branch agrees	low	within 10	3
+one_alternative	chromosomes	90 to under 95	other indel	every branch agrees	low	within 100	2
+one_alternative	chromosomes	90 to under 95	other indel	every branch agrees	low	within 1000	2
+one_alternative	chromosomes	90 to under 95	other indel	every branch agrees	normal	within 10	1
+one_alternative	chromosomes	90 to under 95	other indel	no branch judges	low	over 1000	3
+one_alternative	chromosomes	90 to under 95	other indel	no branch judges	low	within 10	2
+one_alternative	chromosomes	90 to under 95	other indel	no branch judges	low	within 100	2
+one_alternative	chromosomes	90 to under 95	other indel	no branch judges	low	within 1000	3
+one_alternative	chromosomes	90 to under 95	other indel	some branch mixed	low	over 1000	4
+one_alternative	chromosomes	90 to under 95	other indel	some branch mixed	low	within 10	12
+one_alternative	chromosomes	90 to under 95	other indel	some branch mixed	low	within 100	2
+one_alternative	chromosomes	90 to under 95	other indel	some branch mixed	low	within 1000	2
+one_alternative	chromosomes	90 to under 95	other indel	some branch mixed	normal	over 1000	27
+one_alternative	chromosomes	90 to under 95	other indel	some branch mixed	normal	within 10	84
+one_alternative	chromosomes	90 to under 95	other indel	some branch mixed	normal	within 100	11
+one_alternative	chromosomes	90 to under 95	other indel	some branch mixed	normal	within 1000	17
+one_alternative	chromosomes	90 to under 95	run of one base	branches differ	normal	over 1000	1
+one_alternative	chromosomes	90 to under 95	run of one base	branches differ	normal	within 100	1
+one_alternative	chromosomes	90 to under 95	run of one base	branches differ	normal	within 1000	8
+one_alternative	chromosomes	90 to under 95	run of one base	every branch agrees	low	over 1000	79
+one_alternative	chromosomes	90 to under 95	run of one base	every branch agrees	low	within 10	41
+one_alternative	chromosomes	90 to under 95	run of one base	every branch agrees	low	within 100	40
+one_alternative	chromosomes	90 to under 95	run of one base	every branch agrees	low	within 1000	76
+one_alternative	chromosomes	90 to under 95	run of one base	every branch agrees	normal	over 1000	18
+one_alternative	chromosomes	90 to under 95	run of one base	every branch agrees	normal	within 10	9
+one_alternative	chromosomes	90 to under 95	run of one base	every branch agrees	normal	within 100	11
+one_alternative	chromosomes	90 to under 95	run of one base	every branch agrees	normal	within 1000	23
+one_alternative	chromosomes	90 to under 95	run of one base	no branch judges	low	over 1000	64
+one_alternative	chromosomes	90 to under 95	run of one base	no branch judges	low	within 10	20
+one_alternative	chromosomes	90 to under 95	run of one base	no branch judges	low	within 100	20
+one_alternative	chromosomes	90 to under 95	run of one base	no branch judges	low	within 1000	49
+one_alternative	chromosomes	90 to under 95	run of one base	some branch mixed	low	over 1000	192
+one_alternative	chromosomes	90 to under 95	run of one base	some branch mixed	low	within 10	125
+one_alternative	chromosomes	90 to under 95	run of one base	some branch mixed	low	within 100	162
+one_alternative	chromosomes	90 to under 95	run of one base	some branch mixed	low	within 1000	218
+one_alternative	chromosomes	90 to under 95	run of one base	some branch mixed	normal	over 1000	10541
+one_alternative	chromosomes	90 to under 95	run of one base	some branch mixed	normal	within 10	949
+one_alternative	chromosomes	90 to under 95	run of one base	some branch mixed	normal	within 100	1171
+one_alternative	chromosomes	90 to under 95	run of one base	some branch mixed	normal	within 1000	9935
+one_alternative	chromosomes	90 to under 95	short repeat	branches differ	normal	over 1000	1
+one_alternative	chromosomes	90 to under 95	short repeat	every branch agrees	low	over 1000	1
+one_alternative	chromosomes	90 to under 95	short repeat	every branch agrees	low	within 100	2
+one_alternative	chromosomes	90 to under 95	short repeat	every branch agrees	low	within 1000	2
+one_alternative	chromosomes	90 to under 95	short repeat	every branch agrees	normal	over 1000	1
+one_alternative	chromosomes	90 to under 95	short repeat	every branch agrees	normal	within 1000	1
+one_alternative	chromosomes	90 to under 95	short repeat	no branch judges	low	over 1000	1
+one_alternative	chromosomes	90 to under 95	short repeat	no branch judges	low	within 10	2
+one_alternative	chromosomes	90 to under 95	short repeat	no branch judges	low	within 1000	2
+one_alternative	chromosomes	90 to under 95	short repeat	some branch mixed	low	over 1000	4
+one_alternative	chromosomes	90 to under 95	short repeat	some branch mixed	low	within 10	1
+one_alternative	chromosomes	90 to under 95	short repeat	some branch mixed	low	within 100	6
+one_alternative	chromosomes	90 to under 95	short repeat	some branch mixed	low	within 1000	6
+one_alternative	chromosomes	90 to under 95	short repeat	some branch mixed	normal	over 1000	224
+one_alternative	chromosomes	90 to under 95	short repeat	some branch mixed	normal	within 10	5
+one_alternative	chromosomes	90 to under 95	short repeat	some branch mixed	normal	within 100	28
+one_alternative	chromosomes	90 to under 95	short repeat	some branch mixed	normal	within 1000	184
+one_alternative	chromosomes	90 to under 95	substitution	branches differ	normal	over 1000	27
+one_alternative	chromosomes	90 to under 95	substitution	branches differ	normal	within 10	4
+one_alternative	chromosomes	90 to under 95	substitution	branches differ	normal	within 100	5
+one_alternative	chromosomes	90 to under 95	substitution	branches differ	normal	within 1000	14
+one_alternative	chromosomes	90 to under 95	substitution	every branch agrees	low	within 10	1
+one_alternative	chromosomes	90 to under 95	substitution	every branch agrees	low	within 100	2
+one_alternative	chromosomes	90 to under 95	substitution	every branch agrees	low	within 1000	2
+one_alternative	chromosomes	90 to under 95	substitution	every branch agrees	normal	over 1000	2
+one_alternative	chromosomes	90 to under 95	substitution	every branch agrees	normal	within 1000	1
+one_alternative	chromosomes	90 to under 95	substitution	no branch judges	low	over 1000	20
+one_alternative	chromosomes	90 to under 95	substitution	no branch judges	low	within 10	19
+one_alternative	chromosomes	90 to under 95	substitution	no branch judges	low	within 100	8
+one_alternative	chromosomes	90 to under 95	substitution	no branch judges	low	within 1000	7
+one_alternative	chromosomes	90 to under 95	substitution	some branch mixed	high	within 100	2
+one_alternative	chromosomes	90 to under 95	substitution	some branch mixed	low	over 1000	3
+one_alternative	chromosomes	90 to under 95	substitution	some branch mixed	low	within 10	4
+one_alternative	chromosomes	90 to under 95	substitution	some branch mixed	low	within 100	2
+one_alternative	chromosomes	90 to under 95	substitution	some branch mixed	normal	over 1000	13
+one_alternative	chromosomes	90 to under 95	substitution	some branch mixed	normal	within 10	5
+one_alternative	chromosomes	90 to under 95	substitution	some branch mixed	normal	within 100	1
+one_alternative	chromosomes	90 to under 95	substitution	some branch mixed	normal	within 1000	15
+one_alternative	chromosomes	95 to under 99	other indel	every branch agrees	low	within 10	4
+one_alternative	chromosomes	95 to under 99	other indel	every branch agrees	low	within 100	1
+one_alternative	chromosomes	95 to under 99	other indel	every branch agrees	normal	over 1000	6
+one_alternative	chromosomes	95 to under 99	other indel	every branch agrees	normal	within 10	10
+one_alternative	chromosomes	95 to under 99	other indel	every branch agrees	normal	within 100	1
+one_alternative	chromosomes	95 to under 99	other indel	every branch agrees	normal	within 1000	4
+one_alternative	chromosomes	95 to under 99	other indel	no branch judges	low	within 10	2
+one_alternative	chromosomes	95 to under 99	other indel	no branch judges	low	within 100	2
+one_alternative	chromosomes	95 to under 99	other indel	no branch judges	low	within 1000	1
+one_alternative	chromosomes	95 to under 99	other indel	some branch mixed	low	within 10	3
+one_alternative	chromosomes	95 to under 99	other indel	some branch mixed	normal	over 1000	11
+one_alternative	chromosomes	95 to under 99	other indel	some branch mixed	normal	within 10	33
+one_alternative	chromosomes	95 to under 99	other indel	some branch mixed	normal	within 100	8
+one_alternative	chromosomes	95 to under 99	other indel	some branch mixed	normal	within 1000	8
+one_alternative	chromosomes	95 to under 99	run of one base	every branch agrees	low	over 1000	71
+one_alternative	chromosomes	95 to under 99	run of one base	every branch agrees	low	within 10	24
+one_alternative	chromosomes	95 to under 99	run of one base	every branch agrees	low	within 100	32
+one_alternative	chromosomes	95 to under 99	run of one base	every branch agrees	low	within 1000	71
+one_alternative	chromosomes	95 to under 99	run of one base	every branch agrees	normal	over 1000	1105
+one_alternative	chromosomes	95 to under 99	run of one base	every branch agrees	normal	within 10	54
+one_alternative	chromosomes	95 to under 99	run of one base	every branch agrees	normal	within 100	119
+one_alternative	chromosomes	95 to under 99	run of one base	every branch agrees	normal	within 1000	1107
+one_alternative	chromosomes	95 to under 99	run of one base	no branch judges	low	over 1000	25
+one_alternative	chromosomes	95 to under 99	run of one base	no branch judges	low	within 10	5
+one_alternative	chromosomes	95 to under 99	run of one base	no branch judges	low	within 100	4
+one_alternative	chromosomes	95 to under 99	run of one base	no branch judges	low	within 1000	21
+one_alternative	chromosomes	95 to under 99	run of one base	some branch mixed	low	over 1000	52
+one_alternative	chromosomes	95 to under 99	run of one base	some branch mixed	low	within 10	14
+one_alternative	chromosomes	95 to under 99	run of one base	some branch mixed	low	within 100	27
+one_alternative	chromosomes	95 to under 99	run of one base	some branch mixed	low	within 1000	55
+one_alternative	chromosomes	95 to under 99	run of one base	some branch mixed	normal	over 1000	4491
+one_alternative	chromosomes	95 to under 99	run of one base	some branch mixed	normal	within 10	301
+one_alternative	chromosomes	95 to under 99	run of one base	some branch mixed	normal	within 100	529
+one_alternative	chromosomes	95 to under 99	run of one base	some branch mixed	normal	within 1000	4397
+one_alternative	chromosomes	95 to under 99	short repeat	every branch agrees	low	over 1000	2
+one_alternative	chromosomes	95 to under 99	short repeat	every branch agrees	low	within 100	1
+one_alternative	chromosomes	95 to under 99	short repeat	every branch agrees	low	within 1000	1
+one_alternative	chromosomes	95 to under 99	short repeat	every branch agrees	normal	over 1000	19
+one_alternative	chromosomes	95 to under 99	short repeat	every branch agrees	normal	within 100	4
+one_alternative	chromosomes	95 to under 99	short repeat	every branch agrees	normal	within 1000	17
+one_alternative	chromosomes	95 to under 99	short repeat	no branch judges	low	within 100	1
+one_alternative	chromosomes	95 to under 99	short repeat	some branch mixed	low	over 1000	4
+one_alternative	chromosomes	95 to under 99	short repeat	some branch mixed	normal	over 1000	71
+one_alternative	chromosomes	95 to under 99	short repeat	some branch mixed	normal	within 10	7
+one_alternative	chromosomes	95 to under 99	short repeat	some branch mixed	normal	within 100	13
+one_alternative	chromosomes	95 to under 99	short repeat	some branch mixed	normal	within 1000	81
+one_alternative	chromosomes	95 to under 99	substitution	every branch agrees	low	within 10	5
+one_alternative	chromosomes	95 to under 99	substitution	every branch agrees	low	within 100	1
+one_alternative	chromosomes	95 to under 99	substitution	every branch agrees	normal	over 1000	1
+one_alternative	chromosomes	95 to under 99	substitution	every branch agrees	normal	within 10	2
+one_alternative	chromosomes	95 to under 99	substitution	no branch judges	low	over 1000	3
+one_alternative	chromosomes	95 to under 99	substitution	no branch judges	low	within 10	7
+one_alternative	chromosomes	95 to under 99	substitution	no branch judges	low	within 100	1
+one_alternative	chromosomes	95 to under 99	substitution	no branch judges	low	within 1000	2
+one_alternative	chromosomes	95 to under 99	substitution	some branch mixed	low	within 10	4
+one_alternative	chromosomes	95 to under 99	substitution	some branch mixed	low	within 1000	1
+one_alternative	chromosomes	95 to under 99	substitution	some branch mixed	normal	within 10	2
+one_alternative	chromosomes	95 to under 99	substitution	some branch mixed	normal	within 100	1
+one_alternative	chromosomes	99 to under 100	other indel	every branch agrees	low	within 1000	1
+one_alternative	chromosomes	99 to under 100	other indel	every branch agrees	normal	over 1000	3
+one_alternative	chromosomes	99 to under 100	other indel	every branch agrees	normal	within 10	2
+one_alternative	chromosomes	99 to under 100	other indel	every branch agrees	normal	within 100	5
+one_alternative	chromosomes	99 to under 100	other indel	every branch agrees	normal	within 1000	3
+one_alternative	chromosomes	99 to under 100	run of one base	every branch agrees	low	over 1000	6
+one_alternative	chromosomes	99 to under 100	run of one base	every branch agrees	low	within 10	1
+one_alternative	chromosomes	99 to under 100	run of one base	every branch agrees	low	within 100	7
+one_alternative	chromosomes	99 to under 100	run of one base	every branch agrees	low	within 1000	3
+one_alternative	chromosomes	99 to under 100	run of one base	every branch agrees	normal	over 1000	452
+one_alternative	chromosomes	99 to under 100	run of one base	every branch agrees	normal	within 10	30
+one_alternative	chromosomes	99 to under 100	run of one base	every branch agrees	normal	within 100	45
+one_alternative	chromosomes	99 to under 100	run of one base	every branch agrees	normal	within 1000	411
+one_alternative	chromosomes	99 to under 100	run of one base	some branch mixed	low	over 1000	3
+one_alternative	chromosomes	99 to under 100	run of one base	some branch mixed	low	within 100	1
+one_alternative	chromosomes	99 to under 100	run of one base	some branch mixed	low	within 1000	2
+one_alternative	chromosomes	99 to under 100	run of one base	some branch mixed	normal	over 1000	89
+one_alternative	chromosomes	99 to under 100	run of one base	some branch mixed	normal	within 10	10
+one_alternative	chromosomes	99 to under 100	run of one base	some branch mixed	normal	within 100	4
+one_alternative	chromosomes	99 to under 100	run of one base	some branch mixed	normal	within 1000	74
+one_alternative	chromosomes	99 to under 100	short repeat	every branch agrees	normal	over 1000	17
+one_alternative	chromosomes	99 to under 100	short repeat	every branch agrees	normal	within 10	1
+one_alternative	chromosomes	99 to under 100	short repeat	every branch agrees	normal	within 1000	6
+one_alternative	chromosomes	99 to under 100	short repeat	some branch mixed	normal	over 1000	1
+one_alternative	chromosomes	99 to under 100	short repeat	some branch mixed	normal	within 10	1
+one_alternative	chromosomes	99 to under 100	short repeat	some branch mixed	normal	within 1000	2
+one_alternative	chromosomes	99 to under 100	substitution	every branch agrees	normal	over 1000	1
+one_alternative	chromosomes	99 to under 100	substitution	every branch agrees	normal	within 10	1
+one_alternative	chromosomes	99 to under 100	substitution	every branch agrees	normal	within 1000	1
+one_alternative	stretches	10 to under 50	other indel	branches differ	low	over 1000	1
+one_alternative	stretches	10 to under 50	other indel	branches differ	low	within 10	1
+one_alternative	stretches	10 to under 50	other indel	branches differ	low	within 100	1
+one_alternative	stretches	10 to under 50	other indel	branches differ	normal	within 10	1
+one_alternative	stretches	10 to under 50	other indel	every branch keeps the reference	low	over 1000	1
+one_alternative	stretches	10 to under 50	other indel	every branch keeps the reference	low	within 10	8
+one_alternative	stretches	10 to under 50	other indel	no branch judges	low	within 10	19
+one_alternative	stretches	10 to under 50	other indel	no branch judges	low	within 100	12
+one_alternative	stretches	10 to under 50	other indel	no branch judges	low	within 1000	3
+one_alternative	stretches	10 to under 50	other indel	some branch mixed	high	over 1000	2
+one_alternative	stretches	10 to under 50	other indel	some branch mixed	high	within 10	2
+one_alternative	stretches	10 to under 50	other indel	some branch mixed	low	over 1000	2
+one_alternative	stretches	10 to under 50	other indel	some branch mixed	low	within 10	29
+one_alternative	stretches	10 to under 50	other indel	some branch mixed	low	within 100	7
+one_alternative	stretches	10 to under 50	other indel	some branch mixed	low	within 1000	1
+one_alternative	stretches	10 to under 50	other indel	some branch mixed	normal	over 1000	3
+one_alternative	stretches	10 to under 50	other indel	some branch mixed	normal	within 10	19
+one_alternative	stretches	10 to under 50	other indel	some branch mixed	normal	within 100	5
+one_alternative	stretches	10 to under 50	other indel	some branch mixed	normal	within 1000	2
+one_alternative	stretches	10 to under 50	run of one base	branches differ	low	over 1000	1
+one_alternative	stretches	10 to under 50	run of one base	branches differ	normal	within 1000	2
+one_alternative	stretches	10 to under 50	run of one base	every branch agrees	low	over 1000	1
+one_alternative	stretches	10 to under 50	run of one base	every branch agrees	low	within 10	2
+one_alternative	stretches	10 to under 50	run of one base	every branch keeps the reference	low	over 1000	2
+one_alternative	stretches	10 to under 50	run of one base	every branch keeps the reference	low	within 100	1
+one_alternative	stretches	10 to under 50	run of one base	every branch keeps the reference	low	within 1000	3
+one_alternative	stretches	10 to under 50	run of one base	no branch judges	low	over 1000	51
+one_alternative	stretches	10 to under 50	run of one base	no branch judges	low	within 10	19
+one_alternative	stretches	10 to under 50	run of one base	no branch judges	low	within 100	16
+one_alternative	stretches	10 to under 50	run of one base	no branch judges	low	within 1000	36
+one_alternative	stretches	10 to under 50	run of one base	some branch mixed	high	over 1000	6
+one_alternative	stretches	10 to under 50	run of one base	some branch mixed	high	within 10	1
+one_alternative	stretches	10 to under 50	run of one base	some branch mixed	high	within 100	3
+one_alternative	stretches	10 to under 50	run of one base	some branch mixed	high	within 1000	7
+one_alternative	stretches	10 to under 50	run of one base	some branch mixed	low	over 1000	28
+one_alternative	stretches	10 to under 50	run of one base	some branch mixed	low	within 10	16
+one_alternative	stretches	10 to under 50	run of one base	some branch mixed	low	within 100	13
+one_alternative	stretches	10 to under 50	run of one base	some branch mixed	low	within 1000	15
+one_alternative	stretches	10 to under 50	run of one base	some branch mixed	normal	over 1000	41
+one_alternative	stretches	10 to under 50	run of one base	some branch mixed	normal	within 10	6
+one_alternative	stretches	10 to under 50	run of one base	some branch mixed	normal	within 100	8
+one_alternative	stretches	10 to under 50	run of one base	some branch mixed	normal	within 1000	34
+one_alternative	stretches	10 to under 50	short repeat	branches differ	low	over 1000	1
+one_alternative	stretches	10 to under 50	short repeat	branches differ	normal	within 1000	1
+one_alternative	stretches	10 to under 50	short repeat	every branch keeps the reference	low	over 1000	4
+one_alternative	stretches	10 to under 50	short repeat	no branch judges	low	over 1000	6
+one_alternative	stretches	10 to under 50	short repeat	no branch judges	low	within 10	1
+one_alternative	stretches	10 to under 50	short repeat	no branch judges	low	within 1000	2
+one_alternative	stretches	10 to under 50	short repeat	some branch mixed	high	over 1000	1
+one_alternative	stretches	10 to under 50	short repeat	some branch mixed	high	within 1000	6
+one_alternative	stretches	10 to under 50	short repeat	some branch mixed	low	over 1000	27
+one_alternative	stretches	10 to under 50	short repeat	some branch mixed	low	within 10	4
+one_alternative	stretches	10 to under 50	short repeat	some branch mixed	low	within 100	6
+one_alternative	stretches	10 to under 50	short repeat	some branch mixed	low	within 1000	12
+one_alternative	stretches	10 to under 50	short repeat	some branch mixed	normal	over 1000	57
+one_alternative	stretches	10 to under 50	short repeat	some branch mixed	normal	within 10	2
+one_alternative	stretches	10 to under 50	short repeat	some branch mixed	normal	within 100	3
+one_alternative	stretches	10 to under 50	short repeat	some branch mixed	normal	within 1000	38
+one_alternative	stretches	10 to under 50	substitution	branches differ	low	over 1000	4
+one_alternative	stretches	10 to under 50	substitution	branches differ	low	within 1000	3
+one_alternative	stretches	10 to under 50	substitution	branches differ	normal	over 1000	20
+one_alternative	stretches	10 to under 50	substitution	branches differ	normal	within 10	2
+one_alternative	stretches	10 to under 50	substitution	branches differ	normal	within 1000	8
+one_alternative	stretches	10 to under 50	substitution	every branch agrees	low	over 1000	3
+one_alternative	stretches	10 to under 50	substitution	every branch agrees	low	within 1000	1
+one_alternative	stretches	10 to under 50	substitution	every branch keeps the reference	low	over 1000	14
+one_alternative	stretches	10 to under 50	substitution	every branch keeps the reference	low	within 10	11
+one_alternative	stretches	10 to under 50	substitution	every branch keeps the reference	low	within 100	5
+one_alternative	stretches	10 to under 50	substitution	every branch keeps the reference	low	within 1000	8
+one_alternative	stretches	10 to under 50	substitution	no branch judges	low	over 1000	29
+one_alternative	stretches	10 to under 50	substitution	no branch judges	low	within 10	88
+one_alternative	stretches	10 to under 50	substitution	no branch judges	low	within 100	30
+one_alternative	stretches	10 to under 50	substitution	no branch judges	low	within 1000	16
+one_alternative	stretches	10 to under 50	substitution	some branch mixed	high	over 1000	14
+one_alternative	stretches	10 to under 50	substitution	some branch mixed	high	within 10	37
+one_alternative	stretches	10 to under 50	substitution	some branch mixed	high	within 100	46
+one_alternative	stretches	10 to under 50	substitution	some branch mixed	high	within 1000	14
+one_alternative	stretches	10 to under 50	substitution	some branch mixed	low	over 1000	7
+one_alternative	stretches	10 to under 50	substitution	some branch mixed	low	within 10	62
+one_alternative	stretches	10 to under 50	substitution	some branch mixed	low	within 100	18
+one_alternative	stretches	10 to under 50	substitution	some branch mixed	low	within 1000	6
+one_alternative	stretches	10 to under 50	substitution	some branch mixed	normal	over 1000	15
+one_alternative	stretches	10 to under 50	substitution	some branch mixed	normal	within 10	36
+one_alternative	stretches	10 to under 50	substitution	some branch mixed	normal	within 100	45
+one_alternative	stretches	10 to under 50	substitution	some branch mixed	normal	within 1000	11
+one_alternative	stretches	100	other indel	every branch agrees	low	within 10	1
+one_alternative	stretches	100	other indel	every branch agrees	normal	within 10	1
+one_alternative	stretches	100	other indel	every branch agrees	normal	within 1000	1
+one_alternative	stretches	100	other indel	no branch judges	low	over 1000	1
+one_alternative	stretches	100	other indel	no branch judges	low	within 10	1
+one_alternative	stretches	100	run of one base	every branch agrees	low	within 1000	1
+one_alternative	stretches	100	run of one base	every branch agrees	normal	over 1000	3
+one_alternative	stretches	100	run of one base	every branch agrees	normal	within 1000	1
+one_alternative	stretches	100	run of one base	no branch judges	low	over 1000	4
+one_alternative	stretches	100	run of one base	no branch judges	low	within 10	1
+one_alternative	stretches	100	run of one base	no branch judges	low	within 1000	5
+one_alternative	stretches	100	substitution	every branch agrees	low	within 10	1
+one_alternative	stretches	100	substitution	every branch agrees	low	within 1000	1
+one_alternative	stretches	100	substitution	every branch agrees	normal	within 10	1
+one_alternative	stretches	100	substitution	every branch agrees	normal	within 1000	1
+one_alternative	stretches	100	substitution	no branch judges	low	over 1000	2
+one_alternative	stretches	100	substitution	no branch judges	low	within 10	6
+one_alternative	stretches	100	substitution	no branch judges	low	within 100	1
+one_alternative	stretches	100	substitution	no branch judges	low	within 1000	1
+one_alternative	stretches	50 to under 90	other indel	branches differ	low	over 1000	1
+one_alternative	stretches	50 to under 90	other indel	branches differ	low	within 10	1
+one_alternative	stretches	50 to under 90	other indel	branches differ	normal	over 1000	1
+one_alternative	stretches	50 to under 90	other indel	every branch agrees	low	within 10	1
+one_alternative	stretches	50 to under 90	other indel	no branch judges	low	over 1000	2
+one_alternative	stretches	50 to under 90	other indel	no branch judges	low	within 10	4
+one_alternative	stretches	50 to under 90	other indel	no branch judges	low	within 1000	2
+one_alternative	stretches	50 to under 90	other indel	some branch mixed	high	within 10	1
+one_alternative	stretches	50 to under 90	other indel	some branch mixed	high	within 100	1
+one_alternative	stretches	50 to under 90	other indel	some branch mixed	low	over 1000	1
+one_alternative	stretches	50 to under 90	other indel	some branch mixed	low	within 10	6
+one_alternative	stretches	50 to under 90	other indel	some branch mixed	low	within 1000	1
+one_alternative	stretches	50 to under 90	other indel	some branch mixed	normal	within 10	1
+one_alternative	stretches	50 to under 90	run of one base	branches differ	low	within 100	1
+one_alternative	stretches	50 to under 90	run of one base	branches differ	normal	over 1000	2
+one_alternative	stretches	50 to under 90	run of one base	branches differ	normal	within 1000	2
+one_alternative	stretches	50 to under 90	run of one base	every branch agrees	low	over 1000	1
+one_alternative	stretches	50 to under 90	run of one base	every branch agrees	low	within 10	4
+one_alternative	stretches	50 to under 90	run of one base	every branch agrees	low	within 100	1
+one_alternative	stretches	50 to under 90	run of one base	every branch agrees	low	within 1000	2
+one_alternative	stretches	50 to under 90	run of one base	no branch judges	low	over 1000	78
+one_alternative	stretches	50 to under 90	run of one base	no branch judges	low	within 10	17
+one_alternative	stretches	50 to under 90	run of one base	no branch judges	low	within 100	8
+one_alternative	stretches	50 to under 90	run of one base	no branch judges	low	within 1000	34
+one_alternative	stretches	50 to under 90	run of one base	some branch mixed	high	over 1000	4
+one_alternative	stretches	50 to under 90	run of one base	some branch mixed	high	within 10	1
+one_alternative	stretches	50 to under 90	run of one base	some branch mixed	high	within 100	3
+one_alternative	stretches	50 to under 90	run of one base	some branch mixed	high	within 1000	16
+one_alternative	stretches	50 to under 90	run of one base	some branch mixed	low	over 1000	43
+one_alternative	stretches	50 to under 90	run of one base	some branch mixed	low	within 10	33
+one_alternative	stretches	50 to under 90	run of one base	some branch mixed	low	within 100	18
+one_alternative	stretches	50 to under 90	run of one base	some branch mixed	low	within 1000	36
+one_alternative	stretches	50 to under 90	run of one base	some branch mixed	normal	over 1000	68
+one_alternative	stretches	50 to under 90	run of one base	some branch mixed	normal	within 10	21
+one_alternative	stretches	50 to under 90	run of one base	some branch mixed	normal	within 100	10
+one_alternative	stretches	50 to under 90	run of one base	some branch mixed	normal	within 1000	69
+one_alternative	stretches	50 to under 90	short repeat	every branch agrees	low	over 1000	1
+one_alternative	stretches	50 to under 90	short repeat	no branch judges	low	over 1000	3
+one_alternative	stretches	50 to under 90	short repeat	no branch judges	low	within 10	1
+one_alternative	stretches	50 to under 90	short repeat	no branch judges	low	within 100	2
+one_alternative	stretches	50 to under 90	short repeat	no branch judges	low	within 1000	1
+one_alternative	stretches	50 to under 90	short repeat	some branch mixed	high	over 1000	1
+one_alternative	stretches	50 to under 90	short repeat	some branch mixed	low	over 1000	1
+one_alternative	stretches	50 to under 90	short repeat	some branch mixed	low	within 10	2
+one_alternative	stretches	50 to under 90	short repeat	some branch mixed	low	within 100	1
+one_alternative	stretches	50 to under 90	short repeat	some branch mixed	low	within 1000	1
+one_alternative	stretches	50 to under 90	short repeat	some branch mixed	normal	over 1000	9
+one_alternative	stretches	50 to under 90	short repeat	some branch mixed	normal	within 1000	3
+one_alternative	stretches	50 to under 90	substitution	branches differ	low	over 1000	1
+one_alternative	stretches	50 to under 90	substitution	branches differ	low	within 10	1
+one_alternative	stretches	50 to under 90	substitution	branches differ	low	within 100	1
+one_alternative	stretches	50 to under 90	substitution	branches differ	normal	over 1000	9
+one_alternative	stretches	50 to under 90	substitution	branches differ	normal	within 1000	10
+one_alternative	stretches	50 to under 90	substitution	every branch agrees	low	over 1000	1
+one_alternative	stretches	50 to under 90	substitution	every branch keeps the reference	low	over 1000	1
+one_alternative	stretches	50 to under 90	substitution	every branch keeps the reference	low	within 10	1
+one_alternative	stretches	50 to under 90	substitution	every branch keeps the reference	low	within 1000	1
+one_alternative	stretches	50 to under 90	substitution	no branch judges	low	over 1000	7
+one_alternative	stretches	50 to under 90	substitution	no branch judges	low	within 10	13
+one_alternative	stretches	50 to under 90	substitution	no branch judges	low	within 100	5
+one_alternative	stretches	50 to under 90	substitution	no branch judges	low	within 1000	3
+one_alternative	stretches	50 to under 90	substitution	some branch mixed	high	over 1000	7
+one_alternative	stretches	50 to under 90	substitution	some branch mixed	high	within 10	6
+one_alternative	stretches	50 to under 90	substitution	some branch mixed	high	within 100	15
+one_alternative	stretches	50 to under 90	substitution	some branch mixed	high	within 1000	8
+one_alternative	stretches	50 to under 90	substitution	some branch mixed	low	over 1000	3
+one_alternative	stretches	50 to under 90	substitution	some branch mixed	low	within 10	4
+one_alternative	stretches	50 to under 90	substitution	some branch mixed	low	within 100	2
+one_alternative	stretches	50 to under 90	substitution	some branch mixed	low	within 1000	3
+one_alternative	stretches	50 to under 90	substitution	some branch mixed	normal	within 10	1
+one_alternative	stretches	50 to under 90	substitution	some branch mixed	normal	within 100	1
+one_alternative	stretches	50 to under 90	substitution	some branch mixed	normal	within 1000	1
+one_alternative	stretches	90 to under 95	other indel	no branch judges	low	over 1000	1
+one_alternative	stretches	90 to under 95	run of one base	every branch agrees	low	over 1000	3
+one_alternative	stretches	90 to under 95	run of one base	every branch agrees	low	within 100	2
+one_alternative	stretches	90 to under 95	run of one base	every branch agrees	low	within 1000	1
+one_alternative	stretches	90 to under 95	run of one base	no branch judges	low	over 1000	15
+one_alternative	stretches	90 to under 95	run of one base	no branch judges	low	within 1000	4
+one_alternative	stretches	90 to under 95	run of one base	some branch mixed	high	over 1000	4
+one_alternative	stretches	90 to under 95	run of one base	some branch mixed	high	within 1000	3
+one_alternative	stretches	90 to under 95	run of one base	some branch mixed	low	over 1000	2
+one_alternative	stretches	90 to under 95	run of one base	some branch mixed	low	within 10	1
+one_alternative	stretches	90 to under 95	run of one base	some branch mixed	low	within 100	1
+one_alternative	stretches	90 to under 95	run of one base	some branch mixed	low	within 1000	1
+one_alternative	stretches	90 to under 95	run of one base	some branch mixed	normal	over 1000	13
+one_alternative	stretches	90 to under 95	run of one base	some branch mixed	normal	within 10	1
+one_alternative	stretches	90 to under 95	run of one base	some branch mixed	normal	within 100	4
+one_alternative	stretches	90 to under 95	run of one base	some branch mixed	normal	within 1000	16
+one_alternative	stretches	90 to under 95	short repeat	some branch mixed	low	within 100	1
+one_alternative	stretches	90 to under 95	short repeat	some branch mixed	normal	over 1000	1
+one_alternative	stretches	90 to under 95	substitution	every branch agrees	low	within 1000	1
+one_alternative	stretches	90 to under 95	substitution	some branch mixed	high	within 10	3
+one_alternative	stretches	90 to under 95	substitution	some branch mixed	high	within 100	1
+one_alternative	stretches	90 to under 95	substitution	some branch mixed	low	within 100	1
+one_alternative	stretches	90 to under 95	substitution	some branch mixed	normal	within 1000	1
+one_alternative	stretches	95 to under 99	other indel	no branch judges	low	within 10	1
+one_alternative	stretches	95 to under 99	run of one base	every branch agrees	high	within 1000	1
+one_alternative	stretches	95 to under 99	run of one base	every branch agrees	low	over 1000	2
+one_alternative	stretches	95 to under 99	run of one base	every branch agrees	low	within 1000	1
+one_alternative	stretches	95 to under 99	run of one base	every branch agrees	normal	over 1000	1
+one_alternative	stretches	95 to under 99	run of one base	every branch agrees	normal	within 1000	3
+one_alternative	stretches	95 to under 99	run of one base	no branch judges	low	over 1000	2
+one_alternative	stretches	95 to under 99	run of one base	no branch judges	low	within 100	1
+one_alternative	stretches	95 to under 99	run of one base	some branch mixed	high	within 1000	1
+one_alternative	stretches	95 to under 99	run of one base	some branch mixed	low	within 10	1
+one_alternative	stretches	95 to under 99	run of one base	some branch mixed	low	within 1000	2
+one_alternative	stretches	95 to under 99	run of one base	some branch mixed	normal	over 1000	8
+one_alternative	stretches	95 to under 99	run of one base	some branch mixed	normal	within 10	1
+one_alternative	stretches	95 to under 99	run of one base	some branch mixed	normal	within 100	1
+one_alternative	stretches	95 to under 99	run of one base	some branch mixed	normal	within 1000	7
+one_alternative	stretches	95 to under 99	substitution	every branch agrees	high	within 100	1
+one_alternative	stretches	95 to under 99	substitution	some branch mixed	high	within 100	2
+one_alternative	stretches	95 to under 99	substitution	some branch mixed	high	within 1000	2
+one_alternative	stretches	95 to under 99	substitution	some branch mixed	low	within 1000	1
+one_alternative	stretches	95 to under 99	substitution	some branch mixed	normal	within 100	1
+one_alternative	stretches	99 to under 100	run of one base	every branch agrees	normal	over 1000	2
+one_alternative	stretches	99 to under 100	run of one base	every branch agrees	normal	within 1000	2
+one_alternative	una	10 to under 50	other indel	branches differ	normal	within 100	1
+one_alternative	una	10 to under 50	other indel	every branch keeps the reference	low	within 10	1
+one_alternative	una	10 to under 50	other indel	every branch keeps the reference	low	within 1000	1
+one_alternative	una	10 to under 50	other indel	no branch judges	low	over 1000	1
+one_alternative	una	10 to under 50	other indel	no branch judges	low	within 10	53
+one_alternative	una	10 to under 50	other indel	no branch judges	low	within 100	19
+one_alternative	una	10 to under 50	other indel	no branch judges	low	within 1000	1
+one_alternative	una	10 to under 50	other indel	some branch mixed	high	over 1000	1
+one_alternative	una	10 to under 50	other indel	some branch mixed	high	within 1000	1
+one_alternative	una	10 to under 50	other indel	some branch mixed	low	within 10	20
+one_alternative	una	10 to under 50	other indel	some branch mixed	low	within 100	9
+one_alternative	una	10 to under 50	other indel	some branch mixed	low	within 1000	1
+one_alternative	una	10 to under 50	other indel	some branch mixed	normal	within 100	1
+one_alternative	una	10 to under 50	run of one base	every branch keeps the reference	low	within 10	1
+one_alternative	una	10 to under 50	run of one base	no branch judges	low	within 10	6
+one_alternative	una	10 to under 50	run of one base	no branch judges	low	within 100	2
+one_alternative	una	10 to under 50	run of one base	some branch mixed	high	within 10	1
+one_alternative	una	10 to under 50	run of one base	some branch mixed	high	within 1000	1
+one_alternative	una	10 to under 50	run of one base	some branch mixed	low	within 10	2
+one_alternative	una	10 to under 50	run of one base	some branch mixed	low	within 100	2
+one_alternative	una	10 to under 50	run of one base	some branch mixed	normal	within 1000	1
+one_alternative	una	10 to under 50	short repeat	no branch judges	low	within 10	2
+one_alternative	una	10 to under 50	short repeat	no branch judges	low	within 100	2
+one_alternative	una	10 to under 50	short repeat	some branch mixed	low	within 10	1
+one_alternative	una	10 to under 50	substitution	every branch keeps the reference	low	over 1000	1
+one_alternative	una	10 to under 50	substitution	every branch keeps the reference	low	within 10	34
+one_alternative	una	10 to under 50	substitution	every branch keeps the reference	low	within 100	13
+one_alternative	una	10 to under 50	substitution	every branch keeps the reference	low	within 1000	3
+one_alternative	una	10 to under 50	substitution	no branch judges	low	over 1000	5
+one_alternative	una	10 to under 50	substitution	no branch judges	low	within 10	1429
+one_alternative	una	10 to under 50	substitution	no branch judges	low	within 100	597
+one_alternative	una	10 to under 50	substitution	no branch judges	low	within 1000	83
+one_alternative	una	10 to under 50	substitution	some branch mixed	high	within 1000	1
+one_alternative	una	10 to under 50	substitution	some branch mixed	low	over 1000	4
+one_alternative	una	10 to under 50	substitution	some branch mixed	low	within 10	653
+one_alternative	una	10 to under 50	substitution	some branch mixed	low	within 100	327
+one_alternative	una	10 to under 50	substitution	some branch mixed	low	within 1000	57
+one_alternative	una	100	other indel	every branch agrees	low	within 10	26
+one_alternative	una	100	other indel	every branch agrees	low	within 100	7
+one_alternative	una	100	other indel	every branch agrees	low	within 1000	5
+one_alternative	una	100	other indel	no branch judges	low	within 10	229
+one_alternative	una	100	other indel	no branch judges	low	within 100	44
+one_alternative	una	100	other indel	no branch judges	low	within 1000	15
+one_alternative	una	100	run of one base	every branch agrees	low	within 10	2
+one_alternative	una	100	run of one base	every branch agrees	low	within 1000	4
+one_alternative	una	100	run of one base	no branch judges	low	within 10	12
+one_alternative	una	100	run of one base	no branch judges	low	within 100	11
+one_alternative	una	100	run of one base	no branch judges	low	within 1000	3
+one_alternative	una	100	short repeat	no branch judges	low	over 1000	1
+one_alternative	una	100	short repeat	no branch judges	low	within 10	3
+one_alternative	una	100	short repeat	no branch judges	low	within 100	4
+one_alternative	una	100	substitution	every branch agrees	low	within 10	49
+one_alternative	una	100	substitution	every branch agrees	low	within 100	15
+one_alternative	una	100	substitution	every branch agrees	low	within 1000	5
+one_alternative	una	100	substitution	no branch judges	low	over 1000	1
+one_alternative	una	100	substitution	no branch judges	low	within 10	679
+one_alternative	una	100	substitution	no branch judges	low	within 100	74
+one_alternative	una	100	substitution	no branch judges	low	within 1000	16
+one_alternative	una	50 to under 90	other indel	every branch agrees	low	within 10	2
+one_alternative	una	50 to under 90	other indel	every branch agrees	low	within 100	1
+one_alternative	una	50 to under 90	other indel	no branch judges	low	within 10	102
+one_alternative	una	50 to under 90	other indel	no branch judges	low	within 100	32
+one_alternative	una	50 to under 90	other indel	no branch judges	low	within 1000	1
+one_alternative	una	50 to under 90	other indel	some branch mixed	high	within 100	2
+one_alternative	una	50 to under 90	other indel	some branch mixed	low	within 10	7
+one_alternative	una	50 to under 90	other indel	some branch mixed	low	within 100	2
+one_alternative	una	50 to under 90	other indel	some branch mixed	normal	within 10	3
+one_alternative	una	50 to under 90	run of one base	no branch judges	low	within 10	10
+one_alternative	una	50 to under 90	run of one base	no branch judges	low	within 100	8
+one_alternative	una	50 to under 90	run of one base	no branch judges	low	within 1000	2
+one_alternative	una	50 to under 90	run of one base	some branch mixed	low	within 10	1
+one_alternative	una	50 to under 90	run of one base	some branch mixed	low	within 100	1
+one_alternative	una	50 to under 90	short repeat	every branch agrees	low	within 10	1
+one_alternative	una	50 to under 90	short repeat	no branch judges	low	within 10	1
+one_alternative	una	50 to under 90	short repeat	no branch judges	low	within 100	3
+one_alternative	una	50 to under 90	substitution	every branch agrees	low	within 10	43
+one_alternative	una	50 to under 90	substitution	every branch agrees	low	within 100	27
+one_alternative	una	50 to under 90	substitution	every branch agrees	low	within 1000	1
+one_alternative	una	50 to under 90	substitution	no branch judges	low	over 1000	4
+one_alternative	una	50 to under 90	substitution	no branch judges	low	within 10	1773
+one_alternative	una	50 to under 90	substitution	no branch judges	low	within 100	722
+one_alternative	una	50 to under 90	substitution	no branch judges	low	within 1000	55
+one_alternative	una	50 to under 90	substitution	some branch mixed	high	within 10	7
+one_alternative	una	50 to under 90	substitution	some branch mixed	high	within 100	11
+one_alternative	una	50 to under 90	substitution	some branch mixed	high	within 1000	6
+one_alternative	una	50 to under 90	substitution	some branch mixed	low	over 1000	1
+one_alternative	una	50 to under 90	substitution	some branch mixed	low	within 10	436
+one_alternative	una	50 to under 90	substitution	some branch mixed	low	within 100	198
+one_alternative	una	50 to under 90	substitution	some branch mixed	low	within 1000	17
+one_alternative	una	50 to under 90	substitution	some branch mixed	normal	within 10	2
+one_alternative	una	50 to under 90	substitution	some branch mixed	normal	within 100	5
+one_alternative	una	50 to under 90	substitution	some branch mixed	normal	within 1000	1
+one_alternative	una	90 to under 95	other indel	every branch agrees	low	within 100	1
+one_alternative	una	90 to under 95	other indel	no branch judges	low	within 10	38
+one_alternative	una	90 to under 95	other indel	no branch judges	low	within 100	13
+one_alternative	una	90 to under 95	other indel	no branch judges	low	within 1000	3
+one_alternative	una	90 to under 95	other indel	some branch mixed	high	within 1000	1
+one_alternative	una	90 to under 95	other indel	some branch mixed	low	within 1000	1
+one_alternative	una	90 to under 95	run of one base	no branch judges	low	within 10	1
+one_alternative	una	90 to under 95	run of one base	no branch judges	low	within 100	4
+one_alternative	una	90 to under 95	run of one base	no branch judges	low	within 1000	2
+one_alternative	una	90 to under 95	run of one base	some branch mixed	low	within 1000	1
+one_alternative	una	90 to under 95	short repeat	no branch judges	low	within 100	1
+one_alternative	una	90 to under 95	substitution	every branch agrees	low	over 1000	1
+one_alternative	una	90 to under 95	substitution	every branch agrees	low	within 10	14
+one_alternative	una	90 to under 95	substitution	every branch agrees	low	within 100	11
+one_alternative	una	90 to under 95	substitution	every branch agrees	low	within 1000	3
+one_alternative	una	90 to under 95	substitution	no branch judges	low	within 10	181
+one_alternative	una	90 to under 95	substitution	no branch judges	low	within 100	85
+one_alternative	una	90 to under 95	substitution	no branch judges	low	within 1000	10
+one_alternative	una	90 to under 95	substitution	some branch mixed	low	within 10	11
+one_alternative	una	90 to under 95	substitution	some branch mixed	low	within 100	5
+one_alternative	una	90 to under 95	substitution	some branch mixed	low	within 1000	1
+one_alternative	una	95 to under 99	other indel	every branch agrees	low	within 10	4
+one_alternative	una	95 to under 99	other indel	every branch agrees	low	within 1000	3
+one_alternative	una	95 to under 99	other indel	no branch judges	low	within 10	3
+one_alternative	una	95 to under 99	other indel	no branch judges	low	within 100	2
+one_alternative	una	95 to under 99	other indel	no branch judges	low	within 1000	1
+one_alternative	una	95 to under 99	other indel	some branch mixed	low	within 1000	1
+one_alternative	una	95 to under 99	run of one base	every branch agrees	low	within 100	1
+one_alternative	una	95 to under 99	run of one base	every branch agrees	low	within 1000	1
+one_alternative	una	95 to under 99	run of one base	no branch judges	low	within 10	1
+one_alternative	una	95 to under 99	short repeat	no branch judges	low	within 1000	1
+one_alternative	una	95 to under 99	substitution	every branch agrees	low	within 10	7
+one_alternative	una	95 to under 99	substitution	every branch agrees	low	within 100	13
+one_alternative	una	95 to under 99	substitution	no branch judges	low	within 10	30
+one_alternative	una	95 to under 99	substitution	no branch judges	low	within 100	12
+one_alternative	una	95 to under 99	substitution	no branch judges	low	within 1000	3
+one_alternative	una	95 to under 99	substitution	some branch mixed	low	within 10	6
+one_alternative	una	95 to under 99	substitution	some branch mixed	low	within 100	2
+one_alternative	unplaced	10 to under 50	other indel	branches differ	low	within 100	1
+one_alternative	unplaced	10 to under 50	other indel	branches differ	normal	over 1000	1
+one_alternative	unplaced	10 to under 50	other indel	every branch keeps the reference	low	within 10	2
+one_alternative	unplaced	10 to under 50	other indel	every branch keeps the reference	low	within 100	1
+one_alternative	unplaced	10 to under 50	other indel	no branch judges	low	over 1000	2
+one_alternative	unplaced	10 to under 50	other indel	no branch judges	low	within 10	23
+one_alternative	unplaced	10 to under 50	other indel	no branch judges	low	within 100	4
+one_alternative	unplaced	10 to under 50	other indel	some branch mixed	high	within 10	4
+one_alternative	unplaced	10 to under 50	other indel	some branch mixed	low	over 1000	1
+one_alternative	unplaced	10 to under 50	other indel	some branch mixed	low	within 10	35
+one_alternative	unplaced	10 to under 50	other indel	some branch mixed	low	within 100	7
+one_alternative	unplaced	10 to under 50	other indel	some branch mixed	normal	over 1000	1
+one_alternative	unplaced	10 to under 50	other indel	some branch mixed	normal	within 10	14
+one_alternative	unplaced	10 to under 50	other indel	some branch mixed	normal	within 100	6
+one_alternative	unplaced	10 to under 50	other indel	some branch mixed	normal	within 1000	1
+one_alternative	unplaced	10 to under 50	run of one base	branches differ	normal	over 1000	3
+one_alternative	unplaced	10 to under 50	run of one base	branches differ	normal	within 100	1
+one_alternative	unplaced	10 to under 50	run of one base	branches differ	normal	within 1000	1
+one_alternative	unplaced	10 to under 50	run of one base	every branch keeps the reference	low	within 10	1
+one_alternative	unplaced	10 to under 50	run of one base	every branch keeps the reference	low	within 100	2
+one_alternative	unplaced	10 to under 50	run of one base	no branch judges	low	over 1000	11
+one_alternative	unplaced	10 to under 50	run of one base	no branch judges	low	within 10	19
+one_alternative	unplaced	10 to under 50	run of one base	no branch judges	low	within 100	13
+one_alternative	unplaced	10 to under 50	run of one base	no branch judges	low	within 1000	15
+one_alternative	unplaced	10 to under 50	run of one base	some branch mixed	low	over 1000	22
+one_alternative	unplaced	10 to under 50	run of one base	some branch mixed	low	within 10	26
+one_alternative	unplaced	10 to under 50	run of one base	some branch mixed	low	within 100	9
+one_alternative	unplaced	10 to under 50	run of one base	some branch mixed	low	within 1000	20
+one_alternative	unplaced	10 to under 50	run of one base	some branch mixed	normal	over 1000	89
+one_alternative	unplaced	10 to under 50	run of one base	some branch mixed	normal	within 10	6
+one_alternative	unplaced	10 to under 50	run of one base	some branch mixed	normal	within 100	4
+one_alternative	unplaced	10 to under 50	run of one base	some branch mixed	normal	within 1000	65
+one_alternative	unplaced	10 to under 50	short repeat	branches differ	low	over 1000	1
+one_alternative	unplaced	10 to under 50	short repeat	branches differ	normal	over 1000	3
+one_alternative	unplaced	10 to under 50	short repeat	every branch agrees	low	over 1000	1
+one_alternative	unplaced	10 to under 50	short repeat	every branch keeps the reference	low	within 1000	2
+one_alternative	unplaced	10 to under 50	short repeat	no branch judges	low	over 1000	2
+one_alternative	unplaced	10 to under 50	short repeat	no branch judges	low	within 10	1
+one_alternative	unplaced	10 to under 50	short repeat	no branch judges	low	within 1000	1
+one_alternative	unplaced	10 to under 50	short repeat	some branch mixed	low	over 1000	19
+one_alternative	unplaced	10 to under 50	short repeat	some branch mixed	low	within 100	4
+one_alternative	unplaced	10 to under 50	short repeat	some branch mixed	low	within 1000	20
+one_alternative	unplaced	10 to under 50	short repeat	some branch mixed	normal	over 1000	103
+one_alternative	unplaced	10 to under 50	short repeat	some branch mixed	normal	within 10	1
+one_alternative	unplaced	10 to under 50	short repeat	some branch mixed	normal	within 100	7
+one_alternative	unplaced	10 to under 50	short repeat	some branch mixed	normal	within 1000	72
+one_alternative	unplaced	10 to under 50	substitution	branches differ	low	over 1000	8
+one_alternative	unplaced	10 to under 50	substitution	branches differ	low	within 100	1
+one_alternative	unplaced	10 to under 50	substitution	branches differ	low	within 1000	3
+one_alternative	unplaced	10 to under 50	substitution	branches differ	normal	over 1000	93
+one_alternative	unplaced	10 to under 50	substitution	branches differ	normal	within 10	3
+one_alternative	unplaced	10 to under 50	substitution	branches differ	normal	within 100	3
+one_alternative	unplaced	10 to under 50	substitution	branches differ	normal	within 1000	36
+one_alternative	unplaced	10 to under 50	substitution	every branch agrees	low	within 1000	1
+one_alternative	unplaced	10 to under 50	substitution	every branch keeps the reference	low	over 1000	4
+one_alternative	unplaced	10 to under 50	substitution	every branch keeps the reference	low	within 10	10
+one_alternative	unplaced	10 to under 50	substitution	every branch keeps the reference	low	within 100	3
+one_alternative	unplaced	10 to under 50	substitution	every branch keeps the reference	low	within 1000	4
+one_alternative	unplaced	10 to under 50	substitution	no branch judges	low	over 1000	12
+one_alternative	unplaced	10 to under 50	substitution	no branch judges	low	within 10	77
+one_alternative	unplaced	10 to under 50	substitution	no branch judges	low	within 100	31
+one_alternative	unplaced	10 to under 50	substitution	no branch judges	low	within 1000	7
+one_alternative	unplaced	10 to under 50	substitution	some branch mixed	high	within 10	28
+one_alternative	unplaced	10 to under 50	substitution	some branch mixed	high	within 100	33
+one_alternative	unplaced	10 to under 50	substitution	some branch mixed	high	within 1000	5
+one_alternative	unplaced	10 to under 50	substitution	some branch mixed	low	over 1000	2
+one_alternative	unplaced	10 to under 50	substitution	some branch mixed	low	within 10	81
+one_alternative	unplaced	10 to under 50	substitution	some branch mixed	low	within 100	26
+one_alternative	unplaced	10 to under 50	substitution	some branch mixed	low	within 1000	5
+one_alternative	unplaced	10 to under 50	substitution	some branch mixed	normal	over 1000	9
+one_alternative	unplaced	10 to under 50	substitution	some branch mixed	normal	within 10	96
+one_alternative	unplaced	10 to under 50	substitution	some branch mixed	normal	within 100	54
+one_alternative	unplaced	10 to under 50	substitution	some branch mixed	normal	within 1000	7
+one_alternative	unplaced	100	other indel	every branch agrees	normal	over 1000	1
+one_alternative	unplaced	100	run of one base	every branch agrees	normal	over 1000	1
+one_alternative	unplaced	100	substitution	every branch agrees	normal	within 100	1
+one_alternative	unplaced	100	substitution	no branch judges	low	over 1000	1
+one_alternative	unplaced	100	substitution	no branch judges	low	within 10	3
+one_alternative	unplaced	50 to under 90	other indel	branches differ	normal	over 1000	1
+one_alternative	unplaced	50 to under 90	other indel	branches differ	normal	within 1000	1
+one_alternative	unplaced	50 to under 90	other indel	no branch judges	low	within 10	1
+one_alternative	unplaced	50 to under 90	other indel	some branch mixed	low	within 10	2
+one_alternative	unplaced	50 to under 90	other indel	some branch mixed	low	within 1000	1
+one_alternative	unplaced	50 to under 90	other indel	some branch mixed	normal	within 10	4
+one_alternative	unplaced	50 to under 90	run of one base	branches differ	normal	within 100	1
+one_alternative	unplaced	50 to under 90	run of one base	branches differ	normal	within 1000	1
+one_alternative	unplaced	50 to under 90	run of one base	every branch agrees	low	over 1000	2
+one_alternative	unplaced	50 to under 90	run of one base	every branch agrees	low	within 10	1
+one_alternative	unplaced	50 to under 90	run of one base	no branch judges	low	over 1000	10
+one_alternative	unplaced	50 to under 90	run of one base	no branch judges	low	within 10	10
+one_alternative	unplaced	50 to under 90	run of one base	no branch judges	low	within 100	10
+one_alternative	unplaced	50 to under 90	run of one base	no branch judges	low	within 1000	4
+one_alternative	unplaced	50 to under 90	run of one base	some branch mixed	low	over 1000	45
+one_alternative	unplaced	50 to under 90	run of one base	some branch mixed	low	within 10	42
+one_alternative	unplaced	50 to under 90	run of one base	some branch mixed	low	within 100	24
+one_alternative	unplaced	50 to under 90	run of one base	some branch mixed	low	within 1000	43
+one_alternative	unplaced	50 to under 90	run of one base	some branch mixed	normal	over 1000	226
+one_alternative	unplaced	50 to under 90	run of one base	some branch mixed	normal	within 10	48
+one_alternative	unplaced	50 to under 90	run of one base	some branch mixed	normal	within 100	22
+one_alternative	unplaced	50 to under 90	run of one base	some branch mixed	normal	within 1000	142
+one_alternative	unplaced	50 to under 90	short repeat	every branch agrees	normal	over 1000	1
+one_alternative	unplaced	50 to under 90	short repeat	no branch judges	low	within 10	1
+one_alternative	unplaced	50 to under 90	short repeat	no branch judges	low	within 1000	1
+one_alternative	unplaced	50 to under 90	short repeat	some branch mixed	low	over 1000	1
+one_alternative	unplaced	50 to under 90	short repeat	some branch mixed	low	within 100	1
+one_alternative	unplaced	50 to under 90	short repeat	some branch mixed	low	within 1000	2
+one_alternative	unplaced	50 to under 90	short repeat	some branch mixed	normal	over 1000	12
+one_alternative	unplaced	50 to under 90	short repeat	some branch mixed	normal	within 100	1
+one_alternative	unplaced	50 to under 90	short repeat	some branch mixed	normal	within 1000	10
+one_alternative	unplaced	50 to under 90	substitution	branches differ	low	over 1000	2
+one_alternative	unplaced	50 to under 90	substitution	branches differ	low	within 100	1
+one_alternative	unplaced	50 to under 90	substitution	branches differ	low	within 1000	1
+one_alternative	unplaced	50 to under 90	substitution	branches differ	normal	over 1000	37
+one_alternative	unplaced	50 to under 90	substitution	branches differ	normal	within 10	4
+one_alternative	unplaced	50 to under 90	substitution	branches differ	normal	within 100	3
+one_alternative	unplaced	50 to under 90	substitution	branches differ	normal	within 1000	15
+one_alternative	unplaced	50 to under 90	substitution	every branch agrees	low	within 1000	1
+one_alternative	unplaced	50 to under 90	substitution	every branch keeps the reference	low	over 1000	3
+one_alternative	unplaced	50 to under 90	substitution	no branch judges	low	over 1000	3
+one_alternative	unplaced	50 to under 90	substitution	no branch judges	low	within 10	12
+one_alternative	unplaced	50 to under 90	substitution	no branch judges	low	within 100	3
+one_alternative	unplaced	50 to under 90	substitution	no branch judges	low	within 1000	1
+one_alternative	unplaced	50 to under 90	substitution	some branch mixed	high	within 10	1
+one_alternative	unplaced	50 to under 90	substitution	some branch mixed	high	within 100	9
+one_alternative	unplaced	50 to under 90	substitution	some branch mixed	low	within 10	2
+one_alternative	unplaced	50 to under 90	substitution	some branch mixed	normal	over 1000	2
+one_alternative	unplaced	50 to under 90	substitution	some branch mixed	normal	within 10	3
+one_alternative	unplaced	50 to under 90	substitution	some branch mixed	normal	within 100	4
+one_alternative	unplaced	90 to under 95	run of one base	every branch agrees	low	within 1000	1
+one_alternative	unplaced	90 to under 95	run of one base	no branch judges	low	within 1000	2
+one_alternative	unplaced	90 to under 95	run of one base	some branch mixed	low	within 10	1
+one_alternative	unplaced	90 to under 95	run of one base	some branch mixed	low	within 100	1
+one_alternative	unplaced	90 to under 95	run of one base	some branch mixed	normal	over 1000	66
+one_alternative	unplaced	90 to under 95	run of one base	some branch mixed	normal	within 10	8
+one_alternative	unplaced	90 to under 95	run of one base	some branch mixed	normal	within 100	2
+one_alternative	unplaced	90 to under 95	run of one base	some branch mixed	normal	within 1000	47
+one_alternative	unplaced	90 to under 95	short repeat	some branch mixed	normal	over 1000	3
+one_alternative	unplaced	90 to under 95	short repeat	some branch mixed	normal	within 1000	3
+one_alternative	unplaced	95 to under 99	other indel	some branch mixed	normal	within 10	1
+one_alternative	unplaced	95 to under 99	run of one base	every branch agrees	low	within 10	1
+one_alternative	unplaced	95 to under 99	run of one base	every branch agrees	low	within 1000	2
+one_alternative	unplaced	95 to under 99	run of one base	every branch agrees	normal	over 1000	9
+one_alternative	unplaced	95 to under 99	run of one base	every branch agrees	normal	within 100	1
+one_alternative	unplaced	95 to under 99	run of one base	every branch agrees	normal	within 1000	5
+one_alternative	unplaced	95 to under 99	run of one base	no branch judges	low	over 1000	1
+one_alternative	unplaced	95 to under 99	run of one base	some branch mixed	low	over 1000	1
+one_alternative	unplaced	95 to under 99	run of one base	some branch mixed	low	within 10	1
+one_alternative	unplaced	95 to under 99	run of one base	some branch mixed	normal	over 1000	25
+one_alternative	unplaced	95 to under 99	run of one base	some branch mixed	normal	within 10	2
+one_alternative	unplaced	95 to under 99	run of one base	some branch mixed	normal	within 100	4
+one_alternative	unplaced	95 to under 99	run of one base	some branch mixed	normal	within 1000	24
+one_alternative	unplaced	95 to under 99	short repeat	every branch agrees	normal	over 1000	2
+one_alternative	unplaced	95 to under 99	short repeat	some branch mixed	normal	over 1000	1
+one_alternative	unplaced	95 to under 99	short repeat	some branch mixed	normal	within 1000	1
+one_alternative	unplaced	99 to under 100	run of one base	every branch agrees	normal	over 1000	2
+one_alternative	unplaced	99 to under 100	run of one base	every branch agrees	normal	within 1000	1
+one_alternative	unplaced	99 to under 100	run of one base	some branch mixed	normal	over 1000	1
+one_alternative	unplaced	99 to under 100	run of one base	some branch mixed	normal	within 1000	1

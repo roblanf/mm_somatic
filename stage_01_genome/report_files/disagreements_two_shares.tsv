@@ -1,0 +1,75 @@
+kind	not_reference_band_pct	one_alternative_band_pct	sites
+substitution	under 10	under 10	132432
+substitution	10 to under 50	under 10	497
+substitution	10 to under 50	10 to under 50	58713
+substitution	50 to under 90	10 to under 50	76
+substitution	50 to under 90	50 to under 90	8345
+substitution	90 to under 95	50 to under 90	3
+substitution	90 to under 95	90 to under 95	155
+substitution	95 to under 99	90 to under 95	1
+substitution	95 to under 99	95 to under 99	28
+substitution	99 to under 100	99 to under 100	2
+substitution	100	50 to under 90	5
+substitution	100	90 to under 95	1
+substitution	100	95 to under 99	2
+substitution	100	99 to under 100	1
+substitution	100	100	113
+run of one base	under 10	under 10	29587
+run of one base	10 to under 50	under 10	443
+run of one base	10 to under 50	10 to under 50	46360
+run of one base	50 to under 90	10 to under 50	9482
+run of one base	50 to under 90	50 to under 90	67402
+run of one base	90 to under 95	10 to under 50	255
+run of one base	90 to under 95	50 to under 90	18531
+run of one base	90 to under 95	90 to under 95	20177
+run of one base	95 to under 99	10 to under 50	128
+run of one base	95 to under 99	50 to under 90	18123
+run of one base	95 to under 99	90 to under 95	2030
+run of one base	95 to under 99	95 to under 99	12502
+run of one base	99 to under 100	10 to under 50	10
+run of one base	99 to under 100	50 to under 90	2049
+run of one base	99 to under 100	90 to under 95	1049
+run of one base	99 to under 100	99 to under 100	1138
+run of one base	100	10 to under 50	11
+run of one base	100	50 to under 90	1174
+run of one base	100	90 to under 95	497
+run of one base	100	95 to under 99	2
+run of one base	100	100	849
+short repeat	under 10	under 10	11573
+short repeat	10 to under 50	under 10	33
+short repeat	10 to under 50	10 to under 50	37903
+short repeat	50 to under 90	10 to under 50	4306
+short repeat	50 to under 90	50 to under 90	4116
+short repeat	90 to under 95	10 to under 50	36
+short repeat	90 to under 95	50 to under 90	225
+short repeat	90 to under 95	90 to under 95	461
+short repeat	95 to under 99	10 to under 50	15
+short repeat	95 to under 99	50 to under 90	334
+short repeat	95 to under 99	90 to under 95	6
+short repeat	95 to under 99	95 to under 99	221
+short repeat	99 to under 100	10 to under 50	2
+short repeat	99 to under 100	50 to under 90	24
+short repeat	99 to under 100	90 to under 95	2
+short repeat	99 to under 100	99 to under 100	28
+short repeat	100	50 to under 90	16
+short repeat	100	90 to under 95	2
+short repeat	100	100	31
+other indel	under 10	under 10	5700
+other indel	10 to under 50	under 10	27
+other indel	10 to under 50	10 to under 50	17674
+other indel	50 to under 90	10 to under 50	401
+other indel	50 to under 90	50 to under 90	1575
+other indel	90 to under 95	10 to under 50	8
+other indel	90 to under 95	50 to under 90	39
+other indel	90 to under 95	90 to under 95	164
+other indel	95 to under 99	10 to under 50	1
+other indel	95 to under 99	50 to under 90	50
+other indel	95 to under 99	90 to under 95	9
+other indel	95 to under 99	95 to under 99	93
+other indel	99 to under 100	50 to under 90	1
+other indel	99 to under 100	90 to under 95	5
+other indel	99 to under 100	99 to under 100	14
+other indel	100	50 to under 90	6
+other indel	100	90 to under 95	1
+other indel	100	95 to under 99	1
+other indel	100	100	52

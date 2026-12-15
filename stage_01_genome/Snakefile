@@ -3003,3 +3003,376 @@ rule read_classes:
         f"{REP}/clip_breaks_summary.txt",
         f"{REP}/clip_breaks.png",
         f"{DIS}/clip_breaks.tsv.gz",
+
+
+# ------------------------------- round 3, measured first: the disagreements, position by position
+# bcftools mpileup of all libraries in use, the reads of a branch as one sample, on the sequences
+# of the parts in disagreements.pileup_parts, under every setting of the read filters
+# (disagreements.central and .ladders): the central setting on the whole of them, the other
+# settings on a sample of chunks (disagreements.ladder_every). The reference is cut into chunks; for each chunk the
+# alignments of all libraries are merged once, and every setting reads that file (the pileups
+# have priority over the merging, so that the merged files do not pile up). Per setting:
+# the positions where reads disagree with the reference, and the number of positions at each depth.
+#   scripts/pileup_setting.sh   one chunk under one setting
+
+PILE = f"{DIS}/pileup"
+
+
+def pileup_settings():
+    """Name of every setting -> its options. The central setting, every ladder value with the
+    other options at their central value, and `unfiltered`."""
+    central = dict(DG["central"])
+    def name(o):
+        return (f"q{o['min_mapq']}_{'pp' if o['proper_pair'] else 'ap'}_c{o['max_clip_pct']}_b{o['min_base_quality']}"
+                + ("_baq" if o["baq"] else "") + ("" if o["indel_model"] == "cns" else f"_{o['indel_model']}"))
+    settings = {name(central): dict(central, varied="central")}
+    for key, values in DG["ladders"].items():
+        for value in values:
+            options = dict(central, **{key: value})
+            settings.setdefault(name(options), dict(options, varied=key))
+    options = dict(central, min_mapq=0, proper_pair=False, max_clip_pct=100)
+    settings.setdefault(name(options), dict(options, varied="unfiltered"))
+    for options in settings.values():
+        tests = []
+        if options["min_mapq"] > 0:
+            tests.append(f"mapq >= {options['min_mapq']}")
+        if options["proper_pair"]:
+            tests.append("flag.proper_pair && !flag.supplementary")
+        if options["max_clip_pct"] == 0:
+            tests.append("sclen == 0")
+        elif options["max_clip_pct"] < 100:
+            tests.append(f"sclen * 100 <= {options['max_clip_pct']} * qlen")
+        options["expr"] = " && ".join(tests) if tests else "1"
+        options["mpileup"] = (("-X illumina-1.20" if options["indel_model"] == "cns" else "-X illumina-1.18")
+                              + ("" if options["baq"] else " -B") + f" -A -q 0 -Q {options['min_base_quality']}")
+    return settings
+
+
+SETTINGS = pileup_settings()
+SETTING_COLUMNS = ["varied", "min_mapq", "proper_pair", "max_clip_pct", "min_base_quality", "baq", "indel_model", "expr", "mpileup"]
+
+
+rule dis_settings:
+    """The settings as a table, for the scripts and for the record."""
+    output:
+        f"{PILE}/settings.tsv",
+    params:
+        rows=[[name] + [str(options[c]) for c in SETTING_COLUMNS] for name, options in SETTINGS.items()],
+    run:
+        with open(output[0], "w") as out:
+            out.write("\t".join(["setting"] + SETTING_COLUMNS) + "\n")
+            for row in params.rows:
+                out.write("\t".join(row) + "\n")
+
+
+rule dis_read_groups:
+    """Read group <tab> branch for the libraries in use. A read group is <library>.<run> (rule
+    map_unit)."""
+    input:
+        libraries=config["libraries"],
+        not_used=MR["libraries_not_used"],
+    output:
+        f"{PILE}/read_groups.tsv",
+    params:
+        awk=r"""FNR == 1 {for (i = 1; i <= NF; i++) col[$i] = i; next}
+               NR == FNR {skip[$col["library"]] = 1; next}
+               !($col["library"] in skip) {print $col["library"] "." $col["run"] "\t" $col["branch"]}""",
+    shell:
+        "awk -F'\\t' '{params.awk}' {input.not_used} {input.libraries} > {output} && test -s {output}"
+
+
+checkpoint dis_chunks:
+    """The chunks: id, region (sequence:first-last, 1-based), sequence, length."""
+    input:
+        f"{OUT}/ref/{REF2}/ref.fa.fai",
+    output:
+        f"{PILE}/chunks.tsv",
+    params:
+        parts=" ".join(DG["pileup_parts"]),
+        awk=r"""BEGIN {n = split(parts, p, " "); for (i = 1; i <= n; i++) want[p[i]] = 1}
+               {part = $1; sub(/_.*/, "", part); if (!(part in want)) next
+                for (s = 1; s <= $2; s += size) {e = s + size - 1; if (e > $2) e = $2
+                    printf "c%05d\t%s:%d-%d\t%s\t%d\n", ++c, $1, s, e, $1, e - s + 1}}""",
+    shell:
+        "awk -F'\\t' -v parts='{params.parts}' -v size={DG[chunk_bp]} '{params.awk}' {input} > {output} && test -s {output}"
+
+
+def chunk_table(wildcards):
+    with open(checkpoints.dis_chunks.get().output[0]) as lines:
+        return dict(line.split("\t")[:2] for line in lines)
+
+
+CENTRAL = next(name for name, options in SETTINGS.items() if options["varied"] == "central")
+
+
+def sample_chunks(wildcards):
+    """The chunks on which every setting is run (config: disagreements.ladder_every)."""
+    return sorted(chunk_table(wildcards))[::DG["ladder_every"]]
+
+
+def chunks_of(wildcards):
+    return sorted(chunk_table(wildcards)) if wildcards.setting == CENTRAL else sample_chunks(wildcards)
+
+
+rule dis_chunk_bam:
+    """All alignments of one chunk, every library in use, in one file (deleted when every setting
+    has read it). Lightly compressed: written without compression, these files kept the disk
+    busier than the reading of the CRAM files. `merge` is a resource to limit how many of these
+    jobs read the CRAM files at once (--resources merge=8)."""
+    wildcard_constraints:
+        chunk=r"c[0-9]+",
+    input:
+        chunks=f"{PILE}/chunks.tsv",
+        fa=f"{OUT}/ref/{REF2}/ref.fa",
+        cram=expand(f"{OUT}/map/{REF2}/{{library}}.cram", library=USED),
+        crai=expand(f"{OUT}/map/{REF2}/{{library}}.cram.crai", library=USED),
+    output:
+        temp(f"{PILE}/bam/{{chunk}}.bam"),
+    log:
+        f"{OUT}/logs/disagreements/{REF2}/chunk_bam/{{chunk}}.log",
+    params:
+        region=lambda w: chunk_table(w)[w.chunk],
+    threads: 2
+    resources:
+        merge=1,
+    shell:
+        "samtools merge -@ {threads} -l 1 --reference {input.fa} -R {params.region} -o {output} {input.cram} 2> {log}"
+
+
+rule dis_pileup:
+    wildcard_constraints:
+        chunk=r"c[0-9]+",
+        setting="|".join(SETTINGS),
+    input:
+        script=f"{SCRIPTS}/pileup_setting.sh",
+        chunks=f"{PILE}/chunks.tsv",
+        bam=f"{PILE}/bam/{{chunk}}.bam",
+        fa=f"{OUT}/ref/{REF2}/ref.fa",
+        groups=f"{PILE}/read_groups.tsv",
+    output:
+        bcf=f"{PILE}/chunks/{{setting}}/{{chunk}}.bcf",
+        depth=f"{PILE}/chunks/{{setting}}/{{chunk}}.depth.tsv",
+    log:
+        f"{OUT}/logs/disagreements/{REF2}/pileup/{{setting}}/{{chunk}}.log",
+    params:
+        region=lambda w: chunk_table(w)[w.chunk],
+        expr=lambda w: SETTINGS[w.setting]["expr"],
+        mpileup=lambda w: SETTINGS[w.setting]["mpileup"],
+    threads: 2
+    priority: 10
+    shell:
+        "bash {input.script} {input.bam} {params.region} {input.fa} {input.groups} '{params.expr}' '{params.mpileup}' "
+        "{DG[max_depth]} {DG[list_min_reads]} {DG[list_min_share]} {output.bcf} {output.depth} 2> {log}"
+
+
+rule dis_pileup_merge:
+    """One setting, all its chunks (every chunk for the central setting, the sample of chunks for
+    the others): the listed positions in one BCF file, and positions by depth, summed per sequence."""
+    wildcard_constraints:
+        setting="|".join(SETTINGS),
+    input:
+        bcf=lambda w: expand(f"{PILE}/chunks/{w.setting}/{{chunk}}.bcf", chunk=chunks_of(w)),
+        depth=lambda w: expand(f"{PILE}/chunks/{w.setting}/{{chunk}}.depth.tsv", chunk=chunks_of(w)),
+    output:
+        bcf=f"{PILE}/{{setting}}.bcf",
+        csi=f"{PILE}/{{setting}}.bcf.csi",
+        depth=f"{PILE}/{{setting}}.depth.tsv.gz",
+    log:
+        f"{OUT}/logs/disagreements/{REF2}/pileup_merge_{{setting}}.log",
+    params:
+        awk=r"""{n[$1 "\t" $2] += $3} END {for (k in n) print k "\t" n[k]}""",
+    shell:
+        "(bcftools concat --naive -Ob -o {output.bcf} {input.bcf} && bcftools index {output.bcf} "
+        "&& cat {input.depth} | awk -F'\\t' '{params.awk}' | LC_ALL=C sort -k1,1 -k2,2n | gzip -c > {output.depth}) 2> {log}"
+
+
+rule dis_sample:
+    """The sample of chunks (id and region), and the positions by depth of the central setting on
+    those chunks only, for the comparison of the settings."""
+    input:
+        chunks=f"{PILE}/chunks.tsv",
+        depth=lambda w: expand(f"{PILE}/chunks/{CENTRAL}/{{chunk}}.depth.tsv", chunk=sample_chunks(w)),
+    output:
+        chunks=f"{PILE}/sample_chunks.tsv",
+        depth=f"{PILE}/{CENTRAL}.sample.depth.tsv.gz",
+    params:
+        ids=lambda w: " ".join(sample_chunks(w)),
+        awk=r"""{n[$1 "\t" $2] += $3} END {for (k in n) print k "\t" n[k]}""",
+        pick=r"""BEGIN {n = split(ids, x, " "); for (i = 1; i <= n; i++) want[x[i]] = 1} $1 in want""",
+    shell:
+        "awk -F'\\t' -v ids='{params.ids}' '{params.pick}' {input.chunks} > {output.chunks} "
+        "&& cat {input.depth} | awk -F'\\t' '{params.awk}' | LC_ALL=C sort -k1,1 -k2,2n | gzip -c > {output.depth}"
+
+
+rule pileups:
+    input:
+        f"{PILE}/settings.tsv",
+        f"{PILE}/sample_chunks.tsv",
+        expand(f"{PILE}/{{setting}}.bcf", setting=list(SETTINGS)),
+
+
+# The sites, described: what kind each is, what share of the reads disagree, what each branch
+# says, and how the counts change with every cutoff.
+#   scripts/disagreement_sites.py     the tables
+#   scripts/disagreement_figures.py   the figures
+
+SITE_TABLES = dict(
+    candidates=f"{DIS}/sites/candidates.tsv.gz",
+    by_share=f"{REP}/disagreements_by_share.tsv.gz",
+    cutoffs=f"{REP}/disagreements_cutoffs.tsv.gz",
+    bands=f"{REP}/disagreements_bands.tsv",
+    settings=f"{REP}/disagreements_settings.tsv",
+    patterns=f"{REP}/disagreements_branch_patterns.tsv",
+    runs=f"{REP}/disagreements_runs.tsv",
+    two_shares=f"{REP}/disagreements_two_shares.tsv",
+    summary=f"{REP}/disagreements_summary.txt",
+)
+SITE_FIGURES = dict(
+    share=f"{REP}/disagreements_share.png",
+    cutoffs=f"{REP}/disagreements_cutoffs.png",
+    bands=f"{REP}/disagreements_bands.png",
+    filters=f"{REP}/disagreements_read_filters.png",
+    runs=f"{REP}/disagreements_runs.png",
+    branches=f"{REP}/disagreements_branches.png",
+)
+
+
+rule dis_sites:
+    input:
+        script=f"{SCRIPTS}/disagreement_sites.py",
+        settings=f"{PILE}/settings.tsv",
+        bcf=expand(f"{PILE}/{{setting}}.bcf", setting=list(SETTINGS)),
+        depth=expand(f"{PILE}/{{setting}}.depth.tsv.gz", setting=list(SETTINGS)),
+        fa=f"{OUT}/ref/{REF2}/ref.fa",
+        fai=f"{OUT}/ref/{REF2}/ref.fa.fai",
+        n=f"{OUT}/ref/{REF2}/n.bed",
+        classes=f"{DIS}/sequence_classes.tsv",
+        stretches=f"{DIS}/stretches.bed",
+        sample=f"{PILE}/sample_chunks.tsv",
+        sample_depth=f"{PILE}/{CENTRAL}.sample.depth.tsv.gz",
+    output:
+        sites=f"{DIS}/sites/sites.tsv.gz",
+        **SITE_TABLES,
+    log:
+        f"{OUT}/logs/disagreements/{REF2}/sites.log",
+    params:
+        haps=" ".join(HAPS),
+        reads_tried=" ".join(str(x) for x in DG["branch_reads_tried"]),
+        shares_tried=" ".join(str(x) for x in DG["branch_shares_tried"]),
+        bands=" ".join(str(x) for x in DG["bands"]),
+        near=" ".join(str(x) for x in DG["near_bp"]),
+    shell:
+        "python {input.script} --pileup-dir {PILE} --settings {input.settings} --reference {input.fa} --fai {input.fai} "
+        "--n-bed {input.n} --sequence-classes {input.classes} --stretches {input.stretches} --haplotypes {params.haps} "
+        "--sample-chunks {input.sample} --central-sample-depth {input.sample_depth} "
+        "--min-run {DG[min_run]} --min-repeats {DG[min_repeats]} --branch-min-reads {DG[branch_min_reads]} "
+        "--branch-share {DG[branch_share]} --branch-reads-tried {params.reads_tried} --branch-shares-tried {params.shares_tried} "
+        "--candidate-share {DG[candidate_share]} --bands {params.bands} --depth-low {DG[depth_low]} --depth-high {DG[depth_high]} "
+        "--near-bp {params.near} --top-patterns {DG[top_patterns]} --sites {output.sites} --candidates {output.candidates} "
+        "--by-share {output.by_share} --cutoffs {output.cutoffs} --bands-table {output.bands} --settings-table {output.settings} "
+        "--patterns {output.patterns} --runs {output.runs} --two-shares {output.two_shares} --summary {output.summary} > {log} 2>&1"
+
+
+rule dis_figures:
+    input:
+        script=f"{SCRIPTS}/disagreement_figures.py",
+        sites=f"{DIS}/sites/sites.tsv.gz",
+        by_share=SITE_TABLES["by_share"],
+        cutoffs=SITE_TABLES["cutoffs"],
+        bands=SITE_TABLES["bands"],
+        settings=SITE_TABLES["settings"],
+        runs=SITE_TABLES["runs"],
+    output:
+        **SITE_FIGURES,
+    log:
+        f"{OUT}/logs/disagreements/{REF2}/figures.log",
+    params:
+        marked=" ".join(str(x) for x in DG["marked"]),
+    shell:
+        "python {input.script} --by-share {input.by_share} --cutoffs {input.cutoffs} --bands {input.bands} "
+        "--settings-table {input.settings} --runs {input.runs} --sites {input.sites} --marked {params.marked} "
+        "--branch-min-reads {DG[branch_min_reads]} --share-figure {output.share} --cutoffs-figure {output.cutoffs} "
+        "--bands-figure {output.bands} --filters-figure {output.filters} --runs-figure {output.runs} "
+        "--branches-figure {output.branches} > {log} 2>&1"
+
+
+rule dis_depth:
+    """The two limits on depth as cutoffs: positions and sites of the chromosomes by depth."""
+    input:
+        script=f"{SCRIPTS}/disagreement_depth.py",
+        sites=f"{DIS}/sites/sites.tsv.gz",
+        depth=f"{PILE}/{CENTRAL}.depth.tsv.gz",
+        fai=f"{OUT}/ref/{REF2}/ref.fa.fai",
+        n=f"{OUT}/ref/{REF2}/n.bed",
+        classes=f"{DIS}/sequence_classes.tsv",
+    output:
+        table=f"{REP}/disagreements_depth.tsv",
+        summary=f"{REP}/disagreements_depth_summary.txt",
+        figure=f"{REP}/disagreements_depth.png",
+    log:
+        f"{OUT}/logs/disagreements/{REF2}/depth.log",
+    params:
+        haps=" ".join(HAPS),
+        lower=" ".join(str(x) for x in DG["depth_lower_tried"]),
+        upper=" ".join(str(x) for x in DG["depth_upper_tried"]),
+    shell:
+        "python {input.script} --sites {input.sites} --depth {input.depth} --fai {input.fai} --n-bed {input.n} "
+        "--sequence-classes {input.classes} --haplotypes {params.haps} --branch-min-reads {DG[branch_min_reads]} "
+        "--share {DG[depth_share]} --depth-low {DG[depth_low]} --depth-high {DG[depth_high]} --step {DG[depth_step]} "
+        "--top {DG[depth_top]} --lower-tried {params.lower} --upper-tried {params.upper} --table {output.table} "
+        "--summary {output.summary} --figure {output.figure} > {log} 2>&1"
+
+
+rule dis_along:
+    """The sites in windows along every chromosome, and per chromosome."""
+    input:
+        script=f"{SCRIPTS}/disagreement_along.py",
+        sites=f"{DIS}/sites/sites.tsv.gz",
+        fai=f"{OUT}/ref/{REF2}/ref.fa.fai",
+        n=f"{OUT}/ref/{REF2}/n.bed",
+        classes=f"{DIS}/sequence_classes.tsv",
+        stretches=f"{DIS}/stretches.bed",
+    output:
+        windows=f"{REP}/disagreements_windows.tsv",
+        sequences=f"{REP}/disagreements_by_sequence.tsv",
+        summary=f"{REP}/disagreements_along_summary.txt",
+        figure=f"{REP}/disagreements_along.png",
+    log:
+        f"{OUT}/logs/disagreements/{REF2}/along.log",
+    params:
+        haps=" ".join(HAPS),
+    shell:
+        "python {input.script} --sites {input.sites} --fai {input.fai} --n-bed {input.n} --stretches {input.stretches} "
+        "--sequence-classes {input.classes} --haplotypes {params.haps} --window {DG[along_window_bp]} "
+        "--majority {DG[along_majority]} --high {DG[along_high]} --min-usable {DG[along_min_usable]} "
+        "--windows {output.windows} --sequences {output.sequences} --summary {output.summary} --figure {output.figure} > {log} 2>&1"
+
+
+rule dis_spectrum:
+    """Which base changes the substitution sites are, by class of site: a mutation of the tree is
+    mostly C to T, a wrong base of the reference can be anything."""
+    input:
+        script=f"{SCRIPTS}/disagreement_spectrum.py",
+        sites=f"{DIS}/sites/sites.tsv.gz",
+        patterns=f"{REP}/disagreements_branch_patterns.tsv",
+    output:
+        table=f"{REP}/disagreements_spectrum.tsv",
+        patterns=f"{REP}/disagreements_spectrum_patterns.tsv",
+        summary=f"{REP}/disagreements_spectrum_summary.txt",
+    log:
+        f"{OUT}/logs/disagreements/{REF2}/spectrum.log",
+    params:
+        bands=" ".join(str(x) for x in DG["bands"]),
+    shell:
+        "python {input.script} --sites {input.sites} --bands {params.bands} --majority {DG[along_majority]} "
+        "--patterns {input.patterns} --pattern-table {output.patterns} "
+        "--table {output.table} --summary {output.summary} > {log} 2>&1"
+
+
+rule disagreement_sites:
+    input:
+        list(SITE_TABLES.values()),
+        list(SITE_FIGURES.values()),
+        rules.dis_depth.output,
+        rules.dis_along.output,
+        rules.dis_spectrum.output,

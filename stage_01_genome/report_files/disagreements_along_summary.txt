@@ -1,0 +1,106 @@
+Where along the chromosomes the reads disagree with the reference
+=================================================================
+
+Central setting, chromosomes of the haplotypes outside the masked and excluded stretches, windows of 1,000,000 bp.
+1,072 windows, of which 1,045 have at least 50% of their bases usable (not N, not in a stretch).
+
+1. Per haplotype: sites, and sites per Mbp of usable bases
+   haplotype    usable bases            runs_majority       substitutions_high        indels_other_high        clean_differences     substitutions_middle
+   dec           531,634,838       71,434 (  134.37)          165 (    0.31)          569 (    1.07)        6,397 (   12.03)       28,872 (   54.31)
+   vir           506,362,068       74,089 (  146.32)          138 (    0.27)          521 (    1.03)        6,176 (   12.20)       29,332 (   57.93)
+
+2. Per chromosome: sites per Mbp of usable bases
+   sequence                   usable bases            runs_majority       substitutions_high        indels_other_high        clean_differences     substitutions_middle
+   dec_Chr01_RagTag             43,338,504                   131.06                     0.44                     0.99                    13.06                    50.35
+   dec_Chr02_RagTag             52,800,311                   134.01                     0.27                     1.16                    10.91                    55.23
+   dec_Chr03_RagTag             53,500,002                   136.97                     0.22                     1.10                    12.39                    54.86
+   dec_Chr04_RagTag             37,583,344                   134.85                     0.29                     0.98                    12.48                    55.26
+   dec_Chr05_RagTag             56,706,592                   140.23                     0.37                     1.15                    12.66                    57.59
+   dec_Chr06_RagTag             53,606,800                   130.73                     0.54                     1.29                    10.35                    54.12
+   dec_Chr07_RagTag             50,937,779                   142.37                     0.24                     1.00                    13.00                    57.52
+   dec_Chr08_RagTag             65,431,275                   134.17                     0.29                     0.95                    12.30                    53.34
+   dec_Chr09_RagTag             39,584,359                   126.16                     0.30                     0.81                    12.96                    52.32
+   dec_Chr10_RagTag             37,940,023                   131.52                     0.13                     0.98                    11.07                    50.69
+   dec_Chr11_RagTag             40,205,849                   132.00                     0.27                     1.32                    11.19                    54.25
+   vir_Chr01_RagTag             41,638,520                   145.47                     0.41                     0.98                    12.34                    58.53
+   vir_Chr02_RagTag             48,494,836                   145.50                     0.25                     1.03                    11.28                    58.03
+   vir_Chr03_RagTag             55,643,376                   148.68                     0.25                     1.19                    13.41                    55.82
+   vir_Chr04_RagTag             35,111,842                   148.78                     0.17                     1.31                    13.39                    57.05
+   vir_Chr05_RagTag             58,687,127                   145.69                     0.29                     0.92                    13.78                    59.31
+   vir_Chr06_RagTag             50,691,073                   139.33                     0.32                     1.05                    10.26                    56.30
+   vir_Chr07_RagTag             44,893,605                   157.10                     0.22                     0.85                    13.21                    59.94
+   vir_Chr08_RagTag             61,178,607                   150.80                     0.28                     0.80                    11.83                    59.71
+   vir_Chr09_RagTag             36,048,169                   136.10                     0.25                     1.33                    12.23                    54.21
+   vir_Chr10_RagTag             34,592,961                   143.27                     0.17                     1.07                    10.78                    57.96
+   vir_Chr11_RagTag             39,381,952                   145.37                     0.36                     0.99                    11.15                    59.27
+   lowest and highest chromosome, and their ratio
+   runs_majority              126.16 to   157.10   (1.2 times)
+   substitutions_high           0.13 to     0.54   (4.2 times)
+   indels_other_high            0.80 to     1.33   (1.7 times)
+   clean_differences           10.26 to    13.78   (1.3 times)
+   substitutions_middle        50.35 to    59.94   (1.2 times)
+
+3. Per window (the 1,045 windows with enough usable bases): sites per Mbp of usable bases
+   class                      median  5% of windows below  95% below   highest   windows without a site   share of the sites in the 5% of windows with most
+   runs_majority              140.00               107.00     176.00    240.74                        1          6.6%
+   substitutions_high           0.00                 0.00       1.12     12.72                      812         40.1%
+   indels_other_high            1.00                 0.00       3.00     10.00                      391         18.6%
+   clean_differences           12.00                 5.00      20.00     33.00                        1          9.5%
+   substitutions_middle        55.00                38.18      75.00    103.00                        0          7.3%
+
+4. The ten windows with most sites of each class
+   runs_majority
+      vir_Chr11_RagTag           9,000,000 to  10,000,000      222 sites   (   240.7 per Mbp of 922,156 usable bases)
+      vir_Chr05_RagTag          37,000,000 to  38,000,000      204 sites   (   204.0 per Mbp of 1,000,000 usable bases)
+      vir_Chr07_RagTag           4,000,000 to   5,000,000      199 sites   (   199.0 per Mbp of 1,000,000 usable bases)
+      vir_Chr08_RagTag           4,000,000 to   5,000,000      199 sites   (   199.0 per Mbp of 1,000,000 usable bases)
+      vir_Chr04_RagTag           1,000,000 to   2,000,000      198 sites   (   198.0 per Mbp of 1,000,000 usable bases)
+      vir_Chr07_RagTag           5,000,000 to   6,000,000      196 sites   (   196.0 per Mbp of 1,000,000 usable bases)
+      vir_Chr08_RagTag          13,000,000 to  14,000,000      196 sites   (   196.0 per Mbp of 1,000,000 usable bases)
+      vir_Chr08_RagTag          32,000,000 to  33,000,000      195 sites   (   195.0 per Mbp of 1,000,000 usable bases)
+      dec_Chr01_RagTag          13,000,000 to  14,000,000      193 sites   (   193.0 per Mbp of 1,000,000 usable bases)
+      vir_Chr01_RagTag           5,000,000 to   6,000,000      192 sites   (   192.0 per Mbp of 1,000,000 usable bases)
+   substitutions_high
+      dec_Chr01_RagTag          29,000,000 to  30,000,000       11 sites   (    12.7 per Mbp of 864,899 usable bases)
+      dec_Chr06_RagTag          14,000,000 to  15,000,000        7 sites   (     7.0 per Mbp of 1,000,000 usable bases)
+      vir_Chr05_RagTag          43,000,000 to  44,000,000        6 sites   (     6.0 per Mbp of 1,000,000 usable bases)
+      dec_Chr06_RagTag          20,000,000 to  21,000,000        3 sites   (     3.0 per Mbp of 1,000,000 usable bases)
+      dec_Chr06_RagTag          39,000,000 to  40,000,000        3 sites   (     3.0 per Mbp of 1,000,000 usable bases)
+      dec_Chr07_RagTag          26,000,000 to  27,000,000        3 sites   (     3.0 per Mbp of 1,000,000 usable bases)
+      vir_Chr05_RagTag          20,000,000 to  21,000,000        3 sites   (     3.0 per Mbp of 1,000,000 usable bases)
+      dec_Chr08_RagTag          65,000,000 to  65,682,488        3 sites   (     4.4 per Mbp of 682,488 usable bases)
+      dec_Chr11_RagTag          20,000,000 to  21,000,000        3 sites   (     3.0 per Mbp of 1,000,000 usable bases)
+      vir_Chr01_RagTag           9,000,000 to  10,000,000        3 sites   (     3.1 per Mbp of 979,365 usable bases)
+   indels_other_high
+      dec_Chr06_RagTag          14,000,000 to  15,000,000       10 sites   (    10.0 per Mbp of 1,000,000 usable bases)
+      dec_Chr01_RagTag          29,000,000 to  30,000,000        6 sites   (     6.9 per Mbp of 864,899 usable bases)
+      vir_Chr04_RagTag           8,000,000 to   9,000,000        6 sites   (     6.0 per Mbp of 1,000,000 usable bases)
+      vir_Chr09_RagTag          13,000,000 to  14,000,000        5 sites   (     5.0 per Mbp of 1,000,000 usable bases)
+      dec_Chr02_RagTag          50,000,000 to  51,000,000        5 sites   (     5.0 per Mbp of 1,000,000 usable bases)
+      vir_Chr09_RagTag           3,000,000 to   4,000,000        5 sites   (     5.0 per Mbp of 1,000,000 usable bases)
+      dec_Chr03_RagTag           1,000,000 to   2,000,000        5 sites   (     5.0 per Mbp of 1,000,000 usable bases)
+      vir_Chr04_RagTag           9,000,000 to  10,000,000        5 sites   (     5.0 per Mbp of 1,000,000 usable bases)
+      dec_Chr02_RagTag           2,000,000 to   3,000,000        4 sites   (     4.0 per Mbp of 1,000,000 usable bases)
+      dec_Chr09_RagTag          23,000,000 to  24,000,000        4 sites   (     4.1 per Mbp of 975,863 usable bases)
+   clean_differences
+      dec_Chr03_RagTag          19,000,000 to  20,000,000       33 sites   (    33.0 per Mbp of 1,000,000 usable bases)
+      dec_Chr09_RagTag                   0 to   1,000,000       28 sites   (    28.0 per Mbp of 1,000,000 usable bases)
+      vir_Chr07_RagTag          17,000,000 to  18,000,000       26 sites   (    26.0 per Mbp of 1,000,000 usable bases)
+      dec_Chr08_RagTag          36,000,000 to  37,000,000       26 sites   (    26.0 per Mbp of 1,000,000 usable bases)
+      dec_Chr10_RagTag          18,000,000 to  19,000,000       26 sites   (    26.0 per Mbp of 1,000,000 usable bases)
+      vir_Chr05_RagTag           4,000,000 to   5,000,000       26 sites   (    26.0 per Mbp of 1,000,000 usable bases)
+      dec_Chr10_RagTag           1,000,000 to   2,000,000       26 sites   (    26.0 per Mbp of 1,000,000 usable bases)
+      vir_Chr09_RagTag          15,000,000 to  16,000,000       25 sites   (    25.0 per Mbp of 1,000,000 usable bases)
+      vir_Chr03_RagTag          29,000,000 to  30,000,000       25 sites   (    25.0 per Mbp of 1,000,000 usable bases)
+      vir_Chr04_RagTag          28,000,000 to  29,000,000       25 sites   (    25.0 per Mbp of 1,000,000 usable bases)
+   substitutions_middle
+      dec_Chr05_RagTag          50,000,000 to  51,000,000      103 sites   (   103.0 per Mbp of 1,000,000 usable bases)
+      dec_Chr04_RagTag          37,000,000 to  38,000,000      102 sites   (   102.0 per Mbp of 1,000,000 usable bases)
+      vir_Chr11_RagTag           6,000,000 to   7,000,000       94 sites   (    96.5 per Mbp of 974,107 usable bases)
+      vir_Chr02_RagTag          38,000,000 to  39,000,000       94 sites   (    94.0 per Mbp of 1,000,000 usable bases)
+      vir_Chr06_RagTag          38,000,000 to  39,000,000       88 sites   (    88.0 per Mbp of 1,000,000 usable bases)
+      vir_Chr08_RagTag          51,000,000 to  52,000,000       87 sites   (    87.0 per Mbp of 1,000,000 usable bases)
+      vir_Chr04_RagTag          24,000,000 to  25,000,000       86 sites   (    86.0 per Mbp of 1,000,000 usable bases)
+      vir_Chr07_RagTag          12,000,000 to  13,000,000       85 sites   (    85.0 per Mbp of 1,000,000 usable bases)
+      dec_Chr06_RagTag          13,000,000 to  14,000,000       85 sites   (    85.0 per Mbp of 1,000,000 usable bases)
+      dec_Chr11_RagTag          21,000,000 to  22,000,000       84 sites   (    84.0 per Mbp of 1,000,000 usable bases)
