@@ -1,0 +1,16 @@
+Checks of the corrected reference and of its chain file (scripts/correction_check.py)
+=====================================================================================
+
+PASS  made a second time by this script, 28 of the 28 sequences with a change are, base for base, the sequences that bcftools consensus wrote (79,527 changes: 171 substitutions, 135,033 bases inserted, 1,695 bases deleted)
+PASS  28 of 28 of them have the new length that the changes give: old length + bases inserted - bases deleted
+PASS  92,033 of the 92,033 sequences without a change are the same in the old and the new reference
+PASS  the new reference has the same 92,061 sequences in the same order
+PASS  the index of the new reference (.fai) has the length of every sequence
+PASS  bases in all: 1,178,753,104 before, 1,178,886,442 after (+135,033 -1,695)
+PASS  liftOver answered for every one of the 1,231,318 test positions: 1,229,623 moved, 1,695 not moved
+PASS  liftOver moves every test position that is not deleted to the position that the list of changes gives (1,229,623 positions; 0 elsewhere or not moved)
+PASS  the base there is the old base (1,229,452 positions), or at a substitution the alternative (171 positions); 0 are not
+PASS  liftOver does not move a deleted base (1,695 positions; 0 were moved)
+PASS  the 12 runs of N of the old reference, moved by liftOver, are the 12 runs of N of the new reference (9,321,448 bases)
+
+11 of 11 checks passed

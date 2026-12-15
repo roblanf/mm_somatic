@@ -2,9 +2,9 @@
 # assembly holds more often or less often than the tree does, build the mapping reference, map the
 # trimmed reads of stage 0 to it and measure the result. Then assemble the reads that did not
 # map, add the contigs to the reference as decoys, and map again. Then measure where and how the
-# reads of that second mapping disagree with the reference.
-# (Correcting the genome and repeat masking will be added to this stage once the thresholds for
-# the correction have been decided from that measurement.)
+# reads of that second mapping disagree with the reference, correct the reference where they
+# consistently do, and map all libraries a third time, to the corrected reference.
+# (Repeat masking will be added to this stage.)
 #
 # No rule or script names a sequence or a position of the genome. The genome files, and every
 # threshold, are in config.yaml. The part names of the two haplotypes (dec, vir) are fixed in the
@@ -72,6 +72,17 @@
 #                   value of each haplotype (Merqury), the read count of the k-mer at every position
 #                   of the haplotypes, and Merfin's answer on every site of `disagreement_sites`
 #                   (scripts/kmer_low_runs.awk, kmer_candidates.py, kmer_checks.py)
+# Three targets that correct the reference and map to it (the rule and its numbers: config,
+# `correction`; it was decided from the measurements above):
+#   correction_pileups  bcftools mpileup with the reads that the rule counts, on the whole of the
+#                   two haplotypes and on the organelles (scripts/correction_pileup.sh)
+#   correction      the rule applied to every site (scripts/correction_sites.py), the changes that
+#                   touch each other taken out (correction_overlaps.py), the corrected reference
+#                   and its chain file (bcftools consensus), and the checks: the changes made a
+#                   second time, liftOver on test positions (needs `--sdm conda`, envs/liftover.yaml),
+#                   the k-mers of the reads before and after (correction_check.py,
+#                   correction_kmers.py, correction_report.py)
+#   mapping_corrected   all libraries mapped to the corrected reference, with the rules of `mapping`
 # And seven targets for naming sequence that is not the plant's (they feed README.md, not the reference):
 #   unmapped_names  what the contigs from unmapped reads are: BLAST in windows like blast_unplaced
 #                   (the second, slower search only for the longer contigs:
@@ -112,6 +123,9 @@
 #   numactl --cpunodebind=0 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 8 disagreement_sites
 #   numactl --cpunodebind=0 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 8 --resources merge=1 organelles
 #   numactl --cpunodebind=0 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 48 kmers --sdm conda
+#   numactl --cpunodebind=0 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 48 --resources merge=8 correction_pileups
+#   numactl --cpunodebind=0 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 48 correction --sdm conda
+#   numactl --cpunodebind=0 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 48 mapping_corrected
 # (`merge` limits how many jobs read all CRAM files at once; a target comes before --config and
 # before --sdm on the command line), and for the BLAST targets (8 download
 # streams; one search uses 32 threads):
@@ -3716,3 +3730,503 @@ rule kmer_checks:
 rule kmers:
     input:
         f"{REP}/kmers_summary.txt",
+
+
+# ------------------------------------------------------------- round 3: the reference, corrected
+# The rule of the correction is in config.yaml (`correction`), with the date of the decision. The
+# reads are piled up once more, as the correction counts them, on the haplotypes and on the
+# organelles. Then the sites that pass the rule are written as a VCF file, bcftools consensus
+# makes the corrected reference and the chain file from the old positions to the new ones, and
+# the result is checked.
+#   scripts/correction_pileup.sh   one piece of the reference: as scripts/pileup_setting.sh, and
+#                                  the depth beside every listed insertion or deletion
+#   scripts/correction_sites.py    the rule, applied to every listed site; the sites that pass
+#   scripts/correction_check.py    the corrected reference made a second way, and the chain file
+#                                  tested with liftOver (envs/liftover.yaml: run with `--sdm conda`)
+#   scripts/correction_kmers.py    the k-mers of the reads in the reference, before and after
+#   scripts/correction_report.py   tables, summary and figures of the changes
+
+COR = config["correction"]
+REF3 = COR["reference"]
+CORD = f"{OUT}/correction/{REF3}"
+COR_SETTINGS = [s for s, o in SETTINGS.items() if all(o[k] == v for k, v in COR["reads"].items())]
+if len(COR_SETTINGS) != 1:
+    raise ValueError("correction.reads must be one of the settings of `disagreements`: the central one or a value of a ladder")
+COR_SETTING = COR_SETTINGS[0]
+
+
+def cor_chunks(wildcards):
+    """The chunks of the haplotypes (the chunks of rule dis_chunks whose sequence is of a haplotype)."""
+    return sorted(c for c, region in chunk_table(wildcards).items() if region.split("_")[0] in HAPS)
+
+
+rule cor_pileup:
+    """One chunk of the haplotypes, as the correction counts the reads."""
+    wildcard_constraints:
+        chunk=r"c[0-9]+",
+    input:
+        script=f"{SCRIPTS}/correction_pileup.sh",
+        chunks=f"{PILE}/chunks.tsv",
+        bam=f"{PILE}/bam/{{chunk}}.bam",
+        fa=f"{OUT}/ref/{REF2}/ref.fa",
+        groups=f"{PILE}/read_groups.tsv",
+    output:
+        bcf=f"{CORD}/pileup/chunks/{{chunk}}.bcf",
+        depth=f"{CORD}/pileup/chunks/{{chunk}}.depth.tsv",
+        beside=f"{CORD}/pileup/chunks/{{chunk}}.beside.tsv",
+    log:
+        f"{OUT}/logs/correction/{REF3}/pileup/{{chunk}}.log",
+    params:
+        region=lambda w: chunk_table(w)[w.chunk],
+        expr=SETTINGS[COR_SETTING]["expr"],
+        mpileup=SETTINGS[COR_SETTING]["mpileup"],
+    threads: 2
+    priority: 10
+    shell:
+        "bash {input.script} {input.bam} {params.region} {input.fa} {input.groups} '{params.expr}' '{params.mpileup}' "
+        "{DG[max_depth]} {DG[list_min_reads]} {DG[list_min_share]} {output.bcf} {output.depth} {output.beside} all 2> {log}"
+
+
+rule cor_pileup_merge:
+    """All chunks of the haplotypes: the listed positions in one BCF file, positions by depth
+    summed per sequence, and the depth beside every listed insertion or deletion."""
+    input:
+        bcf=lambda w: expand(f"{CORD}/pileup/chunks/{{chunk}}.bcf", chunk=cor_chunks(w)),
+        depth=lambda w: expand(f"{CORD}/pileup/chunks/{{chunk}}.depth.tsv", chunk=cor_chunks(w)),
+        beside=lambda w: expand(f"{CORD}/pileup/chunks/{{chunk}}.beside.tsv", chunk=cor_chunks(w)),
+    output:
+        bcf=f"{CORD}/pileup/haplotypes.bcf",
+        csi=f"{CORD}/pileup/haplotypes.bcf.csi",
+        depth=f"{CORD}/pileup/haplotypes.depth.tsv.gz",
+        beside=f"{CORD}/pileup/haplotypes.beside.tsv.gz",
+    log:
+        f"{OUT}/logs/correction/{REF3}/pileup_merge.log",
+    params:
+        awk=r"""{n[$1 "\t" $2] += $3} END {for (k in n) print k "\t" n[k]}""",
+    shell:
+        "(bcftools concat --naive -Ob -o {output.bcf} {input.bcf} && bcftools index {output.bcf} "
+        "&& cat {input.depth} | awk -F'\\t' '{params.awk}' | LC_ALL=C sort -k1,1 -k2,2n | gzip -c > {output.depth} "
+        "&& cat {input.beside} | gzip -c > {output.beside}) 2> {log}"
+
+
+checkpoint cor_org_pieces:
+    """The organelle sequences in pieces: id, region (sequence:first-last, 1-based)."""
+    input:
+        f"{ORG}/organelles.bed",
+    output:
+        f"{CORD}/pileup/organelle_pieces.tsv",
+    params:
+        awk=r"""{for (s = 1; s <= $3; s += size) {e = s + size - 1; if (e > $3) e = $3
+                    printf "o%04d\t%s:%d-%d\n", ++c, $1, s, e}}""",
+    shell:
+        "awk -F'\\t' -v size={COR[organelle_piece_bp]} '{params.awk}' {input} > {output} && test -s {output}"
+
+
+def org_piece_table(wildcards):
+    with open(checkpoints.cor_org_pieces.get().output[0]) as lines:
+        return dict(line.rstrip("\n").split("\t")[:2] for line in lines)
+
+
+rule cor_org_bam:
+    """All alignments on the organelle sequences, every library in use, with an index: the pieces
+    are read from it one by one."""
+    input:
+        bed=f"{ORG}/organelles.bed",
+        fa=f"{OUT}/ref/{REF2}/ref.fa",
+        cram=expand(f"{OUT}/map/{REF2}/{{library}}.cram", library=USED),
+        crai=expand(f"{OUT}/map/{REF2}/{{library}}.cram.crai", library=USED),
+    output:
+        bam=temp(f"{CORD}/pileup/organelles.bam"),
+        bai=temp(f"{CORD}/pileup/organelles.bam.bai"),
+    log:
+        f"{OUT}/logs/correction/{REF3}/organelles_bam.log",
+    threads: 4
+    resources:
+        merge=1,
+    shell:
+        "(samtools merge -@ {threads} -l 1 --reference {input.fa} -L {input.bed} -o {output.bam} {input.cram} "
+        "&& samtools index -@ {threads} {output.bam}) 2> {log}"
+
+
+rule cor_org_pileup:
+    """One piece of an organelle sequence, as the correction counts the reads, with the limit on
+    depth of the organelles."""
+    wildcard_constraints:
+        piece=r"o[0-9]+",
+    input:
+        script=f"{SCRIPTS}/correction_pileup.sh",
+        pieces=f"{CORD}/pileup/organelle_pieces.tsv",
+        bam=f"{CORD}/pileup/organelles.bam",
+        bai=f"{CORD}/pileup/organelles.bam.bai",
+        fa=f"{OUT}/ref/{REF2}/ref.fa",
+        groups=f"{PILE}/read_groups.tsv",
+    output:
+        bcf=f"{CORD}/pileup/organelle_pieces/{{piece}}.bcf",
+        depth=f"{CORD}/pileup/organelle_pieces/{{piece}}.depth.tsv",
+        beside=f"{CORD}/pileup/organelle_pieces/{{piece}}.beside.tsv",
+    log:
+        f"{OUT}/logs/correction/{REF3}/organelle_pileup/{{piece}}.log",
+    params:
+        region=lambda w: org_piece_table(w)[w.piece],
+        expr=SETTINGS[COR_SETTING]["expr"],
+        mpileup=SETTINGS[COR_SETTING]["mpileup"],
+    threads: 2
+    shell:
+        "bash {input.script} {input.bam} {params.region} {input.fa} {input.groups} '{params.expr}' '{params.mpileup}' "
+        "{ORGN[max_depth]} {DG[list_min_reads]} {DG[list_min_share]} {output.bcf} {output.depth} {output.beside} region 2> {log}"
+
+
+rule cor_org_merge:
+    input:
+        bcf=lambda w: expand(f"{CORD}/pileup/organelle_pieces/{{piece}}.bcf", piece=sorted(org_piece_table(w))),
+        depth=lambda w: expand(f"{CORD}/pileup/organelle_pieces/{{piece}}.depth.tsv", piece=sorted(org_piece_table(w))),
+        beside=lambda w: expand(f"{CORD}/pileup/organelle_pieces/{{piece}}.beside.tsv", piece=sorted(org_piece_table(w))),
+    output:
+        bcf=f"{CORD}/pileup/organelles.bcf",
+        csi=f"{CORD}/pileup/organelles.bcf.csi",
+        depth=f"{CORD}/pileup/organelles.depth.tsv.gz",
+        beside=f"{CORD}/pileup/organelles.beside.tsv.gz",
+    log:
+        f"{OUT}/logs/correction/{REF3}/organelle_merge.log",
+    params:
+        awk=r"""{n[$1 "\t" $2] += $3} END {for (k in n) print k "\t" n[k]}""",
+    shell:
+        "(bcftools concat --naive -Ob -o {output.bcf} {input.bcf} && bcftools index {output.bcf} "
+        "&& cat {input.depth} | awk -F'\\t' '{params.awk}' | LC_ALL=C sort -k1,1 -k2,2n | gzip -c > {output.depth} "
+        "&& cat {input.beside} | gzip -c > {output.beside}) 2> {log}"
+
+
+rule correction_pileups:
+    input:
+        f"{CORD}/pileup/haplotypes.bcf",
+        f"{CORD}/pileup/organelles.bcf",
+
+
+rule cor_sites:
+    """The rule of the correction, applied to every listed site of the two pileups."""
+    input:
+        script=f"{SCRIPTS}/correction_sites.py",
+        hap=multiext(f"{CORD}/pileup/haplotypes", ".bcf", ".bcf.csi", ".depth.tsv.gz", ".beside.tsv.gz"),
+        org=multiext(f"{CORD}/pileup/organelles", ".bcf", ".bcf.csi", ".depth.tsv.gz", ".beside.tsv.gz"),
+        fa=f"{OUT}/ref/{REF2}/ref.fa",
+        fai=f"{OUT}/ref/{REF2}/ref.fa.fai",
+        n=f"{OUT}/ref/{REF2}/n.bed",
+        classes=f"{DIS}/sequence_classes.tsv",
+        stretches=f"{DIS}/stretches.bed",
+    output:
+        sites=f"{CORD}/sites.tsv.gz",
+        vcf=f"{CORD}/passing.vcf",
+        funnel=f"{CORD}/funnel.tsv",
+        units=f"{REP}/correction_usual_depth.tsv",
+    log:
+        f"{OUT}/logs/correction/{REF3}/sites.log",
+    params:
+        # the numbers of the rule are params, so that Snakemake runs this again when one of them
+        # changes in the config (a value written straight into the command would not do that)
+        kinds=",".join(COR["kinds"]),
+        not_reference=COR["min_not_reference_pct"],
+        one_alternative=COR["min_one_alternative_pct"],
+        depth_low=COR["depth_low"],
+        depth_high=COR["depth_high"],
+        table_min=COR["table_min_not_reference_pct"],
+    shell:
+        "python {input.script} --haplotype-pileup {CORD}/pileup/haplotypes --organelle-pileup {CORD}/pileup/organelles "
+        "--reference {input.fa} --fai {input.fai} --n-bed {input.n} --sequence-classes {input.classes} "
+        "--stretches {input.stretches} --min-not-reference {params.not_reference} "
+        "--min-one-alternative {params.one_alternative} --depth-low {params.depth_low} --depth-high {params.depth_high} "
+        "--kinds '{params.kinds}' --min-run {DG[min_run]} --min-repeats {DG[min_repeats]} "
+        "--branch-min-reads {DG[branch_min_reads]} --branch-share {DG[branch_share]} "
+        "--table-min-not-reference {params.table_min} "
+        "--sites {output.sites} --vcf {output.vcf} --funnel {output.funnel} --units {output.units} > {log} 2>&1"
+
+
+rule cor_changes:
+    """The changes that are made: the sites that pass, each written in its shortest form
+    (bcftools norm, which also stops if an allele does not match the reference), without the
+    changes that touch the same bases of the reference as another change. Of such a group none
+    is made: they are listed in their own table (scripts/correction_overlaps.py)."""
+    input:
+        script=f"{SCRIPTS}/correction_overlaps.py",
+        vcf=f"{CORD}/passing.vcf",
+        fa=f"{OUT}/ref/{REF2}/ref.fa",
+    output:
+        vcf=f"{REP}/correction_changes.vcf.gz",
+        tbi=f"{REP}/correction_changes.vcf.gz.tbi",
+        overlaps=f"{REP}/correction_overlaps.tsv",
+    log:
+        f"{OUT}/logs/correction/{REF3}/changes.log",
+    shell:
+        "(bcftools norm --no-version -f {input.fa} -c e -Ou {input.vcf} "
+        "| bcftools sort -T {CORD}/sort_tmp -Ov "
+        "| python {input.script} --table {output.overlaps} "
+        "| bcftools view --no-version -Oz -o {output.vcf} "
+        "&& tabix -f -p vcf {output.vcf}) 2> {log}"
+
+
+rule cor_apply:
+    """The corrected reference: bcftools consensus makes every change in the reference, and writes
+    the chain file from the positions of the old reference to those of the new one. Every change
+    must have been made, and none left out as overlapping another. Sequences without a change
+    (the unassigned contigs, PhiX, the decoys) come through as they are."""
+    input:
+        vcf=f"{REP}/correction_changes.vcf.gz",
+        tbi=f"{REP}/correction_changes.vcf.gz.tbi",
+        fa=f"{OUT}/ref/{REF2}/ref.fa",
+    output:
+        fa=f"{OUT}/ref/{REF3}/ref.fa",
+        fai=f"{OUT}/ref/{REF3}/ref.fa.fai",
+        chain=f"{CORD}/{REF2}_to_{REF3}.chain",
+        chain_gz=f"{REP}/correction_{REF2}_to_{REF3}.chain.gz",
+    log:
+        f"{OUT}/logs/correction/{REF3}/apply.log",
+    shell:
+        "(bcftools consensus -f {input.fa} -c {output.chain} {input.vcf} | seqkit seq -w 60 > {output.fa}) 2> {log} "
+        "&& n=$(bcftools view -H {input.vcf} | wc -l) && grep -qx \"Applied $n variants\" {log} "
+        "&& ! grep -q 'skipping' {log} && samtools faidx {output.fa} "
+        "&& test $(wc -l < {output.fai}) -eq $(wc -l < {input.fa}.fai) && gzip -n -c {output.chain} > {output.chain_gz}"
+
+
+rule cor_check_positions:
+    """The positions of the old reference at which the chain file is tested: one in every
+    chain_test_every_bp of each corrected sequence, and every base in and beside a change."""
+    input:
+        script=f"{SCRIPTS}/correction_check.py",
+        vcf=f"{REP}/correction_changes.vcf.gz",
+        fai=f"{OUT}/ref/{REF2}/ref.fa.fai",
+    output:
+        f"{CORD}/check/positions.bed",
+    log:
+        f"{OUT}/logs/correction/{REF3}/check_positions.log",
+    shell:
+        "python {input.script} positions --vcf {input.vcf} --old-fai {input.fai} --every {COR[chain_test_every_bp]} "
+        "--positions {output} > {log} 2>&1"
+
+
+rule cor_liftover:
+    """liftOver with the chain file: the test positions and the runs of N of the old reference,
+    moved to the new one. minMatch=1: a piece is moved only if all of its bases are."""
+    input:
+        chain=f"{CORD}/{REF2}_to_{REF3}.chain",
+        positions=f"{CORD}/check/positions.bed",
+        n=f"{OUT}/ref/{REF2}/n.bed",
+    output:
+        lifted=f"{CORD}/check/positions.lifted.bed",
+        unmapped=f"{CORD}/check/positions.unmapped.bed",
+        n=f"{CORD}/check/n.lifted.bed",
+        n_unmapped=f"{CORD}/check/n.unmapped.bed",
+    log:
+        f"{OUT}/logs/correction/{REF3}/liftover.log",
+    conda:
+        "envs/liftover.yaml"
+    shell:
+        "(liftOver -minMatch=1 {input.positions} {input.chain} {output.lifted} {output.unmapped} "
+        "&& liftOver -minMatch=1 {input.n} {input.chain} {output.n} {output.n_unmapped}) > {log} 2>&1"
+
+
+rule cor_check:
+    """The checks of the corrected reference. The changes are made a second time, by the script
+    itself, and every sequence must come out as bcftools consensus wrote it; the lengths must
+    fit; and the chain file must move every test position where the changes say it goes, to the
+    base that is expected there. The script stops the workflow if a check fails."""
+    input:
+        script=f"{SCRIPTS}/correction_check.py",
+        vcf=f"{REP}/correction_changes.vcf.gz",
+        old=f"{OUT}/ref/{REF2}/ref.fa",
+        new=f"{OUT}/ref/{REF3}/ref.fa",
+        new_fai=f"{OUT}/ref/{REF3}/ref.fa.fai",
+        positions=f"{CORD}/check/positions.bed",
+        lifted=f"{CORD}/check/positions.lifted.bed",
+        unmapped=f"{CORD}/check/positions.unmapped.bed",
+        old_n=f"{OUT}/ref/{REF2}/n.bed",
+        new_n=f"{OUT}/ref/{REF3}/n.bed",
+        lifted_n=f"{CORD}/check/n.lifted.bed",
+    output:
+        checks=f"{REP}/correction_checks.txt",
+        moved=f"{CORD}/changes_new_positions.tsv",
+    log:
+        f"{OUT}/logs/correction/{REF3}/check.log",
+    shell:
+        "python {input.script} check --vcf {input.vcf} --old-fa {input.old} --new-fa {input.new} --new-fai {input.new_fai} "
+        "--positions {input.positions} --lifted {input.lifted} --unmapped {input.unmapped} --old-n {input.old_n} "
+        "--new-n {input.new_n} --lifted-n {input.lifted_n} --moved {output.moved} --checks {output.checks} > {log} 2>&1"
+
+
+# The k-mers of the reads in the corrected reference: the rules of the k-mer check above, with the
+# new reference in the place of the old one.
+use rule kmer_haplotype as cor_kmer_haplotype with:
+    input:
+        fa=f"{OUT}/ref/{REF3}/ref.fa",
+        fai=f"{OUT}/ref/{REF3}/ref.fa.fai",
+        classes=f"{DIS}/sequence_classes.tsv",
+    output:
+        fa=f"{KMD}/{REF3}/{{hap}}.fa",
+        names=temp(f"{KMD}/{REF3}/{{hap}}.names"),
+
+
+rule cor_kmer_qv:
+    """Merqury on the corrected haplotypes (as rule kmer_qv)."""
+    input:
+        db=f"{KMD}/pool.meryl",
+        fa=expand(f"{KMD}/{REF3}/{{hap}}.fa", hap=HAPS),
+    output:
+        qv=f"{KMD}/{REF3}/qv/reference.qv",
+        seqs=expand(f"{KMD}/{REF3}/qv/reference.{{hap}}.qv", hap=HAPS),
+        bed=f"{KMD}/{REF3}/qv/reference_only.bed",
+        dbs=[directory(f"{KMD}/{REF3}/qv/{hap}.meryl") for hap in HAPS],
+    log:
+        f"{OUT}/logs/kmers/qv_{REF3}.log",
+    conda:
+        "envs/kmers.yaml"
+    threads: int(KM["pool_threads"])
+    shell:
+        "db=$(realpath {input.db}); fas=$(realpath {input.fa} | tr '\\n' ' '); log=$(realpath -m {log}); "
+        "rm -rf {KMD}/{REF3}/qv && mkdir -p {KMD}/{REF3}/qv && cd {KMD}/{REF3}/qv && export OMP_NUM_THREADS={threads} "
+        "&& bash $MERQURY/eval/qv.sh $db $fas reference > $log 2>&1"
+
+
+use rule kmer_reference_counts as cor_kmer_reference_counts with:
+    input:
+        script=f"{SCRIPTS}/kmer_low_runs.awk",
+        db=f"{KMD}/pool.meryl",
+        hapdb=f"{KMD}/{REF3}/qv/{{hap}}.meryl",
+        fa=f"{KMD}/{REF3}/{{hap}}.fa",
+        fai=f"{OUT}/ref/{REF3}/ref.fa.fai",
+    output:
+        counts=f"{KMD}/{REF3}/{{hap}}.read_counts.tsv",
+        runs=f"{KMD}/{REF3}/{{hap}}.low_runs.bed",
+        db=temp(directory(f"{KMD}/{REF3}/{{hap}}.in_reads.meryl")),
+    log:
+        f"{OUT}/logs/kmers/reference_counts_{REF3}_{{hap}}.log",
+
+
+rule cor_kmers:
+    """The k-mers of the reads in the haplotypes before and after the correction: the quality
+    value, and for every change whether a k-mer with a low count lies over it."""
+    input:
+        script=f"{SCRIPTS}/correction_kmers.py",
+        vcf=f"{REP}/correction_changes.vcf.gz",
+        moved=f"{CORD}/changes_new_positions.tsv",
+        before_qv=expand(f"{KMD}/{REF2}/qv/reference.{{hap}}.qv", hap=HAPS),
+        after_qv=expand(f"{KMD}/{REF3}/qv/reference.{{hap}}.qv", hap=HAPS),
+        before_counts=expand(f"{KMD}/{REF2}/{{hap}}.read_counts.tsv", hap=HAPS),
+        after_counts=expand(f"{KMD}/{REF3}/{{hap}}.read_counts.tsv", hap=HAPS),
+        before_runs=expand(f"{KMD}/{REF2}/{{hap}}.low_runs.bed", hap=HAPS),
+        after_runs=expand(f"{KMD}/{REF3}/{{hap}}.low_runs.bed", hap=HAPS),
+    output:
+        qv=f"{REP}/correction_kmers.tsv",
+        changes=f"{REP}/correction_kmers_changes.tsv",
+        after=f"{REP}/correction_kmers_low_after.tsv",
+    log:
+        f"{OUT}/logs/correction/{REF3}/kmers.log",
+    params:
+        haps=" ".join(HAPS),
+        counts=" ".join(str(x) for x in COR["kmer_counts"]),
+        run_lengths=" ".join(str(x) for x in KM["rules_run_lengths"]),
+    shell:
+        "python {input.script} --k {KM[k]} --haplotypes {params.haps} --vcf {input.vcf} --moved {input.moved} "
+        "--before-qv {input.before_qv} --after-qv {input.after_qv} --before-counts {input.before_counts} "
+        "--after-counts {input.after_counts} --before-runs {input.before_runs} --after-runs {input.after_runs} "
+        "--counts {params.counts} --run-lengths {params.run_lengths} --qv-table {output.qv} "
+        "--changes-table {output.changes} --after-table {output.after} > {log} 2>&1"
+
+
+rule cor_report:
+    """Tables, summary and figures of the changes."""
+    input:
+        script=f"{SCRIPTS}/correction_report.py",
+        vcf=f"{REP}/correction_changes.vcf.gz",
+        sites=f"{CORD}/sites.tsv.gz",
+        funnel=f"{CORD}/funnel.tsv",
+        units=f"{REP}/correction_usual_depth.tsv",
+        overlaps=f"{REP}/correction_overlaps.tsv",
+        central=f"{DIS}/sites/sites.tsv.gz",
+        old_fai=f"{OUT}/ref/{REF2}/ref.fa.fai",
+        new_fai=f"{OUT}/ref/{REF3}/ref.fa.fai",
+        n=f"{OUT}/ref/{REF2}/n.bed",
+        classes=f"{DIS}/sequence_classes.tsv",
+        stretches=f"{DIS}/stretches.bed",
+        checks=f"{REP}/correction_checks.txt",
+        merfin_asked=f"{KMD}/{REF2}/merfin/candidates.vcf",
+        merfin_kept=f"{KMD}/{REF2}/merfin/candidates.polish.vcf",
+    output:
+        funnel=f"{REP}/correction_funnel.tsv",
+        kinds=f"{REP}/correction_by_kind.tsv",
+        sequences=f"{REP}/correction_by_sequence.tsv",
+        runs=f"{REP}/correction_runs.tsv",
+        branches=f"{REP}/correction_branches.tsv",
+        keep=f"{REP}/correction_branches_keep_reference.tsv",
+        near=f"{REP}/correction_beside_a_site_not_changed.tsv",
+        depth=f"{REP}/correction_depth_of_sites.tsv",
+        depth_kmers=f"{REP}/correction_depth_and_kmers.tsv",
+        settings=f"{REP}/correction_and_central_setting.tsv",
+        windows=f"{REP}/correction_windows.tsv",
+        summary=f"{REP}/correction_summary.txt",
+        chromosomes=f"{REP}/correction_chromosomes.png",
+        figure=f"{REP}/correction_changes.png",
+    log:
+        f"{OUT}/logs/correction/{REF3}/report.log",
+    params:
+        haps=" ".join(HAPS),
+        kinds=",".join(COR["kinds"]),
+        setting=COR_SETTING,
+        run_lengths=" ".join(str(x) for x in KM["rules_run_lengths"]),
+        near=" ".join(str(x) for x in COR["near_bp"]),
+        not_reference=COR["min_not_reference_pct"],
+        one_alternative=COR["min_one_alternative_pct"],
+        depth_low=COR["depth_low"],
+        depth_high=COR["depth_high"],
+        window=COR["window_bp"],
+        depth_tried=" ".join(str(x) for x in COR["depth_lower_tried"]),
+    shell:
+        "python {input.script} --vcf {input.vcf} --sites {input.sites} --funnel {input.funnel} --units {input.units} "
+        "--overlaps {input.overlaps} --central-sites {input.central} --old-fai {input.old_fai} --new-fai {input.new_fai} "
+        "--n-bed {input.n} --sequence-classes {input.classes} --stretches {input.stretches} --haplotypes {params.haps} "
+        "--old-name {REF2} --new-name {REF3} --setting {params.setting} --central-setting {CENTRAL} "
+        "--min-not-reference {params.not_reference} --min-one-alternative {params.one_alternative} "
+        "--depth-low {params.depth_low} --depth-high {params.depth_high} --kinds '{params.kinds}' --window {params.window} "
+        "--funnel-table {output.funnel} --kinds-table {output.kinds} --sequences-table {output.sequences} "
+        "--run-lengths {params.run_lengths} --keep-table {output.keep} --near {params.near} --near-table {output.near} --depth-table {output.depth} "
+        "--depth-limits {params.depth_tried} --merfin-asked {input.merfin_asked} --merfin-kept {input.merfin_kept} "
+        "--depth-kmers-table {output.depth_kmers} "
+        "--runs-table {output.runs} --branches-table {output.branches} --settings-table {output.settings} "
+        "--windows-table {output.windows} --summary {output.summary} --chromosomes-figure {output.chromosomes} "
+        "--figure {output.figure} > {log} 2>&1"
+
+
+rule correction:
+    input:
+        f"{OUT}/ref/{REF3}/ref.fa",
+        f"{REP}/reference_{REF3}.tsv",
+        f"{REP}/correction_checks.txt",
+        f"{REP}/correction_kmers.tsv",
+        f"{REP}/correction_summary.txt",
+
+
+# ---------------------------------------------- round 3: all libraries mapped to the corrected reference
+# The rules of the first two mappings (bwa_index, map_unit, merge_markdup, map_stats, depth), with
+# the corrected reference. Every library is mapped, also those that are not used, as before.
+
+MAPPING_CORRECTED_TARGETS = (
+    [f"{OUT}/qc/multiqc_{REF3}/multiqc_report.html"]
+    + expand(f"{OUT}/map/{REF3}/{{library}}.cram.crai", library=LIBRARIES)
+)
+
+
+use rule multiqc as multiqc_corrected with:
+    input:
+        expand(f"{FASTP}/{{unit}}.fastp.json", unit=sorted(UNITS.index)),
+        expand(f"{OUT}/qc/map/{REF3}/{{library}}.{{ext}}", library=LIBRARIES,
+               ext=["flagstat.txt", "stats.txt", "idxstats.txt", "markdup.txt"]),
+        expand(f"{OUT}/qc/map/{REF3}/depth/{{library}}.Q{{q}}.mosdepth.summary.txt", library=LIBRARIES, q=[0, 30]),
+    output:
+        f"{OUT}/qc/multiqc_{REF3}/multiqc_report.html",
+    log:
+        f"{OUT}/logs/multiqc_{REF3}.log",
+    params:
+        outdir=lambda w, output: os.path.dirname(output[0]),
+        dirs=f"{FASTP} {OUT}/qc/map/{REF3}",
+
+
+rule mapping_corrected:
+    input:
+        MAPPING_CORRECTED_TARGETS,

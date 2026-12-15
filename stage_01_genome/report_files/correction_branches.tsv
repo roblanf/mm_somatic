@@ -1,0 +1,5 @@
+part	kind	changes	all_branches_agree	all_agree_some_with_too_few_reads	none_keeps_reference_some_mixed	one_branch_keeps_reference	two_branches_keep_reference	three_or_more_keep_reference
+haplotypes	substitution	171	9	48	43	31	40	0
+haplotypes	run of one base	78916	1381	4082	73396	54	3	0
+haplotypes	other indel	421	15	89	317	0	0	0
+organelles	run of one base	19	11	0	8	0	0	0

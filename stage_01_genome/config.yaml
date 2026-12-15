@@ -496,3 +496,57 @@ kmers:
   rules_compared: ["50:50", "90:90", "95:95", "99:99", "50:90", "50:95"]
   # runs of one base are split at these lengths in that table
   rules_run_lengths: [9, 13, 14, 20]
+
+# The correction of the reference from the short reads (target `correction`). The rule was decided
+# on 15 December 2026 from the measurements of the targets `disagreement_sites`, `organelles` and
+# `kmers` (stage_01_genome/README.md, "The reference, corrected"). There is one rule for every
+# kind of change. A site is changed to its alternative (the allele, other than the reference,
+# that most reads show) if all of these hold:
+#   at least min_not_reference_pct percent of the reads counted there do not show the reference
+#   at least min_one_alternative_pct percent of them show the alternative
+#   its depth is between depth_low and depth_high times the usual depth of its kind of sequence
+#   its kind is in `kinds`
+#   no other change that passes touches the same bases of the reference
+correction:
+  # name of the corrected reference: results/stage_01_genome/ref/<reference>/ref.fa
+  reference: round3
+  # the reads that are counted: proper pairs with at most 10% of the read clipped, at any mapping
+  # quality; a base counts from base quality 20. This must be one of the settings of
+  # `disagreements` (the central one or a value of a ladder), so that it has been measured
+  reads: {min_mapq: 0, proper_pair: true, max_clip_pct: 10, min_base_quality: 20, baq: false, indel_model: cns}
+  min_not_reference_pct: 90
+  min_one_alternative_pct: 50
+  # The depth of a site is the number of reads counted as a base at its position; for an insertion
+  # or deletion that is the base before it. It is taken relative to the median depth of the
+  # positions of the chromosomes (sequences of the haplotypes), or of the sequence itself (an
+  # organelle). The limits are multiplicative: a quarter to double. The lower limit was 0.5 in a
+  # first run (15 December 2026) and left out 9,462 sites that pass both shares, most of them runs
+  # in ordinary sequence: fewer reads are counted beside a run than elsewhere, so the depth of a
+  # run reads low (median 0.74 of the usual depth). Of those sites, 8,785 lie between 0.25 and 0.5
+  depth_low: 0.25
+  depth_high: 2
+  # lower limits that were tried: the report counts the sites that pass both shares in classes of
+  # depth split at these values, with what the k-mers of the reads say about each class
+  depth_lower_tried: [0.1, 0.25, 0.5]
+  # the kinds of site that are changed, named as in `disagreements` (min_run, min_repeats).
+  # Length changes in short repeats are left out: the k-mers of the reads do not support them
+  kinds: [substitution, run of one base, other indel]
+  # What is corrected: the sequences of the haplotypes (`haplotypes`, above) and of the organelles
+  # (`organelles.classes`). Every other sequence of the reference is copied as it is.
+  # The organelles are piled up in pieces of this length, with the limit organelles.max_depth
+  organelle_piece_bp: 10000
+  # sites from this share (%) of reads that do not show the reference are kept in the table of
+  # sites, with the reason why a site is not changed
+  table_min_not_reference_pct: 50
+  # window of the figure along the chromosomes, and the spacing of the positions at which the
+  # chain file is tested (every position is lifted to the corrected reference and must hold the
+  # same base there)
+  window_bp: 1000000
+  chain_test_every_bp: 1000
+  # the k-mers of the reads in the reference before and after: a k-mer of the reference counts as
+  # found if the reads have it at least this many times (the quality value at each), and a change
+  # has a low k-mer over it if a run of k-mers with a count under the value covers it
+  kmer_counts: [1, 5, 20, 50]
+  # changes are counted that lie within this many bases of a site of the table of sites that was
+  # not changed (a difference that the pileup wrote as two sites, of which one passed)
+  near_bp: [1, 20]

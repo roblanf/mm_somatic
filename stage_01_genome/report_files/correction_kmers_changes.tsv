@@ -1,0 +1,33 @@
+kind	count	changes	low_before_only	low_after_only	low_before_and_after	low_neither
+all changes in the haplotypes	1	79508	4151	11	8	75338
+all changes in the haplotypes	5	79508	13721	12	22	65753
+all changes in the haplotypes	20	79508	41647	6	43	37812
+all changes in the haplotypes	50	79508	52123	5	69	27311
+other indel	1	421	220	11	3	187
+other indel	5	421	251	12	15	143
+other indel	20	421	269	6	32	114
+other indel	50	421	283	4	38	96
+run of one base, 13 bases	1	8145	6	0	0	8139
+run of one base, 13 bases	5	8145	142	0	0	8003
+run of one base, 13 bases	20	8145	1332	0	0	6813
+run of one base, 13 bases	50	8145	3062	0	6	5077
+run of one base, 14 to 19 bases	1	7976	0	0	0	7976
+run of one base, 14 to 19 bases	5	7976	6	0	0	7970
+run of one base, 14 to 19 bases	20	7976	71	0	0	7905
+run of one base, 14 to 19 bases	50	7976	307	1	4	7664
+run of one base, 20 bases or more	1	82	0	0	0	82
+run of one base, 20 bases or more	5	82	0	0	0	82
+run of one base, 20 bases or more	20	82	1	0	0	81
+run of one base, 20 bases or more	50	82	1	0	0	81
+run of one base, 9 to 12 bases	1	61031	3192	0	1	57838
+run of one base, 9 to 12 bases	5	61031	12063	0	1	48967
+run of one base, 9 to 12 bases	20	61031	38510	0	3	22518
+run of one base, 9 to 12 bases	50	61031	46951	0	12	14068
+run of one base, under 9 bases	1	1682	691	0	0	991
+run of one base, under 9 bases	5	1682	1202	0	0	480
+run of one base, under 9 bases	20	1682	1365	0	0	317
+run of one base, under 9 bases	50	1682	1384	0	1	297
+substitution	1	171	42	0	4	125
+substitution	5	171	57	0	6	108
+substitution	20	171	99	0	8	64
+substitution	50	171	135	0	8	28

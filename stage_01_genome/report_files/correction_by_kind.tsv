@@ -1,0 +1,18 @@
+group	kind	type	changes	bases_inserted	bases_deleted
+chromosomes	substitution	substitution	165	0	0
+chromosomes	run of one base	deletion	1051	0	1431
+chromosomes	run of one base	insertion	76987	132885	0
+chromosomes	other indel	deletion	139	0	239
+chromosomes	other indel	insertion	275	550	0
+stretches	substitution	substitution	5	0	0
+stretches	run of one base	deletion	6	0	14
+stretches	run of one base	insertion	400	703	0
+stretches	other indel	deletion	2	0	4
+stretches	other indel	insertion	2	2	0
+unplaced	substitution	substitution	1	0	0
+unplaced	run of one base	deletion	5	0	6
+unplaced	run of one base	insertion	467	864	0
+unplaced	other indel	deletion	1	0	1
+unplaced	other indel	insertion	2	5	0
+mito	run of one base	insertion	9	11	0
+pltd	run of one base	insertion	10	13	0

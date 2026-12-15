@@ -1,0 +1,35 @@
+comparison	kind	what	sites
+the changes in the haplotypes, under the central setting	substitution	passes both shares under the central setting too	160
+the changes in the haplotypes, under the central setting	substitution	listed under the central setting, a share does not pass	8
+the changes in the haplotypes, under the central setting	substitution	not listed under the central setting	3
+the changes in the haplotypes, under the central setting	run of one base	passes both shares under the central setting too	77578
+the changes in the haplotypes, under the central setting	run of one base	listed under the central setting, a share does not pass	840
+the changes in the haplotypes, under the central setting	run of one base	not listed under the central setting	498
+the changes in the haplotypes, under the central setting	other indel	passes both shares under the central setting too	416
+the changes in the haplotypes, under the central setting	other indel	listed under the central setting, a share does not pass	5
+the changes in the haplotypes, under the central setting	all kinds	passes both shares under the central setting too	78154
+the changes in the haplotypes, under the central setting	all kinds	listed under the central setting, a share does not pass	853
+the changes in the haplotypes, under the central setting	all kinds	not listed under the central setting	501
+the sites that pass both shares under the central setting, in the correction	substitution	changed	160
+the sites that pass both shares under the central setting, in the correction	substitution	relative depth under 0.25	143
+the sites that pass both shares under the central setting, in the correction	substitution	not_reference under 90%	30
+the sites that pass both shares under the central setting, in the correction	substitution	not in the table of the correction (not_reference under its lowest share there)	7
+the sites that pass both shares under the central setting, in the correction	substitution	relative depth over 2	3
+the sites that pass both shares under the central setting, in the correction	substitution	reference is N	1
+the sites that pass both shares under the central setting, in the correction	run of one base	changed	77578
+the sites that pass both shares under the central setting, in the correction	run of one base	not_reference under 90%	748
+the sites that pass both shares under the central setting, in the correction	run of one base	relative depth under 0.25	463
+the sites that pass both shares under the central setting, in the correction	run of one base	not in the table of the correction (not_reference under its lowest share there)	32
+the sites that pass both shares under the central setting, in the correction	run of one base	one_alternative under 50%, or another allele has as many reads	15
+the sites that pass both shares under the central setting, in the correction	run of one base	relative depth over 2	2
+the sites that pass both shares under the central setting, in the correction	other indel	changed	416
+the sites that pass both shares under the central setting, in the correction	other indel	relative depth under 0.25	21
+the sites that pass both shares under the central setting, in the correction	other indel	not_reference under 90%	7
+the sites that pass both shares under the central setting, in the correction	other indel	not in the table of the correction (not_reference under its lowest share there)	1
+the sites that pass both shares under the central setting, in the correction	all kinds	changed	78154
+the sites that pass both shares under the central setting, in the correction	all kinds	not_reference under 90%	785
+the sites that pass both shares under the central setting, in the correction	all kinds	relative depth under 0.25	627
+the sites that pass both shares under the central setting, in the correction	all kinds	not in the table of the correction (not_reference under its lowest share there)	40
+the sites that pass both shares under the central setting, in the correction	all kinds	one_alternative under 50%, or another allele has as many reads	15
+the sites that pass both shares under the central setting, in the correction	all kinds	relative depth over 2	5
+the sites that pass both shares under the central setting, in the correction	all kinds	reference is N	1

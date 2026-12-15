@@ -1,0 +1,9 @@
+# liftOver (UCSC) moves positions from one reference to another with a chain file. It is used to
+# test the chain file of the correction, and runs in its own environment so that it brings
+# nothing into the environment of the other tools (environment.yml).
+# Snakemake builds this environment itself when run with `--sdm conda`.
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - ucsc-liftover=502

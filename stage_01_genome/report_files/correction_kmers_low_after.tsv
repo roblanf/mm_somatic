@@ -1,0 +1,75 @@
+seq	pos	ref	alt	position_in_new_reference	kind	low_before_count_1	low_after_count_1	low_before_count_5	low_after_count_5	low_before_count_20	low_after_count_20	low_before_count_50	low_after_count_50
+dec_Chr01_RagTag	4401761	T	TTC	4402301	other indel	0	0	0	1	1	1	1	1
+dec_Chr01_RagTag	8950851	C	CA	8951947	run of one base, 9 to 12 bases	0	0	0	0	0	0	1	1
+dec_Chr01_RagTag	23497881	T	TTTC	23500894	other indel	0	0	1	0	1	1	1	1
+dec_Chr01_RagTag	42686435	G	GA	42691504	run of one base, 9 to 12 bases	0	0	0	0	1	1	1	1
+dec_Chr02_RagTag	2486740	TA	T	2487014	other indel	1	1	1	1	1	1	1	1
+dec_Chr02_RagTag	5420139	T	TC	5420832	other indel	0	0	1	1	1	1	1	1
+dec_Chr02_RagTag	9445388	T	C	9446619	substitution	0	0	1	1	1	1	1	1
+dec_Chr02_RagTag	49211150	GTT	G	49217007	run of one base, 14 to 19 bases	0	0	0	0	0	0	1	1
+dec_Chr03_RagTag	12877129	G	GT	12878508	run of one base, 9 to 12 bases	0	0	0	0	1	0	1	1
+dec_Chr04_RagTag	1612755	T	TTC	1612887	other indel	0	0	0	0	1	1	1	1
+dec_Chr04_RagTag	20600969	T	TTC	20603409	other indel	0	0	0	0	1	1	1	1
+dec_Chr04_RagTag	24269190	A	AAAAG	24272104	other indel	1	0	1	1	1	1	1	1
+dec_Chr05_RagTag	15255055	T	TTC	15256880	other indel	0	1	1	1	1	1	1	1
+dec_Chr05_RagTag	40280777	T	TTC	40286031	other indel	0	0	0	0	0	1	1	1
+dec_Chr05_RagTag	48264454	AGGGGG	A	48270741	run of one base, 14 to 19 bases	0	0	0	0	0	0	1	1
+dec_Chr05_RagTag	55983709	T	TTC	55990999	other indel	0	0	0	0	0	1	0	1
+dec_Chr06_RagTag	14765027	A	T	14766648	substitution	1	1	1	1	1	1	1	1
+dec_Chr06_RagTag	14765381	C	G	14766999	substitution	1	1	1	1	1	1	1	1
+dec_Chr06_RagTag	18410723	A	AAG	18412734	other indel	0	0	0	0	1	1	1	1
+dec_Chr06_RagTag	18538983	A	AAG	18541008	other indel	0	1	0	1	1	1	1	1
+dec_Chr06_RagTag	39441243	T	A	39445738	substitution	1	0	1	0	1	1	1	1
+dec_Chr06_RagTag	39441244	T	A	39445739	substitution	1	0	1	0	1	1	1	1
+dec_Chr07_RagTag	11164254	A	AAG	11165825	other indel	0	0	0	1	1	1	1	1
+dec_Chr08_RagTag	31801057	A	AAG	31804902	other indel	0	0	0	0	1	1	1	1
+dec_Chr08_RagTag	36315115	AGG	A	36319493	run of one base, 9 to 12 bases	0	0	1	0	1	0	1	1
+dec_Chr08_RagTag	49396469	CG	C	49402462	run of one base, 14 to 19 bases	0	0	1	0	1	0	1	1
+dec_Chr08_RagTag	63766611	A	AAG	63774260	other indel	0	0	0	1	1	1	1	1
+dec_Chr09_RagTag	39372337	T	TCTC	39376839	other indel	1	1	1	1	1	1	1	1
+dec_Chr09_RagTag	39818610	G	T	39823140	substitution	1	1	1	1	1	1	1	1
+dec_Chr10_RagTag	34897149	A	AAG	34901273	other indel	0	0	0	1	1	1	1	1
+dec_Chr11_RagTag	19729944	T	TTC	19732075	other indel	0	0	1	1	1	1	1	1
+dec_Chr11_RagTag	31325397	T	TTC	31329056	other indel	0	0	0	1	1	1	1	1
+vir_Chr01_RagTag	13081195	A	AAG	13082911	other indel	0	0	0	0	1	1	1	1
+vir_Chr01_RagTag	17871518	G	A	17874015	substitution	1	0	1	1	1	1	1	1
+vir_Chr01_RagTag	23122282	A	AAG	23125568	other indel	0	1	1	1	1	1	1	1
+vir_Chr01_RagTag	23901139	C	CTCT	23904530	other indel	0	0	0	0	1	0	1	1
+vir_Chr02_RagTag	1005370	A	AAAG	1005461	other indel	0	0	0	0	1	0	1	1
+vir_Chr02_RagTag	11249169	A	AT	11250666	run of one base, 9 to 12 bases	0	0	0	0	1	1	1	1
+vir_Chr02_RagTag	48674989	T	TTTC	48681260	other indel	0	1	1	1	1	1	1	1
+vir_Chr03_RagTag	12250503	TC	T	12252081	run of one base, 13 bases	0	0	0	0	1	0	1	1
+vir_Chr03_RagTag	24708285	A	AAG	24711527	other indel	0	0	0	0	0	1	1	1
+vir_Chr03_RagTag	32815387	TCC	T	32819684	run of one base, 13 bases	0	0	1	0	1	0	1	1
+vir_Chr03_RagTag	36435022	A	AAAG	36439737	other indel	0	0	0	0	1	1	1	1
+vir_Chr03_RagTag	45868177	AGG	A	45874203	run of one base, 13 bases	0	0	1	0	1	0	1	1
+vir_Chr03_RagTag	47720904	A	AAG	47727207	other indel	0	1	1	1	1	1	1	1
+vir_Chr04_RagTag	9115346	T	TTG	9116499	other indel	0	1	1	1	1	1	1	1
+vir_Chr04_RagTag	14165980	TGG	T	14167887	run of one base, 13 bases	0	0	1	0	1	0	1	1
+vir_Chr04_RagTag	23844870	TA	T	23848193	other indel	1	1	1	1	1	1	1	1
+vir_Chr05_RagTag	17946005	G	GT	17948368	run of one base, 9 to 12 bases	0	0	1	0	1	0	1	1
+vir_Chr05_RagTag	20057301	T	TTC	20060001	other indel	0	0	0	0	0	0	0	1
+vir_Chr05_RagTag	50351261	C	CA	50358381	run of one base, 9 to 12 bases	0	0	1	0	1	0	1	1
+vir_Chr06_RagTag	1547310	A	AAG	1547480	other indel	0	0	0	1	1	1	1	1
+vir_Chr06_RagTag	28912486	A	AAG	28916110	other indel	0	0	0	1	1	1	1	1
+vir_Chr06_RagTag	35561675	AGG	A	35566056	run of one base, 13 bases	0	0	0	0	1	0	1	1
+vir_Chr06_RagTag	36585118	A	AAG	36589611	other indel	0	0	0	0	1	0	1	1
+vir_Chr06_RagTag	43397277	A	AT	43402564	run of one base, 9 to 12 bases	0	0	1	0	1	0	1	1
+vir_Chr07_RagTag	8201431	TGG	T	8202865	run of one base, 14 to 19 bases	0	0	0	0	0	0	0	1
+vir_Chr07_RagTag	17922156	C	CA	17925084	run of one base, 9 to 12 bases	0	0	1	0	1	0	1	1
+vir_Chr07_RagTag	29626083	A	AAT	29630863	other indel	0	1	0	1	1	1	1	1
+vir_Chr08_RagTag	19982767	CGG	C	19985547	run of one base, 14 to 19 bases	0	0	1	0	1	0	1	1
+vir_Chr08_RagTag	26446128	C	CAA	26449868	run of one base, 9 to 12 bases	1	1	1	1	1	1	1	1
+vir_Chr08_RagTag	28530817	G	GAGA	28534863	other indel	0	0	0	0	1	1	1	1
+vir_Chr08_RagTag	37618142	A	AAG	37623422	other indel	0	0	1	1	1	1	1	1
+vir_Chr08_RagTag	42916456	A	AAG	42922414	other indel	0	1	1	1	1	1	1	1
+vir_Chr08_RagTag	50465400	C	CT	50472288	other indel	0	0	1	1	1	1	1	1
+vir_Chr08_RagTag	54278964	A	AAC	54286413	other indel	0	1	0	1	0	1	0	1
+vir_Chr09_RagTag	2995113	T	A	2995477	substitution	1	1	1	1	1	1	1	1
+vir_Chr09_RagTag	30304577	A	AAG	30308501	other indel	0	1	0	1	0	1	0	1
+vir_Chr10_RagTag	21868928	C	CT	21871867	run of one base, 9 to 12 bases	0	0	0	0	0	0	1	1
+vir_Chr10_RagTag	29409923	TG	T	29413718	run of one base, 13 bases	0	0	1	0	1	0	1	1
+vir_Chr10_RagTag	31773342	T	TG	31777428	run of one base, under 9 bases	1	0	1	0	1	0	1	1
+vir_Chr11_RagTag	10465657	TG	T	10467055	run of one base, 9 to 12 bases	0	0	0	0	1	0	1	1
+vir_Chr11_RagTag	24991201	A	AAG	24994501	other indel	0	1	1	1	1	1	1	1
+vir_Chr11_RagTag	27121927	T	TTC	27125457	other indel	0	0	0	1	0	1	1	1

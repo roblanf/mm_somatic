@@ -1,0 +1,41 @@
+kind	relative_depth	sites_that_pass_both_shares	changed	asked_of_merfin	kept_by_merfin	kept_pct_of_asked
+substitution	under 0.1	111	0	101	50	49.5
+substitution	0.1 to 0.25	42	0	42	30	71.4
+substitution	0.25 to 0.5	36	36	36	22	61.1
+substitution	0.5 to 2	135	135	132	120	90.9
+substitution	over 2	11	0	11	3	27.3
+run of one base, under 9 bases	under 0.1	7	0	6	5	83.3
+run of one base, under 9 bases	0.1 to 0.25	32	0	32	16	50.0
+run of one base, under 9 bases	0.25 to 0.5	154	154	149	77	51.7
+run of one base, under 9 bases	0.5 to 2	1528	1528	1520	1266	83.3
+run of one base, under 9 bases	over 2	0	0	0	0	
+run of one base, 9 to 12 bases	under 0.1	20	0	20	8	40.0
+run of one base, 9 to 12 bases	0.1 to 0.25	232	0	225	115	51.1
+run of one base, 9 to 12 bases	0.25 to 0.5	4959	4959	4894	3242	66.2
+run of one base, 9 to 12 bases	0.5 to 2	56089	56089	55757	45864	82.3
+run of one base, 9 to 12 bases	over 2	6	0	3	3	100.0
+run of one base, 13 bases	under 0.1	14	0	13	1	7.7
+run of one base, 13 bases	0.1 to 0.25	35	0	35	13	37.1
+run of one base, 13 bases	0.25 to 0.5	1178	1178	1172	632	53.9
+run of one base, 13 bases	0.5 to 2	6967	6967	6923	4073	58.8
+run of one base, 13 bases	over 2	2	0	0	0	
+run of one base, 14 to 19 bases	under 0.1	31	0	30	4	13.3
+run of one base, 14 to 19 bases	0.1 to 0.25	98	0	95	7	7.4
+run of one base, 14 to 19 bases	0.25 to 0.5	2312	2312	2297	256	11.1
+run of one base, 14 to 19 bases	0.5 to 2	5666	5666	5625	775	13.8
+run of one base, 14 to 19 bases	over 2	7	0	0	0	
+run of one base, 20 bases or more	under 0.1	6	0	6	1	16.7
+run of one base, 20 bases or more	0.1 to 0.25	18	0	18	0	0.0
+run of one base, 20 bases or more	0.25 to 0.5	71	71	71	1	1.4
+run of one base, 20 bases or more	0.5 to 2	11	11	10	0	0.0
+run of one base, 20 bases or more	over 2	0	0	0	0	
+other indel	under 0.1	9	0	5	3	60.0
+other indel	0.1 to 0.25	20	0	19	12	63.2
+other indel	0.25 to 0.5	77	77	77	36	46.8
+other indel	0.5 to 2	344	344	344	224	65.1
+other indel	over 2	0	0	0	0	
+all	under 0.1	198	0	181	72	39.8
+all	0.1 to 0.25	477	0	466	193	41.4
+all	0.25 to 0.5	8787	8787	8696	4266	49.1
+all	0.5 to 2	70740	70740	70311	52322	74.4
+all	over 2	26	0	14	6	42.9

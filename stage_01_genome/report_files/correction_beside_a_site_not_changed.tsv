@@ -1,0 +1,201 @@
+seq	pos	kind	type	length	distance	site_not_changed_pos	site_not_changed_kind	site_not_changed_type	site_not_changed_not_reference_pct	why_not_changed
+dec_Chr01_RagTag	4401761	other indel	insertion	2	1	4401762	substitution	substitution	80.0	not_reference under 90%
+dec_Chr01_RagTag	7829996	run of one base	insertion	1	16	7830012	run of one base	insertion	85.714	not_reference under 90%
+dec_Chr01_RagTag	8950851	run of one base	insertion	1	13	8950838	substitution	substitution	83.824	not_reference under 90%
+dec_Chr01_RagTag	22937909	other indel	insertion	1	6	22937915	other indel	insertion	86.127	not_reference under 90%
+dec_Chr01_RagTag	23497881	other indel	insertion	3	2	23497883	substitution	substitution	82.474	not_reference under 90%
+dec_Chr01_RagTag	28189606	run of one base	deletion	1	1	28189607	substitution	substitution	60.714	not_reference under 90%
+dec_Chr01_RagTag	28905126	run of one base	insertion	1	17	28905109	run of one base	insertion	84.211	not_reference under 90%
+dec_Chr01_RagTag	29764911	substitution	substitution	0	2	29764909	substitution	substitution	82.716	not_reference under 90%
+dec_Chr01_RagTag	31811821	run of one base	insertion	1	16	31811837	run of one base	deletion	51.515	not_reference under 90%
+dec_Chr01_RagTag	42686435	run of one base	insertion	1	13	42686422	run of one base	insertion	87.097	not_reference under 90%
+dec_Chr02_RagTag	2486740	other indel	deletion	1	1	2486741	substitution	substitution	61.538	not_reference under 90%
+dec_Chr02_RagTag	5420139	other indel	insertion	1	3	5420142	run of one base	insertion	89.167	not_reference under 90%
+dec_Chr02_RagTag	9445388	substitution	substitution	0	4	9445392	substitution	substitution	82.906	not_reference under 90%
+dec_Chr02_RagTag	11638650	run of one base	insertion	1	12	11638662	short repeat	deletion	69.784	not_reference under 90%
+dec_Chr02_RagTag	12278297	other indel	deletion	1	8	12278289	other indel	deletion	70.175	not_reference under 90%
+dec_Chr02_RagTag	12928364	other indel	insertion	2	1	12928365	substitution	substitution	74.49	not_reference under 90%
+dec_Chr02_RagTag	37796935	other indel	insertion	2	1	37796936	substitution	substitution	84.127	not_reference under 90%
+dec_Chr02_RagTag	38850104	other indel	insertion	2	1	38850105	substitution	substitution	81.159	not_reference under 90%
+dec_Chr02_RagTag	43741065	other indel	deletion	1	4	43741061	other indel	deletion	60.494	not_reference under 90%
+dec_Chr02_RagTag	48722870	run of one base	insertion	7	12	48722882	substitution	substitution	52.308	not_reference under 90%
+dec_Chr02_RagTag	50756664	other indel	insertion	2	1	50756665	substitution	substitution	84.615	not_reference under 90%
+dec_Chr02_RagTag	53281198	other indel	insertion	6	3	53281201	substitution	substitution	91.379	relative depth under 0.25
+dec_Chr03_RagTag	1185191	other indel	deletion	3	2	1185193	other indel	deletion	100.0	relative depth under 0.25
+dec_Chr03_RagTag	2558887	run of one base	insertion	1	16	2558871	run of one base	insertion	86.014	not_reference under 90%
+dec_Chr03_RagTag	5985547	other indel	insertion	2	1	5985548	substitution	substitution	75.581	not_reference under 90%
+dec_Chr03_RagTag	12877129	run of one base	insertion	1	16	12877113	substitution	substitution	75.141	not_reference under 90%
+dec_Chr03_RagTag	17266627	run of one base	insertion	1	20	17266647	run of one base	insertion	68.0	not_reference under 90%
+dec_Chr03_RagTag	24244316	run of one base	insertion	2	19	24244335	run of one base	deletion	51.111	not_reference under 90%
+dec_Chr03_RagTag	26837717	other indel	insertion	2	1	26837718	substitution	substitution	76.884	not_reference under 90%
+dec_Chr03_RagTag	27082323	run of one base	insertion	1	18	27082305	substitution	substitution	74.684	not_reference under 90%
+dec_Chr03_RagTag	28575471	run of one base	insertion	1	20	28575491	substitution	substitution	75.0	not_reference under 90%
+dec_Chr03_RagTag	40570898	run of one base	insertion	1	19	40570917	run of one base	insertion	81.132	not_reference under 90%
+dec_Chr03_RagTag	54272406	other indel	deletion	1	4	54272402	other indel	deletion	60.0	not_reference under 90%
+dec_Chr03_RagTag	56058983	other indel	deletion	1	1	56058984	substitution	substitution	50.0	not_reference under 90%
+dec_Chr04_RagTag	1612755	other indel	insertion	2	1	1612756	substitution	substitution	80.952	not_reference under 90%
+dec_Chr04_RagTag	1626427	other indel	insertion	2	1	1626428	substitution	substitution	71.978	not_reference under 90%
+dec_Chr04_RagTag	7150843	run of one base	insertion	2	18	7150861	run of one base	insertion	77.632	not_reference under 90%
+dec_Chr04_RagTag	11481693	run of one base	insertion	1	12	11481705	run of one base	insertion	89.744	not_reference under 90%
+dec_Chr04_RagTag	20600969	other indel	insertion	2	1	20600970	substitution	substitution	76.19	not_reference under 90%
+dec_Chr04_RagTag	24269190	other indel	insertion	4	2	24269192	substitution	substitution	86.842	not_reference under 90%
+dec_Chr04_RagTag	35912779	other indel	insertion	2	1	35912780	substitution	substitution	80.519	not_reference under 90%
+dec_Chr05_RagTag	1509160	other indel	insertion	1	3	1509163	substitution	substitution	82.727	not_reference under 90%
+dec_Chr05_RagTag	8227940	run of one base	insertion	1	19	8227921	run of one base	insertion	88.636	not_reference under 90%
+dec_Chr05_RagTag	11675477	run of one base	insertion	1	19	11675496	short repeat	insertion	62.025	not_reference under 90%
+dec_Chr05_RagTag	15255055	other indel	insertion	2	1	15255056	substitution	substitution	87.568	not_reference under 90%
+dec_Chr05_RagTag	17888000	run of one base	insertion	2	18	17887982	run of one base	insertion	78.295	not_reference under 90%
+dec_Chr05_RagTag	18102906	other indel	insertion	2	2	18102908	substitution	substitution	86.076	not_reference under 90%
+dec_Chr05_RagTag	35729625	run of one base	insertion	2	19	35729606	run of one base	insertion	86.928	not_reference under 90%
+dec_Chr05_RagTag	40280777	other indel	insertion	2	2	40280779	substitution	substitution	73.158	not_reference under 90%
+dec_Chr05_RagTag	52566782	other indel	deletion	1	1	52566783	substitution	substitution	54.545	not_reference under 90%
+dec_Chr05_RagTag	54949486	run of one base	insertion	2	16	54949470	run of one base	insertion	52.096	not_reference under 90%
+dec_Chr05_RagTag	55807377	substitution	substitution	0	17	55807394	other indel	insertion	86.614	not_reference under 90%
+dec_Chr05_RagTag	55807381	other indel	deletion	1	13	55807394	other indel	insertion	86.614	not_reference under 90%
+dec_Chr05_RagTag	55807395	substitution	substitution	0	1	55807394	other indel	insertion	86.614	not_reference under 90%
+dec_Chr05_RagTag	55979589	other indel	deletion	1	1	55979590	substitution	substitution	50.0	not_reference under 90%
+dec_Chr05_RagTag	55983709	other indel	insertion	2	1	55983710	substitution	substitution	76.41	not_reference under 90%
+dec_Chr06_RagTag	10910911	run of one base	insertion	3	14	10910925	run of one base	deletion	78.571	not_reference under 90%
+dec_Chr06_RagTag	13896582	substitution	substitution	0	9	13896591	other indel	deletion	62.319	not_reference under 90%
+dec_Chr06_RagTag	14765027	substitution	substitution	0	5	14765022	short repeat	deletion	100.0	kind is not changed
+dec_Chr06_RagTag	14765381	substitution	substitution	0	10	14765371	other indel	insertion	100.0	relative depth under 0.25
+dec_Chr06_RagTag	14765396	other indel	deletion	1	1	14765397	substitution	substitution	62.5	not_reference under 90%
+dec_Chr06_RagTag	18410723	other indel	insertion	2	1	18410724	substitution	substitution	80.357	not_reference under 90%
+dec_Chr06_RagTag	18538983	other indel	insertion	2	4	18538987	substitution	substitution	67.683	not_reference under 90%
+dec_Chr06_RagTag	19477266	other indel	insertion	3	1	19477265	substitution	substitution	66.667	not_reference under 90%
+dec_Chr06_RagTag	31077368	run of one base	insertion	2	19	31077349	run of one base	insertion	80.992	not_reference under 90%
+dec_Chr06_RagTag	35868002	run of one base	insertion	1	13	35868015	run of one base	insertion	78.571	not_reference under 90%
+dec_Chr06_RagTag	39441243	substitution	substitution	0	3	39441246	other indel	deletion	86.667	not_reference under 90%
+dec_Chr06_RagTag	39441244	substitution	substitution	0	2	39441246	other indel	deletion	86.667	not_reference under 90%
+dec_Chr06_RagTag	49658670	substitution	substitution	0	1	49658669	other indel	insertion	84.848	not_reference under 90%
+dec_Chr06_RagTag	52231915	other indel	insertion	2	1	52231916	substitution	substitution	78.365	not_reference under 90%
+dec_Chr06_RagTag	53579834	run of one base	insertion	1	19	53579815	run of one base	insertion	87.5	not_reference under 90%
+dec_Chr07_RagTag	10266889	other indel	deletion	1	1	10266890	substitution	substitution	77.778	not_reference under 90%
+dec_Chr07_RagTag	11164254	other indel	insertion	2	2	11164256	substitution	substitution	67.857	not_reference under 90%
+dec_Chr07_RagTag	18678036	run of one base	insertion	3	15	18678051	run of one base	insertion	72.857	not_reference under 90%
+dec_Chr07_RagTag	32366968	other indel	insertion	2	1	32366969	substitution	substitution	75.843	not_reference under 90%
+dec_Chr08_RagTag	28734855	run of one base	insertion	1	14	28734841	run of one base	insertion	86.26	not_reference under 90%
+dec_Chr08_RagTag	31399006	other indel	deletion	1	1	31399007	substitution	substitution	58.333	not_reference under 90%
+dec_Chr08_RagTag	31801057	other indel	insertion	2	1	31801058	substitution	substitution	76.048	not_reference under 90%
+dec_Chr08_RagTag	63766611	other indel	insertion	2	1	63766612	substitution	substitution	79.812	not_reference under 90%
+dec_Chr09_RagTag	5685097	other indel	deletion	1	1	5685098	substitution	substitution	100.0	relative depth under 0.25
+dec_Chr09_RagTag	6432206	substitution	substitution	0	12	6432194	run of one base	insertion	87.5	not_reference under 90%
+dec_Chr09_RagTag	15229766	other indel	deletion	1	1	15229767	substitution	substitution	58.333	not_reference under 90%
+dec_Chr09_RagTag	23351871	run of one base	insertion	1	20	23351891	run of one base	insertion	85.542	not_reference under 90%
+dec_Chr09_RagTag	24393427	run of one base	insertion	1	10	24393417	other indel	insertion	89.516	not_reference under 90%
+dec_Chr09_RagTag	32381094	other indel	insertion	3	6	32381100	substitution	substitution	74.627	not_reference under 90%
+dec_Chr09_RagTag	34238337	substitution	substitution	0	1	34238336	other indel	insertion	68.571	not_reference under 90%
+dec_Chr09_RagTag	37740475	run of one base	insertion	1	16	37740491	run of one base	insertion	69.167	not_reference under 90%
+dec_Chr09_RagTag	39372337	other indel	insertion	3	2	39372335	substitution	substitution	86.598	not_reference under 90%
+dec_Chr09_RagTag	39818610	substitution	substitution	0	1	39818609	substitution	substitution	85.714	not_reference under 90%
+dec_Chr10_RagTag	14063333	run of one base	insertion	3	11	14063344	substitution	substitution	73.571	not_reference under 90%
+dec_Chr10_RagTag	18244215	run of one base	insertion	2	17	18244232	run of one base	insertion	87.5	not_reference under 90%
+dec_Chr10_RagTag	18750364	other indel	deletion	1	8	18750356	other indel	deletion	67.123	not_reference under 90%
+dec_Chr10_RagTag	28920405	run of one base	insertion	2	19	28920386	run of one base	insertion	69.444	not_reference under 90%
+dec_Chr10_RagTag	29370010	run of one base	insertion	1	18	29369992	run of one base	insertion	86.932	not_reference under 90%
+dec_Chr10_RagTag	34897149	other indel	insertion	2	1	34897150	substitution	substitution	73.077	not_reference under 90%
+dec_Chr11_RagTag	17026771	run of one base	insertion	1	19	17026752	run of one base	insertion	88.05	not_reference under 90%
+dec_Chr11_RagTag	19729944	other indel	insertion	2	1	19729945	substitution	substitution	79.775	not_reference under 90%
+dec_Chr11_RagTag	31325397	other indel	insertion	2	1	31325398	substitution	substitution	74.569	not_reference under 90%
+dec_Chr11_RagTag	34687230	run of one base	deletion	1	1	34687231	substitution	substitution	53.704	not_reference under 90%
+dec_Chr11_RagTag	38915230	other indel	insertion	2	1	38915231	substitution	substitution	82.386	not_reference under 90%
+vir_Chr01_RagTag	8081214	run of one base	insertion	1	14	8081200	run of one base	insertion	50.237	not_reference under 90%
+vir_Chr01_RagTag	8087492	other indel	insertion	2	1	8087493	substitution	substitution	82.422	not_reference under 90%
+vir_Chr01_RagTag	9272117	substitution	substitution	0	2	9272115	other indel	insertion	58.209	not_reference under 90%
+vir_Chr01_RagTag	10573885	other indel	insertion	2	1	10573886	substitution	substitution	72.269	not_reference under 90%
+vir_Chr01_RagTag	13081195	other indel	insertion	2	1	13081196	substitution	substitution	74.419	not_reference under 90%
+vir_Chr01_RagTag	15236309	other indel	insertion	2	1	15236310	substitution	substitution	79.67	not_reference under 90%
+vir_Chr01_RagTag	17871518	substitution	substitution	0	1	17871519	substitution	substitution	88.732	not_reference under 90%
+vir_Chr01_RagTag	21433232	other indel	insertion	3	2	21433230	substitution	substitution	66.4	not_reference under 90%
+vir_Chr01_RagTag	23122282	other indel	insertion	2	1	23122283	substitution	substitution	83.193	not_reference under 90%
+vir_Chr01_RagTag	23901139	other indel	insertion	3	6	23901133	substitution	substitution	69.613	not_reference under 90%
+vir_Chr01_RagTag	26978172	run of one base	insertion	6	2	26978170	other indel	insertion	56.818	not_reference under 90%
+vir_Chr02_RagTag	1005370	other indel	insertion	3	2	1005372	substitution	substitution	81.657	not_reference under 90%
+vir_Chr02_RagTag	1606053	run of one base	insertion	1	12	1606065	substitution	substitution	73.43	not_reference under 90%
+vir_Chr02_RagTag	11249169	run of one base	insertion	1	18	11249151	run of one base	insertion	85.811	not_reference under 90%
+vir_Chr02_RagTag	12890947	other indel	insertion	3	2	12890949	substitution	substitution	85.644	not_reference under 90%
+vir_Chr02_RagTag	30046491	run of one base	insertion	3	18	30046509	run of one base	insertion	61.856	not_reference under 90%
+vir_Chr02_RagTag	41006697	run of one base	insertion	1	18	41006715	run of one base	insertion	89.017	not_reference under 90%
+vir_Chr02_RagTag	44644101	other indel	insertion	2	1	44644102	substitution	substitution	85.156	not_reference under 90%
+vir_Chr02_RagTag	48674989	other indel	insertion	3	1	48674990	substitution	substitution	84.783	not_reference under 90%
+vir_Chr03_RagTag	8512843	other indel	deletion	1	4	8512839	other indel	deletion	66.0	not_reference under 90%
+vir_Chr03_RagTag	18419260	other indel	insertion	2	1	18419261	substitution	substitution	76.923	not_reference under 90%
+vir_Chr03_RagTag	22268988	run of one base	insertion	1	17	22269005	run of one base	insertion	68.571	not_reference under 90%
+vir_Chr03_RagTag	23709939	run of one base	insertion	1	14	23709925	run of one base	insertion	86.897	not_reference under 90%
+vir_Chr03_RagTag	24708285	other indel	insertion	2	1	24708286	substitution	substitution	78.082	not_reference under 90%
+vir_Chr03_RagTag	34833605	other indel	deletion	3	13	34833618	short repeat	insertion	97.674	kind is not changed
+vir_Chr03_RagTag	36435022	other indel	insertion	3	2	36435024	substitution	substitution	84.184	not_reference under 90%
+vir_Chr03_RagTag	38110992	other indel	deletion	1	1	38110993	substitution	substitution	62.5	not_reference under 90%
+vir_Chr03_RagTag	47720904	other indel	insertion	2	1	47720905	substitution	substitution	76.129	not_reference under 90%
+vir_Chr03_RagTag	55944218	other indel	insertion	2	1	55944219	substitution	substitution	74.658	not_reference under 90%
+vir_Chr04_RagTag	9115346	other indel	insertion	2	1	9115347	substitution	substitution	76.871	not_reference under 90%
+vir_Chr04_RagTag	11014513	other indel	deletion	1	1	11014514	substitution	substitution	69.231	not_reference under 90%
+vir_Chr04_RagTag	14260015	run of one base	insertion	2	15	14260030	run of one base	deletion	81.879	not_reference under 90%
+vir_Chr04_RagTag	14997958	run of one base	insertion	3	13	14997971	run of one base	insertion	82.857	not_reference under 90%
+vir_Chr04_RagTag	16129138	other indel	insertion	2	1	16129139	substitution	substitution	83.938	not_reference under 90%
+vir_Chr04_RagTag	22834416	run of one base	insertion	1	16	22834432	run of one base	insertion	83.696	not_reference under 90%
+vir_Chr04_RagTag	23844870	other indel	deletion	1	6	23844864	other indel	deletion	84.615	not_reference under 90%
+vir_Chr04_RagTag	31355212	run of one base	insertion	2	20	31355232	run of one base	insertion	86.131	not_reference under 90%
+vir_Chr04_RagTag	31523593	other indel	deletion	1	1	31523594	substitution	substitution	62.5	not_reference under 90%
+vir_Chr04_RagTag	34168438	run of one base	insertion	2	14	34168452	run of one base	insertion	71.014	not_reference under 90%
+vir_Chr05_RagTag	5407640	run of one base	insertion	1	15	5407655	run of one base	insertion	76.042	not_reference under 90%
+vir_Chr05_RagTag	6887498	run of one base	deletion	2	9	6887507	other indel	deletion	73.394	not_reference under 90%
+vir_Chr05_RagTag	17346572	run of one base	insertion	1	19	17346591	run of one base	insertion	85.507	not_reference under 90%
+vir_Chr05_RagTag	17946005	run of one base	insertion	1	16	17945989	run of one base	insertion	88.489	not_reference under 90%
+vir_Chr05_RagTag	20057301	other indel	insertion	2	2	20057303	substitution	substitution	77.828	not_reference under 90%
+vir_Chr05_RagTag	25694547	other indel	deletion	1	4	25694543	other indel	deletion	54.386	not_reference under 90%
+vir_Chr05_RagTag	28094575	other indel	insertion	2	1	28094576	substitution	substitution	79.487	not_reference under 90%
+vir_Chr05_RagTag	45333673	run of one base	insertion	1	13	45333660	run of one base	insertion	77.957	not_reference under 90%
+vir_Chr05_RagTag	49320146	other indel	insertion	2	1	49320147	substitution	substitution	73.62	not_reference under 90%
+vir_Chr05_RagTag	50351261	run of one base	insertion	1	10	50351271	substitution	substitution	72.0	not_reference under 90%
+vir_Chr05_RagTag	51837970	run of one base	insertion	6	0	51837970	substitution	substitution	50.42	not_reference under 90%
+vir_Chr05_RagTag	53937994	run of one base	insertion	6	11	53938005	substitution	substitution	52.632	not_reference under 90%
+vir_Chr06_RagTag	1547310	other indel	insertion	2	1	1547311	substitution	substitution	75.316	not_reference under 90%
+vir_Chr06_RagTag	3712860	run of one base	insertion	3	0	3712860	substitution	substitution	52.439	not_reference under 90%
+vir_Chr06_RagTag	19198336	other indel	insertion	2	1	19198337	substitution	substitution	80.247	not_reference under 90%
+vir_Chr06_RagTag	20320017	run of one base	insertion	1	16	20320033	run of one base	insertion	84.397	not_reference under 90%
+vir_Chr06_RagTag	23490582	other indel	insertion	2	2	23490584	substitution	substitution	75.41	not_reference under 90%
+vir_Chr06_RagTag	28912486	other indel	insertion	2	1	28912487	substitution	substitution	77.439	not_reference under 90%
+vir_Chr06_RagTag	36585118	other indel	insertion	2	1	36585119	substitution	substitution	80.526	not_reference under 90%
+vir_Chr06_RagTag	40856781	run of one base	insertion	1	18	40856799	run of one base	insertion	86.726	not_reference under 90%
+vir_Chr07_RagTag	1739352	other indel	deletion	1	10	1739342	other indel	deletion	64.935	not_reference under 90%
+vir_Chr07_RagTag	5613793	run of one base	insertion	1	20	5613813	run of one base	insertion	74.046	not_reference under 90%
+vir_Chr07_RagTag	6834712	run of one base	insertion	1	17	6834729	run of one base	insertion	86.486	not_reference under 90%
+vir_Chr07_RagTag	7702430	other indel	deletion	1	1	7702431	substitution	substitution	62.5	not_reference under 90%
+vir_Chr07_RagTag	14908649	run of one base	insertion	3	20	14908669	run of one base	insertion	76.636	not_reference under 90%
+vir_Chr07_RagTag	17922156	run of one base	insertion	1	12	17922168	substitution	substitution	82.443	not_reference under 90%
+vir_Chr07_RagTag	20120909	other indel	insertion	2	5	20120914	substitution	substitution	76.263	not_reference under 90%
+vir_Chr07_RagTag	21897864	run of one base	insertion	1	18	21897846	short repeat	insertion	97.037	kind is not changed
+vir_Chr07_RagTag	29350291	run of one base	insertion	2	20	29350271	run of one base	insertion	87.5	not_reference under 90%
+vir_Chr07_RagTag	29626083	other indel	insertion	2	1	29626084	substitution	substitution	78.505	not_reference under 90%
+vir_Chr08_RagTag	2046009	other indel	deletion	1	1	2046010	substitution	substitution	54.545	not_reference under 90%
+vir_Chr08_RagTag	8799958	other indel	insertion	3	2	8799960	substitution	substitution	84.416	not_reference under 90%
+vir_Chr08_RagTag	11673742	other indel	insertion	4	1	11673743	substitution	substitution	83.206	not_reference under 90%
+vir_Chr08_RagTag	22339205	other indel	insertion	2	1	22339206	substitution	substitution	72.642	not_reference under 90%
+vir_Chr08_RagTag	26446128	run of one base	insertion	2	15	26446113	run of one base	insertion	88.235	not_reference under 90%
+vir_Chr08_RagTag	28530817	other indel	insertion	3	2	28530815	substitution	substitution	80.423	not_reference under 90%
+vir_Chr08_RagTag	37618142	other indel	insertion	2	1	37618143	substitution	substitution	74.026	not_reference under 90%
+vir_Chr08_RagTag	39909062	run of one base	insertion	1	19	39909081	short repeat	insertion	75.573	not_reference under 90%
+vir_Chr08_RagTag	42916456	other indel	insertion	2	1	42916457	substitution	substitution	78.09	not_reference under 90%
+vir_Chr08_RagTag	50465400	other indel	insertion	1	4	50465404	other indel	insertion	73.006	not_reference under 90%
+vir_Chr08_RagTag	53690478	other indel	deletion	1	1	53690479	substitution	substitution	50.0	not_reference under 90%
+vir_Chr08_RagTag	54278964	other indel	insertion	2	3	54278967	substitution	substitution	67.464	not_reference under 90%
+vir_Chr08_RagTag	57932949	run of one base	insertion	3	16	57932965	short repeat	insertion	78.512	not_reference under 90%
+vir_Chr08_RagTag	58243331	other indel	insertion	4	2	58243333	substitution	substitution	73.125	not_reference under 90%
+vir_Chr08_RagTag	60334800	other indel	insertion	2	1	60334801	substitution	substitution	89.109	not_reference under 90%
+vir_Chr09_RagTag	2995113	substitution	substitution	0	2	2995111	other indel	insertion	63.78	not_reference under 90%
+vir_Chr09_RagTag	9108795	other indel	insertion	3	1	9108796	substitution	substitution	59.494	not_reference under 90%
+vir_Chr09_RagTag	10311574	other indel	deletion	1	1	10311575	substitution	substitution	84.615	not_reference under 90%
+vir_Chr09_RagTag	14199431	other indel	insertion	2	1	14199432	substitution	substitution	80.46	not_reference under 90%
+vir_Chr09_RagTag	20226468	substitution	substitution	0	1	20226467	other indel	insertion	85.714	not_reference under 90%
+vir_Chr09_RagTag	30304577	other indel	insertion	2	1	30304578	substitution	substitution	75.0	not_reference under 90%
+vir_Chr10_RagTag	1798316	other indel	insertion	2	1	1798317	substitution	substitution	81.921	not_reference under 90%
+vir_Chr10_RagTag	6082422	other indel	insertion	2	1	6082423	substitution	substitution	76.506	not_reference under 90%
+vir_Chr10_RagTag	14423236	run of one base	insertion	1	18	14423218	run of one base	insertion	86.567	not_reference under 90%
+vir_Chr10_RagTag	32826523	other indel	insertion	2	1	32826524	substitution	substitution	88.789	not_reference under 90%
+vir_Chr11_RagTag	3307909	run of one base	deletion	1	1	3307910	substitution	substitution	55.319	not_reference under 90%
+vir_Chr11_RagTag	5710039	run of one base	insertion	1	17	5710022	run of one base	insertion	84.677	not_reference under 90%
+vir_Chr11_RagTag	14142976	run of one base	insertion	1	13	14142989	run of one base	insertion	74.566	not_reference under 90%
+vir_Chr11_RagTag	22751425	other indel	deletion	1	1	22751426	substitution	substitution	60.0	not_reference under 90%
+vir_Chr11_RagTag	24991201	other indel	insertion	2	1	24991202	substitution	substitution	76.19	not_reference under 90%
+vir_Chr11_RagTag	27121927	other indel	insertion	2	1	27121928	substitution	substitution	73.292	not_reference under 90%
