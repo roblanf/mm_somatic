@@ -1,0 +1,90 @@
+The checks of the mapping, round3 against round2
+============================================================
+
+stays: rows before 16, after 16; in both 16; only before 0; only after 0   (rows matched on: mask, rule)
+   masked_stretch: differs in 13 rows, e.g. mask=M01, rule=M2: dec_Chr01_RagTag:29852819-29900735 -> dec_Chr01_RagTag:29856490-29904406
+   stays: differs in 16 rows, e.g. mask=M01, rule=M2: dec_Chr01_RagTag:29945650-29993570 -> dec_Chr01_RagTag:29949321-29997247
+   before_relative_depth: empty in one round and not in the other in 16 rows
+   before_relative_depth_mapq30: empty in one round and not in the other in 16 rows
+   lowest_branch: differs in 4 rows, e.g. mask=M03, rule=M1: B 1.32 -> B 1.30
+   highest_branch: differs in 2 rows, e.g. mask=M03, rule=M1: O 1.57 -> O 1.53
+   lowest_branch_mapq30: differs in 1 rows, e.g. mask=M01, rule=M2: P 0.50 -> S 0.50
+   numeric columns that changed (largest change; rows changed; where; before -> after):
+     stays_length_bp                             328       13   mask=M06, rule=M2: 2520587 -> 2520915
+     relative_depth                            0.032        5   mask=M03, rule=M1: 1.43 -> 1.398
+     mapq30_share                              0.014        4   mask=M03, rule=M1: 0.644 -> 0.658
+     relative_depth_mapq30                     0.009        4   mask=M01, rule=M2: 0.514 -> 0.523
+
+stays_by_branch: rows before 256, after 256; in both 256; only before 0; only after 0   (rows matched on: mask, branch)
+   stays: differs in 256 rows, e.g. mask=M01, branch=A: dec_Chr01_RagTag:29945650-29993570 -> dec_Chr01_RagTag:29949321-29997247
+   numeric columns that changed (largest change; rows changed; where; before -> after):
+     relative_depth                            0.037      130   mask=M03, branch=J: 1.464 -> 1.427
+     relative_depth_mapq30                     0.014       99   mask=M01, branch=K: 0.497 -> 0.511
+
+leaf_check: rows before 48, after 48; in both 48; only before 0; only after 0   (rows matched on: library, branch)
+   at: differs in 9 rows, e.g. library=MMAB, branch=A: dec_Chr02_RagTag:20,800,000-21,100,000 -> dec_Chr07_RagTag:12,400,000-12,600,000
+   differs_at: differs in 2 rows, e.g. library=MMBC, branch=B: dec_Chr02_RagTag:20,800,000-21,100,000 (0.93 against 0.61) dec_Chr05_RagTag:33,500,000-33,700,000 (0.49 against 1.03) vir_Chr02_RagTag:16,900,000-17,300,000 (1.60 against 0.69) vir_Chr02_RagTag:18,400,000-18,600,000 (1.51 against 0.70) vir_Chr06_RagTag:21,900,000-22,100,000 (1.35 against 1.08) -> dec_Chr02_RagTag:20,800,000-21,100,000 (0.93 against 0.61) dec_Chr05_RagTag:33,500,000-33,700,000 (0.49 against 1.03) vir_Chr02_RagTag:16,900,000-17,300,000 (1.60 against 0.69) vir_Chr02_RagTag:18,400,000-18,600,000 (1.52 against 0.70) vir_Chr06_RagTag:21,900,000-22,100,000 (1.35 against 1.08)
+   numeric columns that changed (largest change; rows changed; where; before -> after):
+     largest_difference                        0.024       42   library=MMPA, branch=P: 0.048 -> 0.072
+
+depth_by_sequence: rows before 92,061, after 92,061; in both 92,061; only before 0; only after 0   (rows matched on: seq)
+   lowest_ratio_to_others: differs in 90 rows, e.g. seq=dec_Chr02_RagTag: B 0.983 -> B 0.984
+   highest_ratio_to_others: differs in 15628 rows, e.g. seq=dec_Chr07_RagTag: L 1.019 -> L 1.020
+   numeric columns that changed (largest change; rows changed; where; before -> after):
+     length_bp                                  8382       28   seq=vir_Chr08_RagTag: 61689065 -> 61697447
+     not_n_bp                                   8382       28   seq=vir_Chr08_RagTag: 61689065 -> 61697447
+     T                                         0.353    1,209   seq=phix_NC_001422.1: 1018.47 -> 1018.117
+     K                                         0.352    1,525   seq=phix_NC_001422.1: 1078.279 -> 1077.927
+     pooled_mapq30                             0.258      121   seq=pltd_ctg000001c: 156.663 -> 156.921
+     S                                         0.257    1,081   seq=phix_NC_001422.1: 995.83 -> 995.573
+     R                                         0.252    3,510   seq=phix_NC_001422.1: 503.266 -> 503.014
+     P                                         0.199      118   seq=pltd_ctg000001c: 253.961 -> 254.16
+     A                                         0.175      758   seq=phix_NC_001422.1: 507.373 -> 507.198
+     E                                         0.165       53   seq=pltd_ctg000001c: 420.83 -> 420.995
+     H                                         0.161      293   seq=phix_NC_001422.1: 516.939 -> 516.778
+     L                                         0.157      147   seq=pltd_ctg000001c: 322.696 -> 322.853
+     N                                          0.15       59   seq=pltd_ctg000001c: 360.86 -> 361.01
+     G                                          0.14       95   seq=phix_NC_001422.1: 968.652 -> 968.512
+     J                                          0.14    1,539   seq=phix_NC_001422.1: 537.174 -> 537.034
+     B                                         0.121       41   seq=pltd_ctg000001c: 331.382 -> 331.503
+     O                                         0.118       97   seq=phix_NC_001422.1: 880.201 -> 880.083
+     D                                         0.086      144   seq=phix_NC_001422.1: 505.4 -> 505.314
+     pooled                                    0.082      198   seq=pltd_ctg000001c: 248.504 -> 248.586
+     Q                                         0.063    1,169   seq=pltd_ctg000001c: 208.459 -> 208.522
+
+libraries: rows before 48, after 48; in both 48; only before 0; only after 0   (rows matched on: library, branch)
+   numeric columns that changed (largest change; rows changed; where; before -> after):
+     phix_relative_depth                        1.09       36   library=MMLA, branch=L: 1066.24 -> 1065.15
+     pltd_relative_depth                        0.39       47   library=MMBC, branch=B: 525.82 -> 526.21
+     library_size_millions                       0.2       13   library=MMSC, branch=S: 405.4 -> 405.6
+     insert_mean                                 0.1       19   library=MMAC, branch=A: 348.2 -> 348.3
+     insert_sd                                   0.1        5   library=MMAC, branch=A: 83.7 -> 83.8
+     mito_relative_depth                        0.04       29   library=MMLA, branch=L: 42.76 -> 42.72
+     mapq_below_30_pct                         0.029       48   library=MMEB, branch=E: 9.541 -> 9.512
+     single_copy_depth                          0.01        8   library=MMBB, branch=B: 6.31 -> 6.32
+     single_copy_depth_mapq30                   0.01        8   library=MMQA, branch=Q: 4.89 -> 4.9
+     dec_depth                                  0.01       10   library=MMAA, branch=A: 5.69 -> 5.68
+     vir_depth                                  0.01        4   library=MMAC, branch=A: 6.07 -> 6.06
+     una_relative_depth                         0.01        5   library=MMOC, branch=O: 2.49 -> 2.48
+     mapq0_pct                                 0.007       48   library=MMRA, branch=R: 5.998 -> 5.991
+     mismatch_pct                              0.007       48   library=MMDA, branch=D: 0.3367 -> 0.3297
+     dec_chromosomes_reads_pct                0.0034       48   library=MMEA, branch=E: 47.0394 -> 47.036
+     pltd_reads_pct                           0.0031       48   library=MMEC, branch=E: 6.2713 -> 6.2744
+     properly_paired_pct                       0.003       48   library=MMBA, branch=B: 98.872 -> 98.875
+     supplementary_per_100                     0.003       48   library=MMBA, branch=B: 0.251 -> 0.248
+     haplotype_ratio                          0.0017       41   library=MMTB, branch=T: 1.0035 -> 1.0052
+     mapq30_depth_share                       0.0013       45   library=MMPB, branch=P: 0.9508 -> 0.9521
+     mapped_pct                                0.001       31   library=MMAB, branch=A: 99.701 -> 99.702
+     duplicate_pct                             0.001       13   library=MMAB, branch=A: 3.348 -> 3.349
+     unmapped_pct                              0.001       31   library=MMQC, branch=Q: 1.082 -> 1.081
+     mate_unmapped_pct                         0.001       37   library=MMAA, branch=A: 0.306 -> 0.305
+     mate_elsewhere_pct                        0.001       24   library=MMAB, branch=A: 0.196 -> 0.195
+     vir_chromosomes_reads_pct                 0.001       44   library=MMKA, branch=K: 46.1073 -> 46.1083
+     dec_unplaced_reads_pct                   0.0007       48   library=MMQB, branch=Q: 0.7897 -> 0.7904
+     una_reads_pct                            0.0002       21   library=MMSA, branch=S: 0.1313 -> 0.1315
+     mito_reads_pct                           0.0002       18   library=MMHC, branch=H: 1.0017 -> 1.0019
+     umr_reads_pct                            0.0001       31   library=MMQB, branch=Q: 2.3631 -> 2.363
+     vir_unplaced_reads_pct                   0.0001        9   library=MMDB, branch=D: 0.0043 -> 0.0044
+     optical_duplicate_pct                    0.0001        4   library=MMEC, branch=E: 0.0125 -> 0.0126
+     phix_reads_pct                           0.0001        4   library=MMJB, branch=J: 0.2503 -> 0.2504
+

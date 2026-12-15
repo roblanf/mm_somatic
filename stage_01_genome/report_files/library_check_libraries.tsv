@@ -1,0 +1,49 @@
+library	branch	used	own_groups	own_reads	own_reads_with_alternative	own_alternative_pct	highest_other_group	other_reads	other_reads_with_alternative	other_alternative_pct	listed_for
+MMAA	A	yes	A AD	1292	1286	99.54	P	445	1	0.22	
+MMAB	A	yes	A AD	1220	1217	99.75	NO	777	2	0.26	
+MMAC	A	yes	A AD	1368	1366	99.85	NO	899	1	0.11	
+MMBA	B	yes	B	849	845	99.53	KQ	886	1	0.11	
+MMBB	B	yes	B	1008	1002	99.40	P	497	1	0.20	
+MMBC	B	no	B	819	0	0.00	LR	862	861	99.88	lacks the type of its own group B: 819 of 819 reads (100.0%); has the type of LR: 861 of 862 reads (99.9%)
+MMDA	D	yes	D AD	1381	1380	99.93	KQ	942	1	0.11	
+MMDB	D	yes	D AD	1383	1378	99.64	GP	426	1	0.23	
+MMDC	D	yes	D AD	1152	1150	99.83	ST	799	0	0.00	
+MMEA	E	yes	E	1022	1019	99.71	LR	953	2	0.21	
+MMEB	E	yes	E	802	800	99.75	O	747	2	0.27	
+MMEC	E	yes	E	744	742	99.73	GP	383	1	0.26	
+MMGA	G	yes	G GP	593	536	90.39	NO	628	62	9.87	lacks the type of its own group G: 28 of 258 reads (10.9%); has the type of O: 45 of 603 reads (7.5%); lacks the type of its own group GP: 29 of 335 reads (8.7%); has the type of NO: 62 of 628 reads (9.9%)
+MMGB	G	yes	G GP	745	745	100.00	LR	819	2	0.24	
+MMGC	G	yes	G GP	636	632	99.37	O	675	2	0.30	
+MMHA	H	yes	H	1064	1058	99.44	A	488	1	0.20	
+MMHB	H	yes	H	761	758	99.61	P	370	1	0.27	
+MMHC	H	yes	H	661	656	99.24	D	330	1	0.30	
+MMJA	J	yes	J	758	749	98.81	ST	773	0	0.00	
+MMJB	J	yes	J	699	688	98.43	E	687	1	0.15	
+MMJC	J	yes	J	844	836	99.05	LR	794	2	0.25	
+MMKA	K	yes	KQ	719	714	99.30	ST	740	3	0.41	
+MMKB	K	yes	KQ	921	917	99.57	ST	901	2	0.22	
+MMKC	K	yes	KQ	666	666	100.00	G	299	1	0.33	
+MMLA	L	yes	LR	603	600	99.50	NO	596	1	0.17	
+MMLB	L	yes	LR	712	704	98.88	AD	755	5	0.66	
+MMLC	L	yes	LR	950	949	99.89	G	386	1	0.26	
+MMNA	N	yes	N NO	1874	1871	99.84	GP	504	1	0.20	
+MMNB	N	yes	N NO	1823	1819	99.78	A	437	1	0.23	
+MMNC	N	yes	N NO	1438	1435	99.79	ST	747	1	0.13	
+MMOA	O	yes	O NO	1375	1364	99.20	N	677	1	0.15	
+MMOB	O	yes	O NO	1541	1536	99.68	GP	410	2	0.49	
+MMOC	O	yes	O NO	1544	1539	99.68	ST	832	1	0.12	
+MMPA	P	yes	P GP	662	659	99.55	B	595	1	0.17	
+MMPB	P	yes	P GP	612	611	99.84	ST	614	0	0.00	
+MMPC	P	yes	P GP	828	825	99.64	LR	785	1	0.13	
+MMQA	Q	yes	KQ	778	774	99.49	AD	749	1	0.13	
+MMQB	Q	yes	KQ	796	793	99.62	D	422	1	0.24	
+MMQC	Q	yes	KQ	693	687	99.13	O	678	1	0.15	
+MMRA	R	yes	LR	786	784	99.75	J	755	1	0.13	
+MMRB	R	yes	LR	798	797	99.87	NO	815	1	0.12	
+MMRC	R	yes	LR	843	841	99.76	G	358	1	0.28	
+MMSA	S	yes	ST	861	858	99.65	P	423	1	0.24	
+MMSB	S	yes	ST	864	861	99.65	NO	870	1	0.11	
+MMSC	S	yes	ST	624	623	99.84	O	616	1	0.16	
+MMTA	T	yes	ST	712	711	99.86	GP	332	1	0.30	
+MMTB	T	yes	ST	735	731	99.46	G	304	1	0.33	
+MMTC	T	yes	ST	825	822	99.64	A	422	1	0.24	

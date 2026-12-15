@@ -1,0 +1,16 @@
+Lists of stretches moved from the positions of round2 to those of round3
+========================================================================
+
+masked_bed: 16 stretches; 7,132,368 bp before, 7,132,368 bp after; merged 7,132,368 bp before, 7,132,368 bp after; 0 changed in length (by +0 to +0 bp); starts moved by +0 to +7,473 bp
+masked_tsv: 16 stretches; 7,132,368 bp before, 7,132,368 bp after; merged 7,132,368 bp before, 7,132,368 bp after; 0 changed in length (by +0 to +0 bp); starts moved by +0 to +7,473 bp
+excluded_bed: 106 stretches; 13,619,377 bp before, 13,620,042 bp after; merged 13,619,377 bp before, 13,620,042 bp after; 62 changed in length (by +0 to +75 bp); starts moved by +0 to +8,198 bp
+depth_runs: 46 stretches; 4,224,728 bp before, 4,224,912 bp after; merged 4,224,728 bp before, 4,224,912 bp after; 23 changed in length (by +0 to +75 bp); starts moved by +0 to +7,533 bp
+excluded_final_bed: 123 stretches; 14,714,641 bp before, 14,715,342 bp after; merged 14,714,641 bp before, 14,715,342 bp after; 65 changed in length (by +0 to +75 bp); starts moved by +0 to +8,198 bp
+excluded_final_tsv: 215 stretches; 24,767,621 bp before, 24,768,732 bp after; merged 14,714,641 bp before, 14,715,342 bp after; 118 changed in length (by +0 to +75 bp); starts moved by +0 to +8,201 bp
+
+Ends that had to step inward because the base was deleted: 0
+Ends whose new position was worked out a second time from the list of changes, and agrees: 1,076 of 1,076
+
+The mask (moved_lists.bed): 139 stretches, 21,844,796 bp when overlaps are merged
+   masked: 16 stretches, 7,132,368 bp merged
+   excluded: 123 stretches, 14,715,342 bp merged

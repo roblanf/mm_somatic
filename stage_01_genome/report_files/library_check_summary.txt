@@ -1,0 +1,15 @@
+Every library against the sites that are private to one branch or to a small group of branches
+============================================================================================
+
+Libraries: 48 (47 in use). Groups: 16. Sites: 2,004
+Sites per group: A 70, B 150, D 71, E 150, G 63, H 150, J 150, N 150, O 150, P 73, AD 150, GP 77, KQ 150, LR 150, NO 150, ST 150
+
+Highest share of reads with the type of a group that is not its own, per library in use: lowest 0.00%, median 0.22%, highest 9.87%; second highest 0.66%
+Share of reads at the sites of its own groups that do not show the alternative, per library in use: lowest 0.00%, median 0.36%, highest 9.61%; second highest 1.57%
+Libraries listed (at least 5 reads and 5% of the reads at a group's sites are not what the branch should show): 2
+   MMBC (branch B, not used) lacks the type of its own group B: 819 of 819 reads (100.0%)
+   MMBC (branch B, not used) has the type of LR: 861 of 862 reads (99.9%)
+   MMGA (branch G) lacks the type of its own group G: 28 of 258 reads (10.9%)
+   MMGA (branch G) has the type of O: 45 of 603 reads (7.5%)
+   MMGA (branch G) lacks the type of its own group GP: 29 of 335 reads (8.7%)
+   MMGA (branch G) has the type of NO: 62 of 628 reads (9.9%)

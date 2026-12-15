@@ -4230,3 +4230,763 @@ use rule multiqc as multiqc_corrected with:
 rule mapping_corrected:
     input:
         MAPPING_CORRECTED_TARGETS,
+
+
+# ------------------------------------------- the lists, in positions of the corrected reference
+# The masked and the excluded stretches were written in positions of the references before the
+# correction (the mapping reference and the reference with decoys share them). Here they are
+# moved to the corrected reference with its chain file, by liftOver. A stretch is moved by its
+# first and its last base (scripts/lift_lists.py says why), and every new position is worked out
+# a second time from the list of changes. Then two checks with the new reference itself: every
+# base of a masked stretch is N in it, and no base of an excluded stretch is.
+#   report_files/masked_regions_<...>, excluded_regions_final_<...>   the lists, moved
+#   results: excluded_regions.bed and depth_runs.tsv, which the depth checks of the mapping read,
+#       and moved_lists.bed, the two moved lists in one file
+# The mask that the later stages start from is made after the checks of the third mapping (rule
+# mask_final, below), because three of the rules read a mapping.
+
+LISTS3 = f"{OUT}/lists/{REF3}"
+LISTS_IN = {
+    "masked_bed": f"{REP}/masked_regions.bed",
+    "masked_tsv": f"{REP}/masked_regions.tsv",
+    "excluded_bed": f"{REP}/excluded_regions.bed",
+    "depth_runs": f"{REP}/depth_runs.tsv",
+    "excluded_final_bed": f"{REP}/excluded_regions_final.bed",
+    "excluded_final_tsv": f"{REP}/excluded_regions_final.tsv",
+}
+LISTS_OUT = {
+    "masked_bed": f"{REP}/masked_regions_{REF3}.bed",
+    "masked_tsv": f"{REP}/masked_regions_{REF3}.tsv",
+    "excluded_bed": f"{LISTS3}/excluded_regions.bed",
+    "depth_runs": f"{LISTS3}/depth_runs.tsv",
+    "excluded_final_bed": f"{REP}/excluded_regions_final_{REF3}.bed",
+    "excluded_final_tsv": f"{REP}/excluded_regions_final_{REF3}.tsv",
+}
+LISTS_ARGS = " ".join(f"--list {k}={v}" for k, v in LISTS_IN.items()) + " --region-column masked_tsv:other_copy"
+LISTS_CORRECTED_TARGETS = list(LISTS_OUT.values()) + [
+    f"{LISTS3}/moved_lists.bed",
+    f"{REP}/lists_{REF3}_moved.tsv",
+    f"{REP}/lists_{REF3}_summary.txt",
+    f"{REP}/lists_{REF3}_checks.txt",
+]
+
+
+rule lists_ends:
+    """The first and the last bases of every stretch of every list, for liftOver."""
+    input:
+        script=f"{SCRIPTS}/lift_lists.py",
+        lists=list(LISTS_IN.values()),
+    output:
+        f"{LISTS3}/ends.bed",
+    log:
+        f"{OUT}/logs/lists/{REF3}/ends.log",
+    shell:
+        "python {input.script} ends {LISTS_ARGS} --tries {COR[list_end_tries]} --ends {output} > {log} 2>&1"
+
+
+rule lists_liftover:
+    """liftOver with the chain file of the correction. minMatch=1, and every piece is one base."""
+    input:
+        chain=f"{CORD}/{REF2}_to_{REF3}.chain",
+        ends=f"{LISTS3}/ends.bed",
+    output:
+        lifted=f"{LISTS3}/ends.lifted.bed",
+        unmapped=f"{LISTS3}/ends.unmapped.bed",
+    log:
+        f"{OUT}/logs/lists/{REF3}/liftover.log",
+    conda:
+        "envs/liftover.yaml"
+    shell:
+        "liftOver -minMatch=1 {input.ends} {input.chain} {output.lifted} {output.unmapped} > {log} 2>&1"
+
+
+rule lists_join:
+    """Every list with its new positions, the two lists in one file, one row per stretch with the
+    old and the new positions, and the summary. The script stops if an end did not move, or if liftOver and the
+    list of changes give different positions."""
+    input:
+        script=f"{SCRIPTS}/lift_lists.py",
+        lists=list(LISTS_IN.values()),
+        lifted=f"{LISTS3}/ends.lifted.bed",
+        vcf=f"{REP}/correction_changes.vcf.gz",
+        fai=f"{OUT}/ref/{REF3}/ref.fa.fai",
+    output:
+        lists=list(LISTS_OUT.values()),
+        mask=f"{LISTS3}/moved_lists.bed",
+        moves=f"{REP}/lists_{REF3}_moved.tsv",
+        summary=f"{REP}/lists_{REF3}_summary.txt",
+    log:
+        f"{OUT}/logs/lists/{REF3}/join.log",
+    params:
+        out=" ".join(f"--out {k}={v}" for k, v in LISTS_OUT.items()),
+    shell:
+        "python {input.script} join {LISTS_ARGS} --tries {COR[list_end_tries]} --lifted {input.lifted} {params.out} "
+        "--mask {output.mask} --mask-list masked_bed=masked --mask-list excluded_final_bed=excluded "
+        "--fai {input.fai} --vcf {input.vcf} --moves {output.moves} --summary {output.summary} "
+        "--label-old {REF2} --label-new {REF3} > {log} 2>&1"
+
+
+rule lists_nuc:
+    """bedtools nuc: the bases of every stretch of a list, before the move on the old reference
+    and after it on the corrected one."""
+    input:
+        old=f"{OUT}/ref/{REF2}/ref.fa",
+        new=f"{OUT}/ref/{REF3}/ref.fa",
+        bed_old=f"{REP}/{{list}}.bed",
+        bed_new=f"{REP}/{{list}}_{REF3}.bed",
+    output:
+        old=f"{LISTS3}/{{list}}.old.nuc.tsv",
+        new=f"{LISTS3}/{{list}}.new.nuc.tsv",
+    log:
+        f"{OUT}/logs/lists/{REF3}/nuc_{{list}}.log",
+    shell:
+        "(bedtools nuc -fi {input.old} -bed {input.bed_old} > {output.old} "
+        "&& bedtools nuc -fi {input.new} -bed {input.bed_new} > {output.new}) 2> {log}"
+
+
+rule lists_check:
+    """The moved lists against the two references themselves (scripts/lists_check.py): every
+    stretch has as many bases that are N after the move as before it, and a masked stretch is N
+    at every base of the corrected reference. Stops the workflow if not."""
+    input:
+        script=f"{SCRIPTS}/lists_check.py",
+        nuc=expand(f"{LISTS3}/{{list}}.{{when}}.nuc.tsv", list=["masked_regions", "excluded_regions_final"], when=["old", "new"]),
+    output:
+        f"{REP}/lists_{REF3}_checks.txt",
+    log:
+        f"{OUT}/logs/lists/{REF3}/check.log",
+    shell:
+        "python {input.script} --list masked={LISTS3}/masked_regions.old.nuc.tsv,{LISTS3}/masked_regions.new.nuc.tsv "
+        "--list excluded={LISTS3}/excluded_regions_final.old.nuc.tsv,{LISTS3}/excluded_regions_final.new.nuc.tsv "
+        "--all-n masked --out {output} > {log} 2>&1"
+
+
+rule lists_corrected:
+    input:
+        LISTS_CORRECTED_TARGETS,
+
+
+# ------------------------------------------------------- round 3: the mapping, checked
+# The checks of the first two mappings, on the third: one row per library and per branch
+# (scripts/mapping_library_stats.py), and the depth checks (scripts/mapping_depth_checks.py) with
+# the lists in the positions of the corrected reference. Then each table against that of the
+# second mapping. Tables without positions are set row against row (scripts/round_tables_diff.py).
+# Tables of stretches are first moved to the new positions (rules of the lists, above) and then
+# compared by the bases that they share (scripts/round_runs_overlap.py), because the windows of
+# the two references no longer start at the same bases.
+
+MQC3 = f"{OUT}/qc/map/{REF3}"
+RR3 = f"{OUT}/mapping_report_{REF3}"
+ROUND3_ROWS = ["stays", "stays_by_branch", "leaf_check", "depth_by_sequence"]
+ROUND3_RUNS = {"depth_runs": "depth", "forecast_check": "", "branch_runs": "branch,depth", "leaves_at_branch_runs": ""}
+R2_MOVED = {k: f"{RR3}/{REF2}_moved/mapping_{k}.tsv" for k in ROUND3_RUNS}
+R2_MOVED_ARGS = " ".join(f"--list {k}={RR2}/mapping_{k}.tsv" for k in ROUND3_RUNS)
+
+MAPPING_CORRECTED_REPORT_TARGETS = [
+    f"{REP}/mapping_{REF3}_libraries.tsv",
+    f"{REP}/mapping_{REF3}_branches.tsv",
+    f"{REP}/mapping_{REF3}_summary.txt",
+    f"{REP}/mapping_{REF3}_depth_summary.txt",
+    f"{REP}/mapping_{REF3}_against_{REF2}.txt",
+    f"{REP}/mapping_{REF3}_stretches_against_{REF2}.txt",
+] + [f"{REP}/mapping_{REF3}_{k}.tsv" for k in ["stays", "depth_runs", "branch_runs", "leaf_check"]]
+
+
+rule mapping_corrected_library_stats:
+    """scripts/mapping_library_stats.py on the third mapping."""
+    input:
+        script=f"{SCRIPTS}/mapping_library_stats.py",
+        lib=f"{SCRIPTS}/depth_lib.py",
+        libraries=config["libraries"],
+        not_used=MR["libraries_not_used"],
+        fai=f"{OUT}/ref/{REF3}/ref.fa.fai",
+        n=f"{OUT}/ref/{REF3}/n.bed",
+        fastp=MR["fastp_summary"],
+        mash=MR["mash_classes"],
+        stats=expand(f"{MQC3}/{{library}}.{{ext}}", library=LIBRARIES, ext=["flagstat.txt", "stats.txt", "idxstats.txt", "markdup.txt"]),
+        depth=expand(f"{MQC3}/depth/{{library}}.Q{{q}}.regions.bed.gz", library=LIBRARIES, q=[0, 30]),
+    output:
+        libraries=f"{REP}/mapping_{REF3}_libraries.tsv",
+        branches=f"{REP}/mapping_{REF3}_branches.tsv",
+        summary=f"{REP}/mapping_{REF3}_summary.txt",
+    log:
+        f"{OUT}/logs/mapping_report_{REF3}/library_stats.log",
+    params:
+        haps=" ".join(HAPS),
+        pattern=UNP["chromosome_pattern"],
+    shell:
+        "python {input.script} --libraries {input.libraries} --not-used {input.not_used} --qc-dir {MQC3} --fai {input.fai} "
+        "--n-bed {input.n} --haplotypes {params.haps} --chromosome-pattern '{params.pattern}' --window {CP[window]} "
+        "--fastp-summary {input.fastp} --mash-classes {input.mash} --libraries-table {output.libraries} "
+        "--branches-table {output.branches} --summary {output.summary} > {log} 2>&1"
+
+
+rule mapping_corrected_depth_checks:
+    """scripts/mapping_depth_checks.py on the third mapping, with the settings of rule
+    mapping_depth_checks and the lists in the positions of the corrected reference. The probe on
+    the unmasked reference (the 'before' of check 1) is in the old positions and is left out."""
+    input:
+        script=f"{SCRIPTS}/mapping_depth_checks.py",
+        lib=f"{SCRIPTS}/depth_lib.py",
+        libraries=config["libraries"],
+        not_used=MR["libraries_not_used"],
+        fai=f"{OUT}/ref/{REF3}/ref.fa.fai",
+        n=f"{OUT}/ref/{REF3}/n.bed",
+        masked=f"{REP}/masked_regions_{REF3}.tsv",
+        excluded=f"{LISTS3}/excluded_regions.bed",
+        forecast=f"{LISTS3}/depth_runs.tsv",
+        depth=expand(f"{MQC3}/depth/{{library}}.Q{{q}}.regions.bed.gz", library=LIBRARIES, q=[0, 30]),
+    output:
+        stays=f"{RR3}/mapping_stays.tsv",
+        stays_branches=f"{RR3}/mapping_stays_by_branch.tsv",
+        runs=f"{RR3}/mapping_depth_runs.tsv",
+        forecast=f"{RR3}/mapping_forecast_check.tsv",
+        sequences=f"{RR3}/mapping_depth_by_sequence.tsv",
+        branch_runs=f"{RR3}/mapping_branch_runs.tsv",
+        leaf_table=f"{RR3}/mapping_leaves_at_branch_runs.tsv",
+        leaf_check=f"{RR3}/mapping_leaf_check.tsv",
+        stretch_windows=f"{RR3}/mapping_branch_stretches_windows.tsv",
+        windows=f"{RR3}/depth_windows.tsv.gz",
+        branch_windows=f"{RR3}/branch_windows.tsv.gz",
+        summary=f"{REP}/mapping_{REF3}_depth_summary.txt",
+    log:
+        f"{OUT}/logs/mapping_report_{REF3}/depth_checks.log",
+    params:
+        haps=" ".join(HAPS),
+        pattern=UNP["chromosome_pattern"],
+    shell:
+        "python {input.script} --libraries {input.libraries} --not-used {input.not_used} --depth-dir {MQC3}/depth "
+        "--fai {input.fai} --n-bed {input.n} "
+        "--haplotypes {params.haps} --chromosome-pattern '{params.pattern}' --masked-table {input.masked} "
+        "--excluded-bed {input.excluded} --forecast-runs {input.forecast} "
+        "--window {CP[window]} --one-copy-below {CP[one_copy_below]} --run-none {CP[run_none]} --run-low {CP[run_low]} "
+        "--run-high {CP[run_high]} --run-smooth {CP[run_smooth_windows]} --run-min-bp {CP[run_min_bp]} "
+        "--branch-window {MR[branch_window]} --branch-low {MR[branch_low]} --branch-high {MR[branch_high]} "
+        "--branch-min-windows {MR[branch_min_windows]} --leaf-difference {MR[leaf_difference]} "
+        "--leaf-table {output.leaf_table} --leaf-check {output.leaf_check} --stretch-windows {output.stretch_windows} "
+        "--masked-check {output.stays} --masked-check-branches {output.stays_branches} "
+        "--runs-table {output.runs} --forecast-check {output.forecast} --sequence-table {output.sequences} "
+        "--branch-runs {output.branch_runs} --windows {output.windows} --branch-windows {output.branch_windows} "
+        "--summarise-parts {UM[decoy_prefix]} --summary {output.summary} > {log} 2>&1"
+
+
+rule mapping_corrected_tables_copy:
+    """The tables of the third mapping that README.md quotes, copied to report_files/."""
+    input:
+        f"{RR3}/mapping_{{check}}.tsv",
+    output:
+        f"{REP}/mapping_{REF3}_{{check}}.tsv",
+    wildcard_constraints:
+        check="stays|depth_runs|branch_runs|leaf_check",
+    shell:
+        "cp {input} {output}"
+
+
+rule mapping_corrected_tables_diff:
+    """The tables without positions of the third mapping, row against row with the second."""
+    input:
+        script=f"{SCRIPTS}/round_tables_diff.py",
+        before=expand(f"{RR2}/mapping_{{check}}.tsv", check=ROUND3_ROWS),
+        after=expand(f"{RR3}/mapping_{{check}}.tsv", check=ROUND3_ROWS),
+        libraries_before=f"{REP}/mapping_{REF2}_libraries.tsv",
+        libraries_after=f"{REP}/mapping_{REF3}_libraries.tsv",
+    output:
+        f"{REP}/mapping_{REF3}_against_{REF2}.txt",
+    log:
+        f"{OUT}/logs/mapping_report_{REF3}/tables_diff.log",
+    params:
+        names=" ".join(ROUND3_ROWS),
+    shell:
+        "python {input.script} --names {params.names} libraries --before {input.before} {input.libraries_before} "
+        "--after {input.after} {input.libraries_after} --label-before {REF2} --label-after {REF3} --out {output} > {log} 2>&1"
+
+
+rule round2_tables_ends:
+    """The stretches of the checks of the second mapping: their first and last bases, for liftOver."""
+    input:
+        script=f"{SCRIPTS}/lift_lists.py",
+        tables=expand(f"{RR2}/mapping_{{check}}.tsv", check=list(ROUND3_RUNS)),
+    output:
+        f"{RR3}/{REF2}_moved/ends.bed",
+    log:
+        f"{OUT}/logs/mapping_report_{REF3}/round2_ends.log",
+    shell:
+        "python {input.script} ends {R2_MOVED_ARGS} --tries {COR[list_end_tries]} --ends {output} > {log} 2>&1"
+
+
+use rule lists_liftover as round2_tables_liftover with:
+    input:
+        chain=f"{CORD}/{REF2}_to_{REF3}.chain",
+        ends=f"{RR3}/{REF2}_moved/ends.bed",
+    output:
+        lifted=f"{RR3}/{REF2}_moved/ends.lifted.bed",
+        unmapped=f"{RR3}/{REF2}_moved/ends.unmapped.bed",
+    log:
+        f"{OUT}/logs/mapping_report_{REF3}/round2_liftover.log",
+
+
+rule round2_tables_join:
+    """The tables of the second mapping with their stretches in the new positions."""
+    input:
+        script=f"{SCRIPTS}/lift_lists.py",
+        tables=expand(f"{RR2}/mapping_{{check}}.tsv", check=list(ROUND3_RUNS)),
+        lifted=f"{RR3}/{REF2}_moved/ends.lifted.bed",
+        vcf=f"{REP}/correction_changes.vcf.gz",
+        fai=f"{OUT}/ref/{REF3}/ref.fa.fai",
+    output:
+        tables=list(R2_MOVED.values()),
+        moves=f"{RR3}/{REF2}_moved/moved.tsv",
+        summary=f"{RR3}/{REF2}_moved/summary.txt",
+    log:
+        f"{OUT}/logs/mapping_report_{REF3}/round2_join.log",
+    params:
+        out=" ".join(f"--out {k}={v}" for k, v in R2_MOVED.items()),
+    shell:
+        "python {input.script} join {R2_MOVED_ARGS} --tries {COR[list_end_tries]} --lifted {input.lifted} {params.out} "
+        "--fai {input.fai} --vcf {input.vcf} --moves {output.moves} --summary {output.summary} "
+        "--label-old {REF2} --label-new {REF3} > {log} 2>&1"
+
+
+rule mapping_corrected_runs_overlap:
+    """The tables of stretches of the third mapping against those of the second, by shared bases."""
+    input:
+        script=f"{SCRIPTS}/round_runs_overlap.py",
+        before=list(R2_MOVED.values()),
+        after=expand(f"{RR3}/mapping_{{check}}.tsv", check=list(ROUND3_RUNS)),
+        windows_before=f"{RR2}/depth_windows.tsv.gz",
+        windows_after=f"{RR3}/depth_windows.tsv.gz",
+        vcf=f"{REP}/correction_changes.vcf.gz",
+    output:
+        f"{REP}/mapping_{REF3}_stretches_against_{REF2}.txt",
+    log:
+        f"{OUT}/logs/mapping_report_{REF3}/runs_overlap.log",
+    params:
+        tables=" ".join(f"--table {k}={R2_MOVED[k]},{RR3}/mapping_{k}.tsv:{g}" for k, g in ROUND3_RUNS.items()),
+    shell:
+        "python {input.script} {params.tables} --share {COR[runs_shared_share]} --label-before {REF2} --label-after {REF3} "
+        "--windows-before {input.windows_before} --windows-after {input.windows_after} --vcf {input.vcf} "
+        "--out {output} > {log} 2>&1"
+
+
+rule mapping_corrected_report:
+    input:
+        MAPPING_CORRECTED_REPORT_TARGETS,
+
+
+# ------------------------------------------------------------------- round 3: the mask
+# The mask that the later stages start from. The masked and the excluded stretches were decided
+# on the mappings before the correction and moved (rules of the lists, above). The third mapping
+# is the one that the later stages use, so the rules that read a mapping (E4 to E6, as rule
+# excluded_after_mapping applies them to the first) are applied to it once more, on the tables of
+# the checks above. Nothing is taken off a list. scripts/mask_final.py states the rules.
+#   report_files/mask_<corrected reference>.bed   the mask, merged: no two rows overlap
+#   report_files/mask_<corrected reference>.tsv   one row per stretch and rule, with the reason
+#   report_files/excluded_after_correction.tsv    what the rules give on the third mapping
+
+MASK_TARGETS = [
+    f"{REP}/mask_{REF3}.bed",
+    f"{REP}/mask_{REF3}.tsv",
+    f"{REP}/mask_{REF3}_summary.txt",
+    f"{REP}/excluded_after_correction.tsv",
+]
+
+
+rule mask_final:
+    input:
+        script=f"{SCRIPTS}/mask_final.py",
+        masked=f"{REP}/masked_regions_{REF3}.tsv",
+        excluded=f"{REP}/excluded_regions_final_{REF3}.tsv",
+        runs=f"{RR3}/mapping_depth_runs.tsv",
+        stays=f"{RR3}/mapping_stays.tsv",
+        branch=f"{RR3}/mapping_leaves_at_branch_runs.tsv",
+        fai=f"{OUT}/ref/{REF3}/ref.fa.fai",
+        checks=f"{REP}/lists_{REF3}_checks.txt",
+    output:
+        bed=f"{REP}/mask_{REF3}.bed",
+        table=f"{REP}/mask_{REF3}.tsv",
+        summary=f"{REP}/mask_{REF3}_summary.txt",
+        added=f"{REP}/excluded_after_correction.tsv",
+    log:
+        f"{OUT}/logs/lists/{REF3}/mask_final.log",
+    params:
+        haps=" ".join(HAPS),
+        rules=" ".join(COR["mask_rules_again"]),
+    shell:
+        "python {input.script} --masked {input.masked} --excluded {input.excluded} --measured-runs {input.runs} "
+        "--stays {input.stays} --branch-stretches {input.branch} --fai {input.fai} --haplotypes {params.haps} "
+        "--rules {params.rules} --stays-min-mapq30 {MR[stays_min_mapq30]} --label-moved {REF2} --label-new {REF3} "
+        "--added {output.added} --table {output.table} --bed {output.bed} --summary {output.summary} > {log} 2>&1"
+
+
+rule mask:
+    input:
+        MASK_TARGETS,
+
+
+# ------------------------------------------- round 3: the rule of the correction, applied again
+# The pileup of the correction (same reads counted, same options, same scripts), on the third
+# mapping and the corrected reference, and the same rule applied to it (scripts/correction_sites.py).
+# It answers two questions: what do the reads show now at the places that were changed, and which
+# sites would a second correction change (scripts/correction_recount.py). Nothing is changed here.
+# The chunks, the pieces of the organelles and the stretches are made again, because every
+# position is one of the corrected reference.
+
+REC = f"{CORD}/recount"
+RECOUNT_TARGETS = [
+    f"{REP}/correction_recount.tsv",
+    f"{REP}/correction_recount_summary.txt",
+    f"{REP}/correction_recount_passing.tsv",
+    f"{REP}/correction_recount_at_changes.tsv.gz",
+    f"{REP}/correction_recount_funnel.tsv",
+    f"{REP}/correction_recount_usual_depth.tsv",
+]
+
+
+checkpoint rec_chunks:
+    """The chunks of the corrected reference: id, region (sequence:first-last, 1-based), sequence, length."""
+    input:
+        f"{OUT}/ref/{REF3}/ref.fa.fai",
+    output:
+        f"{REC}/chunks.tsv",
+    params:
+        parts=" ".join(HAPS),
+        awk=r"""BEGIN {n = split(parts, p, " "); for (i = 1; i <= n; i++) want[p[i]] = 1}
+               {part = $1; sub(/_.*/, "", part); if (!(part in want)) next
+                for (s = 1; s <= $2; s += size) {e = s + size - 1; if (e > $2) e = $2
+                    printf "c%05d\t%s:%d-%d\t%s\t%d\n", ++c, $1, s, e, $1, e - s + 1}}""",
+    shell:
+        "awk -F'\\t' -v parts='{params.parts}' -v size={DG[chunk_bp]} '{params.awk}' {input} > {output} && test -s {output}"
+
+
+def rec_chunk_table(wildcards):
+    with open(checkpoints.rec_chunks.get().output[0]) as lines:
+        return dict(line.split("\t")[:2] for line in lines)
+
+
+use rule dis_chunk_bam as rec_chunk_bam with:
+    input:
+        chunks=f"{REC}/chunks.tsv",
+        fa=f"{OUT}/ref/{REF3}/ref.fa",
+        cram=expand(f"{OUT}/map/{REF3}/{{library}}.cram", library=USED),
+        crai=expand(f"{OUT}/map/{REF3}/{{library}}.cram.crai", library=USED),
+    output:
+        temp(f"{REC}/bam/{{chunk}}.bam"),
+    log:
+        f"{OUT}/logs/correction/{REF3}/recount/chunk_bam/{{chunk}}.log",
+    params:
+        region=lambda w: rec_chunk_table(w)[w.chunk],
+
+
+use rule cor_pileup as rec_pileup with:
+    input:
+        script=f"{SCRIPTS}/correction_pileup.sh",
+        chunks=f"{REC}/chunks.tsv",
+        bam=f"{REC}/bam/{{chunk}}.bam",
+        fa=f"{OUT}/ref/{REF3}/ref.fa",
+        groups=f"{PILE}/read_groups.tsv",
+    output:
+        bcf=f"{REC}/pileup/chunks/{{chunk}}.bcf",
+        depth=f"{REC}/pileup/chunks/{{chunk}}.depth.tsv",
+        beside=f"{REC}/pileup/chunks/{{chunk}}.beside.tsv",
+    log:
+        f"{OUT}/logs/correction/{REF3}/recount/pileup/{{chunk}}.log",
+    params:
+        region=lambda w: rec_chunk_table(w)[w.chunk],
+        expr=SETTINGS[COR_SETTING]["expr"],
+        mpileup=SETTINGS[COR_SETTING]["mpileup"],
+
+
+use rule cor_pileup_merge as rec_pileup_merge with:
+    input:
+        bcf=lambda w: expand(f"{REC}/pileup/chunks/{{chunk}}.bcf", chunk=sorted(rec_chunk_table(w))),
+        depth=lambda w: expand(f"{REC}/pileup/chunks/{{chunk}}.depth.tsv", chunk=sorted(rec_chunk_table(w))),
+        beside=lambda w: expand(f"{REC}/pileup/chunks/{{chunk}}.beside.tsv", chunk=sorted(rec_chunk_table(w))),
+    output:
+        bcf=f"{REC}/pileup/haplotypes.bcf",
+        csi=f"{REC}/pileup/haplotypes.bcf.csi",
+        depth=f"{REC}/pileup/haplotypes.depth.tsv.gz",
+        beside=f"{REC}/pileup/haplotypes.beside.tsv.gz",
+    log:
+        f"{OUT}/logs/correction/{REF3}/recount/pileup_merge.log",
+
+
+use rule org_regions as rec_org_regions with:
+    input:
+        classes=f"{DIS}/sequence_classes.tsv",
+        fai=f"{OUT}/ref/{REF3}/ref.fa.fai",
+    output:
+        bed=f"{REC}/organelles.bed",
+        targets=f"{REC}/organelle_targets.txt",
+
+
+checkpoint rec_org_pieces:
+    """The organelle sequences of the corrected reference in pieces: id, region."""
+    input:
+        f"{REC}/organelles.bed",
+    output:
+        f"{REC}/pileup/organelle_pieces.tsv",
+    params:
+        awk=r"""{for (s = 1; s <= $3; s += size) {e = s + size - 1; if (e > $3) e = $3
+                    printf "o%04d\t%s:%d-%d\n", ++c, $1, s, e}}""",
+    shell:
+        "awk -F'\\t' -v size={COR[organelle_piece_bp]} '{params.awk}' {input} > {output} && test -s {output}"
+
+
+def rec_org_piece_table(wildcards):
+    with open(checkpoints.rec_org_pieces.get().output[0]) as lines:
+        return dict(line.rstrip("\n").split("\t")[:2] for line in lines)
+
+
+use rule cor_org_bam as rec_org_bam with:
+    input:
+        bed=f"{REC}/organelles.bed",
+        fa=f"{OUT}/ref/{REF3}/ref.fa",
+        cram=expand(f"{OUT}/map/{REF3}/{{library}}.cram", library=USED),
+        crai=expand(f"{OUT}/map/{REF3}/{{library}}.cram.crai", library=USED),
+    output:
+        bam=temp(f"{REC}/pileup/organelles.bam"),
+        bai=temp(f"{REC}/pileup/organelles.bam.bai"),
+    log:
+        f"{OUT}/logs/correction/{REF3}/recount/organelles_bam.log",
+
+
+use rule cor_org_pileup as rec_org_pileup with:
+    input:
+        script=f"{SCRIPTS}/correction_pileup.sh",
+        pieces=f"{REC}/pileup/organelle_pieces.tsv",
+        bam=f"{REC}/pileup/organelles.bam",
+        bai=f"{REC}/pileup/organelles.bam.bai",
+        fa=f"{OUT}/ref/{REF3}/ref.fa",
+        groups=f"{PILE}/read_groups.tsv",
+    output:
+        bcf=f"{REC}/pileup/organelle_pieces/{{piece}}.bcf",
+        depth=f"{REC}/pileup/organelle_pieces/{{piece}}.depth.tsv",
+        beside=f"{REC}/pileup/organelle_pieces/{{piece}}.beside.tsv",
+    log:
+        f"{OUT}/logs/correction/{REF3}/recount/organelle_pileup/{{piece}}.log",
+    params:
+        region=lambda w: rec_org_piece_table(w)[w.piece],
+        expr=SETTINGS[COR_SETTING]["expr"],
+        mpileup=SETTINGS[COR_SETTING]["mpileup"],
+
+
+use rule cor_org_merge as rec_org_merge with:
+    input:
+        bcf=lambda w: expand(f"{REC}/pileup/organelle_pieces/{{piece}}.bcf", piece=sorted(rec_org_piece_table(w))),
+        depth=lambda w: expand(f"{REC}/pileup/organelle_pieces/{{piece}}.depth.tsv", piece=sorted(rec_org_piece_table(w))),
+        beside=lambda w: expand(f"{REC}/pileup/organelle_pieces/{{piece}}.beside.tsv", piece=sorted(rec_org_piece_table(w))),
+    output:
+        bcf=f"{REC}/pileup/organelles.bcf",
+        csi=f"{REC}/pileup/organelles.bcf.csi",
+        depth=f"{REC}/pileup/organelles.depth.tsv.gz",
+        beside=f"{REC}/pileup/organelles.beside.tsv.gz",
+    log:
+        f"{OUT}/logs/correction/{REF3}/recount/organelle_merge.log",
+
+
+use rule dis_stretches as rec_stretches with:
+    input:
+        masked=f"{REP}/masked_regions_{REF3}.bed",
+        excluded=f"{REP}/excluded_regions_final_{REF3}.bed",
+    output:
+        f"{REC}/stretches.bed",
+
+
+rule rec_sites:
+    """The rule of the correction, with the numbers of the correction, applied to every listed
+    site of the two pileups of the third mapping. The table of usual depths and the funnel go to
+    report_files/ under their own names."""
+    input:
+        script=f"{SCRIPTS}/correction_sites.py",
+        hap=multiext(f"{REC}/pileup/haplotypes", ".bcf", ".bcf.csi", ".depth.tsv.gz", ".beside.tsv.gz"),
+        org=multiext(f"{REC}/pileup/organelles", ".bcf", ".bcf.csi", ".depth.tsv.gz", ".beside.tsv.gz"),
+        fa=f"{OUT}/ref/{REF3}/ref.fa",
+        fai=f"{OUT}/ref/{REF3}/ref.fa.fai",
+        n=f"{OUT}/ref/{REF3}/n.bed",
+        classes=f"{DIS}/sequence_classes.tsv",
+        stretches=f"{REC}/stretches.bed",
+    output:
+        sites=f"{REC}/sites.tsv.gz",
+        vcf=f"{REC}/passing.vcf",
+        funnel=f"{REP}/correction_recount_funnel.tsv",
+        units=f"{REP}/correction_recount_usual_depth.tsv",
+    log:
+        f"{OUT}/logs/correction/{REF3}/recount/sites.log",
+    params:
+        kinds=",".join(COR["kinds"]),
+        not_reference=COR["min_not_reference_pct"],
+        one_alternative=COR["min_one_alternative_pct"],
+        depth_low=COR["depth_low"],
+        depth_high=COR["depth_high"],
+        table_min=COR["table_min_not_reference_pct"],
+    shell:
+        "python {input.script} --haplotype-pileup {REC}/pileup/haplotypes --organelle-pileup {REC}/pileup/organelles "
+        "--reference {input.fa} --fai {input.fai} --n-bed {input.n} --sequence-classes {input.classes} "
+        "--stretches {input.stretches} --min-not-reference {params.not_reference} "
+        "--min-one-alternative {params.one_alternative} --depth-low {params.depth_low} --depth-high {params.depth_high} "
+        "--kinds '{params.kinds}' --min-run {DG[min_run]} --min-repeats {DG[min_repeats]} "
+        "--branch-min-reads {DG[branch_min_reads]} --branch-share {DG[branch_share]} "
+        "--table-min-not-reference {params.table_min} "
+        "--sites {output.sites} --vcf {output.vcf} --funnel {output.funnel} --units {output.units} > {log} 2>&1"
+
+
+rule rec_shares:
+    """Every listed position of the two new pileups that is the place of a change: sequence,
+    position, 1 for an insertion or deletion record, and the read counts per allele."""
+    input:
+        changes=f"{CORD}/changes_new_positions.tsv",
+        hap=multiext(f"{REC}/pileup/haplotypes", ".bcf", ".bcf.csi"),
+        org=multiext(f"{REC}/pileup/organelles", ".bcf", ".bcf.csi"),
+    output:
+        places=f"{REC}/places.tsv",
+        shares=f"{REC}/shares_at_changes.tsv",
+    log:
+        f"{OUT}/logs/correction/{REF3}/recount/shares.log",
+    params:
+        awk=r"""NR > 1 {print $1 "\t" ((length($3) == length($4)) ? $5 + 1 : $5)}""",
+        fmt=r"%CHROM\t%POS\t%INFO/INDEL\t%INFO/AD\n",
+    shell:
+        "(awk -F'\\t' '{params.awk}' {input.changes} | LC_ALL=C sort -k1,1 -k2,2n -u > {output.places} "
+        "&& for b in {REC}/pileup/haplotypes.bcf {REC}/pileup/organelles.bcf; do "
+        "bcftools query -T {output.places} -f '{params.fmt}' $b; done > {output.shares}) 2> {log}"
+
+
+rule rec_compare:
+    input:
+        script=f"{SCRIPTS}/correction_recount.py",
+        changes=f"{CORD}/changes_new_positions.tsv",
+        before=f"{CORD}/sites.tsv.gz",
+        after=f"{REC}/sites.tsv.gz",
+        shares=f"{REC}/shares_at_changes.tsv",
+    output:
+        table=f"{REP}/correction_recount.tsv",
+        passing=f"{REP}/correction_recount_passing.tsv",
+        at_changes=temp(f"{REC}/at_changes.tsv"),
+        at_changes_gz=f"{REP}/correction_recount_at_changes.tsv.gz",
+        summary=f"{REP}/correction_recount_summary.txt",
+    log:
+        f"{OUT}/logs/correction/{REF3}/recount/compare.log",
+    params:
+        classes=" ".join(str(x) for x in COR["recount_run_classes"]),
+    shell:
+        "python {input.script} --changes {input.changes} --sites-before {input.before} --sites-after {input.after} "
+        "--shares {input.shares} --list-min-reads {DG[list_min_reads]} --list-min-share {DG[list_min_share]} "
+        "--min-not-reference {COR[min_not_reference_pct]} --beside-bp {COR[recount_beside_bp]} --run-classes {params.classes} "
+        "--table {output.table} --passing {output.passing} --at-changes {output.at_changes} --summary {output.summary} > {log} 2>&1 "
+        "&& gzip -n -c {output.at_changes} > {output.at_changes_gz}"
+
+
+rule correction_recount:
+    input:
+        RECOUNT_TARGETS,
+
+
+# ------------------------------------------------- every library against the private sites
+# Does a library hold reads of another branch? The site table of the disagreements gives the
+# substitutions at which every branch is all reference or all alternative. Those with the
+# alternative in one branch, or in a small group of branches, tell the branches apart read by
+# read. Every library, also those that are not used, is piled up at a sample of them
+# (scripts/library_check.py says how the sites are picked and when a library is listed). It is
+# run on the mapping that the site table was made from. Then one table of the libraries that
+# are not used or that a check singles out: this check, and the leaf check of the mapping.
+
+LC = config["library_check"]
+LCD = f"{OUT}/library_check/{REF2}"
+LIBRARY_CHECK_TARGETS = [
+    f"{REP}/library_check_sites.tsv",
+    f"{REP}/library_check_groups.tsv",
+    f"{REP}/library_check_libraries.tsv",
+    f"{REP}/library_check_summary.txt",
+    f"{REP}/libraries_watched.tsv",
+]
+
+
+rule lib_check_sites:
+    input:
+        script=f"{SCRIPTS}/library_check.py",
+        table=f"{DIS}/sites/sites.tsv.gz",
+        libraries=config["libraries"],
+        not_used=MR["libraries_not_used"],
+    output:
+        sites=f"{REP}/library_check_sites.tsv",
+        regions=f"{LCD}/regions.tsv",
+    log:
+        f"{OUT}/logs/library_check/{REF2}/sites.log",
+    params:
+        max_branches=LC["max_branches"],
+        min_sites=LC["min_sites"],
+        max_sites=LC["max_sites"],
+    shell:
+        "python {input.script} sites --libraries {input.libraries} --not-used {input.not_used} --site-table {input.table} "
+        "--max-branches {params.max_branches} --min-sites {params.min_sites} --max-sites {params.max_sites} "
+        "--sites {output.sites} --regions {output.regions} > {log} 2>&1"
+
+
+rule lib_check_pileup:
+    """bcftools mpileup at the sites of one haplotype, one sample per library, every library."""
+    input:
+        regions=f"{LCD}/regions.tsv",
+        fa=f"{OUT}/ref/{REF2}/ref.fa",
+        cram=expand(f"{OUT}/map/{REF2}/{{library}}.cram", library=LIBRARIES),
+        crai=expand(f"{OUT}/map/{REF2}/{{library}}.cram.crai", library=LIBRARIES),
+    output:
+        regions=f"{LCD}/regions.{{hap}}.tsv",
+        bcf=f"{LCD}/{{hap}}.bcf",
+    log:
+        f"{OUT}/logs/library_check/{REF2}/pileup_{{hap}}.log",
+    wildcard_constraints:
+        hap="|".join(HAPS),
+    params:
+        mapq=LC["min_mapq"],
+        bq=LC["min_base_quality"],
+        depth=LC["max_depth"],
+    shell:
+        "(grep '^{wildcards.hap}_' {input.regions} > {output.regions} "
+        "&& bcftools mpileup -f {input.fa} -R {output.regions} -X illumina-1.20 -B -q {params.mapq} -Q {params.bq} "
+        "-d {params.depth} -a FORMAT/AD -Ob -o {output.bcf} {input.cram}) 2> {log}"
+
+
+rule lib_check_table:
+    input:
+        script=f"{SCRIPTS}/library_check.py",
+        sites=f"{REP}/library_check_sites.tsv",
+        bcf=expand(f"{LCD}/{{hap}}.bcf", hap=HAPS),
+        libraries=config["libraries"],
+        not_used=MR["libraries_not_used"],
+    output:
+        groups=f"{REP}/library_check_groups.tsv",
+        libraries=f"{REP}/library_check_libraries.tsv",
+        summary=f"{REP}/library_check_summary.txt",
+    log:
+        f"{OUT}/logs/library_check/{REF2}/table.log",
+    params:
+        reads=LC["flag_min_reads"],
+        share=LC["flag_min_share"],
+    shell:
+        "python {input.script} table --libraries {input.libraries} --not-used {input.not_used} --sites {input.sites} "
+        "--bcf {input.bcf} --flag-min-reads {params.reads} --flag-min-share {params.share} "
+        "--groups-table {output.groups} --libraries-table {output.libraries} --summary {output.summary} > {log} 2>&1"
+
+
+rule lib_watched:
+    """The libraries that are not used or that a check singles out, with the evidence and the decision."""
+    input:
+        script=f"{SCRIPTS}/library_check.py",
+        libraries=config["libraries"],
+        not_used=MR["libraries_not_used"],
+        check=f"{REP}/library_check_libraries.tsv",
+        leaf=f"{RR3}/mapping_leaf_check.tsv",
+        decisions=LC["decisions"],
+    output:
+        f"{REP}/libraries_watched.tsv",
+    log:
+        f"{OUT}/logs/library_check/{REF2}/watched.log",
+    shell:
+        "python {input.script} watched --libraries {input.libraries} --not-used {input.not_used} "
+        "--libraries-table {input.check} --leaf-check {input.leaf} --decisions {input.decisions} --watched {output} > {log} 2>&1"
+
+
+rule library_check:
+    input:
+        LIBRARY_CHECK_TARGETS,
+

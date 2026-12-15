@@ -510,6 +510,24 @@ kmers:
 correction:
   # name of the corrected reference: results/stage_01_genome/ref/<reference>/ref.fa
   reference: round3
+  # The lists of stretches (masked, excluded) are moved to the positions of the corrected reference
+  # by their first and their last base. If that base was deleted, the next one inward is taken,
+  # for at most this many bases (scripts/lift_lists.py)
+  list_end_tries: 10
+  # The mask of the later stages: the moved lists, and the rules that read a mapping applied once
+  # more to the mapping to the corrected reference (scripts/mask_final.py). E4, E5 and E6 are the
+  # rules of `mapping_report.exclusion_rules`, with its `stays_min_mapq30`. An empty list leaves
+  # the mask as the lists that were moved
+  mask_rules_again: [E4, E5, E6]
+  # When the stretches of the mapping checks of the third mapping are set against those of the
+  # second (moved to the new positions), a stretch is listed if less than this share of its bases
+  # lie in a stretch of the other round (scripts/round_runs_overlap.py)
+  runs_shared_share: 0.5
+  # The recount: the rule applied again to the third mapping. Runs of one base are reported in
+  # classes of length that start at these numbers of bases (the classes of the k-mer check), and
+  # a site that passes now is "beside a change" within this many bases of one
+  recount_run_classes: [9, 13, 14, 20]
+  recount_beside_bp: 20
   # the reads that are counted: proper pairs with at most 10% of the read clipped, at any mapping
   # quality; a base counts from base quality 20. This must be one of the settings of
   # `disagreements` (the central one or a value of a ladder), so that it has been measured
@@ -550,3 +568,28 @@ correction:
   # changes are counted that lie within this many bases of a site of the table of sites that was
   # not changed (a difference that the pileup wrote as two sites, of which one passed)
   near_bp: [1, 20]
+
+# ---------------------------------------------------------------------------------------------
+# Does a library hold reads of another branch? Every library against sites that are private to
+# one branch or to a small group of branches (scripts/library_check.py; target `library_check`).
+library_check:
+  # a site is used if its pattern in the site table of `disagreements` has every branch at all
+  # reads reference or all reads alternative, and the alternative in at most this many branches
+  max_branches: 2
+  # a group of branches is used from this many such sites; at most so many of them are piled up
+  min_sites: 50
+  max_sites: 150
+  # reads and bases that are counted
+  min_mapq: 30
+  min_base_quality: 20
+  max_depth: 10000
+  # a library is listed for a group if at least this many reads, and at least this share of its
+  # reads at the group's sites, are not what its branch should show. The share: in these data a
+  # library has up to 1.6% of such reads, one read at a site, spread over the sites; the one
+  # library that stands out has 7.5% to 10.9% (report_files/library_check_summary.txt)
+  flag_min_reads: 5
+  flag_min_share: 0.05
+  # the decisions on libraries that are not used, or that a check singles out: library, decision,
+  # date. The evidence is put beside them in report_files/libraries_watched.tsv
+  decisions: config/libraries_watched.tsv
+

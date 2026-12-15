@@ -1,0 +1,9 @@
+part	kind	sites_listed	left_after_reference_not_N	left_after_not_reference	left_after_one_alternative	left_after_kind	left_after_depth_beside	left_after_depth_low	left_after_depth_high
+haplotypes	substitution	8992	8988	240	240	240	240	100	89
+haplotypes	run of one base	80052	80052	1323	870	870	870	383	375
+haplotypes	short repeat	10036	10036	1422	1367	0	0	0	0
+haplotypes	other indel	2058	2058	36	28	28	28	5	5
+organelles	substitution	1	1	0	0	0	0	0	0
+organelles	run of one base	9	9	0	0	0	0	0	0
+organelles	short repeat	0	0	0	0	0	0	0	0
+organelles	other indel	0	0	0	0	0	0	0	0

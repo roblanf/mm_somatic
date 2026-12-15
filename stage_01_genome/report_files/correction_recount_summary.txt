@@ -1,0 +1,18 @@
+The rule of the correction, applied again to the third mapping
+==============================================================
+
+Changes made: 79,527. What the reads of the third mapping show at the place of each (a place is listed from 5 reads and 2% of the reads that do not show the reference):
+   not listed                     25,939  (32.62%)
+   listed, under 10%              20,517  (25.80%)
+   10% to under 50%               32,812  (41.26%)
+   50% to under 90%                  259  (0.33%)
+   90% or more                         0  (0.00%)
+   pass the rule again                 0
+
+Sites that pass the rule on the third mapping (they would be changed by a second correction): 469
+   haplotypes  other indel        elsewhere                              1
+   haplotypes  other indel        within 20 bases of a change            4
+   haplotypes  run of one base    elsewhere                            370
+   haplotypes  run of one base    within 20 bases of a change            5
+   haplotypes  substitution       elsewhere                              6
+   haplotypes  substitution       within 20 bases of a change           83

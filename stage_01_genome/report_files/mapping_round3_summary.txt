@@ -1,0 +1,63 @@
+Mapping of 48 libraries of 16 branches: what each library gave
+  statistics from results/stage_01_genome/qc/map/round3; reference results/stage_01_genome/ref/round3/ref.fa.fai (92061 sequences, 1,178,886,442 bp)
+  Not used (see config/libraries_not_used.tsv): MMBC. Parts 1 to 4 count every mapped library; part 5 (branches) leaves these out.
+
+1. Reads
+  Reads in the CRAM files: 2,059,361,538 (1,029,680,769 pairs). Reads that stage 0 wrote: 2,059,361,538.
+  Libraries whose CRAM file holds exactly the reads of stage 0: 48 of 48
+  reads per library                              median 42,855,463; lowest 30,606,102 (MMPB); highest 54,642,886 (MMHA)
+
+2. Per library (median, lowest, highest)
+  mapped, % of reads                             median 99.65%; lowest 97.43% (MMSC); highest 99.75% (MMEA)
+  properly paired, % of reads                    median 99.07%; lowest 96.52% (MMSC); highest 99.29% (MMEA)
+  unmapped, % of reads                           median 0.35%; lowest 0.25% (MMEA); highest 2.57% (MMSC)
+  mate unmapped, % of reads                      median 0.28%; lowest 0.21% (MMRA); highest 0.50% (MMSC)
+  mate on another sequence, % of reads           median 0.22%; lowest 0.16% (MMPA); highest 1.82% (MMNC)
+  supplementary alignments per 100 reads         median 0.21; lowest 0.15 (MMRC); highest 0.55 (MMNC)
+  mapping quality 0, % of mapped reads           median 6.08%; lowest 5.60% (MMRC); highest 7.88% (MMNC)
+  mapping quality below 30, % of mapped reads    median 9.25%; lowest 8.73% (MMRC); highest 10.34% (MMBC)
+  duplicates, % of examined reads                median 2.92%; lowest 2.11% (MMSC); highest 4.43% (MMNC)
+  optical duplicates, % of examined reads        median 0.013%; lowest 0.011% (MMJB); highest 0.016% (MMNC)
+  estimated library size, million fragments      median 364; lowest 226 (MMNC); highest 547 (MMNA)
+  mismatches per 100 mapped bases                median 0.312; lowest 0.265 (MMTC); highest 0.383 (MMJC)
+  insert size, mean                              median 347 bp; lowest 323 bp (MMTC); highest 362 bp (MMEB)
+  insert size, standard deviation                median 80 bp; lowest 71 bp (MMTC); highest 88 bp (MMJC)
+  read length, mean                              median 150.5 bp; lowest 150.2 bp (MMKA); highest 150.7 bp (MMPB)
+  single-copy depth, all reads                   median 5.25x; lowest 3.80x (MMPB); highest 6.75x (MMHA)
+  single-copy depth, mapping quality 30 or more  median 5.02x; lowest 3.62x (MMPB); highest 6.45x (MMHA)
+  the second divided by the first                median 0.954; lowest 0.946 (MMLB); highest 0.959 (MMEC)
+  depth of dec over vir (chromosomes)            median 1.003; lowest 1.001 (MMBC); highest 1.007 (MMOB)
+
+3. Where the alignments are (% of all alignments; median, lowest, highest library)
+  dec_chromosomes                                median 48.052%; lowest 45.624% (MMBC); highest 49.183% (MMGC)
+  dec_unplaced                                   median 0.790%; lowest 0.734% (MMNC); highest 0.833% (MMRC)
+  vir_chromosomes                                median 45.589%; lowest 43.407% (MMBC); highest 46.557% (MMRC)
+  vir_unplaced                                   median 0.004%; lowest 0.004% (MMJB); highest 0.005% (MMAA)
+  pltd                                           median 3.351%; lowest 1.818% (MMGC); highest 7.229% (MMBC)
+  mito                                           median 1.194%; lowest 0.804% (MMGC); highest 1.848% (MMBC)
+  una                                            median 0.147%; lowest 0.089% (MMBA); highest 0.236% (MMOC)
+  phix                                           median 0.349%; lowest 0.194% (MMQA); highest 0.603% (MMLB)
+  umr                                            median 0.217%; lowest 0.010% (MMNA); highest 2.363% (MMQB)
+
+4. Depth of the parts that are not haplotypes, relative to single-copy depth (duplicates not counted)
+  pltd                                           median 234.11; lowest 124.69 (MMGC); highest 526.21 (MMBC)
+  mito                                           median 29.87; lowest 19.40 (MMGC); highest 48.11 (MMBC)
+  una                                            median 1.61; lowest 0.96 (MMBA); highest 2.49 (MMNB)
+  phix                                           median 708.44; lowest 411.23 (MMQA); highest 1240.69 (MMLB)
+  umr                                            median 0.02; lowest 0.00 (MMEA); highest 0.24 (MMQB)
+
+5. Per branch (its libraries summed; 47 libraries in use)
+  Libraries per branch: A 3  B 2  D 3  E 3  G 3  H 3  J 3  K 3  L 3  N 3  O 3  P 3  Q 3  R 3  S 3  T 3
+  reads                                          median 125,858,272; lowest 97,714,516 (B); highest 146,660,696 (N)
+  single-copy depth, all reads                   median 15.36x; lowest 11.78x (B); highest 17.68x (N)
+  single-copy depth, mapping quality 30 or more  median 14.69x; lowest 11.27x (B); highest 16.86x (N)
+  mapped, % of reads                             median 99.63%; lowest 98.71% (Q); highest 99.74% (E)
+  duplicates, % of examined reads                median 3.00%; lowest 2.15% (G); highest 3.41% (A)
+  mapping quality 0, % of mapped reads           median 6.05%; lowest 5.85% (A); highest 7.13% (N)
+  mismatches per 100 mapped bases                median 0.304; lowest 0.284 (T); highest 0.348 (J)
+  depth of dec over vir (chromosomes)            median 1.003; lowest 1.002 (J); highest 1.005 (L)
+  Sum of the branches' single-copy depth: 245.9x on each haplotype.
+
+6. Unmapped reads next to stage 0's k-mers that are not in the assembly
+  Correlation over the 48 libraries between unmapped_pct and not_in_assembly_pct: r = 0.90 (rank correlation 0.62).
+  The libraries with most unmapped reads: MMSC 2.57% (k-mers 5.52%); MMQB 2.26% (k-mers 8.08%); MMJC 1.37% (k-mers 4.37%); MMQC 1.08% (k-mers 3.16%); MMAC 0.72% (k-mers 2.22%); MMTB 0.55% (k-mers 1.39%); MMTC 0.52% (k-mers 1.65%); MMKC 0.50% (k-mers 1.99%)

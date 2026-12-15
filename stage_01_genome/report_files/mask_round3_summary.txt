@@ -1,0 +1,36 @@
+The mask in positions of the corrected reference
+=================================================
+
+The haplotypes' sequences have 1,070,198,438 bp in the corrected reference. Shares below are of that.
+
+Moved from the positions before the correction (round2):
+   masked: 16 stretches, 7,132,368 bp (0.67%)
+   excluded: 215 rows, 123 stretches when merged, 14,715,342 bp (1.38%)
+   both lists merged: 135 stretches, 21,844,796 bp (2.04%)
+
+Rules applied again on the mapping to the corrected reference (round3): E4 E5 E6. E5 threshold: depth at mapping quality 30 or more below 0.7 of single-copy depth.
+   E4 (runs of odd depth, measured on all libraries in use): 36 stretches, 3,871,110 bp; on neither list before: 119,888 bp in 11 stretches.
+   E5 (copies that stay of masked stretches, still without confident mapping): 5 stretches, 957,472 bp; on neither list before: 0 bp in 0 stretches.
+   E6 (stretches where a branch differs from the others): 7 stretches, 1,800,000 bp; on neither list before: 9,447 bp in 3 stretches.
+
+The mask (stage_01_genome/report_files/mask_round3.bed): 135 stretches, 21,971,814 bp (2.05%). Added here: 127,018 bp.
+   masked: 16 stretches, 7,132,368 bp (0.67%)
+   excluded: 124 stretches when merged, 14,854,629 bp (1.39%)
+   on both lists: 15,183 bp
+   the haplotypes' sequences outside the mask: 1,048,226,624 bp (97.95%)
+
+Stretches of the rules applied again with bases that neither list held before
+   E4 dec_Chr01_RagTag:40,970,000-41,000,000 (30,000 bp, 4,903 new; value 0.55): In a run of 30,000 bp (dec_Chr01_RagTag:40,970,000-41,000,000) where the depth of all libraries is low: a median of 0.55 of single-copy depth, measured on all libraries in use, mapped to the corrected reference.
+   E4 dec_Chr02_RagTag:20,000,000-20,390,000 (390,000 bp, 6,597 new; value 1.94): In a run of 390,000 bp (dec_Chr02_RagTag:20,000,000-20,390,000) where the depth of all libraries is high: a median of 1.94 of single-copy depth, measured on all libraries in use, mapped to the corrected reference.
+   E6 dec_Chr05_RagTag:33,500,000-33,700,000 (200,000 bp, 4,374 new; value 1.060): Branches differ in read depth here, so in the number of copies (branches with a run: L R S T), in the mapping to the corrected reference. The median relative depth of the branches is 1.060.
+   E4 dec_Chr07_RagTag:30,420,000-30,450,000 (30,000 bp, 30,000 new; value 3.69): In a run of 30,000 bp (dec_Chr07_RagTag:30,420,000-30,450,000) where the depth of all libraries is high: a median of 3.69 of single-copy depth, measured on all libraries in use, mapped to the corrected reference.
+   E4 dec_Chr08_RagTag:7,440,000-7,470,000 (30,000 bp, 898 new; value 0.58): In a run of 30,000 bp (dec_Chr08_RagTag:7,440,000-7,470,000) where the depth of all libraries is low: a median of 0.58 of single-copy depth, measured on all libraries in use, mapped to the corrected reference.
+   E4 dec_Chr08_RagTag:52,580,000-52,610,000 (30,000 bp, 3,645 new; value 0.54): In a run of 30,000 bp (dec_Chr08_RagTag:52,580,000-52,610,000) where the depth of all libraries is low: a median of 0.54 of single-copy depth, measured on all libraries in use, mapped to the corrected reference.
+   E4 dec_Chr09_RagTag:26,490,000-26,520,000 (30,000 bp, 30,000 new; value 4.74): In a run of 30,000 bp (dec_Chr09_RagTag:26,490,000-26,520,000) where the depth of all libraries is high: a median of 4.74 of single-copy depth, measured on all libraries in use, mapped to the corrected reference.
+   E4 dec_Chr10_RagTag:27,680,000-27,720,000 (40,000 bp, 3,180 new; value 0.69): In a run of 40,000 bp (dec_Chr10_RagTag:27,680,000-27,720,000) where the depth of all libraries is low: a median of 0.69 of single-copy depth, measured on all libraries in use, mapped to the corrected reference.
+   E4 dec_Chr11_RagTag:0-30,000 (30,000 bp, 30,000 new; value 0.08): In a run of 30,000 bp (dec_Chr11_RagTag:0-30,000) where almost no reads map: a median of 0.08 of single-copy depth, measured on all libraries in use, mapped to the corrected reference.
+   E4 vir_Chr02_RagTag:16,900,000-17,300,000 (400,000 bp, 2,317 new; value 3.82): In a run of 400,000 bp (vir_Chr02_RagTag:16,900,000-17,300,000) where the depth of all libraries is high: a median of 3.82 of single-copy depth, measured on all libraries in use, mapped to the corrected reference.
+   E6 vir_Chr02_RagTag:16,900,000-17,300,000 (400,000 bp, 2,317 new; value 2.980): Branches differ in read depth here, so in the number of copies (branches with a run: A B D J K L Q R S T), in the mapping to the corrected reference. The median relative depth of the branches is 2.980.
+   E4 vir_Chr02_RagTag:17,900,000-18,270,000 (370,000 bp, 3,828 new; value 2.1): In a run of 370,000 bp (vir_Chr02_RagTag:17,900,000-18,270,000) where the depth of all libraries is high: a median of 2.1 of single-copy depth, measured on all libraries in use, mapped to the corrected reference.
+   E4 vir_Chr03_RagTag:56,290,000-56,332,053 (42,053 bp, 4,520 new; value 0.07): In a run of 42,053 bp (vir_Chr03_RagTag:56,290,000-56,332,053) where almost no reads map: a median of 0.07 of single-copy depth, measured on all libraries in use, mapped to the corrected reference.
+   E6 vir_Chr06_RagTag:21,900,000-22,100,000 (200,000 bp, 2,756 new; value 1.480): Branches differ in read depth here, so in the number of copies (branches with a run: N), in the mapping to the corrected reference. The median relative depth of the branches is 1.480.

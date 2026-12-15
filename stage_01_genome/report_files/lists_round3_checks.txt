@@ -1,0 +1,2 @@
+masked: 16 stretches; 7,132,368 bp before the move, 7,132,368 bp after; bases that are N: 7,132,368 before, 7,132,368 after; stretches whose number of N differs: 0; stretches that are not N at every base: 0
+excluded: 123 stretches; 14,714,641 bp before the move, 14,715,342 bp after; bases that are N: 13,423 before, 13,423 after; stretches whose number of N differs: 0

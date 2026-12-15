@@ -1,0 +1,33 @@
+Stretches of the mapping checks: round3 against round2 (moved to the positions of round3)
+==========================================================================================
+
+depth_runs: 37 stretches and 3,944,009 bp in round2; 36 stretches and 3,871,110 bp in round3; 3,531,785 bp in both   (compared within: depth)
+   stretches of round2 with less than 50% of their bases in a stretch of the other round: 7
+   high dec_Chr03_RagTag:53,156,321-53,186,322 (30,001 bp; 0 bp shared; pooled relative depth of these bases: 2.68 in round2, 2.63 in round3)
+   high vir_Chr06_RagTag:21,922,757-21,962,762 (40,005 bp; 0 bp shared; pooled relative depth of these bases: 3.78 in round2, 3.36 in round3)
+   low dec_Chr01_RagTag:36,874,485-36,904,488 (30,003 bp; 0 bp shared; pooled relative depth of these bases: 0.61 in round2, 0.62 in round3)
+   low dec_Chr07_RagTag:51,286,488-51,316,488 (30,000 bp; 0 bp shared; pooled relative depth of these bases: 0.11 in round2, 0.51 in round3)
+   low dec_Chr10_RagTag:38,474,498-38,504,498 (30,000 bp; 0 bp shared; pooled relative depth of these bases: 0.16 in round2, 0.22 in round3)
+   low vir_Chr02_RagTag:51,916,625-51,966,625 (50,000 bp; 0 bp shared; pooled relative depth of these bases: 0.16 in round2, 0.17 in round3)
+   low vir_Chr03_RagTag:56,277,533-56,327,533 (50,000 bp; 0 bp shared; pooled relative depth of these bases: 0.22 in round2, 0.22 in round3)
+   stretches of round3 with less than 50% of their bases in a stretch of the other round: 7
+   high dec_Chr07_RagTag:30,420,000-30,450,000 (30,000 bp; 0 bp shared; pooled relative depth of these bases: 4.09 in round2, 4.09 in round3)
+   high dec_Chr09_RagTag:26,490,000-26,520,000 (30,000 bp; 0 bp shared; pooled relative depth of these bases: 6.82 in round2, 6.82 in round3)
+   low dec_Chr01_RagTag:40,970,000-41,000,000 (30,000 bp; 0 bp shared; pooled relative depth of these bases: 0.60 in round2, 0.57 in round3)
+   low vir_Chr04_RagTag:4,310,000-4,340,000 (30,000 bp; 0 bp shared; pooled relative depth of these bases: 0.68 in round2, 0.68 in round3)
+   none dec_Chr11_RagTag:0-30,000 (30,000 bp; 0 bp shared; pooled relative depth of these bases: 0.09 in round2, 0.09 in round3)
+   none vir_Chr03_RagTag:56,290,000-56,332,053 (42,053 bp; 0 bp shared; pooled relative depth of these bases: 0.22 in round2, 0.23 in round3)
+   none vir_Chr10_RagTag:0-30,000 (30,000 bp; 0 bp shared; pooled relative depth of these bases: 0.09 in round2, 0.08 in round3)
+
+forecast_check: 46 stretches and 4,224,912 bp in round2; 46 stretches and 4,224,912 bp in round3; 4,224,912 bp in both
+   stretches of round2 with less than 50% of their bases in a stretch of the other round: 0
+   stretches of round3 with less than 50% of their bases in a stretch of the other round: 0
+
+branch_runs: 30 stretches and 8,000,148 bp in round2; 30 stretches and 8,000,000 bp in round3; 7,918,230 bp in both   (compared within: branch, depth)
+   stretches of round2 with less than 50% of their bases in a stretch of the other round: 0
+   stretches of round3 with less than 50% of their bases in a stretch of the other round: 0
+
+leaves_at_branch_runs: 7 stretches and 1,800,054 bp in round2; 7 stretches and 1,800,000 bp in round3; 1,779,707 bp in both
+   stretches of round2 with less than 50% of their bases in a stretch of the other round: 0
+   stretches of round3 with less than 50% of their bases in a stretch of the other round: 0
+

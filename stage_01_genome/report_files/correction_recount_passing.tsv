@@ -1,0 +1,470 @@
+part	seq	pos	kind	type	copies_in_reference	ref	alt	reads	not_reference_pct	one_alternative_pct	relative_depth	where
+haplotypes	dec_Chr01_RagTag	2389296	run of one base	insertion	12	TAAAAAAAAAAAA	TAAAAAAAAAAAAAA	174	98.276	82.184	0.688	elsewhere
+haplotypes	dec_Chr01_RagTag	4402303	substitution	substitution	0	C	T	183	95.082	95.082	0.772	within 20 bases of a change
+haplotypes	dec_Chr01_RagTag	6378981	run of one base	insertion	9	GAAAAAAAAA	GAAAAAAAAAA	164	90.854	90.854	0.641	elsewhere
+haplotypes	dec_Chr01_RagTag	6379054	run of one base	insertion	14	GTTTTTTTTTTTTTT	GTTTTTTTTTTTTTTTT	145	90.345	73.793	0.549	elsewhere
+haplotypes	dec_Chr01_RagTag	6507519	run of one base	insertion	10	CTTTTTTTTTT	CTTTTTTTTTTT	215	90.698	90.698	0.899	elsewhere
+haplotypes	dec_Chr01_RagTag	6526819	run of one base	insertion	11	TAAAAAAAAAAA	TAAAAAAAAAAAAA	210	90.0	84.286	0.878	elsewhere
+haplotypes	dec_Chr01_RagTag	10627472	run of one base	insertion	12	GTTTTTTTTTTTT	GTTTTTTTTTTTTTT	103	90.291	78.641	0.405	elsewhere
+haplotypes	dec_Chr01_RagTag	13641548	run of one base	insertion	10	CTTTTTTTTTT	CTTTTTTTTTTT	251	90.04	90.04	0.97	elsewhere
+haplotypes	dec_Chr01_RagTag	15217404	run of one base	insertion	11	TAAAAAAAAAAA	TAAAAAAAAAAAA	220	91.364	91.364	0.937	elsewhere
+haplotypes	dec_Chr01_RagTag	23332976	run of one base	insertion	11	CTTTTTTTTTTT	CTTTTTTTTTTTTT	86	97.674	89.535	0.291	elsewhere
+haplotypes	dec_Chr01_RagTag	23500898	substitution	substitution	0	C	T	185	98.919	98.919	0.781	within 20 bases of a change
+haplotypes	dec_Chr01_RagTag	29951994	run of one base	deletion	3	ATTT	ATT	82	100.0	100.0	0.338	elsewhere
+haplotypes	dec_Chr01_RagTag	29952001	substitution	substitution	0	T	C	79	100.0	100.0	0.333	elsewhere
+haplotypes	dec_Chr01_RagTag	29952003	substitution	substitution	0	A	G	85	100.0	100.0	0.359	elsewhere
+haplotypes	dec_Chr01_RagTag	29982540	run of one base	insertion	16	CAAAAAAAAAAAAAAAA	CAAAAAAAAAAAAAAAAAAA	173	94.22	50.289	0.7	elsewhere
+haplotypes	dec_Chr01_RagTag	31477443	run of one base	insertion	16	CAAAAAAAAAAAAAAAA	CAAAAAAAAAAAAAAAAAAA	110	90.909	69.091	0.473	elsewhere
+haplotypes	dec_Chr01_RagTag	37716741	run of one base	insertion	13	TAAAAAAAAAAAAA	TAAAAAAAAAAAAAA	188	90.426	82.979	0.844	elsewhere
+haplotypes	dec_Chr01_RagTag	38620329	run of one base	insertion	11	CAAAAAAAAAAA	CAAAAAAAAAAAA	187	90.909	90.909	0.814	elsewhere
+haplotypes	dec_Chr01_RagTag	42916645	run of one base	insertion	13	GAAAAAAAAAAAAA	GAAAAAAAAAAAAAA	110	90.0	81.818	0.397	elsewhere
+haplotypes	dec_Chr02_RagTag	2487009	other indel	insertion	0	T	TA	72	91.667	91.667	0.325	within 20 bases of a change
+haplotypes	dec_Chr02_RagTag	5420835	run of one base	insertion	3	CTTT	CTTTT	143	100.0	100.0	0.46	within 20 bases of a change
+haplotypes	dec_Chr02_RagTag	9446623	substitution	substitution	0	C	T	122	97.541	97.541	0.515	within 20 bases of a change
+haplotypes	dec_Chr02_RagTag	9791010	run of one base	insertion	11	GTTTTTTTTTTT	GTTTTTTTTTTTTTTTT	113	97.345	68.142	0.591	elsewhere
+haplotypes	dec_Chr02_RagTag	10159346	run of one base	insertion	12	GTTTTTTTTTTTT	GTTTTTTTTTTTTT	209	91.388	82.775	0.869	elsewhere
+haplotypes	dec_Chr02_RagTag	10712301	run of one base	insertion	12	ATTTTTTTTTTTT	ATTTTTTTTTTTTT	175	92.0	92.0	0.713	elsewhere
+haplotypes	dec_Chr02_RagTag	11360727	run of one base	insertion	11	TAAAAAAAAAAA	TAAAAAAAAAAAA	192	90.625	90.625	0.734	elsewhere
+haplotypes	dec_Chr02_RagTag	12748735	run of one base	insertion	11	GAAAAAAAAAAA	GAAAAAAAAAAAAA	205	90.244	90.244	0.764	elsewhere
+haplotypes	dec_Chr02_RagTag	12930031	substitution	substitution	0	G	A	198	96.97	96.97	0.835	within 20 bases of a change
+haplotypes	dec_Chr02_RagTag	13275033	run of one base	insertion	12	CAAAAAAAAAAAA	CAAAAAAAAAAAAAA	120	90.0	73.333	0.515	elsewhere
+haplotypes	dec_Chr02_RagTag	15505835	run of one base	insertion	13	GTTTTTTTTTTTTT	GTTTTTTTTTTTTTT	218	90.367	79.817	0.882	elsewhere
+haplotypes	dec_Chr02_RagTag	16273759	run of one base	insertion	15	TAAAAAAAAAAAAAAA	TAAAAAAAAAAAAAAAAA	424	95.047	77.358	1.641	elsewhere
+haplotypes	dec_Chr02_RagTag	16278047	run of one base	insertion	15	TAAAAAAAAAAAAAAA	TAAAAAAAAAAAAAAAAA	374	96.257	74.064	1.489	elsewhere
+haplotypes	dec_Chr02_RagTag	16282335	run of one base	insertion	15	TAAAAAAAAAAAAAAA	TAAAAAAAAAAAAAAAAA	410	96.098	72.439	1.595	elsewhere
+haplotypes	dec_Chr02_RagTag	16286623	run of one base	insertion	15	TAAAAAAAAAAAAAAA	TAAAAAAAAAAAAAAAAA	385	96.364	67.792	1.536	elsewhere
+haplotypes	dec_Chr02_RagTag	16299486	run of one base	insertion	15	TAAAAAAAAAAAAAAA	TAAAAAAAAAAAAAAAAA	397	95.97	70.277	1.557	elsewhere
+haplotypes	dec_Chr02_RagTag	25953064	run of one base	insertion	13	GTTTTTTTTTTTTT	GTTTTTTTTTTTTTT	188	90.426	90.426	0.705	elsewhere
+haplotypes	dec_Chr02_RagTag	29625571	run of one base	insertion	14	GTTTTTTTTTTTTTT	GTTTTTTTTTTTTTTTT	111	90.09	65.766	0.616	elsewhere
+haplotypes	dec_Chr02_RagTag	29713871	run of one base	insertion	11	CAAAAAAAAAAA	CAAAAAAAAAAAAA	218	96.33	72.936	0.823	elsewhere
+haplotypes	dec_Chr02_RagTag	31067986	run of one base	insertion	14	CTTTTTTTTTTTTTT	CTTTTTTTTTTTTTTT	90	91.111	91.111	0.35	elsewhere
+haplotypes	dec_Chr02_RagTag	31225189	run of one base	insertion	12	TAAAAAAAAAAAA	TAAAAAAAAAAAAA	185	91.892	83.243	0.907	elsewhere
+haplotypes	dec_Chr02_RagTag	37801568	substitution	substitution	0	G	A	201	98.507	98.507	0.848	within 20 bases of a change
+haplotypes	dec_Chr02_RagTag	38854856	substitution	substitution	0	C	T	146	98.63	98.63	0.616	within 20 bases of a change
+haplotypes	dec_Chr02_RagTag	44222964	run of one base	insertion	15	GTTTTTTTTTTTTTTT	GTTTTTTTTTTTTTTTTT	99	90.909	65.657	0.549	elsewhere
+haplotypes	dec_Chr02_RagTag	46279234	run of one base	insertion	14	CTTTTTTTTTTTTTT	CTTTTTTTTTTTTTTT	146	91.781	82.877	0.7	elsewhere
+haplotypes	dec_Chr02_RagTag	47450421	run of one base	insertion	10	GAAAAAAAAAA	GAAAAAAAAAAA	175	93.714	93.714	0.608	elsewhere
+haplotypes	dec_Chr02_RagTag	47644189	run of one base	insertion	11	GAAAAAAAAAAA	GAAAAAAAAAAAAA	103	93.204	83.495	0.329	elsewhere
+haplotypes	dec_Chr02_RagTag	49215575	run of one base	deletion	18	CTTTTTTTTTTTTTTTTTT	CTTTTTTTTTTTTTTTT	84	94.048	59.524	0.409	elsewhere
+haplotypes	dec_Chr02_RagTag	50762678	substitution	substitution	0	C	T	159	98.113	98.113	0.671	within 20 bases of a change
+haplotypes	dec_Chr02_RagTag	53287444	substitution	substitution	0	G	T	65	100.0	100.0	0.274	within 20 bases of a change
+haplotypes	dec_Chr02_RagTag	54127674	run of one base	insertion	13	TAAAAAAAAAAAAA	TAAAAAAAAAAAAAAA	155	90.323	75.484	0.764	elsewhere
+haplotypes	dec_Chr03_RagTag	2464267	run of one base	insertion	11	GAAAAAAAAAAA	GAAAAAAAAAAAA	208	90.385	90.385	0.776	elsewhere
+haplotypes	dec_Chr03_RagTag	2929028	run of one base	insertion	10	ATTTTTTTTTT	ATTTTTTTTTTT	171	95.322	95.322	0.759	elsewhere
+haplotypes	dec_Chr03_RagTag	3882689	run of one base	insertion	10	GAAAAAAAAAA	GAAAAAAAAAAA	232	92.672	92.672	0.954	elsewhere
+haplotypes	dec_Chr03_RagTag	4778569	run of one base	insertion	12	GTTTTTTTTTTTT	GTTTTTTTTTTTTTTT	102	95.098	66.667	0.591	elsewhere
+haplotypes	dec_Chr03_RagTag	5986177	substitution	substitution	0	G	A	185	97.838	97.297	0.781	within 20 bases of a change
+haplotypes	dec_Chr03_RagTag	10808615	run of one base	insertion	14	GTTTTTTTTTTTTTT	GTTTTTTTTTTTTTTTT	135	95.556	75.556	0.684	elsewhere
+haplotypes	dec_Chr03_RagTag	11330798	run of one base	insertion	11	TAAAAAAAAAAA	TAAAAAAAAAAAA	177	90.96	90.96	0.612	elsewhere
+haplotypes	dec_Chr03_RagTag	11990236	run of one base	insertion	13	CTTTTTTTTTTTTT	CTTTTTTTTTTTTTTT	145	93.793	76.552	0.705	elsewhere
+haplotypes	dec_Chr03_RagTag	15933970	run of one base	insertion	11	GTTTTTTTTTTT	GTTTTTTTTTTTT	134	91.791	81.343	0.536	elsewhere
+haplotypes	dec_Chr03_RagTag	17855465	run of one base	insertion	11	TAAAAAAAAAAA	TAAAAAAAAAAAA	248	91.935	91.935	1.114	elsewhere
+haplotypes	dec_Chr03_RagTag	18030223	run of one base	insertion	11	CTTTTTTTTTTT	CTTTTTTTTTTTTT	172	96.512	88.372	0.717	elsewhere
+haplotypes	dec_Chr03_RagTag	18435542	run of one base	insertion	10	GAAAAAAAAAA	GAAAAAAAAAAA	193	93.782	93.782	0.831	elsewhere
+haplotypes	dec_Chr03_RagTag	18491864	run of one base	insertion	13	ATTTTTTTTTTTTT	ATTTTTTTTTTTTTTT	169	94.083	66.864	0.734	elsewhere
+haplotypes	dec_Chr03_RagTag	21496849	run of one base	insertion	12	GAAAAAAAAAAAA	GAAAAAAAAAAAAA	158	93.671	93.671	0.738	elsewhere
+haplotypes	dec_Chr03_RagTag	24387202	run of one base	insertion	10	GAAAAAAAAAA	GAAAAAAAAAAA	90	93.333	93.333	0.363	elsewhere
+haplotypes	dec_Chr03_RagTag	25426308	run of one base	insertion	13	ATTTTTTTTTTTTT	ATTTTTTTTTTTTTT	184	90.761	90.761	0.865	elsewhere
+haplotypes	dec_Chr03_RagTag	26840820	substitution	substitution	0	G	A	212	98.585	98.585	0.895	within 20 bases of a change
+haplotypes	dec_Chr03_RagTag	35588513	run of one base	insertion	11	GAAAAAAAAAAA	GAAAAAAAAAAAAA	82	91.463	91.463	0.384	elsewhere
+haplotypes	dec_Chr03_RagTag	38233686	run of one base	insertion	15	CAAAAAAAAAAAAAAA	CAAAAAAAAAAAAAAAAA	117	90.598	69.231	0.498	elsewhere
+haplotypes	dec_Chr03_RagTag	40676733	run of one base	insertion	10	GTTTTTTTTTT	GTTTTTTTTTTT	91	94.505	94.505	0.287	elsewhere
+haplotypes	dec_Chr03_RagTag	43021392	run of one base	insertion	15	CAAAAAAAAAAAAAAA	CAAAAAAAAAAAAAAAAA	143	90.909	74.825	0.498	elsewhere
+haplotypes	dec_Chr03_RagTag	44049061	run of one base	insertion	10	GAAAAAAAAAA	GAAAAAAAAAAA	222	95.495	95.495	0.907	elsewhere
+haplotypes	dec_Chr03_RagTag	44549788	run of one base	insertion	12	CAAAAAAAAAAAA	CAAAAAAAAAAAAAA	115	92.174	74.783	0.481	elsewhere
+haplotypes	dec_Chr03_RagTag	45734404	run of one base	insertion	11	TAAAAAAAAAAA	TAAAAAAAAAAAA	150	90.0	90.0	0.612	elsewhere
+haplotypes	dec_Chr03_RagTag	46332166	run of one base	insertion	12	TAAAAAAAAAAAA	TAAAAAAAAAAAAA	240	92.083	92.083	1.034	elsewhere
+haplotypes	dec_Chr03_RagTag	47124761	run of one base	insertion	14	GTTTTTTTTTTTTTT	GTTTTTTTTTTTTTTTT	129	93.023	72.868	0.574	elsewhere
+haplotypes	dec_Chr03_RagTag	47265743	run of one base	insertion	11	CAAAAAAAAAAA	CAAAAAAAAAAAAA	151	90.066	80.795	0.485	elsewhere
+haplotypes	dec_Chr03_RagTag	49661236	run of one base	insertion	12	ATTTTTTTTTTTT	ATTTTTTTTTTTTT	201	90.547	90.547	0.835	elsewhere
+haplotypes	dec_Chr04_RagTag	1612889	substitution	substitution	0	C	T	202	95.545	95.545	0.852	within 20 bases of a change
+haplotypes	dec_Chr04_RagTag	1626570	substitution	substitution	0	C	T	189	94.709	94.709	0.797	within 20 bases of a change
+haplotypes	dec_Chr04_RagTag	6705309	run of one base	insertion	11	GTTTTTTTTTTT	GTTTTTTTTTTTTTT	125	90.4	79.2	0.468	elsewhere
+haplotypes	dec_Chr04_RagTag	10432829	run of one base	insertion	10	CTTTTTTTTTT	CTTTTTTTTTTT	96	90.625	90.625	0.422	elsewhere
+haplotypes	dec_Chr04_RagTag	11482997	run of one base	insertion	10	GAAAAAAAAAA	GAAAAAAAAAAA	243	91.77	91.77	0.895	within 20 bases of a change
+haplotypes	dec_Chr04_RagTag	11644728	run of one base	insertion	14	CTTTTTTTTTTTTTT	CTTTTTTTTTTTTTTTTTT	68	91.176	64.706	0.401	elsewhere
+haplotypes	dec_Chr04_RagTag	19882339	run of one base	insertion	13	TAAAAAAAAAAAAA	TAAAAAAAAAAAAAAAA	128	92.969	77.344	0.582	elsewhere
+haplotypes	dec_Chr04_RagTag	20603411	substitution	substitution	0	C	T	217	94.47	94.47	0.916	within 20 bases of a change
+haplotypes	dec_Chr04_RagTag	24272109	substitution	substitution	0	G	A	113	98.23	98.23	0.477	within 20 bases of a change
+haplotypes	dec_Chr04_RagTag	25173109	run of one base	insertion	11	GTTTTTTTTTTT	GTTTTTTTTTTTT	184	91.304	91.304	0.7	elsewhere
+haplotypes	dec_Chr04_RagTag	31325120	run of one base	insertion	13	TAAAAAAAAAAAAA	TAAAAAAAAAAAAAAAA	98	95.918	71.429	0.439	elsewhere
+haplotypes	dec_Chr04_RagTag	34690232	run of one base	insertion	10	GTTTTTTTTTT	GTTTTTTTTTTTTTTTT	102	90.196	81.373	0.468	elsewhere
+haplotypes	dec_Chr04_RagTag	35781198	run of one base	insertion	10	TAAAAAAAAAA	TAAAAAAAAAAAA	55	90.909	72.727	0.253	elsewhere
+haplotypes	dec_Chr04_RagTag	35781382	run of one base	insertion	12	ATTTTTTTTTTTT	ATTTTTTTTTTTTT	120	91.667	85.0	0.57	elsewhere
+haplotypes	dec_Chr04_RagTag	35917074	substitution	substitution	0	G	A	230	97.391	97.391	0.97	within 20 bases of a change
+haplotypes	dec_Chr05_RagTag	1509320	substitution	substitution	0	T	C	109	100.0	100.0	0.46	within 20 bases of a change
+haplotypes	dec_Chr05_RagTag	6025535	run of one base	insertion	10	CAAAAAAAAAAGAAAAAAAAAAGAAAAAAAAAAA	CAAAAAAAAAAAGAAAAAAAAAAGAAAAAAAAAAA	129	90.698	90.698	0.536	elsewhere
+haplotypes	dec_Chr05_RagTag	6652726	run of one base	insertion	13	TAAAAAAAAAAAAA	TAAAAAAAAAAAAAAA	81	92.593	83.951	0.359	elsewhere
+haplotypes	dec_Chr05_RagTag	11581294	run of one base	insertion	10	CTTTTTTTTTT	CTTTTTTTTTTT	261	91.954	91.954	1.19	elsewhere
+haplotypes	dec_Chr05_RagTag	14252866	run of one base	insertion	14	ATTTTTTTTTTTTTT	ATTTTTTTTTTTTTTTT	195	92.821	53.333	0.827	elsewhere
+haplotypes	dec_Chr05_RagTag	14352435	run of one base	insertion	11	GAAAAAAAAAAA	GAAAAAAAAAAAA	166	90.964	90.964	0.582	elsewhere
+haplotypes	dec_Chr05_RagTag	14995730	run of one base	insertion	9	CTTTTTTTTT	CTTTTTTTTTTT	68	91.176	60.294	0.262	elsewhere
+haplotypes	dec_Chr05_RagTag	15256882	substitution	substitution	0	C	T	190	98.421	98.421	0.802	within 20 bases of a change
+haplotypes	dec_Chr05_RagTag	18105172	substitution	substitution	0	C	T	101	100.0	100.0	0.426	within 20 bases of a change
+haplotypes	dec_Chr05_RagTag	23481854	run of one base	insertion	13	GTTTTTTTTTTTTT	GTTTTTTTTTTTTTT	178	91.011	91.011	0.654	elsewhere
+haplotypes	dec_Chr05_RagTag	24960742	run of one base	insertion	10	CAAAAAAAAAA	CAAAAAAAAAAA	217	93.548	93.548	0.789	elsewhere
+haplotypes	dec_Chr05_RagTag	25247265	run of one base	insertion	15	ATTTTTTTTTTTTTTT	ATTTTTTTTTTTTTTTTTT	131	96.183	68.702	0.768	elsewhere
+haplotypes	dec_Chr05_RagTag	26289609	run of one base	insertion	14	GAAAAAAAAAAAAAA	GAAAAAAAAAAAAAAAAA	106	96.226	62.264	0.426	elsewhere
+haplotypes	dec_Chr05_RagTag	28613739	run of one base	insertion	12	GAAAAAAAAAAAA	GAAAAAAAAAAAAAAA	113	92.035	83.186	0.519	elsewhere
+haplotypes	dec_Chr05_RagTag	34127683	run of one base	insertion	13	CAAAAAAAAAAAAA	CAAAAAAAAAAAAAAA	263	90.494	90.494	0.987	elsewhere
+haplotypes	dec_Chr05_RagTag	34934893	run of one base	insertion	12	GAAAAAAAAAAAA	GAAAAAAAAAAAAAA	188	94.149	77.66	0.705	elsewhere
+haplotypes	dec_Chr05_RagTag	35293416	run of one base	insertion	9	CTTTTTTTTT	CTTTTTTTTTT	119	91.597	91.597	0.46	elsewhere
+haplotypes	dec_Chr05_RagTag	35734289	run of one base	insertion	12	GTTTTTTTTTTTT	GTTTTTTTTTTTTT	156	91.026	79.487	0.662	within 20 bases of a change
+haplotypes	dec_Chr05_RagTag	40286034	substitution	substitution	0	C	T	194	96.392	96.392	0.819	within 20 bases of a change
+haplotypes	dec_Chr05_RagTag	40538552	run of one base	insertion	12	GTTTTTTTTTTTT	GTTTTTTTTTTTTT	108	90.741	90.741	0.376	elsewhere
+haplotypes	dec_Chr05_RagTag	41236886	run of one base	insertion	16	TAAAAAAAAAAAAAAAA	TAAAAAAAAAAAAAAAAAA	171	97.076	71.93	0.932	elsewhere
+haplotypes	dec_Chr05_RagTag	41651808	run of one base	insertion	10	GAAAAAAAAAA	GAAAAAAAAAAAAAA	138	92.754	63.043	0.519	elsewhere
+haplotypes	dec_Chr05_RagTag	42664673	run of one base	insertion	13	CTTTTTTTTTTTTT	CTTTTTTTTTTTTTTTTT	62	91.935	61.29	0.321	elsewhere
+haplotypes	dec_Chr05_RagTag	44492515	run of one base	insertion	13	ATTTTTTTTTTTTT	ATTTTTTTTTTTTTT	221	90.045	80.543	0.916	elsewhere
+haplotypes	dec_Chr05_RagTag	44710032	run of one base	insertion	12	GTTTTTTTTTTTT	GTTTTTTTTTTTTT	105	91.429	85.714	0.451	elsewhere
+haplotypes	dec_Chr05_RagTag	45019026	run of one base	insertion	12	GTTTTTTTTTTTT	GTTTTTTTTTTTTTTT	152	90.789	90.789	0.544	elsewhere
+haplotypes	dec_Chr05_RagTag	50999046	run of one base	insertion	10	CTTTTTTTTTT	CTTTTTTTTTTT	132	94.697	94.697	0.637	elsewhere
+haplotypes	dec_Chr05_RagTag	52200396	run of one base	insertion	11	GAAAAAAAAAAA	GAAAAAAAAAAAAA	170	94.118	85.882	0.667	elsewhere
+haplotypes	dec_Chr05_RagTag	55991001	substitution	substitution	0	C	T	197	96.954	96.954	0.831	within 20 bases of a change
+haplotypes	dec_Chr06_RagTag	7512156	run of one base	insertion	16	GTTTTTTTTTTTTTTTT	GTTTTTTTTTTTTTTTTTT	104	93.269	71.154	0.557	elsewhere
+haplotypes	dec_Chr06_RagTag	9119787	run of one base	insertion	11	GAAAAAAAAAAA	GAAAAAAAAAAAA	121	93.388	83.471	0.502	elsewhere
+haplotypes	dec_Chr06_RagTag	9588931	run of one base	insertion	13	CTTTTTTTTTTTTT	CTTTTTTTTTTTTTT	173	90.173	90.173	0.684	elsewhere
+haplotypes	dec_Chr06_RagTag	10543226	run of one base	insertion	12	CAAAAAAAAAAAA	CAAAAAAAAAAAAA	170	90.0	90.0	0.608	elsewhere
+haplotypes	dec_Chr06_RagTag	13898112	substitution	substitution	0	G	A	149	91.946	91.275	0.629	elsewhere
+haplotypes	dec_Chr06_RagTag	13898133	substitution	substitution	0	G	A	168	92.857	92.262	0.709	elsewhere
+haplotypes	dec_Chr06_RagTag	14766976	substitution	substitution	0	T	G	129	100.0	100.0	0.544	elsewhere
+haplotypes	dec_Chr06_RagTag	14766977	substitution	substitution	0	A	G	118	100.0	100.0	0.498	elsewhere
+haplotypes	dec_Chr06_RagTag	14766980	other indel	insertion	0	A	ACGGTTAG	139	100.0	100.0	0.536	within 20 bases of a change
+haplotypes	dec_Chr06_RagTag	14766981	substitution	substitution	0	G	T	134	99.254	99.254	0.565	within 20 bases of a change
+haplotypes	dec_Chr06_RagTag	14766989	other indel	insertion	2	CAA	CAAA	150	100.0	100.0	0.578	within 20 bases of a change
+haplotypes	dec_Chr06_RagTag	14938496	run of one base	insertion	12	GAAAAAAAAAAAA	GAAAAAAAAAAAAA	122	90.984	90.984	0.439	elsewhere
+haplotypes	dec_Chr06_RagTag	17389314	run of one base	insertion	11	CAAAAAAAAAAA	CAAAAAAAAAAAA	172	93.023	86.047	0.743	elsewhere
+haplotypes	dec_Chr06_RagTag	17883116	run of one base	insertion	12	CAAAAAAAAAAAA	CAAAAAAAAAAAAA	190	90.526	90.526	0.781	elsewhere
+haplotypes	dec_Chr06_RagTag	18412736	substitution	substitution	0	G	A	175	96.571	96.571	0.738	within 20 bases of a change
+haplotypes	dec_Chr06_RagTag	18541013	substitution	substitution	0	G	A	165	93.939	93.939	0.696	within 20 bases of a change
+haplotypes	dec_Chr06_RagTag	19479392	substitution	substitution	0	C	T	124	95.161	95.161	0.523	within 20 bases of a change
+haplotypes	dec_Chr06_RagTag	20608470	run of one base	insertion	13	GTTTTTTTTTTTTT	GTTTTTTTTTTTTTT	200	92.5	81.5	0.789	elsewhere
+haplotypes	dec_Chr06_RagTag	21124967	run of one base	insertion	10	CTTTTTTTTTT	CTTTTTTTTTTT	197	91.371	91.371	0.861	elsewhere
+haplotypes	dec_Chr06_RagTag	27047701	run of one base	insertion	13	TAAAAAAAAAAAAA	TAAAAAAAAAAAAAAAA	117	92.308	77.778	0.443	elsewhere
+haplotypes	dec_Chr06_RagTag	30222521	run of one base	insertion	10	CTTTTTTTTTT	CTTTTTTTTTTTTT	201	97.512	89.552	0.789	elsewhere
+haplotypes	dec_Chr06_RagTag	30594596	run of one base	insertion	10	GAAAAAAAAAA	GAAAAAAAAAAA	178	92.135	92.135	0.73	elsewhere
+haplotypes	dec_Chr06_RagTag	31080943	run of one base	insertion	10	CAAAAAAAAAA	CAAAAAAAAAAA	123	91.057	91.057	0.489	within 20 bases of a change
+haplotypes	dec_Chr06_RagTag	33577683	run of one base	insertion	13	GTTTTTTTTTTTTT	GTTTTTTTTTTTTTT	196	90.816	77.041	0.772	elsewhere
+haplotypes	dec_Chr06_RagTag	39445741	other indel	deletion	1	AATTTA	AA	102	96.078	96.078	0.405	within 20 bases of a change
+haplotypes	dec_Chr06_RagTag	52237852	substitution	substitution	0	G	A	212	95.755	95.755	0.895	within 20 bases of a change
+haplotypes	dec_Chr06_RagTag	52286232	run of one base	insertion	12	GAAAAAAAAAAAA	GAAAAAAAAAAAAAAAAA	75	90.667	66.667	0.287	elsewhere
+haplotypes	dec_Chr06_RagTag	53329287	run of one base	insertion	11	TAAAAAAAAAAA	TAAAAAAAAAAAA	170	92.353	92.353	0.764	elsewhere
+haplotypes	dec_Chr06_RagTag	53358186	run of one base	insertion	11	CAAAAAAAAAAA	CAAAAAAAAAAAA	180	90.556	90.556	0.709	elsewhere
+haplotypes	dec_Chr07_RagTag	1108396	run of one base	insertion	12	GAAAAAAAAAAAA	GAAAAAAAAAAAAA	178	91.573	91.573	0.696	elsewhere
+haplotypes	dec_Chr07_RagTag	2200043	run of one base	insertion	11	ATTTTTTTTTTT	ATTTTTTTTTTTTTT	179	98.324	98.324	0.646	elsewhere
+haplotypes	dec_Chr07_RagTag	2552733	run of one base	insertion	10	TAAAAAAAAAA	TAAAAAAAAAAA	251	92.43	73.307	1.038	elsewhere
+haplotypes	dec_Chr07_RagTag	2578970	run of one base	insertion	10	ATTTTTTTTTT	ATTTTTTTTTTTT	230	97.391	70.435	0.996	elsewhere
+haplotypes	dec_Chr07_RagTag	2688031	run of one base	insertion	13	TAAAAAAAAAAAAA	TAAAAAAAAAAAAAAAA	118	92.373	76.271	0.578	elsewhere
+haplotypes	dec_Chr07_RagTag	2954461	run of one base	insertion	10	GAAAAAAAAAA	GAAAAAAAAAAAA	187	95.187	83.957	0.781	elsewhere
+haplotypes	dec_Chr07_RagTag	4825066	run of one base	insertion	11	GTTTTTTTTTTT	GTTTTTTTTTTTT	215	93.488	81.395	0.873	elsewhere
+haplotypes	dec_Chr07_RagTag	4880247	run of one base	insertion	12	TAAAAAAAAAAAA	TAAAAAAAAAAAAAA	182	97.253	89.56	0.776	elsewhere
+haplotypes	dec_Chr07_RagTag	5197260	run of one base	insertion	12	TAAAAAAAAAAAA	TAAAAAAAAAAAAAA	168	98.81	79.762	0.789	elsewhere
+haplotypes	dec_Chr07_RagTag	5552399	run of one base	insertion	17	ATTTTTTTTTTTTTTTTT	ATTTTTTTTTTTTTTTTTTT	118	90.678	70.339	0.586	elsewhere
+haplotypes	dec_Chr07_RagTag	7351408	run of one base	insertion	13	TAAAAAAAAAAAAA	TAAAAAAAAAAAAAAA	187	97.326	77.54	0.844	elsewhere
+haplotypes	dec_Chr07_RagTag	7398207	run of one base	insertion	16	GTTTTTTTTTTTTTTTT	GTTTTTTTTTTTTTTTTT	172	93.023	76.163	0.759	elsewhere
+haplotypes	dec_Chr07_RagTag	11165828	substitution	substitution	0	G	A	235	96.17	96.17	0.992	within 20 bases of a change
+haplotypes	dec_Chr07_RagTag	11371690	run of one base	insertion	11	TAAAAAAAAAAA	TAAAAAAAAAAAAAAAA	127	90.551	64.567	0.637	elsewhere
+haplotypes	dec_Chr07_RagTag	13823687	run of one base	insertion	12	CTTTTTTTTTTTT	CTTTTTTTTTTTTT	175	90.857	90.857	0.747	elsewhere
+haplotypes	dec_Chr07_RagTag	14258091	run of one base	insertion	13	CTTTTTTTTTTTTT	CTTTTTTTTTTTTTT	161	90.062	82.609	0.667	elsewhere
+haplotypes	dec_Chr07_RagTag	14412566	run of one base	insertion	11	CAAAAAAAAAAA	CAAAAAAAAAAAA	205	90.732	90.732	0.878	elsewhere
+haplotypes	dec_Chr07_RagTag	16474546	run of one base	insertion	12	CTTTTTTTTTTTT	CTTTTTTTTTTTTT	98	90.816	90.816	0.43	elsewhere
+haplotypes	dec_Chr07_RagTag	16936412	run of one base	insertion	13	CAAAAAAAAAAAAA	CAAAAAAAAAAAAAAAA	104	91.346	82.692	0.392	elsewhere
+haplotypes	dec_Chr07_RagTag	19227145	run of one base	insertion	15	TAAAAAAAAAAAAAAA	TAAAAAAAAAAAAAAAAA	152	98.684	79.605	0.726	elsewhere
+haplotypes	dec_Chr07_RagTag	20203394	run of one base	insertion	10	CTTTTTTTTTT	CTTTTTTTTTTT	215	91.628	91.628	0.814	elsewhere
+haplotypes	dec_Chr07_RagTag	21391068	run of one base	insertion	11	GAAAAAAAAAAA	GAAAAAAAAAAAAA	128	95.312	85.156	0.536	elsewhere
+haplotypes	dec_Chr07_RagTag	22478648	run of one base	insertion	14	ATTTTTTTTTTTTTT	ATTTTTTTTTTTTTTTT	181	97.238	60.221	0.802	elsewhere
+haplotypes	dec_Chr07_RagTag	23876195	run of one base	insertion	11	GTTTTTTTTTTT	GTTTTTTTTTTTTTTTT	110	93.636	80.909	0.549	elsewhere
+haplotypes	dec_Chr07_RagTag	26471171	run of one base	insertion	11	GAAAAAAAAAAA	GAAAAAAAAAAAAAAA	73	97.26	97.26	0.257	elsewhere
+haplotypes	dec_Chr07_RagTag	26471439	other indel	deletion	2	TAA	TA	121	90.083	90.083	0.511	elsewhere
+haplotypes	dec_Chr07_RagTag	27939535	run of one base	insertion	11	TAAAAAAAAAAA	TAAAAAAAAAAAA	170	92.941	92.941	0.722	elsewhere
+haplotypes	dec_Chr07_RagTag	29502358	run of one base	insertion	11	ATTTTTTTTTTT	ATTTTTTTTTTTT	248	92.742	92.742	1.097	elsewhere
+haplotypes	dec_Chr07_RagTag	29676617	run of one base	insertion	10	CTTTTTTTTTT	CTTTTTTTTTTT	244	91.803	84.836	0.987	elsewhere
+haplotypes	dec_Chr07_RagTag	32371469	substitution	substitution	0	G	A	181	96.685	96.685	0.764	within 20 bases of a change
+haplotypes	dec_Chr07_RagTag	42970865	run of one base	insertion	15	GAAAAAAAAAAAAAAA	GAAAAAAAAAAAAAAAA	116	91.379	78.448	0.451	elsewhere
+haplotypes	dec_Chr07_RagTag	43181461	run of one base	insertion	12	GAAAAAAAAAAAA	GAAAAAAAAAAAAAA	151	92.715	84.106	0.591	elsewhere
+haplotypes	dec_Chr07_RagTag	50484266	run of one base	insertion	14	CTTTTTTTTTTTTTT	CTTTTTTTTTTTTTTTT	74	90.541	78.378	0.338	elsewhere
+haplotypes	dec_Chr08_RagTag	7897725	run of one base	insertion	12	GTTTTTTTTTTTT	GTTTTTTTTTTTTTTT	119	94.118	84.874	0.629	elsewhere
+haplotypes	dec_Chr08_RagTag	13630140	run of one base	insertion	12	GTTTTTTTTTTTT	GTTTTTTTTTTTTT	160	91.25	81.25	0.671	elsewhere
+haplotypes	dec_Chr08_RagTag	16298756	run of one base	insertion	10	GAAAAAAAAAA	GAAAAAAAAAAAAAA	79	91.139	73.418	0.27	elsewhere
+haplotypes	dec_Chr08_RagTag	22799627	run of one base	insertion	12	CTTTTTTTTTTTT	CTTTTTTTTTTTTT	173	90.173	90.173	0.688	elsewhere
+haplotypes	dec_Chr08_RagTag	24111524	run of one base	insertion	11	GAAAAAAAAAAA	GAAAAAAAAAAAA	107	90.654	83.178	0.405	elsewhere
+haplotypes	dec_Chr08_RagTag	28267977	run of one base	insertion	13	CAAAAAAAAAAAAA	CAAAAAAAAAAAAAAAA	74	93.243	54.054	0.333	elsewhere
+haplotypes	dec_Chr08_RagTag	31804904	substitution	substitution	0	G	A	177	97.175	97.175	0.747	within 20 bases of a change
+haplotypes	dec_Chr08_RagTag	36068413	run of one base	insertion	11	ATTTTTTTTTTT	ATTTTTTTTTTTT	259	90.734	90.734	1.013	elsewhere
+haplotypes	dec_Chr08_RagTag	38072308	run of one base	insertion	15	GTTTTTTTTTTTTTTT	GTTTTTTTTTTTTTTTTT	97	92.784	68.041	0.477	elsewhere
+haplotypes	dec_Chr08_RagTag	38671213	run of one base	insertion	11	ATTTTTTTTTTT	ATTTTTTTTTTTT	262	90.076	90.076	1.16	elsewhere
+haplotypes	dec_Chr08_RagTag	41533677	run of one base	insertion	10	GAAAAAAAAAA	GAAAAAAAAAAA	184	90.217	82.065	0.747	elsewhere
+haplotypes	dec_Chr08_RagTag	52150190	run of one base	insertion	10	GAAAAAAAAAA	GAAAAAAAAAAA	192	94.271	94.271	0.73	elsewhere
+haplotypes	dec_Chr08_RagTag	53764121	run of one base	insertion	12	TAAAAAAAAAAAA	TAAAAAAAAAAAAA	157	90.446	90.446	0.696	elsewhere
+haplotypes	dec_Chr08_RagTag	57448087	run of one base	insertion	12	TAAAAAAAAAAAA	TAAAAAAAAAAAAA	120	92.5	79.167	0.565	elsewhere
+haplotypes	dec_Chr08_RagTag	58124396	run of one base	insertion	11	CTTTTTTTTTTT	CTTTTTTTTTTTT	173	93.064	93.064	0.696	elsewhere
+haplotypes	dec_Chr08_RagTag	60758626	run of one base	insertion	10	GAAAAAAAAAA	GAAAAAAAAAAA	205	90.244	90.244	0.802	elsewhere
+haplotypes	dec_Chr08_RagTag	63671380	run of one base	insertion	13	GTTTTTTTTTTTTT	GTTTTTTTTTTTTTTT	133	90.977	81.203	0.616	elsewhere
+haplotypes	dec_Chr08_RagTag	63774262	substitution	substitution	0	G	A	215	97.674	97.674	0.907	within 20 bases of a change
+haplotypes	dec_Chr08_RagTag	64585620	run of one base	insertion	17	GTTTTTTTTTTTTTTTTT	GTTTTTTTTTTTTTTTTTT	146	90.411	80.137	0.658	elsewhere
+haplotypes	dec_Chr09_RagTag	2323086	run of one base	insertion	10	CTTTTTTTTTT	CTTTTTTTTTTT	90	92.222	92.222	0.342	elsewhere
+haplotypes	dec_Chr09_RagTag	5123594	run of one base	insertion	12	GAAAAAAAAAAAA	GAAAAAAAAAAAAA	160	90.0	81.25	0.549	elsewhere
+haplotypes	dec_Chr09_RagTag	5741122	run of one base	insertion	12	GTTTTTTTTTTTT	GTTTTTTTTTTTTTTT	91	95.604	85.714	0.371	elsewhere
+haplotypes	dec_Chr09_RagTag	8793155	run of one base	insertion	13	TAAAAAAAAAAAAA	TAAAAAAAAAAAAAAAAA	201	97.512	81.592	0.954	elsewhere
+haplotypes	dec_Chr09_RagTag	9567926	run of one base	insertion	11	CAAAAAAAAAAA	CAAAAAAAAAAAA	178	91.011	91.011	0.688	elsewhere
+haplotypes	dec_Chr09_RagTag	9571317	run of one base	insertion	11	GAAAAAAAAAAA	GAAAAAAAAAAAAAAA	81	93.827	60.494	0.27	elsewhere
+haplotypes	dec_Chr09_RagTag	12059588	run of one base	insertion	10	GAAAAAAAAAA	GAAAAAAAAAAA	151	93.377	93.377	0.637	elsewhere
+haplotypes	dec_Chr09_RagTag	12587219	run of one base	insertion	10	GAAAAAAAAAA	GAAAAAAAAAAAAA	152	91.447	66.447	0.57	elsewhere
+haplotypes	dec_Chr09_RagTag	13600065	run of one base	insertion	13	ATTTTTTTTTTTTT	ATTTTTTTTTTTTTT	156	92.949	51.282	0.73	elsewhere
+haplotypes	dec_Chr09_RagTag	18238544	run of one base	insertion	15	ATTTTTTTTTTTTTTT	ATTTTTTTTTTTTTTTTTT	120	90.833	56.667	0.494	elsewhere
+haplotypes	dec_Chr09_RagTag	18911934	run of one base	insertion	12	CAAAAAAAAAAAA	CAAAAAAAAAAAAA	159	90.566	83.648	0.595	elsewhere
+haplotypes	dec_Chr09_RagTag	26155327	run of one base	insertion	12	CAAAAAAAAAAAA	CAAAAAAAAAAAAA	180	90.0	83.333	0.646	elsewhere
+haplotypes	dec_Chr09_RagTag	28694461	run of one base	insertion	10	CTTTTTTTTTT	CTTTTTTTTTTT	135	91.852	84.444	0.422	elsewhere
+haplotypes	dec_Chr09_RagTag	29255540	run of one base	insertion	10	CTTTTTTTTTT	CTTTTTTTTTTTTTTT	102	90.196	72.549	0.405	elsewhere
+haplotypes	dec_Chr09_RagTag	32384898	substitution	substitution	0	C	T	200	98.5	98.5	0.844	within 20 bases of a change
+haplotypes	dec_Chr09_RagTag	33162033	run of one base	insertion	10	GTTTTTTTTTT	GTTTTTTTTTTTTTT	114	92.982	92.982	0.502	elsewhere
+haplotypes	dec_Chr09_RagTag	37739210	run of one base	insertion	13	TAAAAAAAAAAAAA	TAAAAAAAAAAAAAA	168	92.262	92.262	0.713	elsewhere
+haplotypes	dec_Chr09_RagTag	39376836	substitution	substitution	0	T	C	106	100.0	100.0	0.447	within 20 bases of a change
+haplotypes	dec_Chr09_RagTag	39823139	substitution	substitution	0	G	T	186	96.774	96.774	0.785	within 20 bases of a change
+haplotypes	dec_Chr10_RagTag	6963611	run of one base	insertion	10	CTTTTTTTTTT	CTTTTTTTTTTT	173	90.751	90.751	0.646	elsewhere
+haplotypes	dec_Chr10_RagTag	7910612	run of one base	insertion	15	CAAAAAAAAAAAAAAA	CAAAAAAAAAAAAAAAAA	126	91.27	72.222	0.481	elsewhere
+haplotypes	dec_Chr10_RagTag	10195301	run of one base	insertion	10	CTTTTTTTTTT	CTTTTTTTTTTTT	124	92.742	83.871	0.43	elsewhere
+haplotypes	dec_Chr10_RagTag	11391487	run of one base	insertion	13	TAAAAAAAAAAAAA	TAAAAAAAAAAAAAA	116	90.517	84.483	0.561	elsewhere
+haplotypes	dec_Chr10_RagTag	14090437	run of one base	insertion	11	GAAAAAAAAAAA	GAAAAAAAAAAAA	88	90.909	81.818	0.376	elsewhere
+haplotypes	dec_Chr10_RagTag	26352089	run of one base	insertion	6	AGGGGGG	AGGGGGGG	226	100.0	100.0	0.966	elsewhere
+haplotypes	dec_Chr10_RagTag	29588561	run of one base	insertion	12	GTTTTTTTTTTTT	GTTTTTTTTTTTTT	240	90.0	90.0	0.928	elsewhere
+haplotypes	dec_Chr10_RagTag	32248902	run of one base	insertion	14	ATTTTTTTTTTTTTT	ATTTTTTTTTTTTTTTTTT	70	90.0	62.857	0.346	elsewhere
+haplotypes	dec_Chr10_RagTag	34901275	substitution	substitution	0	G	A	136	97.794	97.794	0.574	within 20 bases of a change
+haplotypes	dec_Chr10_RagTag	36672256	run of one base	insertion	10	CTTTTTTTTTT	CTTTTTTTTTTTTTTTT	79	93.671	64.557	0.43	elsewhere
+haplotypes	dec_Chr11_RagTag	1321422	run of one base	insertion	10	GAAAAAAAAAA	GAAAAAAAAAAA	203	93.596	93.596	0.823	elsewhere
+haplotypes	dec_Chr11_RagTag	2398238	run of one base	insertion	13	GAAAAAAAAAAAAA	GAAAAAAAAAAAAAA	133	90.226	90.226	0.502	elsewhere
+haplotypes	dec_Chr11_RagTag	5280198	run of one base	insertion	14	ATTTTTTTTTTTTTT	ATTTTTTTTTTTTTTTT	76	92.105	76.316	0.447	elsewhere
+haplotypes	dec_Chr11_RagTag	5775156	run of one base	insertion	9	TAAAAAAAAA	TAAAAAAAAAA	226	97.345	97.345	0.962	elsewhere
+haplotypes	dec_Chr11_RagTag	5775256	run of one base	insertion	9	CTTTTTTTTT	CTTTTTTTTTT	185	90.27	90.27	0.726	elsewhere
+haplotypes	dec_Chr11_RagTag	5902341	run of one base	insertion	11	GAAAAAAAAAAA	GAAAAAAAAAAAA	180	90.0	83.333	0.612	elsewhere
+haplotypes	dec_Chr11_RagTag	6864583	run of one base	insertion	10	GAAAAAAAAAA	GAAAAAAAAAAAA	213	99.061	91.08	0.869	elsewhere
+haplotypes	dec_Chr11_RagTag	8039627	run of one base	insertion	11	CTTTTTTTTTTT	CTTTTTTTTTTTTT	120	91.667	73.333	0.502	elsewhere
+haplotypes	dec_Chr11_RagTag	9045506	run of one base	insertion	10	CTTTTTTTTTT	CTTTTTTTTTTTTTTTTT	98	91.837	81.633	0.519	elsewhere
+haplotypes	dec_Chr11_RagTag	9156172	run of one base	insertion	9	GAAAAAAAAA	GAAAAAAAAAA	209	96.172	96.172	0.878	elsewhere
+haplotypes	dec_Chr11_RagTag	10741337	run of one base	insertion	10	GTTTTTTTTTT	GTTTTTTTTTTTTTTT	87	93.103	93.103	0.367	elsewhere
+haplotypes	dec_Chr11_RagTag	10969614	run of one base	insertion	9	CTTTTTTTTT	CTTTTTTTTTT	132	90.909	90.909	0.422	elsewhere
+haplotypes	dec_Chr11_RagTag	12683441	run of one base	insertion	11	GAAAAAAAAAAA	GAAAAAAAAAAAAAA	83	90.361	78.313	0.418	elsewhere
+haplotypes	dec_Chr11_RagTag	12927560	run of one base	insertion	9	CTTTTTTTTT	CTTTTTTTTTTT	70	90.0	55.714	0.426	elsewhere
+haplotypes	dec_Chr11_RagTag	13241430	run of one base	insertion	11	GAAAAAAAAAAA	GAAAAAAAAAAAAAA	102	97.059	62.745	0.502	elsewhere
+haplotypes	dec_Chr11_RagTag	13776199	run of one base	insertion	11	GAAAAAAAAAAA	GAAAAAAAAAAAAAA	122	90.984	53.279	0.595	elsewhere
+haplotypes	dec_Chr11_RagTag	14038769	run of one base	insertion	11	GAAAAAAAAAAA	GAAAAAAAAAAAAAA	125	93.6	55.2	0.624	elsewhere
+haplotypes	dec_Chr11_RagTag	14301418	run of one base	insertion	11	GAAAAAAAAAAA	GAAAAAAAAAAAAAA	123	95.122	57.724	0.57	elsewhere
+haplotypes	dec_Chr11_RagTag	19732077	substitution	substitution	0	C	T	188	97.34	97.34	0.793	within 20 bases of a change
+haplotypes	dec_Chr11_RagTag	23958720	run of one base	insertion	14	GTTTTTTTTTTTTTT	GTTTTTTTTTTTTTTTT	108	91.667	64.815	0.515	elsewhere
+haplotypes	dec_Chr11_RagTag	27133812	substitution	substitution	0	C	T	180	98.333	98.333	0.759	within 20 bases of a change
+haplotypes	dec_Chr11_RagTag	31329058	substitution	substitution	0	C	T	242	92.562	92.562	1.021	within 20 bases of a change
+haplotypes	dec_Chr11_RagTag	32135460	run of one base	insertion	10	CTTTTTTTTTT	CTTTTTTTTTTT	136	92.647	92.647	0.633	elsewhere
+haplotypes	dec_Chr11_RagTag	37931375	run of one base	insertion	11	ATTTTTTTTTTT	ATTTTTTTTTTTT	149	91.275	91.275	0.561	elsewhere
+haplotypes	dec_Chr11_RagTag	38038950	run of one base	insertion	12	GTTTTTTTTTTTT	GTTTTTTTTTTTTTT	69	91.304	75.362	0.308	elsewhere
+haplotypes	dec_Chr11_RagTag	38879426	run of one base	insertion	10	CTTTTTTTTTT	CTTTTTTTTTTT	131	90.84	90.84	0.582	elsewhere
+haplotypes	dec_Chr11_RagTag	38919725	substitution	substitution	0	G	A	180	97.778	97.778	0.759	within 20 bases of a change
+haplotypes	dec_Chr11_RagTag	39355406	run of one base	insertion	12	GAAAAAAAAAAAA	GAAAAAAAAAAAAA	147	90.476	82.313	0.616	elsewhere
+haplotypes	dec_Chr11_RagTag	39566019	run of one base	insertion	11	CTTTTTTTTTTT	CTTTTTTTTTTTT	159	90.566	90.566	0.523	elsewhere
+haplotypes	dec_h2tg000013l_RagTag	5354132	run of one base	insertion	12	GTTTTTTTTTTTT	GTTTTTTTTTTTTTT	166	97.59	81.325	0.764	elsewhere
+haplotypes	dec_h2tg000013l_RagTag	6245103	run of one base	insertion	11	CTTTTTTTTTTT	CTTTTTTTTTTTT	221	91.855	83.71	0.873	elsewhere
+haplotypes	vir_Chr01_RagTag	5254164	run of one base	insertion	12	ATTTTTTTTTTTT	ATTTTTTTTTTTTTTT	190	97.368	64.737	0.814	elsewhere
+haplotypes	vir_Chr01_RagTag	7246678	run of one base	insertion	16	GTTTTTTTTTTTTTTTT	GTTTTTTTTTTTTTTTTTTT	95	91.579	70.526	0.506	elsewhere
+haplotypes	vir_Chr01_RagTag	8088528	substitution	substitution	0	C	T	257	98.054	98.054	1.084	within 20 bases of a change
+haplotypes	vir_Chr01_RagTag	8351043	run of one base	insertion	13	ATTTTTTTTTTTTT	ATTTTTTTTTTTTTTT	170	90.0	73.529	0.7	elsewhere
+haplotypes	vir_Chr01_RagTag	10373116	run of one base	insertion	12	GAAAAAAAAAAAA	GAAAAAAAAAAAAA	209	90.431	83.254	0.869	elsewhere
+haplotypes	vir_Chr01_RagTag	10557226	run of one base	insertion	13	GTTTTTTTTTTTTT	GTTTTTTTTTTTTTTTTT	163	90.798	61.963	0.574	elsewhere
+haplotypes	vir_Chr01_RagTag	10575271	substitution	substitution	0	G	T	127	96.063	96.063	0.536	within 20 bases of a change
+haplotypes	vir_Chr01_RagTag	13082913	substitution	substitution	0	G	A	184	96.739	96.739	0.776	within 20 bases of a change
+haplotypes	vir_Chr01_RagTag	13256836	run of one base	insertion	10	GAAAAAAAAAA	GAAAAAAAAAAA	96	91.667	91.667	0.338	elsewhere
+haplotypes	vir_Chr01_RagTag	13301843	run of one base	insertion	13	CAAAAAAAAAAAAA	CAAAAAAAAAAAAAA	145	91.724	82.069	0.616	elsewhere
+haplotypes	vir_Chr01_RagTag	14608620	run of one base	insertion	13	ATTTTTTTTTTTTT	ATTTTTTTTTTTTTT	162	90.741	82.099	0.738	elsewhere
+haplotypes	vir_Chr01_RagTag	15238347	substitution	substitution	0	G	A	199	94.975	94.975	0.84	within 20 bases of a change
+haplotypes	vir_Chr01_RagTag	15947527	run of one base	insertion	12	CTTTTTTTTTTTT	CTTTTTTTTTTTTT	168	91.667	91.667	0.696	elsewhere
+haplotypes	vir_Chr01_RagTag	17874016	substitution	substitution	0	G	A	86	93.023	93.023	0.363	within 20 bases of a change
+haplotypes	vir_Chr01_RagTag	19766720	run of one base	insertion	15	CAAAAAAAAAAAAAAA	CAAAAAAAAAAAAAAAAA	107	91.589	71.028	0.388	elsewhere
+haplotypes	vir_Chr01_RagTag	21436238	substitution	substitution	0	C	T	148	98.649	98.649	0.624	within 20 bases of a change
+haplotypes	vir_Chr01_RagTag	21471584	run of one base	insertion	12	GTTTTTTTTTTTT	GTTTTTTTTTTTTT	165	93.333	83.03	0.696	elsewhere
+haplotypes	vir_Chr01_RagTag	23125570	substitution	substitution	0	G	A	129	99.225	99.225	0.544	within 20 bases of a change
+haplotypes	vir_Chr01_RagTag	23824180	run of one base	insertion	14	TAAAAAAAAAAAAAA	TAAAAAAAAAAAAAAAA	80	93.75	77.5	0.359	elsewhere
+haplotypes	vir_Chr01_RagTag	23904523	substitution	substitution	0	C	T	175	99.429	99.429	0.738	within 20 bases of a change
+haplotypes	vir_Chr01_RagTag	26583441	run of one base	insertion	12	ATTTTTTTTTTTT	ATTTTTTTTTTTTT	171	91.228	83.041	0.599	elsewhere
+haplotypes	vir_Chr01_RagTag	26863086	run of one base	insertion	11	GAAAAAAAAAAA	GAAAAAAAAAAAAAA	84	92.857	84.524	0.329	elsewhere
+haplotypes	vir_Chr01_RagTag	29952368	run of one base	insertion	12	GAAAAAAAAAAAA	GAAAAAAAAAAAAA	232	91.81	91.81	0.869	elsewhere
+haplotypes	vir_Chr01_RagTag	35053114	run of one base	insertion	13	TAAAAAAAAAAAAA	TAAAAAAAAAAAAAA	195	90.256	82.051	0.764	elsewhere
+haplotypes	vir_Chr02_RagTag	921206	run of one base	insertion	13	TAAAAAAAAAAAAA	TAAAAAAAAAAAAAAA	113	90.265	79.646	0.401	elsewhere
+haplotypes	vir_Chr02_RagTag	1005465	substitution	substitution	0	G	A	168	98.81	98.81	0.709	within 20 bases of a change
+haplotypes	vir_Chr02_RagTag	5167704	run of one base	insertion	14	CAAAAAAAAAAAAAA	CAAAAAAAAAAAAAAAA	72	93.056	51.389	0.27	elsewhere
+haplotypes	vir_Chr02_RagTag	7007837	run of one base	insertion	17	GTTTTTTTTTTTTTTTTT	GTTTTTTTTTTTTTTTTTTT	60	93.333	80.0	0.359	elsewhere
+haplotypes	vir_Chr02_RagTag	10947420	run of one base	insertion	14	TAAAAAAAAAAAAAA	TAAAAAAAAAAAAAAA	104	92.308	76.923	0.485	elsewhere
+haplotypes	vir_Chr02_RagTag	10965527	run of one base	insertion	14	TAAAAAAAAAAAAAA	TAAAAAAAAAAAAAAAAA	134	94.776	58.955	0.654	elsewhere
+haplotypes	vir_Chr02_RagTag	12892676	substitution	substitution	0	G	A	206	99.515	99.515	0.869	within 20 bases of a change
+haplotypes	vir_Chr02_RagTag	13112701	run of one base	insertion	10	CTTTTTTTTTT	CTTTTTTTTTTTTTT	122	97.541	50.0	0.544	elsewhere
+haplotypes	vir_Chr02_RagTag	13768164	run of one base	insertion	11	TAAAAAAAAAAA	TAAAAAAAAAAAA	157	90.446	90.446	0.65	elsewhere
+haplotypes	vir_Chr02_RagTag	21765562	run of one base	insertion	13	GTTTTTTTTTTTTT	GTTTTTTTTTTTTTTTT	111	91.892	81.982	0.557	elsewhere
+haplotypes	vir_Chr02_RagTag	26384918	run of one base	insertion	15	CTTTTTTTTTTTTTTT	CTTTTTTTTTTTTTTTTT	104	96.154	73.077	0.511	elsewhere
+haplotypes	vir_Chr02_RagTag	28000270	run of one base	insertion	15	GTTTTTTTTTTTTTTT	GTTTTTTTTTTTTTTTTTT	50	92.0	80.0	0.376	elsewhere
+haplotypes	vir_Chr02_RagTag	30484193	run of one base	insertion	11	CAAAAAAAAAAA	CAAAAAAAAAAAA	193	90.155	90.155	0.764	elsewhere
+haplotypes	vir_Chr02_RagTag	32428240	run of one base	insertion	12	TAAAAAAAAAAAA	TAAAAAAAAAAAAAA	151	90.728	81.457	0.527	elsewhere
+haplotypes	vir_Chr02_RagTag	33091750	run of one base	insertion	6	AGGGGGG	AGGGGGGGG	214	99.533	99.533	0.937	elsewhere
+haplotypes	vir_Chr02_RagTag	38085535	run of one base	insertion	10	GAAAAAAAAAA	GAAAAAAAAAAAAA	50	90.0	68.0	0.308	elsewhere
+haplotypes	vir_Chr02_RagTag	40403256	run of one base	insertion	11	CAAAAAAAAAAA	CAAAAAAAAAAAAA	169	94.675	86.391	0.591	elsewhere
+haplotypes	vir_Chr02_RagTag	43977097	run of one base	insertion	12	CAAAAAAAAAAAA	CAAAAAAAAAAAAAAA	123	93.496	69.106	0.595	elsewhere
+haplotypes	vir_Chr02_RagTag	44292771	run of one base	insertion	15	GTTTTTTTTTTTTTTT	GTTTTTTTTTTTTTTTT	121	90.909	80.165	0.595	elsewhere
+haplotypes	vir_Chr02_RagTag	44649867	substitution	substitution	0	C	T	128	98.438	98.438	0.54	within 20 bases of a change
+haplotypes	vir_Chr02_RagTag	46316477	run of one base	insertion	11	ATTTTTTTTTTT	ATTTTTTTTTTTT	230	93.478	93.478	0.895	elsewhere
+haplotypes	vir_Chr02_RagTag	47813077	run of one base	insertion	11	GAAAAAAAAAAA	GAAAAAAAAAAAAA	112	94.643	78.571	0.409	elsewhere
+haplotypes	vir_Chr02_RagTag	48681263	substitution	substitution	0	C	T	149	95.973	95.973	0.629	within 20 bases of a change
+haplotypes	vir_Chr03_RagTag	10647506	run of one base	insertion	12	GTTTTTTTTTTTT	GTTTTTTTTTTTTTTTTT	91	93.407	75.824	0.451	elsewhere
+haplotypes	vir_Chr03_RagTag	10791229	run of one base	insertion	12	CAAAAAAAAAAAA	CAAAAAAAAAAAAA	171	90.643	84.211	0.65	elsewhere
+haplotypes	vir_Chr03_RagTag	12575885	run of one base	insertion	14	GTTTTTTTTTTTTTT	GTTTTTTTTTTTTTTTTT	113	92.035	80.531	0.57	elsewhere
+haplotypes	vir_Chr03_RagTag	14885816	run of one base	insertion	13	GTTTTTTTTTTTTT	GTTTTTTTTTTTTTTT	113	90.265	81.416	0.536	elsewhere
+haplotypes	vir_Chr03_RagTag	15070174	run of one base	insertion	11	CTTTTTTTTTTT	CTTTTTTTTTTTT	154	90.909	90.909	0.662	elsewhere
+haplotypes	vir_Chr03_RagTag	15750051	run of one base	insertion	12	CTTTTTTTTTTTT	CTTTTTTTTTTTTTTT	71	91.549	53.521	0.439	elsewhere
+haplotypes	vir_Chr03_RagTag	18421672	substitution	substitution	0	G	A	175	98.286	98.286	0.738	within 20 bases of a change
+haplotypes	vir_Chr03_RagTag	21668930	run of one base	insertion	13	GTTTTTTTTTTTTT	GTTTTTTTTTTTTTTTTT	48	93.75	81.25	0.308	elsewhere
+haplotypes	vir_Chr03_RagTag	24711529	substitution	substitution	0	G	A	153	94.771	94.771	0.646	within 20 bases of a change
+haplotypes	vir_Chr03_RagTag	28089284	run of one base	insertion	12	GTTTTTTTTTTTT	GTTTTTTTTTTTTTTTTT	60	95.0	75.0	0.308	elsewhere
+haplotypes	vir_Chr03_RagTag	29175029	run of one base	deletion	15	CTTTTTTTTTTTTTTT	CTTTTTTTTTTTTTT	197	90.863	80.711	0.599	elsewhere
+haplotypes	vir_Chr03_RagTag	35197314	run of one base	insertion	11	ATTTTTTTTTTT	ATTTTTTTTTTTTTTTT	154	97.403	82.468	0.658	elsewhere
+haplotypes	vir_Chr03_RagTag	35410505	run of one base	insertion	11	CTTTTTTTTTTT	CTTTTTTTTTTTT	122	90.164	82.787	0.489	elsewhere
+haplotypes	vir_Chr03_RagTag	35600290	run of one base	insertion	11	GAAAAAAAAAAA	GAAAAAAAAAAAAA	185	98.919	86.486	0.675	elsewhere
+haplotypes	vir_Chr03_RagTag	36439741	substitution	substitution	0	G	A	196	98.469	98.469	0.827	within 20 bases of a change
+haplotypes	vir_Chr03_RagTag	38668560	run of one base	insertion	11	CTTTTTTTTTTT	CTTTTTTTTTTTTT	197	93.401	78.68	0.755	elsewhere
+haplotypes	vir_Chr03_RagTag	47727209	substitution	substitution	0	G	A	166	98.795	98.795	0.7	within 20 bases of a change
+haplotypes	vir_Chr03_RagTag	54005825	run of one base	insertion	10	CTTTTTTTTTT	CTTTTTTTTTTT	231	92.208	86.147	0.886	elsewhere
+haplotypes	vir_Chr03_RagTag	54906806	run of one base	insertion	10	CTTTTTTTTTT	CTTTTTTTTTTT	188	90.426	90.426	0.603	elsewhere
+haplotypes	vir_Chr03_RagTag	55951717	substitution	substitution	0	G	A	161	96.273	96.273	0.679	within 20 bases of a change
+haplotypes	vir_Chr04_RagTag	3078328	run of one base	insertion	12	GTTTTTTTTTTTT	GTTTTTTTTTTTTT	156	92.308	80.128	0.709	elsewhere
+haplotypes	vir_Chr04_RagTag	9116501	substitution	substitution	0	G	T	153	97.386	97.386	0.646	within 20 bases of a change
+haplotypes	vir_Chr04_RagTag	10352982	run of one base	insertion	15	ATTTTTTTTTTTTTTT	ATTTTTTTTTTTTTTTTT	146	93.836	76.027	0.658	elsewhere
+haplotypes	vir_Chr04_RagTag	14532166	run of one base	insertion	10	CAAAAAAAAAA	CAAAAAAAAAAA	198	93.434	93.434	0.848	elsewhere
+haplotypes	vir_Chr04_RagTag	16131327	substitution	substitution	0	G	A	202	99.01	99.01	0.852	within 20 bases of a change
+haplotypes	vir_Chr04_RagTag	18850565	run of one base	insertion	14	CTTTTTTTTTTTTTT	CTTTTTTTTTTTTTTTTT	84	90.476	78.571	0.422	elsewhere
+haplotypes	vir_Chr04_RagTag	30086277	run of one base	insertion	9	CTTTTTTTTT	CTTTTTTTTTT	180	94.444	94.444	0.722	elsewhere
+haplotypes	vir_Chr04_RagTag	31359492	run of one base	insertion	11	TAAAAAAAAAAA	TAAAAAAAAAAAAAA	121	97.521	88.43	0.511	elsewhere
+haplotypes	vir_Chr04_RagTag	31359570	run of one base	insertion	9	CTTTTTTTTT	CTTTTTTTTTT	134	95.522	95.522	0.527	elsewhere
+haplotypes	vir_Chr04_RagTag	33280750	run of one base	insertion	14	CAAAAAAAAAAAAAA	CAAAAAAAAAAAAAAAA	122	90.164	65.574	0.54	elsewhere
+haplotypes	vir_Chr05_RagTag	1106042	run of one base	insertion	10	CTTTTTTTTTT	CTTTTTTTTTTT	150	90.0	90.0	0.608	elsewhere
+haplotypes	vir_Chr05_RagTag	4589036	run of one base	insertion	13	ATTTTTTTTTTTTT	ATTTTTTTTTTTTTT	134	90.299	72.388	0.599	elsewhere
+haplotypes	vir_Chr05_RagTag	6392684	run of one base	insertion	13	TAAAAAAAAAAAAA	TAAAAAAAAAAAAAAAA	85	91.765	69.412	0.384	elsewhere
+haplotypes	vir_Chr05_RagTag	6627178	run of one base	insertion	10	CTTTTTTTTTT	CTTTTTTTTTTT	91	90.11	90.11	0.291	elsewhere
+haplotypes	vir_Chr05_RagTag	8933024	run of one base	insertion	18	CAAAAAAAAAAAAAAAAAA	CAAAAAAAAAAAAAAAAAAA	62	90.323	77.419	0.278	elsewhere
+haplotypes	vir_Chr05_RagTag	9606906	run of one base	insertion	13	ATTTTTTTTTTTTT	ATTTTTTTTTTTTTT	114	93.86	93.86	0.392	elsewhere
+haplotypes	vir_Chr05_RagTag	10919519	run of one base	insertion	13	TAAAAAAAAAAAAA	TAAAAAAAAAAAAAA	179	91.061	91.061	0.806	elsewhere
+haplotypes	vir_Chr05_RagTag	13874770	run of one base	insertion	10	GAAAAAAAAAA	GAAAAAAAAAAA	85	92.941	92.941	0.316	elsewhere
+haplotypes	vir_Chr05_RagTag	18121245	run of one base	deletion	21	CAAAAAAAAAAAAAAAAAAAAA	CAAAAAAAAAAAAAAAAAAA	76	90.789	69.737	0.262	elsewhere
+haplotypes	vir_Chr05_RagTag	20060004	substitution	substitution	0	C	T	230	97.391	97.391	0.97	within 20 bases of a change
+haplotypes	vir_Chr05_RagTag	27330312	run of one base	insertion	12	CAAAAAAAAAAAA	CAAAAAAAAAAAAA	235	90.638	83.404	0.966	elsewhere
+haplotypes	vir_Chr05_RagTag	28098318	substitution	substitution	0	C	T	166	96.386	96.386	0.7	within 20 bases of a change
+haplotypes	vir_Chr05_RagTag	29493412	run of one base	insertion	7	CTTTTTTT	CTTTTTTTT	117	91.453	91.453	0.38	elsewhere
+haplotypes	vir_Chr05_RagTag	40151289	run of one base	insertion	15	GTTTTTTTTTTTTTTT	GTTTTTTTTTTTTTTTTTT	72	90.278	55.556	0.414	elsewhere
+haplotypes	vir_Chr05_RagTag	44595606	run of one base	insertion	12	ATTTTTTTTTTTT	ATTTTTTTTTTTTT	200	90.0	90.0	0.848	elsewhere
+haplotypes	vir_Chr05_RagTag	45583414	run of one base	insertion	11	GAAAAAAAAAAA	GAAAAAAAAAAAA	206	90.777	81.068	0.84	elsewhere
+haplotypes	vir_Chr05_RagTag	47160806	run of one base	insertion	12	CTTTTTTTTTTTT	CTTTTTTTTTTTTT	164	90.244	90.244	0.684	elsewhere
+haplotypes	vir_Chr05_RagTag	48317641	run of one base	insertion	12	GTTTTTTTTTTTT	GTTTTTTTTTTTTTTT	83	91.566	79.518	0.46	elsewhere
+haplotypes	vir_Chr05_RagTag	48493135	run of one base	insertion	12	CTTTTTTTTTTTT	CTTTTTTTTTTTTTT	88	92.045	76.136	0.384	elsewhere
+haplotypes	vir_Chr05_RagTag	48604972	run of one base	insertion	13	GTTTTTTTTTTTTT	GTTTTTTTTTTTTTTTT	131	90.076	63.359	0.599	elsewhere
+haplotypes	vir_Chr05_RagTag	49327101	substitution	substitution	0	C	T	180	97.778	97.778	0.759	within 20 bases of a change
+haplotypes	vir_Chr05_RagTag	54370920	run of one base	insertion	11	TAAAAAAAAAAA	TAAAAAAAAAAAA	133	94.737	94.737	0.595	elsewhere
+haplotypes	vir_Chr05_RagTag	56938980	run of one base	insertion	11	CAAAAAAAAAAA	CAAAAAAAAAAAA	203	92.118	92.118	0.869	elsewhere
+haplotypes	vir_Chr06_RagTag	1547482	substitution	substitution	0	G	A	164	98.171	98.171	0.692	within 20 bases of a change
+haplotypes	vir_Chr06_RagTag	4815767	run of one base	insertion	11	CAAAAAAAAAAA	CAAAAAAAAAAAAAA	145	91.724	91.724	0.418	elsewhere
+haplotypes	vir_Chr06_RagTag	8628580	run of one base	insertion	13	GAAAAAAAAAAAAA	GAAAAAAAAAAAAAAA	173	93.642	83.815	0.684	elsewhere
+haplotypes	vir_Chr06_RagTag	10023005	run of one base	insertion	10	TAAAAAAAAAA	TAAAAAAAAAAA	58	91.379	91.379	0.257	elsewhere
+haplotypes	vir_Chr06_RagTag	18952985	run of one base	insertion	15	GTTTTTTTTTTTTTTT	GTTTTTTTTTTTTTTTTT	82	91.463	69.512	0.511	elsewhere
+haplotypes	vir_Chr06_RagTag	19200760	substitution	substitution	0	C	T	172	97.674	97.674	0.726	within 20 bases of a change
+haplotypes	vir_Chr06_RagTag	23493528	substitution	substitution	0	G	A	194	96.392	96.392	0.819	within 20 bases of a change
+haplotypes	vir_Chr06_RagTag	28916112	substitution	substitution	0	G	A	172	97.674	97.674	0.726	within 20 bases of a change
+haplotypes	vir_Chr06_RagTag	29197411	run of one base	insertion	10	CAAAAAAAAAA	CAAAAAAAAAAA	213	94.366	94.366	0.759	elsewhere
+haplotypes	vir_Chr06_RagTag	36589613	substitution	substitution	0	G	A	197	97.462	97.462	0.831	within 20 bases of a change
+haplotypes	vir_Chr06_RagTag	43848993	run of one base	insertion	11	CTTTTTTTTTTT	CTTTTTTTTTTTT	214	90.187	90.187	0.924	elsewhere
+haplotypes	vir_Chr06_RagTag	50747824	run of one base	insertion	12	GTTTTTTTTTTTT	GTTTTTTTTTTTTTTTT	102	92.157	82.353	0.468	elsewhere
+haplotypes	vir_Chr07_RagTag	3437192	run of one base	insertion	11	GTTTTTTTTTTT	GTTTTTTTTTTTTT	192	94.271	85.417	0.819	elsewhere
+haplotypes	vir_Chr07_RagTag	4310860	run of one base	insertion	11	GTTTTTTTTTTT	GTTTTTTTTTTTTT	158	96.835	86.076	0.764	elsewhere
+haplotypes	vir_Chr07_RagTag	4381522	run of one base	insertion	14	ATTTTTTTTTTTTTT	ATTTTTTTTTTTTTTTT	193	92.228	76.684	0.831	elsewhere
+haplotypes	vir_Chr07_RagTag	7910773	run of one base	insertion	11	TAAAAAAAAAAA	TAAAAAAAAAAAAA	144	95.833	65.972	0.73	elsewhere
+haplotypes	vir_Chr07_RagTag	11392933	run of one base	insertion	10	CTTTTTTTTTT	CTTTTTTTTTTTT	142	90.141	83.803	0.624	elsewhere
+haplotypes	vir_Chr07_RagTag	14911154	run of one base	insertion	9	CTTTTTTTTT	CTTTTTTTTTT	110	91.818	91.818	0.414	elsewhere
+haplotypes	vir_Chr07_RagTag	15164469	run of one base	insertion	12	GTTTTTTTTTTTT	GTTTTTTTTTTTTT	171	90.643	90.643	0.603	elsewhere
+haplotypes	vir_Chr07_RagTag	19048279	run of one base	insertion	14	ATTTTTTTTTTTTTT	ATTTTTTTTTTTTTTTTTT	84	96.429	75.0	0.321	elsewhere
+haplotypes	vir_Chr07_RagTag	20124165	substitution	substitution	0	A	T	204	97.059	97.059	0.861	within 20 bases of a change
+haplotypes	vir_Chr07_RagTag	22406500	run of one base	insertion	11	TAAAAAAAAAAA	TAAAAAAAAAAAA	272	93.015	93.015	1.177	elsewhere
+haplotypes	vir_Chr07_RagTag	25649803	run of one base	insertion	11	CAAAAAAAAAAA	CAAAAAAAAAAAA	137	93.431	93.431	0.549	elsewhere
+haplotypes	vir_Chr07_RagTag	25855754	run of one base	insertion	12	CTTTTTTTTTTTT	CTTTTTTTTTTTTTTTTT	71	95.775	61.972	0.456	elsewhere
+haplotypes	vir_Chr07_RagTag	25902388	run of one base	insertion	11	ATTTTTTTTTTT	ATTTTTTTTTTTT	133	90.977	84.211	0.578	elsewhere
+haplotypes	vir_Chr07_RagTag	28611247	run of one base	insertion	13	CAAAAAAAAAAAAA	CAAAAAAAAAAAAAAA	106	90.566	72.642	0.418	elsewhere
+haplotypes	vir_Chr07_RagTag	29630865	substitution	substitution	0	T	A	222	98.198	98.198	0.937	within 20 bases of a change
+haplotypes	vir_Chr07_RagTag	35235021	run of one base	insertion	13	GAAAAAAAAAAAAA	GAAAAAAAAAAAAAAAA	107	90.654	77.57	0.397	elsewhere
+haplotypes	vir_Chr07_RagTag	38994743	run of one base	insertion	13	GAAAAAAAAAAAAA	GAAAAAAAAAAAAAA	189	92.593	92.593	0.751	elsewhere
+haplotypes	vir_Chr08_RagTag	6970712	run of one base	insertion	14	GTTTTTTTTTTTTTT	GTTTTTTTTTTTTTTTTTTT	57	96.491	78.947	0.388	elsewhere
+haplotypes	vir_Chr08_RagTag	8410361	run of one base	insertion	14	ATTTTTTTTTTTTTT	ATTTTTTTTTTTTTTTT	120	95.0	69.167	0.574	elsewhere
+haplotypes	vir_Chr08_RagTag	8801216	substitution	substitution	0	C	T	152	96.053	96.053	0.641	within 20 bases of a change
+haplotypes	vir_Chr08_RagTag	10282673	run of one base	insertion	13	ATTTTTTTTTTTTT	ATTTTTTTTTTTTTTTT	91	91.209	62.637	0.312	elsewhere
+haplotypes	vir_Chr08_RagTag	11675373	substitution	substitution	0	C	T	146	97.26	97.26	0.616	within 20 bases of a change
+haplotypes	vir_Chr08_RagTag	12659280	run of one base	insertion	10	CTTTTTTTTTT	CTTTTTTTTTTT	85	90.588	83.529	0.354	elsewhere
+haplotypes	vir_Chr08_RagTag	13247875	run of one base	insertion	14	CTTTTTTTTTTTTTT	CTTTTTTTTTTTTTTT	123	91.057	73.171	0.62	elsewhere
+haplotypes	vir_Chr08_RagTag	13340200	run of one base	insertion	12	GTTTTTTTTTTTT	GTTTTTTTTTTTTTTT	147	95.918	75.51	0.544	elsewhere
+haplotypes	vir_Chr08_RagTag	13913998	run of one base	insertion	13	TAAAAAAAAAAAAA	TAAAAAAAAAAAAAA	383	90.339	82.768	1.565	elsewhere
+haplotypes	vir_Chr08_RagTag	17578737	run of one base	insertion	10	CTTTTTTTTTT	CTTTTTTTTTTT	66	90.909	90.909	0.287	elsewhere
+haplotypes	vir_Chr08_RagTag	18011711	run of one base	insertion	13	CTTTTTTTTTTTTT	CTTTTTTTTTTTTTTTT	91	92.308	78.022	0.557	elsewhere
+haplotypes	vir_Chr08_RagTag	20945508	run of one base	insertion	11	CTTTTTTTTTTT	CTTTTTTTTTTTT	153	90.196	90.196	0.591	elsewhere
+haplotypes	vir_Chr08_RagTag	22342373	substitution	substitution	0	C	T	113	96.46	96.46	0.477	within 20 bases of a change
+haplotypes	vir_Chr08_RagTag	26449852	run of one base	insertion	10	GTTTTTTTTTT	GTTTTTTTTTTT	90	92.222	92.222	0.376	within 20 bases of a change
+haplotypes	vir_Chr08_RagTag	28534860	substitution	substitution	0	G	A	204	99.02	99.02	0.861	within 20 bases of a change
+haplotypes	vir_Chr08_RagTag	30107534	run of one base	insertion	12	CTTTTTTTTTTTT	CTTTTTTTTTTTTT	166	92.169	76.506	0.7	elsewhere
+haplotypes	vir_Chr08_RagTag	30422475	run of one base	insertion	11	GTTTTTTTTTTT	GTTTTTTTTTTTTTTTT	104	90.385	75.0	0.549	elsewhere
+haplotypes	vir_Chr08_RagTag	31274724	run of one base	insertion	13	GTTTTTTTTTTTTT	GTTTTTTTTTTTTTTTTTTT	115	97.391	76.522	0.612	elsewhere
+haplotypes	vir_Chr08_RagTag	31721723	run of one base	insertion	13	TAAAAAAAAAAAAA	TAAAAAAAAAAAAAAA	120	95.833	82.5	0.582	elsewhere
+haplotypes	vir_Chr08_RagTag	33287242	run of one base	insertion	13	TAAAAAAAAAAAAA	TAAAAAAAAAAAAAAA	143	91.608	83.916	0.532	elsewhere
+haplotypes	vir_Chr08_RagTag	34746237	run of one base	insertion	13	ATTTTTTTTTTTTT	ATTTTTTTTTTTTTTT	123	90.244	69.106	0.473	elsewhere
+haplotypes	vir_Chr08_RagTag	37623424	substitution	substitution	0	G	A	163	98.16	98.16	0.688	within 20 bases of a change
+haplotypes	vir_Chr08_RagTag	38894628	run of one base	insertion	10	CTTTTTTTTTT	CTTTTTTTTTTTT	79	92.405	83.544	0.338	elsewhere
+haplotypes	vir_Chr08_RagTag	38911310	run of one base	insertion	12	GAAAAAAAAAAAA	GAAAAAAAAAAAAAA	164	92.683	83.537	0.574	elsewhere
+haplotypes	vir_Chr08_RagTag	42922416	substitution	substitution	0	G	A	191	94.764	94.764	0.806	within 20 bases of a change
+haplotypes	vir_Chr08_RagTag	44324511	run of one base	insertion	13	CAAAAAAAAAAAAA	CAAAAAAAAAAAAAA	179	90.503	90.503	0.62	elsewhere
+haplotypes	vir_Chr08_RagTag	49494605	run of one base	insertion	15	ATTTTTTTTTTTTTTT	ATTTTTTTTTTTTTTTTT	93	90.323	54.839	0.473	elsewhere
+haplotypes	vir_Chr08_RagTag	54286417	substitution	substitution	0	C	A	219	93.607	93.607	0.924	within 20 bases of a change
+haplotypes	vir_Chr08_RagTag	58251292	substitution	substitution	0	C	T	162	96.914	96.914	0.684	within 20 bases of a change
+haplotypes	vir_Chr08_RagTag	59379863	run of one base	insertion	14	CTTTTTTTTTTTTTT	CTTTTTTTTTTTTTTTT	92	97.826	84.783	0.489	elsewhere
+haplotypes	vir_Chr08_RagTag	60343010	substitution	substitution	0	C	T	101	100.0	100.0	0.426	within 20 bases of a change
+haplotypes	vir_Chr09_RagTag	7963464	run of one base	insertion	12	ATTTTTTTTTTTT	ATTTTTTTTTTTTT	181	90.055	82.32	0.717	elsewhere
+haplotypes	vir_Chr09_RagTag	9109880	substitution	substitution	0	G	A	83	100.0	100.0	0.35	within 20 bases of a change
+haplotypes	vir_Chr09_RagTag	9782630	run of one base	insertion	11	TAAAAAAAAAAA	TAAAAAAAAAAAA	205	91.707	91.707	0.932	elsewhere
+haplotypes	vir_Chr09_RagTag	10248237	run of one base	insertion	14	CTTTTTTTTTTTTTT	CTTTTTTTTTTTTTTTTT	93	94.624	81.72	0.506	elsewhere
+haplotypes	vir_Chr09_RagTag	11041139	run of one base	insertion	10	CTTTTTTTTTT	CTTTTTTTTTTT	147	90.476	90.476	0.633	elsewhere
+haplotypes	vir_Chr09_RagTag	11144880	run of one base	insertion	10	GAAAAAAAAAA	GAAAAAAAAAAA	171	93.567	93.567	0.658	elsewhere
+haplotypes	vir_Chr09_RagTag	11728107	run of one base	insertion	12	GTTTTTTTTTTTT	GTTTTTTTTTTTTT	175	92.0	82.286	0.717	elsewhere
+haplotypes	vir_Chr09_RagTag	14201292	substitution	substitution	0	C	T	196	96.939	96.939	0.827	within 20 bases of a change
+haplotypes	vir_Chr09_RagTag	22948314	run of one base	insertion	10	GAAAAAAAAAA	GAAAAAAAAAAAA	155	99.355	90.323	0.616	elsewhere
+haplotypes	vir_Chr09_RagTag	30308503	substitution	substitution	0	G	A	179	95.531	95.531	0.755	within 20 bases of a change
+haplotypes	vir_Chr09_RagTag	31753094	run of one base	insertion	14	TAAAAAAAAAAAAAA	TAAAAAAAAAAAAAAA	177	96.61	51.412	0.848	elsewhere
+haplotypes	vir_Chr09_RagTag	33328696	run of one base	insertion	14	CTTTTTTTTTTTTTT	CTTTTTTTTTTTTTTTTT	62	90.323	53.226	0.371	elsewhere
+haplotypes	vir_Chr09_RagTag	33808419	run of one base	insertion	13	GTTTTTTTTTTTTT	GTTTTTTTTTTTTTT	217	90.323	79.724	0.899	elsewhere
+haplotypes	vir_Chr10_RagTag	1798517	substitution	substitution	0	C	T	185	98.919	98.919	0.781	within 20 bases of a change
+haplotypes	vir_Chr10_RagTag	3767222	run of one base	insertion	11	CTTTTTTTTTTT	CTTTTTTTTTTTT	170	90.0	90.0	0.688	elsewhere
+haplotypes	vir_Chr10_RagTag	6083182	substitution	substitution	0	C	T	178	96.629	96.629	0.751	within 20 bases of a change
+haplotypes	vir_Chr10_RagTag	6472304	run of one base	insertion	13	GTTTTTTTTTTTTT	GTTTTTTTTTTTTTT	175	92.0	81.143	0.675	elsewhere
+haplotypes	vir_Chr10_RagTag	7013502	run of one base	insertion	11	CTTTTTTTTTTT	CTTTTTTTTTTTT	171	90.058	90.058	0.692	elsewhere
+haplotypes	vir_Chr10_RagTag	11979595	run of one base	insertion	11	GAAAAAAAAAAA	GAAAAAAAAAAAAAA	75	90.667	52.0	0.262	elsewhere
+haplotypes	vir_Chr10_RagTag	14156803	run of one base	insertion	11	CTTTTTTTTTTT	CTTTTTTTTTTTTT	75	94.667	77.333	0.278	elsewhere
+haplotypes	vir_Chr10_RagTag	18800374	run of one base	insertion	12	CAAAAAAAAAAAA	CAAAAAAAAAAAAA	138	90.58	82.609	0.489	elsewhere
+haplotypes	vir_Chr10_RagTag	32830769	substitution	substitution	0	G	A	247	97.571	97.571	1.042	within 20 bases of a change
+haplotypes	vir_Chr11_RagTag	2520657	run of one base	insertion	12	TAAAAAAAAAAAA	TAAAAAAAAAAAAAA	95	90.526	83.158	0.388	elsewhere
+haplotypes	vir_Chr11_RagTag	5323998	run of one base	insertion	11	ATTTTTTTTTTT	ATTTTTTTTTTTT	214	92.991	92.991	0.987	elsewhere
+haplotypes	vir_Chr11_RagTag	9610249	run of one base	insertion	10	CTTTTTTTTTT	CTTTTTTTTTTT	250	91.6	91.6	0.89	elsewhere
+haplotypes	vir_Chr11_RagTag	9813808	run of one base	insertion	10	GTTTTTTTTTT	GTTTTTTTTTTT	186	91.398	91.398	0.73	elsewhere
+haplotypes	vir_Chr11_RagTag	9845151	run of one base	insertion	9	GAAAAAAAAA	GAAAAAAAAAA	122	91.803	91.803	0.451	elsewhere
+haplotypes	vir_Chr11_RagTag	9946082	run of one base	insertion	11	CTTTTTTTTTTT	CTTTTTTTTTTTTT	215	93.488	85.581	0.827	elsewhere
+haplotypes	vir_Chr11_RagTag	10421510	run of one base	insertion	10	GAAAAAAAAAA	GAAAAAAAAAAAAA	125	90.4	80.0	0.515	elsewhere
+haplotypes	vir_Chr11_RagTag	10692871	run of one base	insertion	12	CTTTTTTTTTTTT	CTTTTTTTTTTTTTT	80	98.75	87.5	0.342	elsewhere
+haplotypes	vir_Chr11_RagTag	11426687	run of one base	insertion	13	CTTTTTTTTTTTTT	CTTTTTTTTTTTTTT	155	90.323	90.323	0.578	elsewhere
+haplotypes	vir_Chr11_RagTag	11803725	run of one base	insertion	12	GAAAAAAAAAAAA	GAAAAAAAAAAAAAAAAAA	89	95.506	52.809	0.435	elsewhere
+haplotypes	vir_Chr11_RagTag	12882804	run of one base	insertion	11	CAAAAAAAAAAA	CAAAAAAAAAAAA	150	90.0	90.0	0.557	elsewhere
+haplotypes	vir_Chr11_RagTag	14096705	run of one base	insertion	10	CTTTTTTTTTT	CTTTTTTTTTTT	131	92.366	83.206	0.384	elsewhere
+haplotypes	vir_Chr11_RagTag	15627682	run of one base	insertion	13	ATTTTTTTTTTTTT	ATTTTTTTTTTTTTTTT	111	95.495	51.351	0.582	elsewhere
+haplotypes	vir_Chr11_RagTag	15688522	run of one base	insertion	12	GTTTTTTTTTTTT	GTTTTTTTTTTTTTT	172	96.512	80.233	0.696	elsewhere
+haplotypes	vir_Chr11_RagTag	18093326	run of one base	insertion	12	TAAAAAAAAAAAA	TAAAAAAAAAAAAA	162	90.123	77.16	0.705	elsewhere
+haplotypes	vir_Chr11_RagTag	18200178	run of one base	insertion	13	TAAAAAAAAAAAAA	TAAAAAAAAAAAAAAAAA	64	90.625	53.125	0.253	elsewhere
+haplotypes	vir_Chr11_RagTag	20489223	run of one base	insertion	13	GTTTTTTTTTTTTT	GTTTTTTTTTTTTTTT	111	92.793	81.982	0.578	elsewhere
+haplotypes	vir_Chr11_RagTag	24009291	run of one base	insertion	12	GTTTTTTTTTTTT	GTTTTTTTTTTTTT	209	94.258	85.646	0.827	elsewhere
+haplotypes	vir_Chr11_RagTag	24651038	run of one base	insertion	9	CTTTTTTTTT	CTTTTTTTTTT	97	91.753	91.753	0.325	elsewhere
+haplotypes	vir_Chr11_RagTag	24994503	substitution	substitution	0	G	A	196	93.878	93.878	0.827	within 20 bases of a change
+haplotypes	vir_Chr11_RagTag	27125459	substitution	substitution	0	C	T	168	95.238	95.238	0.709	within 20 bases of a change
+haplotypes	vir_Chr11_RagTag	28953336	run of one base	insertion	12	CTTTTTTTTTTTT	CTTTTTTTTTTTTTTT	77	93.506	70.13	0.435	elsewhere
+haplotypes	vir_Chr11_RagTag	36826877	run of one base	insertion	14	CTTTTTTTTTTTTTT	CTTTTTTTTTTTTTTTTTT	70	90.0	57.143	0.287	elsewhere
+haplotypes	vir_Chr11_RagTag	38440298	run of one base	insertion	12	CTTTTTTTTTTTT	CTTTTTTTTTTTTT	124	90.323	82.258	0.527	elsewhere
