@@ -3485,3 +3485,234 @@ rule org_sites:
 rule organelles:
     input:
         f"{REP}/organelles_summary.txt",
+
+
+# ----------------------------------- round 3, measured first: k-mers of the reads and the reference
+# A check of the reference that does not go through the mapping. The 21-mers of the trimmed reads
+# of every library in use are counted (meryl) and added up. Merqury then counts the k-mers of each
+# haplotype that the reads do not have at all, which gives a quality value (QV) per haplotype and
+# per sequence, and lists where those k-mers are. The tools are in their own environment
+# (envs/kmers.yaml): run these targets with `--sdm conda`.
+#   scripts/kmer_qv.py   the quality value at other thresholds, and the summary
+
+KM = config["kmers"]
+KMD = f"{OUT}/kmers"
+
+
+rule kmer_count:
+    """The k-mers of the trimmed reads of one library (both runs, both reads of the pairs)."""
+    input:
+        r1=lambda w: [f"{TRIMMED}/{unit}_R1.fastq.gz" for unit in units_of(w.library)],
+        r2=lambda w: [f"{TRIMMED}/{unit}_R2.fastq.gz" for unit in units_of(w.library)],
+    output:
+        directory(f"{KMD}/libraries/{{library}}.meryl"),
+    log:
+        f"{OUT}/logs/kmers/count_{{library}}.log",
+    conda:
+        "envs/kmers.yaml"
+    threads: int(KM["count_threads"])
+    shell:
+        "meryl count k={KM[k]} threads={threads} memory={KM[count_memory_gb]} output {output} {input.r1} {input.r2} > {log} 2>&1"
+
+
+rule kmer_pool:
+    """The k-mers of all libraries in use, counts added up; and how many k-mers have each count."""
+    input:
+        expand(f"{KMD}/libraries/{{library}}.meryl", library=USED),
+    output:
+        db=directory(f"{KMD}/pool.meryl"),
+        histogram=f"{KMD}/pool.histogram.tsv",
+    log:
+        f"{OUT}/logs/kmers/pool.log",
+    conda:
+        "envs/kmers.yaml"
+    threads: int(KM["pool_threads"])
+    shell:
+        "(meryl union-sum threads={threads} memory={KM[pool_memory_gb]} output {output.db} {input} "
+        "&& meryl histogram {output.db} > {output.histogram}) > {log} 2>&1"
+
+
+rule kmers_counted:
+    input:
+        f"{KMD}/pool.histogram.tsv",
+
+
+rule kmer_model:
+    """GenomeScope on the counts of the pool: the depth of a k-mer that is on one haplotype only
+    (`kmercov`), and the table that Merfin uses to turn a count into a number of copies."""
+    input:
+        f"{KMD}/pool.histogram.tsv",
+    output:
+        model=f"{KMD}/genomescope/pool_model.txt",
+        summary=f"{KMD}/genomescope/pool_summary.txt",
+        table=f"{KMD}/genomescope/lookup_table.txt",
+        plot=f"{KMD}/genomescope/pool_linear_plot.png",
+        peak=f"{KMD}/genomescope/haploid_depth.txt",
+    log:
+        f"{OUT}/logs/kmers/genomescope.log",
+    conda:
+        "envs/kmers.yaml"
+    shell:
+        "(genomescope2 -i {input} -o {KMD}/genomescope -k {KM[k]} -p {KM[ploidy]} -n pool --fitted_hist "
+        "&& awk '$1 == \"kmercov\" {{printf \"%.1f\\n\", $2}}' {output.model} > {output.peak} && test -s {output.peak}) > {log} 2>&1"
+
+
+rule kmer_haplotype:
+    """One haplotype of the reference (its chromosomes and its unplaced sequences) as its own file."""
+    wildcard_constraints:
+        hap="|".join(HAPS),
+    input:
+        fa=f"{OUT}/ref/{REF2}/ref.fa",
+        fai=f"{OUT}/ref/{REF2}/ref.fa.fai",
+        classes=f"{DIS}/sequence_classes.tsv",
+    output:
+        fa=f"{KMD}/{REF2}/{{hap}}.fa",
+        names=temp(f"{KMD}/{REF2}/{{hap}}.names"),
+    shell:
+        "awk -F'\\t' -v h={wildcards.hap}: 'index($2, h) == 1 {{print $1}}' {input.classes} > {output.names} "
+        "&& test -s {output.names} && samtools faidx -r {output.names} {input.fa} > {output.fa}"
+
+
+rule kmer_qv:
+    """Merqury: the k-mers of each haplotype that the reads do not have at all, as a quality value
+    per haplotype and per sequence, and where those k-mers are."""
+    input:
+        db=f"{KMD}/pool.meryl",
+        fa=expand(f"{KMD}/{REF2}/{{hap}}.fa", hap=HAPS),
+    output:
+        qv=f"{KMD}/{REF2}/qv/reference.qv",
+        seqs=expand(f"{KMD}/{REF2}/qv/reference.{{hap}}.qv", hap=HAPS),
+        bed=f"{KMD}/{REF2}/qv/reference_only.bed",
+        dbs=[directory(f"{KMD}/{REF2}/qv/{hap}.meryl") for hap in HAPS],
+    log:
+        f"{OUT}/logs/kmers/qv_{REF2}.log",
+    conda:
+        "envs/kmers.yaml"
+    threads: int(KM["pool_threads"])
+    shell:
+        "db=$(realpath {input.db}); fas=$(realpath {input.fa} | tr '\\n' ' '); log=$(realpath -m {log}); "
+        "rm -rf {KMD}/{REF2}/qv && mkdir -p {KMD}/{REF2}/qv && cd {KMD}/{REF2}/qv && export OMP_NUM_THREADS={threads} "
+        "&& bash $MERQURY/eval/qv.sh $db $fas reference > $log 2>&1"
+
+
+rule kmer_reference_counts:
+    """How many times the reads have the k-mer that starts at every position of one haplotype:
+    k-mers by count, and the runs of k-mers with a low count."""
+    wildcard_constraints:
+        hap="|".join(HAPS),
+    input:
+        script=f"{SCRIPTS}/kmer_low_runs.awk",
+        db=f"{KMD}/pool.meryl",
+        hapdb=f"{KMD}/{REF2}/qv/{{hap}}.meryl",
+        fa=f"{KMD}/{REF2}/{{hap}}.fa",
+        fai=f"{OUT}/ref/{REF2}/ref.fa.fai",
+    output:
+        counts=f"{KMD}/{REF2}/{{hap}}.read_counts.tsv",
+        runs=f"{KMD}/{REF2}/{{hap}}.low_runs.bed",
+        db=temp(directory(f"{KMD}/{REF2}/{{hap}}.in_reads.meryl")),
+    log:
+        f"{OUT}/logs/kmers/reference_counts_{REF2}_{{hap}}.log",
+    conda:
+        "envs/kmers.yaml"
+    threads: int(KM["pool_threads"])
+    shell:
+        "export OMP_NUM_THREADS={threads}; "
+        "(meryl intersect threads={threads} memory={KM[pool_memory_gb]} output {output.db} {input.db} {input.hapdb} "
+        "&& meryl-lookup -wig-count -sequence {input.fa} -mers {output.db} "
+        "| awk -v k={KM[k]} -v low={KM[low_count]} -v cap={KM[count_cap]} -v fai={input.fai} -v runs={output.runs} -f {input.script} "
+        "| LC_ALL=C sort -k1,1 -k2,2n > {output.counts}) 2> {log}"
+
+
+rule kmer_candidates:
+    """The listed sites that Merfin is asked about, as a VCF file: one line per site with its
+    alternative, on the haplotypes."""
+    input:
+        script=f"{SCRIPTS}/kmer_candidates.py",
+        sites=f"{DIS}/sites/sites.tsv.gz",
+        fai=f"{OUT}/ref/{REF2}/ref.fa.fai",
+        classes=f"{DIS}/sequence_classes.tsv",
+    output:
+        f"{KMD}/{REF2}/merfin/candidates.vcf",
+    params:
+        haps=" ".join(HAPS),
+    shell:
+        "python {input.script} --sites {input.sites} --fai {input.fai} --sequence-classes {input.classes} "
+        "--haplotypes {params.haps} --min-share {KM[merfin_min_share]} --out {output}"
+
+
+rule kmer_merfin:
+    """Merfin: for every candidate, alone and together with its neighbours within k bases, do the
+    k-mers of the reads fit the reference better with the change or without it?"""
+    input:
+        db=f"{KMD}/pool.meryl",
+        fa=expand(f"{KMD}/{REF2}/{{hap}}.fa", hap=HAPS),
+        vcf=f"{KMD}/{REF2}/merfin/candidates.vcf",
+        peak=f"{KMD}/genomescope/haploid_depth.txt",
+        table=f"{KMD}/genomescope/lookup_table.txt",
+    output:
+        vcf=f"{KMD}/{REF2}/merfin/candidates.polish.vcf",
+        fa=temp(f"{KMD}/{REF2}/merfin/haplotypes.fa"),
+    log:
+        f"{OUT}/logs/kmers/merfin_{REF2}.log",
+    conda:
+        "envs/kmers.yaml"
+    threads: int(KM["merfin_threads"])
+    shell:
+        # the k-mers of the reference are counted here and handed over with -seqmers: left to itself,
+        # Merfin writes that database into the folder it is started from
+        "cat {input.fa} > {output.fa} && export OMP_NUM_THREADS={threads} "
+        "&& (meryl threads={threads} count k={KM[k]} memory={KM[merfin_memory_gb]} {output.fa} output {output.fa}.meryl "
+        "&& merfin -polish -sequence {output.fa} -seqmers {output.fa}.meryl -readmers {input.db} -min {KM[merfin_min_count]} "
+        "-peak $(cat {input.peak}) -prob {input.table} -vcf {input.vcf} -output {KMD}/{REF2}/merfin/candidates "
+        "-threads {threads} -memory {KM[merfin_memory_gb]}) > {log} 2>&1 && rm -rf {output.fa}.meryl"
+
+
+rule kmer_checks:
+    input:
+        script=f"{SCRIPTS}/kmer_checks.py",
+        qv=f"{KMD}/{REF2}/qv/reference.qv",
+        seq_qv=expand(f"{KMD}/{REF2}/qv/reference.{{hap}}.qv", hap=HAPS),
+        counts=expand(f"{KMD}/{REF2}/{{hap}}.read_counts.tsv", hap=HAPS),
+        runs=expand(f"{KMD}/{REF2}/{{hap}}.low_runs.bed", hap=HAPS),
+        histogram=f"{KMD}/pool.histogram.tsv",
+        peak=f"{KMD}/genomescope/haploid_depth.txt",
+        gs=f"{KMD}/genomescope/pool_summary.txt",
+        gs_plot=f"{KMD}/genomescope/pool_linear_plot.png",
+        sites=f"{DIS}/sites/sites.tsv.gz",
+        merfin_in=f"{KMD}/{REF2}/merfin/candidates.vcf",
+        merfin_out=f"{KMD}/{REF2}/merfin/candidates.polish.vcf",
+        classes=f"{DIS}/sequence_classes.tsv",
+        stretches=f"{DIS}/stretches.bed",
+        n=f"{OUT}/ref/{REF2}/n.bed",
+    output:
+        qv=f"{REP}/kmers_qv.tsv",
+        runs=f"{REP}/kmers_low_runs.tsv",
+        sites=f"{REP}/kmers_sites.tsv",
+        lengths=f"{REP}/kmers_run_lengths.tsv",
+        rules=f"{REP}/kmers_rules.tsv",
+        summary=f"{REP}/kmers_summary.txt",
+        figure=f"{REP}/kmers.png",
+        gs_plot=f"{REP}/kmers_genomescope.png",
+    log:
+        f"{OUT}/logs/kmers/checks_{REF2}.log",
+    params:
+        haps=" ".join(HAPS),
+        min_counts=" ".join(str(x) for x in KM["min_counts"]),
+        bands=" ".join(str(x) for x in DG["bands"]),
+        marked=" ".join(str(x) for x in DG["marked"]),
+        rules=" ".join(KM["rules_compared"]),
+        run_lengths=" ".join(str(x) for x in KM["rules_run_lengths"]),
+    shell:
+        "python {input.script} --k {KM[k]} --haplotypes {params.haps} --qv {input.qv} --sequence-qv {input.seq_qv} "
+        "--read-counts {input.counts} --low-runs {input.runs} --histogram {input.histogram} --haploid-depth {input.peak} "
+        "--genomescope-summary {input.gs} --sites {input.sites} --merfin-in {input.merfin_in} --merfin-out {input.merfin_out} "
+        "--merfin-min-share {KM[merfin_min_share]} --sequence-classes {input.classes} --stretches {input.stretches} --n-bed {input.n} "
+        "--min-counts {params.min_counts} --low-count {KM[low_count]} --bands {params.bands} --marked {params.marked} "
+        "--rules {params.rules} --rule-run-lengths {params.run_lengths} --rules-table {output.rules} "
+        "--qv-table {output.qv} --runs-table {output.runs} --sites-table {output.sites} --lengths-table {output.lengths} "
+        "--summary {output.summary} --figure {output.figure} > {log} 2>&1 && cp {input.gs_plot} {output.gs_plot}"
+
+
+rule kmers:
+    input:
+        f"{REP}/kmers_summary.txt",

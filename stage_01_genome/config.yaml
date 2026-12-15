@@ -459,3 +459,40 @@ organelles:
   # (the two copies of the inverted repeat of a chloroplast are identical, so reads there have
   # mapping quality 0)
   min_mapq: [30, 0]
+
+# K-mers of the reads against the reference (target `kmers`): a second look at the reference that
+# does not go through the mapping. The k-mers of the trimmed reads of every library in use are
+# counted with meryl and added up; Merqury then says which k-mers of the reference the reads do
+# not have. The tools are in their own environment (stage_01_genome/envs/kmers.yaml; `--sdm conda`).
+kmers:
+  k: 21
+  # one counting job: threads and memory (GB)
+  count_threads: 8
+  count_memory_gb: 32
+  # adding up the libraries, and the jobs on the sum
+  pool_threads: 24
+  pool_memory_gb: 96
+  # the quality value is also worked out when a k-mer of the reference only counts as found if
+  # the reads have it at least this many times (Merqury's own rule is 1)
+  min_counts: [1, 2, 3, 5, 10, 20, 50]
+  # a k-mer of the reference is `low` if the reads have it fewer than this many times; the runs
+  # of low k-mers along the haplotypes are listed
+  low_count: 50
+  # counts above this are tallied as this
+  count_cap: 1000
+  # GenomeScope reads the depth of a k-mer that is on one haplotype only from the counts of the
+  # pool; the model has this many haplotypes
+  ploidy: 2
+  # Merfin is asked about every listed site at which at least this share (%) of the reads do not
+  # show the reference; it ignores k-mers that the reads have fewer than merfin_min_count times
+  merfin_min_share: 10
+  merfin_min_count: 2
+  merfin_threads: 16
+  merfin_memory_gb: 200
+  # rules for changing the reference that are compared in report_files/kmers_rules.tsv. A rule is
+  # "one:not": a site is changed if at least `one` percent of its reads show one alternative and
+  # at least `not` percent do not show the reference. These are for the comparison only: no rule
+  # is chosen here
+  rules_compared: ["50:50", "90:90", "95:95", "99:99", "50:90", "50:95"]
+  # runs of one base are split at these lengths in that table
+  rules_run_lengths: [9, 13, 14, 20]

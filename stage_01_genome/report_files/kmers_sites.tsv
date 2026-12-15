@@ -1,0 +1,57 @@
+measure	kind	band_pct	sites	low_run_lowest_0	low_run_lowest_1_to_1	low_run_lowest_2_to_2	low_run_lowest_3_to_4	low_run_lowest_5_to_9	low_run_lowest_10_to_19	low_run_lowest_20_to_49	low_run_lowest_not_in_a_low_run	merfin_asked	merfin_changes	sites_normal_depth	merfin_asked_normal_depth	merfin_changes_normal_depth	clean_differences_asked	clean_differences_merfin_changes
+one_alternative	substitution	under 10	132929	2676	1905	1517	2809	6758	11936	12257	93071	497	183	104120	102	25	6	0
+one_alternative	substitution	10 to under 50	58789	1373	835	577	1002	2025	2790	4635	45552	58789	20081	25677	25677	4323	6761	427
+one_alternative	substitution	50 to under 90	8353	109	98	88	255	584	570	2655	3994	8353	6262	4884	4884	4099	2177	1951
+one_alternative	substitution	90 to under 95	157	12	6	3	9	7	45	32	43	157	112	87	87	78	27	26
+one_alternative	substitution	95 to under 99	30	15	1	1	0	2	1	0	10	30	19	6	6	4	0	0
+one_alternative	substitution	99 to under 100	3	3	0	0	0	0	0	0	0	3	3	3	3	3	0	0
+one_alternative	substitution	100	113	39	10	8	2	6	10	3	35	113	74	19	19	18	0	0
+one_alternative	run of one base	under 10	30030	17	6	20	30	54	83	120	29700	443	11	28494	404	7	0	0
+one_alternative	run of one base	10 to under 50	56246	300	142	128	269	677	1422	3764	49544	56246	4242	29567	29567	1493	0	0
+one_alternative	run of one base	50 to under 90	107279	3069	2054	1606	2814	5810	10192	15213	66521	107279	47877	68860	68860	38606	0	0
+one_alternative	run of one base	90 to under 95	23753	552	483	411	626	2323	8483	4253	6622	23753	18530	22667	22667	18011	0	0
+one_alternative	run of one base	95 to under 99	12504	219	266	389	1205	3930	2342	958	3195	12504	9734	12103	12103	9537	0	0
+one_alternative	run of one base	99 to under 100	1138	191	243	137	98	90	56	39	284	1138	876	1115	1115	862	0	0
+one_alternative	run of one base	100	849	412	78	27	33	41	41	33	184	849	676	752	752	630	0	0
+one_alternative	short repeat	under 10	11606	2	1	0	0	2	6	15	11580	33	0	11127	27	0	0	0
+one_alternative	short repeat	10 to under 50	42262	13	5	4	6	38	45	223	41928	42262	170	33868	33868	82	0	0
+one_alternative	short repeat	50 to under 90	4715	5	0	1	2	3	7	46	4651	4715	65	3288	3288	61	0	0
+one_alternative	short repeat	90 to under 95	471	2	0	0	0	6	20	12	431	471	48	444	444	44	0	0
+one_alternative	short repeat	95 to under 99	221	4	2	4	18	27	22	6	138	221	89	212	212	86	0	0
+one_alternative	short repeat	99 to under 100	28	2	5	1	2	1	0	2	15	28	12	28	28	12	0	0
+one_alternative	short repeat	100	31	19	0	0	0	0	0	0	12	31	20	24	24	18	0	0
+one_alternative	other indel	under 10	5727	271	118	97	138	277	387	542	3897	27	6	4193	6	0	0	0
+one_alternative	other indel	10 to under 50	18084	1223	400	224	412	1025	1305	2233	11262	18084	5295	4771	4771	1071	0	0
+one_alternative	other indel	50 to under 90	1671	460	53	40	70	115	130	212	591	1671	638	787	787	341	0	0
+one_alternative	other indel	90 to under 95	179	73	2	6	10	16	8	9	55	179	89	141	141	77	0	0
+one_alternative	other indel	95 to under 99	94	52	6	1	6	2	3	3	21	94	60	81	81	51	0	0
+one_alternative	other indel	99 to under 100	14	13	1	0	0	0	0	0	0	14	13	13	13	13	0	0
+one_alternative	other indel	100	52	40	3	0	0	0	1	2	6	52	46	36	36	33	0	0
+not_reference	substitution	under 10	132432	2669	1900	1514	2805	6753	11915	12209	92667	0	0	104018	0	0	0	0
+not_reference	substitution	10 to under 50	59210	1377	837	580	1003	2009	2801	4673	45930	59210	20211	25773	25773	4347	6766	427
+not_reference	substitution	50 to under 90	8421	112	101	88	258	602	578	2664	4018	8421	6309	4888	4888	4098	2176	1949
+not_reference	substitution	90 to under 95	158	12	6	3	9	7	45	32	44	158	112	89	89	80	29	28
+not_reference	substitution	95 to under 99	29	13	1	1	0	2	1	1	10	29	19	6	6	4	0	0
+not_reference	substitution	99 to under 100	2	2	0	0	0	0	0	0	0	2	2	2	2	2	0	0
+not_reference	substitution	100	122	42	10	8	2	9	12	3	36	122	81	20	20	19	0	0
+not_reference	run of one base	under 10	29587	16	6	19	30	54	81	116	29265	0	0	28090	0	0	0	0
+not_reference	run of one base	10 to under 50	46803	124	59	63	128	385	850	2544	42650	46803	3045	29163	29163	1271	0	0
+not_reference	run of one base	50 to under 90	76884	756	398	297	559	1549	5091	11479	56755	76884	23163	38424	38424	17095	0	0
+not_reference	run of one base	90 to under 95	38963	585	394	310	588	3297	11391	6702	15696	38963	25938	32495	32495	23361	0	0
+not_reference	run of one base	95 to under 99	32783	1576	1413	1487	3221	7044	4700	3140	10202	32783	24247	29200	29200	22257	0	0
+not_reference	run of one base	99 to under 100	4246	745	729	427	392	403	320	257	973	4246	3455	4045	4045	3312	0	0
+not_reference	run of one base	100	2533	958	273	115	157	193	186	142	509	2533	2098	2141	2141	1850	0	0
+not_reference	short repeat	under 10	11573	2	1	0	0	2	6	14	11548	0	0	11100	0	0	0	0
+not_reference	short repeat	10 to under 50	37936	12	4	4	6	37	44	212	37617	37936	167	31612	31612	79	0	0
+not_reference	short repeat	50 to under 90	8422	5	1	1	2	4	8	58	8343	8422	67	5057	5057	63	0	0
+not_reference	short repeat	90 to under 95	722	2	0	0	0	6	20	12	682	722	48	604	604	44	0	0
+not_reference	short repeat	95 to under 99	576	4	2	4	18	27	22	6	493	576	89	526	526	86	0	0
+not_reference	short repeat	99 to under 100	56	2	5	1	2	1	0	2	43	56	12	52	52	12	0	0
+not_reference	short repeat	100	49	20	0	0	0	0	0	0	29	49	21	40	40	19	0	0
+not_reference	other indel	under 10	5700	268	118	97	137	277	387	539	3877	0	0	4187	0	0	0	0
+not_reference	other indel	10 to under 50	17701	1090	383	221	398	1004	1281	2185	11139	17701	5181	4698	4698	1049	0	0
+not_reference	other indel	50 to under 90	1976	537	64	41	79	134	151	258	712	1976	692	790	790	313	0	0
+not_reference	other indel	90 to under 95	211	90	4	7	11	16	9	12	62	211	99	152	152	76	0	0
+not_reference	other indel	95 to under 99	153	84	10	1	11	4	5	5	33	153	104	136	136	93	0	0
+not_reference	other indel	99 to under 100	20	18	1	0	0	0	0	0	1	20	19	19	19	19	0	0
+not_reference	other indel	100	60	45	3	1	0	0	1	2	8	60	52	40	40	36	0	0

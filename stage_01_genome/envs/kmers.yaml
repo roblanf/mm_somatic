@@ -1,0 +1,12 @@
+# The k-mer tools (meryl, Merqury, Merfin, GenomeScope) run in their own environment. Installed beside the other
+# tools in environment.yml they would bring R, Java, a compiler, and their own awk and sed, which
+# every other rule would then use in place of the system's.
+# Snakemake builds this environment itself when run with `--sdm conda`.
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - meryl=1.4.2
+  - merqury=1.4.1
+  - merfin=1.1
+  - genomescope2=2.1.0

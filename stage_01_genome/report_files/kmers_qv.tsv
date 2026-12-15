@@ -1,0 +1,204 @@
+scope	level	sequences	min_count	kmers	kmers_not_found	error_per_base	qv
+both haplotypes	all	26	1	1060846112	52131	2.340e-06	56.31
+both haplotypes	all	26	2	1060846112	90884	4.080e-06	53.89
+both haplotypes	all	26	3	1060846112	127818	5.738e-06	52.41
+both haplotypes	all	26	5	1060846112	192986	8.663e-06	50.62
+both haplotypes	all	26	10	1060846112	340804	1.530e-05	48.15
+both haplotypes	all	26	20	1060846112	608295	2.731e-05	45.64
+both haplotypes	all	26	50	1060846112	1343690	6.035e-05	42.19
+dec	haplotype	14	1	547592367	30678	2.668e-06	55.74
+dec	haplotype	14	2	547592367	51543	4.482e-06	53.48
+dec	haplotype	14	3	547592367	70960	6.171e-06	52.1
+dec	haplotype	14	5	547592367	104912	9.124e-06	50.4
+dec	haplotype	14	10	547592367	183314	1.594e-05	47.97
+dec	haplotype	14	20	547592367	323832	2.817e-05	45.5
+dec	haplotype	14	50	547592367	714435	6.217e-05	42.06
+dec chromosomes	chromosomes of a haplotype	11	1	539310168	30311	2.676e-06	55.72
+dec chromosomes	chromosomes of a haplotype	11	2	539310168	50801	4.486e-06	53.48
+dec chromosomes	chromosomes of a haplotype	11	3	539310168	69970	6.178e-06	52.09
+dec chromosomes	chromosomes of a haplotype	11	5	539310168	103553	9.144e-06	50.39
+dec chromosomes	chromosomes of a haplotype	11	10	539310168	181168	1.600e-05	47.96
+dec chromosomes	chromosomes of a haplotype	11	20	539310168	320308	2.829e-05	45.48
+dec chromosomes	chromosomes of a haplotype	11	50	539310168	707166	6.248e-05	42.04
+dec unplaced	unplaced sequences of a haplotype	3	1	8282199	367	2.110e-06	56.76
+dec unplaced	unplaced sequences of a haplotype	3	2	8282199	742	4.266e-06	53.7
+dec unplaced	unplaced sequences of a haplotype	3	3	8282199	990	5.692e-06	52.45
+dec unplaced	unplaced sequences of a haplotype	3	5	8282199	1359	7.814e-06	51.07
+dec unplaced	unplaced sequences of a haplotype	3	10	8282199	2146	1.234e-05	49.09
+dec unplaced	unplaced sequences of a haplotype	3	20	8282199	3524	2.027e-05	46.93
+dec unplaced	unplaced sequences of a haplotype	3	50	8282199	7269	4.181e-05	43.79
+vir	haplotype	12	1	513253745	21453	1.990e-06	57.01
+vir	haplotype	12	2	513253745	39341	3.650e-06	54.38
+vir	haplotype	12	3	513253745	56858	5.275e-06	52.78
+vir	haplotype	12	5	513253745	88074	8.172e-06	50.88
+vir	haplotype	12	10	513253745	157490	1.461e-05	48.35
+vir	haplotype	12	20	513253745	284463	2.640e-05	45.78
+vir	haplotype	12	50	513253745	629255	5.842e-05	42.33
+vir chromosomes	chromosomes of a haplotype	11	1	513162755	21453	1.991e-06	57.01
+vir chromosomes	chromosomes of a haplotype	11	2	513162755	39339	3.651e-06	54.38
+vir chromosomes	chromosomes of a haplotype	11	3	513162755	56855	5.276e-06	52.78
+vir chromosomes	chromosomes of a haplotype	11	5	513162755	88068	8.173e-06	50.88
+vir chromosomes	chromosomes of a haplotype	11	10	513162755	157474	1.461e-05	48.35
+vir chromosomes	chromosomes of a haplotype	11	20	513162755	284413	2.640e-05	45.78
+vir chromosomes	chromosomes of a haplotype	11	50	513162755	629160	5.842e-05	42.33
+vir unplaced	unplaced sequences of a haplotype	1	1	90990	0	0.000e+00	inf
+vir unplaced	unplaced sequences of a haplotype	1	2	90990	2	1.047e-06	59.8
+vir unplaced	unplaced sequences of a haplotype	1	3	90990	3	1.570e-06	58.04
+vir unplaced	unplaced sequences of a haplotype	1	5	90990	6	3.140e-06	55.03
+vir unplaced	unplaced sequences of a haplotype	1	10	90990	16	8.374e-06	50.77
+vir unplaced	unplaced sequences of a haplotype	1	20	90990	50	2.617e-05	45.82
+vir unplaced	unplaced sequences of a haplotype	1	50	90990	95	4.974e-05	43.03
+dec_Chr01_RagTag	sequence	1	1	43725659	9452	1.029e-05	49.87
+dec_Chr01_RagTag	sequence	1	2	43725659	11567	1.260e-05	49.0
+dec_Chr01_RagTag	sequence	1	3	43725659	13393	1.459e-05	48.36
+dec_Chr01_RagTag	sequence	1	5	43725659	16310	1.777e-05	47.5
+dec_Chr01_RagTag	sequence	1	10	43725659	22750	2.478e-05	46.06
+dec_Chr01_RagTag	sequence	1	20	43725659	34175	3.723e-05	44.29
+dec_Chr01_RagTag	sequence	1	50	43725659	63622	6.934e-05	41.59
+dec_Chr02_RagTag	sequence	1	1	54542939	2438	2.129e-06	56.72
+dec_Chr02_RagTag	sequence	1	2	54542939	4686	4.091e-06	53.88
+dec_Chr02_RagTag	sequence	1	3	54542939	6844	5.976e-06	52.24
+dec_Chr02_RagTag	sequence	1	5	54542939	10338	9.026e-06	50.44
+dec_Chr02_RagTag	sequence	1	10	54542939	18708	1.634e-05	47.87
+dec_Chr02_RagTag	sequence	1	20	54542939	32753	2.860e-05	45.44
+dec_Chr02_RagTag	sequence	1	50	54542939	72930	6.371e-05	41.96
+dec_Chr03_RagTag	sequence	1	1	53592538	2270	2.017e-06	56.95
+dec_Chr03_RagTag	sequence	1	2	53592538	4326	3.844e-06	54.15
+dec_Chr03_RagTag	sequence	1	3	53592538	6193	5.503e-06	52.59
+dec_Chr03_RagTag	sequence	1	5	53592538	9226	8.198e-06	50.86
+dec_Chr03_RagTag	sequence	1	10	53592538	16486	1.465e-05	48.34
+dec_Chr03_RagTag	sequence	1	20	53592538	30504	2.711e-05	45.67
+dec_Chr03_RagTag	sequence	1	50	53592538	67840	6.031e-05	42.2
+dec_Chr04_RagTag	sequence	1	1	38016415	1488	1.864e-06	57.3
+dec_Chr04_RagTag	sequence	1	2	38016415	2820	3.532e-06	54.52
+dec_Chr04_RagTag	sequence	1	3	38016415	4151	5.200e-06	52.84
+dec_Chr04_RagTag	sequence	1	5	38016415	6477	8.114e-06	50.91
+dec_Chr04_RagTag	sequence	1	10	38016415	11738	1.471e-05	48.33
+dec_Chr04_RagTag	sequence	1	20	38016415	21118	2.646e-05	45.77
+dec_Chr04_RagTag	sequence	1	50	38016415	49393	6.191e-05	42.08
+dec_Chr05_RagTag	sequence	1	1	57854883	2233	1.838e-06	57.36
+dec_Chr05_RagTag	sequence	1	2	57854883	4265	3.511e-06	54.55
+dec_Chr05_RagTag	sequence	1	3	57854883	6189	5.094e-06	52.93
+dec_Chr05_RagTag	sequence	1	5	57854883	9740	8.017e-06	50.96
+dec_Chr05_RagTag	sequence	1	10	57854883	17910	1.474e-05	48.31
+dec_Chr05_RagTag	sequence	1	20	57854883	32390	2.667e-05	45.74
+dec_Chr05_RagTag	sequence	1	50	57854883	73681	6.068e-05	42.17
+dec_Chr06_RagTag	sequence	1	1	54055979	2350	2.070e-06	56.84
+dec_Chr06_RagTag	sequence	1	2	54055979	4392	3.869e-06	54.12
+dec_Chr06_RagTag	sequence	1	3	54055979	6283	5.535e-06	52.57
+dec_Chr06_RagTag	sequence	1	5	54055979	9556	8.419e-06	50.75
+dec_Chr06_RagTag	sequence	1	10	54055979	17803	1.569e-05	48.05
+dec_Chr06_RagTag	sequence	1	20	54055979	32248	2.842e-05	45.46
+dec_Chr06_RagTag	sequence	1	50	54055979	74461	6.564e-05	41.83
+dec_Chr07_RagTag	sequence	1	1	51317206	1962	1.821e-06	57.4
+dec_Chr07_RagTag	sequence	1	2	51317206	3832	3.556e-06	54.49
+dec_Chr07_RagTag	sequence	1	3	51317206	5599	5.196e-06	52.84
+dec_Chr07_RagTag	sequence	1	5	51317206	8929	8.286e-06	50.82
+dec_Chr07_RagTag	sequence	1	10	51317206	16470	1.529e-05	48.16
+dec_Chr07_RagTag	sequence	1	20	51317206	30184	2.802e-05	45.53
+dec_Chr07_RagTag	sequence	1	50	51317206	66286	6.155e-05	42.11
+dec_Chr08_RagTag	sequence	1	1	65682468	3129	2.269e-06	56.44
+dec_Chr08_RagTag	sequence	1	2	65682468	5827	4.225e-06	53.74
+dec_Chr08_RagTag	sequence	1	3	65682468	8106	5.877e-06	52.31
+dec_Chr08_RagTag	sequence	1	5	65682468	12307	8.923e-06	50.49
+dec_Chr08_RagTag	sequence	1	10	65682468	22306	1.617e-05	47.91
+dec_Chr08_RagTag	sequence	1	20	65682468	39828	2.888e-05	45.39
+dec_Chr08_RagTag	sequence	1	50	65682468	88378	6.411e-05	41.93
+dec_Chr09_RagTag	sequence	1	1	39819176	1394	1.667e-06	57.78
+dec_Chr09_RagTag	sequence	1	2	39819176	2509	3.001e-06	55.23
+dec_Chr09_RagTag	sequence	1	3	39819176	3631	4.342e-06	53.62
+dec_Chr09_RagTag	sequence	1	5	39819176	6043	7.227e-06	51.41
+dec_Chr09_RagTag	sequence	1	10	39819176	11287	1.350e-05	48.7
+dec_Chr09_RagTag	sequence	1	20	39819176	20975	2.509e-05	46.01
+dec_Chr09_RagTag	sequence	1	50	39819176	46356	5.547e-05	42.56
+dec_Chr10_RagTag	sequence	1	1	38505907	1961	2.425e-06	56.15
+dec_Chr10_RagTag	sequence	1	2	38505907	3638	4.499e-06	53.47
+dec_Chr10_RagTag	sequence	1	3	38505907	5287	6.539e-06	51.85
+dec_Chr10_RagTag	sequence	1	5	38505907	7781	9.623e-06	50.17
+dec_Chr10_RagTag	sequence	1	10	38505907	13375	1.654e-05	47.81
+dec_Chr10_RagTag	sequence	1	20	38505907	23286	2.881e-05	45.41
+dec_Chr10_RagTag	sequence	1	50	38505907	51133	6.327e-05	41.99
+dec_Chr11_RagTag	sequence	1	1	42196998	1634	1.844e-06	57.34
+dec_Chr11_RagTag	sequence	1	2	42196998	2939	3.317e-06	54.79
+dec_Chr11_RagTag	sequence	1	3	42196998	4294	4.846e-06	53.15
+dec_Chr11_RagTag	sequence	1	5	42196998	6846	7.726e-06	51.12
+dec_Chr11_RagTag	sequence	1	10	42196998	12335	1.392e-05	48.56
+dec_Chr11_RagTag	sequence	1	20	42196998	22847	2.579e-05	45.89
+dec_Chr11_RagTag	sequence	1	50	42196998	53086	5.994e-05	42.22
+vir_Chr01_RagTag	sequence	1	1	41957508	1619	1.837e-06	57.36
+vir_Chr01_RagTag	sequence	1	2	41957508	2916	3.310e-06	54.8
+vir_Chr01_RagTag	sequence	1	3	41957508	4217	4.786e-06	53.2
+vir_Chr01_RagTag	sequence	1	5	41957508	6495	7.372e-06	51.32
+vir_Chr01_RagTag	sequence	1	10	41957508	12270	1.393e-05	48.56
+vir_Chr01_RagTag	sequence	1	20	41957508	21874	2.483e-05	46.05
+vir_Chr01_RagTag	sequence	1	50	41957508	47951	5.445e-05	42.64
+vir_Chr02_RagTag	sequence	1	1	51256571	2894	2.689e-06	55.7
+vir_Chr02_RagTag	sequence	1	2	51256571	4778	4.439e-06	53.53
+vir_Chr02_RagTag	sequence	1	3	51256571	6596	6.128e-06	52.13
+vir_Chr02_RagTag	sequence	1	5	51256571	9823	9.127e-06	50.4
+vir_Chr02_RagTag	sequence	1	10	51256571	16957	1.576e-05	48.03
+vir_Chr02_RagTag	sequence	1	20	51256571	29653	2.756e-05	45.6
+vir_Chr02_RagTag	sequence	1	50	51256571	65813	6.118e-05	42.13
+vir_Chr03_RagTag	sequence	1	1	56324500	2391	2.021e-06	56.94
+vir_Chr03_RagTag	sequence	1	2	56324500	4573	3.866e-06	54.13
+vir_Chr03_RagTag	sequence	1	3	56324500	6679	5.647e-06	52.48
+vir_Chr03_RagTag	sequence	1	5	56324500	10344	8.746e-06	50.58
+vir_Chr03_RagTag	sequence	1	10	56324500	18210	1.540e-05	48.13
+vir_Chr03_RagTag	sequence	1	20	56324500	31904	2.698e-05	45.69
+vir_Chr03_RagTag	sequence	1	50	56324500	68511	5.796e-05	42.37
+vir_Chr04_RagTag	sequence	1	1	35395521	1332	1.792e-06	57.47
+vir_Chr04_RagTag	sequence	1	2	35395521	2452	3.299e-06	54.82
+vir_Chr04_RagTag	sequence	1	3	35395521	3595	4.837e-06	53.15
+vir_Chr04_RagTag	sequence	1	5	35395521	5593	7.525e-06	51.23
+vir_Chr04_RagTag	sequence	1	10	35395521	9871	1.328e-05	48.77
+vir_Chr04_RagTag	sequence	1	20	35395521	18446	2.482e-05	46.05
+vir_Chr04_RagTag	sequence	1	50	35395521	42648	5.741e-05	42.41
+vir_Chr05_RagTag	sequence	1	1	59377996	2340	1.877e-06	57.27
+vir_Chr05_RagTag	sequence	1	2	59377996	4383	3.515e-06	54.54
+vir_Chr05_RagTag	sequence	1	3	59377996	6357	5.098e-06	52.93
+vir_Chr05_RagTag	sequence	1	5	59377996	9946	7.977e-06	50.98
+vir_Chr05_RagTag	sequence	1	10	59377996	17686	1.419e-05	48.48
+vir_Chr05_RagTag	sequence	1	20	59377996	31894	2.558e-05	45.92
+vir_Chr05_RagTag	sequence	1	50	59377996	69405	5.569e-05	42.54
+vir_Chr06_RagTag	sequence	1	1	51144719	2113	1.967e-06	57.06
+vir_Chr06_RagTag	sequence	1	2	51144719	3891	3.623e-06	54.41
+vir_Chr06_RagTag	sequence	1	3	51144719	5640	5.251e-06	52.8
+vir_Chr06_RagTag	sequence	1	5	51144719	8875	8.264e-06	50.83
+vir_Chr06_RagTag	sequence	1	10	51144719	15850	1.476e-05	48.31
+vir_Chr06_RagTag	sequence	1	20	51144719	28507	2.655e-05	45.76
+vir_Chr06_RagTag	sequence	1	50	51144719	62846	5.855e-05	42.32
+vir_Chr07_RagTag	sequence	1	1	45190865	1943	2.047e-06	56.89
+vir_Chr07_RagTag	sequence	1	2	45190865	3680	3.878e-06	54.11
+vir_Chr07_RagTag	sequence	1	3	45190865	5476	5.771e-06	52.39
+vir_Chr07_RagTag	sequence	1	5	45190865	8558	9.019e-06	50.45
+vir_Chr07_RagTag	sequence	1	10	45190865	14782	1.558e-05	48.07
+vir_Chr07_RagTag	sequence	1	20	45190865	26424	2.785e-05	45.55
+vir_Chr07_RagTag	sequence	1	50	45190865	56584	5.966e-05	42.24
+vir_Chr08_RagTag	sequence	1	1	61689045	2693	2.079e-06	56.82
+vir_Chr08_RagTag	sequence	1	2	61689045	5084	3.925e-06	54.06
+vir_Chr08_RagTag	sequence	1	3	61689045	7309	5.642e-06	52.49
+vir_Chr08_RagTag	sequence	1	5	61689045	11468	8.853e-06	50.53
+vir_Chr08_RagTag	sequence	1	10	61689045	20326	1.569e-05	48.04
+vir_Chr08_RagTag	sequence	1	20	61689045	37431	2.890e-05	45.39
+vir_Chr08_RagTag	sequence	1	50	61689045	80068	6.184e-05	42.09
+vir_Chr09_RagTag	sequence	1	1	36556944	1118	1.456e-06	58.37
+vir_Chr09_RagTag	sequence	1	2	36556944	2096	2.730e-06	55.64
+vir_Chr09_RagTag	sequence	1	3	36556944	3067	3.995e-06	53.98
+vir_Chr09_RagTag	sequence	1	5	36556944	4881	6.358e-06	51.97
+vir_Chr09_RagTag	sequence	1	10	36556944	9745	1.270e-05	48.96
+vir_Chr09_RagTag	sequence	1	20	36556944	18323	2.387e-05	46.22
+vir_Chr09_RagTag	sequence	1	50	36556944	43536	5.674e-05	42.46
+vir_Chr10_RagTag	sequence	1	1	34622941	1360	1.871e-06	57.28
+vir_Chr10_RagTag	sequence	1	2	34622941	2362	3.249e-06	54.88
+vir_Chr10_RagTag	sequence	1	3	34622941	3428	4.715e-06	53.27
+vir_Chr10_RagTag	sequence	1	5	34622941	5292	7.279e-06	51.38
+vir_Chr10_RagTag	sequence	1	10	34622941	9792	1.347e-05	48.71
+vir_Chr10_RagTag	sequence	1	20	34622941	18005	2.477e-05	46.06
+vir_Chr10_RagTag	sequence	1	50	34622941	42401	5.835e-05	42.34
+vir_Chr11_RagTag	sequence	1	1	39646145	1650	1.982e-06	57.03
+vir_Chr11_RagTag	sequence	1	2	39646145	3124	3.752e-06	54.26
+vir_Chr11_RagTag	sequence	1	3	39646145	4491	5.394e-06	52.68
+vir_Chr11_RagTag	sequence	1	5	39646145	6793	8.160e-06	50.88
+vir_Chr11_RagTag	sequence	1	10	39646145	11985	1.440e-05	48.42
+vir_Chr11_RagTag	sequence	1	20	39646145	21952	2.637e-05	45.79
+vir_Chr11_RagTag	sequence	1	50	39646145	49397	5.937e-05	42.26
