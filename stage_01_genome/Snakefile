@@ -3376,3 +3376,112 @@ rule disagreement_sites:
         rules.dis_depth.output,
         rules.dis_along.output,
         rules.dis_spectrum.output,
+
+
+# ------------------------------------------------------- round 3, measured first: the organelles
+# The chloroplast and mitochondrion sequences have about 250 and 30 times the reads of a
+# chromosome position, so they get their own pileup: an explicit limit on the reads read at one
+# position, all read pairs and random shares of them, and the central setting with and without
+# the mapping quality cutoff.
+#   scripts/organelle_sites.py   the runs side by side
+
+ORGN = config["organelles"]
+ORG = f"{DIS}/organelles"
+ORG_FRACTIONS = [str(x) for x in ORGN["fractions"]]
+ORG_SETTINGS = [s for q in ORGN["min_mapq"] for s, o in SETTINGS.items()
+                if o["min_mapq"] == q and all(o[k] == v for k, v in DG["central"].items() if k != "min_mapq")]
+
+
+rule org_regions:
+    """The organelle sequences: as a BED file, and as the list that bcftools takes."""
+    input:
+        classes=f"{DIS}/sequence_classes.tsv",
+        fai=f"{OUT}/ref/{REF2}/ref.fa.fai",
+    output:
+        bed=f"{ORG}/organelles.bed",
+        targets=f"{ORG}/targets.txt",
+    params:
+        classes=",".join(ORGN["classes"]),
+        awk=r"""BEGIN {n = split(cl, x, ","); for (i = 1; i <= n; i++) want[x[i]] = 1} NR == FNR {if ($2 in want) keep[$1] = 1; next} $1 in keep {print $1, 0, $2}""",
+    shell:
+        "awk -F'\\t' -v OFS='\\t' -v cl={params.classes} '{params.awk}' {input.classes} {input.fai} > {output.bed} && test -s {output.bed} "
+        "&& cut -f1 {output.bed} | paste -sd, > {output.targets}"
+
+
+rule org_bam:
+    """All alignments on the organelle sequences, every library in use."""
+    input:
+        bed=f"{ORG}/organelles.bed",
+        fa=f"{OUT}/ref/{REF2}/ref.fa",
+        cram=expand(f"{OUT}/map/{REF2}/{{library}}.cram", library=USED),
+        crai=expand(f"{OUT}/map/{REF2}/{{library}}.cram.crai", library=USED),
+    output:
+        temp(f"{ORG}/bam/f1.bam"),
+    log:
+        f"{OUT}/logs/disagreements/{REF2}/organelles/bam.log",
+    threads: 4
+    resources:
+        merge=1,
+    shell:
+        "samtools merge -@ {threads} -l 1 --reference {input.fa} -L {input.bed} -o {output} {input.cram} 2> {log}"
+
+
+rule org_subsample:
+    """A random share of the read pairs (both reads of a pair are kept or dropped together)."""
+    wildcard_constraints:
+        fraction="|".join(x.replace(".", r"\.") for x in ORG_FRACTIONS[1:]) or "none",
+    input:
+        f"{ORG}/bam/f1.bam",
+    output:
+        temp(f"{ORG}/bam/f{{fraction}}.bam"),
+    threads: 2
+    shell:
+        "samtools view -@ {threads} -b --subsample {wildcards.fraction} --subsample-seed {ORGN[seed]} -o {output} {input}"
+
+
+rule org_pileup:
+    wildcard_constraints:
+        setting="|".join(ORG_SETTINGS),
+        fraction="|".join(x.replace(".", r"\.") for x in ORG_FRACTIONS),
+    input:
+        script=f"{SCRIPTS}/pileup_setting.sh",
+        bam=f"{ORG}/bam/f{{fraction}}.bam",
+        targets=f"{ORG}/targets.txt",
+        fa=f"{OUT}/ref/{REF2}/ref.fa",
+        groups=f"{PILE}/read_groups.tsv",
+    output:
+        bcf=f"{ORG}/{{setting}}.f{{fraction}}.bcf",
+        depth=f"{ORG}/{{setting}}.f{{fraction}}.depth.tsv",
+    log:
+        f"{OUT}/logs/disagreements/{REF2}/organelles/{{setting}}.f{{fraction}}.log",
+    params:
+        expr=lambda w: SETTINGS[w.setting]["expr"],
+        mpileup=lambda w: SETTINGS[w.setting]["mpileup"],
+    threads: 2
+    shell:
+        "bash {input.script} {input.bam} $(cat {input.targets}) {input.fa} {input.groups} '{params.expr}' '{params.mpileup}' "
+        "{ORGN[max_depth]} {DG[list_min_reads]} {DG[list_min_share]} {output.bcf} {output.depth} 2> {log}"
+
+
+rule org_sites:
+    input:
+        script=f"{SCRIPTS}/organelle_sites.py",
+        bcf=expand(f"{ORG}/{{setting}}.f{{fraction}}.bcf", setting=ORG_SETTINGS, fraction=ORG_FRACTIONS),
+        fai=f"{OUT}/ref/{REF2}/ref.fa.fai",
+        classes=f"{DIS}/sequence_classes.tsv",
+    output:
+        sites=f"{REP}/organelles_sites.tsv",
+        summary=f"{REP}/organelles_summary.txt",
+    params:
+        settings=" ".join(ORG_SETTINGS),
+        fractions=" ".join(ORG_FRACTIONS),
+        marked=" ".join(str(x) for x in DG["marked"]),
+    shell:
+        "python {input.script} --pileup-dir {ORG} --settings {params.settings} --fractions {params.fractions} --fai {input.fai} "
+        "--sequence-classes {input.classes} --marked {params.marked} --branch-min-reads {DG[branch_min_reads]} "
+        "--max-depth {ORGN[max_depth]} --sites {output.sites} --summary {output.summary}"
+
+
+rule organelles:
+    input:
+        f"{REP}/organelles_summary.txt",

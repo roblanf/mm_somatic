@@ -1,0 +1,154 @@
+The organelles: where the reads disagree with the chloroplast and mitochondrion sequences
+========================================================================================
+
+A run is one setting of the read filters (the name gives the mapping quality cutoff first) on one
+random share of the read pairs (1 = all). Shares of reads are in percent of the reads counted at a site.
+
+1. Depth and sites, per sequence and run. The pileup reads at most 100,000 reads at a position; the highest depth
+   of any position in any run is 80,129
+   sequence            class   setting            share of pairs   median depth   5% to 95% of positions   highest   positions without reads   sites listed   50% or more   90% or more   95% or more   99% or more   (one alternative; in brackets: not reference)
+   mito_ctg000001l     mito    q30_pp_c10_b20                  1          7,117           1 to     9,325    10,884                    17,430             49     11 (  12)      5 (   6)      2 (   2)      0 (   0)
+   mito_ctg000001l     mito    q30_pp_c10_b20                0.1            710           0 to       936     1,129                    18,629             51     11 (  12)      5 (   6)      4 (   4)      0 (   0)
+   mito_ctg000001l     mito    q30_pp_c10_b20               0.01             71           0 to        98       136                    19,955             34     12 (  12)      5 (   7)      1 (   2)      0 (   0)
+   mito_ctg000001l     mito    q0_pp_c10_b20                   1          7,328       5,528 to     9,473    50,697                         0             49     11 (  12)      5 (   6)      2 (   2)      0 (   0)
+   mito_ctg000001l     mito    q0_pp_c10_b20                 0.1            731         554 to       954     5,015                         1             52     11 (  12)      5 (   6)      4 (   4)      0 (   0)
+   mito_ctg000001l     mito    q0_pp_c10_b20                0.01             73          51 to       100       529                        18             35     12 (  12)      5 (   7)      2 (   3)      0 (   0)
+   mito_ctg000002l     mito    q30_pp_c10_b20                  1          8,244       5,803 to     9,138    10,095                       290              3      1 (   1)      0 (   0)      0 (   0)      0 (   0)
+   mito_ctg000002l     mito    q30_pp_c10_b20                0.1            822         582 to       911     1,012                       335              4      1 (   1)      0 (   0)      0 (   0)      0 (   0)
+   mito_ctg000002l     mito    q30_pp_c10_b20               0.01             83          58 to        99       117                       391              1      1 (   1)      0 (   0)      0 (   0)      0 (   0)
+   mito_ctg000002l     mito    q0_pp_c10_b20                   1          8,262       6,822 to     9,143    10,096                         0              3      1 (   1)      0 (   0)      0 (   0)      0 (   0)
+   mito_ctg000002l     mito    q0_pp_c10_b20                 0.1            825         677 to       911     1,012                         0              3      1 (   1)      0 (   0)      0 (   0)      0 (   0)
+   mito_ctg000002l     mito    q0_pp_c10_b20                0.01             83          60 to        99       117                         0              1      1 (   1)      0 (   0)      0 (   0)      0 (   0)
+   mito_ctg000003c     mito    q30_pp_c10_b20                  1          6,097       3,313 to     7,184     8,512                         0             20      4 (   4)      1 (   3)      0 (   2)      0 (   0)
+   mito_ctg000003c     mito    q30_pp_c10_b20                0.1            609         325 to       724       876                        61             20      4 (   4)      1 (   3)      0 (   1)      0 (   0)
+   mito_ctg000003c     mito    q30_pp_c10_b20               0.01             61          31 to        80       100                       218             10      4 (   4)      0 (   0)      0 (   0)      0 (   0)
+   mito_ctg000003c     mito    q0_pp_c10_b20                   1          6,163       4,930 to     7,259     8,603                         0             20      4 (   4)      1 (   3)      0 (   2)      0 (   0)
+   mito_ctg000003c     mito    q0_pp_c10_b20                 0.1            615         490 to       730       876                         0             20      4 (   4)      1 (   3)      0 (   1)      0 (   0)
+   mito_ctg000003c     mito    q0_pp_c10_b20                0.01             62          43 to        81       105                         0             10      4 (   4)      0 (   0)      0 (   0)      0 (   0)
+   pltd_ctg000001c     pltd    q30_pp_c10_b20                  1         52,236           0 to    66,282    73,466                    49,696             38     12 (  12)      7 (   9)      0 (   0)      0 (   0)
+   pltd_ctg000001c     pltd    q30_pp_c10_b20                0.1          5,215           0 to     6,629     7,474                    50,423             36     12 (  12)      7 (   9)      0 (   0)      0 (   0)
+   pltd_ctg000001c     pltd    q30_pp_c10_b20               0.01            514           0 to       672       770                    50,682             41     12 (  12)      5 (   7)      0 (   0)      0 (   0)
+   pltd_ctg000001c     pltd    q0_pp_c10_b20                   1         60,405      46,919 to    66,925    80,129                         0             42     12 (  12)      8 (  10)      0 (   1)      0 (   0)
+   pltd_ctg000001c     pltd    q0_pp_c10_b20                 0.1          6,031       4,674 to     6,696     7,987                         0             40     12 (  12)      8 (  10)      0 (   1)      0 (   0)
+   pltd_ctg000001c     pltd    q0_pp_c10_b20                0.01            600         464 to       680       799                         0             43     12 (  12)      6 (   9)      0 (   0)      0 (   0)
+
+2. Setting q30_pp_c10_b20: the sites at 90% or more (one alternative) on a share of 1 of the pairs, in the other runs
+   sites: 13 (0 substitutions)
+   share of pairs 0.1: listed again 13, at 90% or more 13, with the same alternative 13; sites at 90% or more there that are not at 90% on all pairs: 0
+   share of pairs 0.01: listed again 13, at 90% or more 8, with the same alternative 13; sites at 90% or more there that are not at 90% on all pairs: 2
+   under q0_pp_c10_b20 (all pairs): listed 13, at 90% or more 13
+
+2. Setting q0_pp_c10_b20: the sites at 90% or more (one alternative) on a share of 1 of the pairs, in the other runs
+   sites: 14 (0 substitutions)
+   share of pairs 0.1: listed again 14, at 90% or more 14, with the same alternative 14; sites at 90% or more there that are not at 90% on all pairs: 0
+   share of pairs 0.01: listed again 14, at 90% or more 9, with the same alternative 14; sites at 90% or more there that are not at 90% on all pairs: 2
+   under q30_pp_c10_b20 (all pairs): listed 14, at 90% or more 13
+
+3. Sites between 10% and 90% (one alternative) on all pairs: the organelle copies of a plant, or of a branch, can differ
+   (branches with at least 8 reads; the lowest and highest share of the alternative among them)
+   setting            sequence            sites   highest branch under 2 x lowest   highest branch at least 2 x lowest   lowest 0 and highest 50 or more
+   q30_pp_c10_b20     mito_ctg000001l        17                                 9                                    8                                 6
+   q30_pp_c10_b20     mito_ctg000002l         1                                 1                                    0                                 0
+   q30_pp_c10_b20     mito_ctg000003c         7                                 5                                    2                                 1
+   q30_pp_c10_b20     pltd_ctg000001c         9                                 9                                    0                                 0
+   q0_pp_c10_b20      mito_ctg000001l        18                                10                                    8                                 6
+   q0_pp_c10_b20      mito_ctg000002l         1                                 1                                    0                                 0
+   q0_pp_c10_b20      mito_ctg000003c         7                                 5                                    2                                 1
+   q0_pp_c10_b20      pltd_ctg000001c         8                                 8                                    0                                 0
+
+4. The sites at 90% or more (one alternative) on all pairs, one by one
+   setting            sequence            position   kind                    reference > alternative            reads   one alternative   not reference   lowest and highest branch
+   q30_pp_c10_b20     mito_ctg000001l       44,884   insertion or deletion   TAAAAAAAAAAA > TAAAAAAAAAAAA      6,582             93.7%           93.7%   90.2 to 95.7
+   q30_pp_c10_b20     mito_ctg000001l      115,352   insertion or deletion   CTTTTTTTTTT > CTTTTTTTTTTT        8,401             96.1%           96.1%   94.7 to 97.3
+   q30_pp_c10_b20     mito_ctg000001l      187,265   insertion or deletion   CTTTTTTTTTT > CTTTTTTTTTTT        6,533             95.0%           95.0%   91.6 to 96.8
+   q30_pp_c10_b20     mito_ctg000001l      198,113   insertion or deletion   CTTTTTTTTTT > CTTTTTTTTTTT        7,197             94.3%           94.3%   91.5 to 95.9
+   q30_pp_c10_b20     mito_ctg000001l      252,726   insertion or deletion   CTTTTTTTTTT > CTTTTTTTTTTT        8,088             96.1%           96.1%   95.0 to 97.4
+   q30_pp_c10_b20     mito_ctg000003c       62,702   insertion or deletion   GAAAAAAAAAAA > GAAAAAAAAAAAA      5,261             92.2%           92.2%   89.0 to 94.6
+   q30_pp_c10_b20     pltd_ctg000001c        8,931   insertion or deletion   CTTTTTTTTTTT > CTTTTTTTTTTTT     49,672             92.4%           92.4%   90.7 to 93.2
+   q30_pp_c10_b20     pltd_ctg000001c       18,145   insertion or deletion   TAAAAAAAAAAA > TAAAAAAAAAAAA     50,859             90.5%           90.5%   87.9 to 91.9
+   q30_pp_c10_b20     pltd_ctg000001c       20,381   insertion or deletion   CTTTTTTTTTT > CTTTTTTTTTTT       53,239             93.2%           93.2%   92.4 to 94.3
+   q30_pp_c10_b20     pltd_ctg000001c       76,341   insertion or deletion   CTTTTTTTTTT > CTTTTTTTTTTT       55,813             94.0%           94.0%   92.8 to 94.9
+   q30_pp_c10_b20     pltd_ctg000001c       76,681   insertion or deletion   CTTTTTTTTTT > CTTTTTTTTTTT       61,651             93.8%           93.8%   92.8 to 95.0
+   q30_pp_c10_b20     pltd_ctg000001c       88,591   insertion or deletion   CTTTTTTTTTTT > CTTTTTTTTTTTT     53,527             90.5%           90.5%   88.8 to 92.1
+   q30_pp_c10_b20     pltd_ctg000001c      127,068   insertion or deletion   GAAAAAAAAAA > GAAAAAAAAAAA       59,692             94.4%           94.4%   93.1 to 95.9
+   q0_pp_c10_b20      mito_ctg000001l       44,884   insertion or deletion   TAAAAAAAAAAA > TAAAAAAAAAAAA      6,582             93.7%           93.7%   90.2 to 95.7
+   q0_pp_c10_b20      mito_ctg000001l      115,352   insertion or deletion   CTTTTTTTTTT > CTTTTTTTTTTT        8,401             96.1%           96.1%   94.7 to 97.3
+   q0_pp_c10_b20      mito_ctg000001l      187,265   insertion or deletion   CTTTTTTTTTT > CTTTTTTTTTTT        6,533             95.0%           95.0%   91.6 to 96.8
+   q0_pp_c10_b20      mito_ctg000001l      198,113   insertion or deletion   CTTTTTTTTTT > CTTTTTTTTTTT        7,198             94.3%           94.3%   91.5 to 95.9
+   q0_pp_c10_b20      mito_ctg000001l      252,726   insertion or deletion   CTTTTTTTTTT > CTTTTTTTTTTT        8,088             96.1%           96.1%   95.0 to 97.4
+   q0_pp_c10_b20      mito_ctg000003c       62,702   insertion or deletion   GAAAAAAAAAAA > GAAAAAAAAAAAA      5,261             92.2%           92.2%   89.0 to 94.6
+   q0_pp_c10_b20      pltd_ctg000001c        8,931   insertion or deletion   CTTTTTTTTTTT > CTTTTTTTTTTTT     51,737             92.6%           92.6%   91.1 to 93.6
+   q0_pp_c10_b20      pltd_ctg000001c       18,145   insertion or deletion   TAAAAAAAAAAA > TAAAAAAAAAAAA     50,892             90.5%           90.5%   87.9 to 91.9
+   q0_pp_c10_b20      pltd_ctg000001c       20,381   insertion or deletion   CTTTTTTTTTT > CTTTTTTTTTTT       53,255             93.2%           93.2%   92.4 to 94.3
+   q0_pp_c10_b20      pltd_ctg000001c       48,369   insertion or deletion   TAAAAAAAAAAA > TAAAAAAAAAAAA     50,451             92.1%           92.1%   90.7 to 92.8
+   q0_pp_c10_b20      pltd_ctg000001c       76,341   insertion or deletion   CTTTTTTTTTT > CTTTTTTTTTTT       55,847             94.0%           94.0%   92.8 to 94.9
+   q0_pp_c10_b20      pltd_ctg000001c       76,681   insertion or deletion   CTTTTTTTTTT > CTTTTTTTTTTT       61,668             93.8%           93.8%   92.8 to 95.0
+   q0_pp_c10_b20      pltd_ctg000001c       88,591   insertion or deletion   CTTTTTTTTTTT > CTTTTTTTTTTTT     53,562             90.5%           90.5%   88.8 to 92.1
+   q0_pp_c10_b20      pltd_ctg000001c      127,068   insertion or deletion   GAAAAAAAAAA > GAAAAAAAAAAA       59,742             94.4%           94.4%   93.1 to 95.8
+
+5. The sites at which some branches show the alternative and others do not, on all pairs: every branch has
+   at least 8 reads, the lowest branch is under 10% and the highest at 50% or more. The branches listed are those at 50% or more.
+   Branches, in the order of the shares in the table of sites: A B D E G H J K L N O P Q R S T
+   setting            sequence            position   reference > alternative                  reads   one alternative   branches that show the alternative (their lowest share; highest share among the others)
+   q30_pp_c10_b20     mito_ctg000001l        2,275   T > A                                     3,463              6.9%   N (99.6%; 1.6%)
+   q30_pp_c10_b20     mito_ctg000001l       24,233   T > G                                     7,345             12.9%   S T (99.8%; 0.5%)
+   q30_pp_c10_b20     mito_ctg000001l       24,234   C > A                                     7,312             13.0%   S T (99.8%; 0.5%)
+   q30_pp_c10_b20     mito_ctg000001l       49,498   C > G                                     5,707             21.5%   A B D E N O (99.5%; 2.1%)
+   q30_pp_c10_b20     mito_ctg000001l       65,334   CTTTTTTTTTTT > CTTTTTTTTTTTT              5,162             85.6%   A B D E G H J K L N P Q R S T (82.1%; 2.7%)
+   q30_pp_c10_b20     mito_ctg000001l       78,865   G > A                                     8,564              5.0%   O (99.7%; 6.2%)
+   q30_pp_c10_b20     mito_ctg000001l      101,153   C > A                                     5,046             22.2%   A D E (99.7%; 0.8%)
+   q30_pp_c10_b20     mito_ctg000001l      129,853   T > G                                     8,215              4.7%   H (99.5%; 0.0%)
+   q30_pp_c10_b20     mito_ctg000001l      130,115   T > G                                     8,459             62.1%   A B D E H J K N O Q (99.6%; 7.6%)
+   q30_pp_c10_b20     mito_ctg000001l      130,291   G > C                                     8,257              6.4%   N (99.2%; 0.3%)
+   q30_pp_c10_b20     mito_ctg000001l      167,200   A > T                                     7,276             15.8%   G H P (95.8%; 27.3%)
+   q30_pp_c10_b20     mito_ctg000001l      268,047   G > T                                     8,073              5.5%   O (100.0%; 6.9%)
+   q30_pp_c10_b20     mito_ctg000002l       22,652   A > G                                     3,116              3.7%   H (81.5%; 36.8%)
+   q30_pp_c10_b20     mito_ctg000003c       21,503   C > A                                     5,196              9.0%   N (100.0%; 0.7%)
+   q30_pp_c10_b20     mito_ctg000003c       21,742   A > T                                     6,044             24.2%   A B D E (100.0%; 0.4%)
+   q30_pp_c10_b20     mito_ctg000003c       47,359   C > A                                     5,386              6.4%   E (100.0%; 0.3%)
+   q0_pp_c10_b20      mito_ctg000001l        2,275   T > A                                     5,505              4.5%   N (63.1%; 1.2%)
+   q0_pp_c10_b20      mito_ctg000001l       24,233   T > G                                     7,345             12.9%   S T (99.8%; 0.5%)
+   q0_pp_c10_b20      mito_ctg000001l       24,234   C > A                                     7,312             13.0%   S T (99.8%; 0.5%)
+   q0_pp_c10_b20      mito_ctg000001l       49,498   C > G                                     5,831             23.1%   A B D E N O (99.5%; 2.1%)
+   q0_pp_c10_b20      mito_ctg000001l       65,334   CTTTTTTTTTTT > CTTTTTTTTTTTT              5,521             86.1%   A B D E G H J K L N P Q R S T (83.4%; 4.1%)
+   q0_pp_c10_b20      mito_ctg000001l       78,865   G > A                                     8,564              5.0%   O (99.7%; 6.2%)
+   q0_pp_c10_b20      mito_ctg000001l      101,153   C > A                                     7,994             21.4%   A D E (99.6%; 0.5%)
+   q0_pp_c10_b20      mito_ctg000001l      129,853   T > G                                     8,215              4.7%   H (99.5%; 0.0%)
+   q0_pp_c10_b20      mito_ctg000001l      130,115   T > G                                     8,474             62.1%   A B D E H J K N O Q (99.6%; 7.6%)
+   q0_pp_c10_b20      mito_ctg000001l      130,291   G > C                                     8,258              6.4%   N (99.2%; 0.3%)
+   q0_pp_c10_b20      mito_ctg000001l      167,200   A > T                                     7,391             16.5%   G H P (96.0%; 28.4%)
+   q0_pp_c10_b20      mito_ctg000001l      268,047   G > T                                     8,073              5.5%   O (100.0%; 6.9%)
+   q0_pp_c10_b20      mito_ctg000003c       21,503   C > A                                     5,196              9.0%   N (100.0%; 0.7%)
+   q0_pp_c10_b20      mito_ctg000003c       21,742   A > T                                     6,044             24.2%   A B D E (100.0%; 0.4%)
+   q0_pp_c10_b20      mito_ctg000003c       47,359   C > A                                     5,386              6.4%   E (100.0%; 0.3%)
+
+6. Insertions and deletions at which 50% to under 90% of the reads show one alternative, on all pairs, one by one.
+   These are runs of one base: the longer the run, the fewer reads agree on its length, at any depth
+   setting            sequence            position   reference > alternative                  reads   one alternative   not reference   lowest and highest branch
+   q30_pp_c10_b20     mito_ctg000001l       65,334   CTTTTTTTTTTT > CTTTTTTTTTTTT              5,162             85.6%           85.6%   2.7 to 94.5
+   q30_pp_c10_b20     mito_ctg000001l      122,286   TAAAAAAAAAAAAA > TAAAAAAAAAAAAAA          6,731             88.8%           88.8%   86.2 to 92.4
+   q30_pp_c10_b20     mito_ctg000001l      125,903   GAAAAAAAAAAAA > GAAAAAAAAAAAAA            7,650             84.8%           91.5%   82.1 to 88.5
+   q30_pp_c10_b20     mito_ctg000001l      148,455   TAAAAAAAAAAAAAA > TAAAAAAAAAAAAAAA        3,169             78.6%           78.6%   72.8 to 84.9
+   q30_pp_c10_b20     mito_ctg000001l      159,771   GAAAAAAAAAAAAAA > GAAAAAAAAAAAAAAA        5,056             75.7%           88.2%   69.8 to 80.6
+   q30_pp_c10_b20     mito_ctg000002l        7,930   GAAAAAAAAAAA > GAAAAAAAAAAAA              7,443             89.6%           89.6%   86.2 to 92.1
+   q30_pp_c10_b20     mito_ctg000003c       21,423   TAAAAAAAAAAAAAA > TAAAAAAAAAAAAAAAA       3,106             69.4%           95.7%   63.6 to 75.0
+   q30_pp_c10_b20     mito_ctg000003c       21,886   CTTTTTTTTTTTTT > CTTTTTTTTTTTTTT          3,515             82.2%           82.2%   77.4 to 86.3
+   q30_pp_c10_b20     mito_ctg000003c       43,927   CTTTTTTTTTTT > CTTTTTTTTTTTTT             2,371             86.5%           96.8%   68.2 to 91.3
+   q30_pp_c10_b20     pltd_ctg000001c       16,132   CTTTTTTTTTTT > CTTTTTTTTTTTTT            38,838             71.1%           71.1%   66.6 to 76.6
+   q30_pp_c10_b20     pltd_ctg000001c       33,066   GAAAAAAAAAAAA > GAAAAAAAAAAAAAAA         11,142             80.7%           92.1%   74.7 to 85.1
+   q30_pp_c10_b20     pltd_ctg000001c       48,369   TAAAAAAAAAAA > TAAAAAAAAAAAA             37,650             89.8%           89.8%   87.3 to 90.7
+   q30_pp_c10_b20     pltd_ctg000001c       75,634   CTTTTTTTTTTTTT > CTTTTTTTTTTTTTT         39,959             88.6%           88.6%   84.8 to 91.4
+   q30_pp_c10_b20     pltd_ctg000001c      119,262   TAAAAAAAAAAAAAA > TAAAAAAAAAAAAAAAA      23,123             76.0%           94.5%   69.7 to 87.5
+   q0_pp_c10_b20      mito_ctg000001l       65,334   CTTTTTTTTTTT > CTTTTTTTTTTTT              5,521             86.1%           86.1%   4.1 to 94.8
+   q0_pp_c10_b20      mito_ctg000001l      122,286   TAAAAAAAAAAAAA > TAAAAAAAAAAAAAA          6,731             88.8%           88.8%   86.2 to 92.4
+   q0_pp_c10_b20      mito_ctg000001l      125,903   GAAAAAAAAAAAA > GAAAAAAAAAAAAA            7,650             84.8%           91.5%   82.1 to 88.5
+   q0_pp_c10_b20      mito_ctg000001l      148,455   TAAAAAAAAAAAAAA > TAAAAAAAAAAAAAAA        3,169             78.6%           78.6%   72.8 to 84.9
+   q0_pp_c10_b20      mito_ctg000001l      159,771   GAAAAAAAAAAAAAA > GAAAAAAAAAAAAAAA        5,056             75.7%           88.2%   69.8 to 80.6
+   q0_pp_c10_b20      mito_ctg000002l        7,930   GAAAAAAAAAAA > GAAAAAAAAAAAA              7,443             89.6%           89.6%   86.2 to 92.1
+   q0_pp_c10_b20      mito_ctg000003c       21,423   TAAAAAAAAAAAAAA > TAAAAAAAAAAAAAAAA       3,107             69.4%           95.7%   63.6 to 75.0
+   q0_pp_c10_b20      mito_ctg000003c       21,886   CTTTTTTTTTTTTT > CTTTTTTTTTTTTTT          3,515             82.2%           82.2%   77.4 to 86.3
+   q0_pp_c10_b20      mito_ctg000003c       43,927   CTTTTTTTTTTT > CTTTTTTTTTTTTT             2,371             86.5%           96.8%   68.2 to 91.3
+   q0_pp_c10_b20      pltd_ctg000001c       16,132   CTTTTTTTTTTT > CTTTTTTTTTTTTT            40,369             73.0%           73.0%   68.2 to 98.7
+   q0_pp_c10_b20      pltd_ctg000001c       33,066   GAAAAAAAAAAAA > GAAAAAAAAAAAAAAA         23,495             84.1%           95.9%   80.9 to 87.0
+   q0_pp_c10_b20      pltd_ctg000001c       75,634   CTTTTTTTTTTTTT > CTTTTTTTTTTTTTT         39,959             88.6%           88.6%   84.8 to 91.4
+   q0_pp_c10_b20      pltd_ctg000001c      119,262   TAAAAAAAAAAAAAA > TAAAAAAAAAAAAAAAA      23,341             76.0%           94.6%   69.8 to 87.5

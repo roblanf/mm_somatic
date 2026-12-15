@@ -443,3 +443,19 @@ disagreements:
   near_bp: [10, 100, 1000]
   # the summary lists this many of the most common patterns of branches
   top_patterns: 20
+
+# The organelles (target `organelles`). The chloroplast and mitochondrion sequences have far more
+# reads than the chromosomes, so they are piled up on their own, under the central setting of
+# `disagreements` and under the same setting with other mapping quality cutoffs.
+organelles:
+  # classes of sequence (results/.../disagreements/<round>/sequence_classes.tsv)
+  classes: [pltd, mito]
+  # reads at one position beyond this number are not read
+  max_depth: 100000
+  # the pileup is run on these random shares of the read pairs (the first must be 1: all pairs)
+  fractions: [1, 0.1, 0.01]
+  seed: 1
+  # mapping quality cutoffs: the central one and others from disagreements.ladders.min_mapq
+  # (the two copies of the inverted repeat of a chloroplast are identical, so reads there have
+  # mapping quality 0)
+  min_mapq: [30, 0]
