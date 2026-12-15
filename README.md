@@ -117,31 +117,39 @@ snakemake -s stage_00_read_qc/Snakefile --sdm conda --cores 48 trim   # adapter 
 
 # Stage 1: Genome
 
-The workflow, and a full report with figures, are in [`stage_01_genome/`](stage_01_genome/). This stage is in progress: the mapping reference is built, all 48 libraries are mapped to it, and the mapping has been checked.
+The workflow, and a full report with figures, are in [`stage_01_genome/`](stage_01_genome/). The stage was closed on 15 December 2026. It checks the genome against itself and against the reads, corrects it, and maps all libraries to it. The later stages start from that mapping.
 
-* **Contigs outside the chromosomes: done.** 274 of the 288 contigs that are not chromosomes repeat sequence that the genome already has, and are left out of the mapping reference. Fourteen stay in. Eight of those are from a fungus that is also in the short reads of the leaves.
-* **False second copies: done.** The genome was aligned to itself, and the three libraries of one branch were mapped as a probe for read depth. 16 stretches that the genome holds twice and the tree has once are replaced by N in the mapping reference (7.1 Mbp, 0.67% of the nuclear genome). Most of it is on chromosomes 3 and 5 of the *decipiens*-like haplotype, which hold copies of the *virginea*-like chromosomes there.
-* **Stretches not to be used: done.** A further 14.7 Mbp (1.37%) stay in the mapping reference and are left out of the analysis: near-identical stretches that the tree really has twice, arrays of repeats, stretches of odd read depth, and stretches where branches differ in read depth. 13.6 Mbp of it were listed before the mapping, and 1.1 Mbp were added from the depth of all libraries.
-* **The mapping reference** is the two haplotypes, the chloroplast, the mitochondrion, the fourteen contigs and PhiX: 41 sequences, 1,072 Mbp.
-* **Written rules decide all of this.** No rule names a sequence or a position, so the stage can be run again on a new version of the genome. The report says how.
-* **Mapping: done.** All 48 libraries are mapped to the mapping reference, and no read was lost. A median of 99.44% of a library's reads map. Depth per branch is 15.4× on each haplotype (11.8× for branch B, 13.3× to 17.7× for the others).
-* **The masking did what it was for.** The copies that stay carry the reads of both: they went from 0.55 to 1.03 of single-copy depth.
-* **Branches differ in the number of copies at seven large stretches,** and the same groups of branches come up each time: A with D; G, H and P; K with Q; L, R, S and T; N with O. One is a deletion of about 100 kb that L, R, S and T share. This is the first signal of how the stems are related.
-* **One library is not used.** At those stretches the library labelled `MMB` has the copy numbers of L, R, S and T, not of branch B.
+* **Contigs outside the chromosomes.** 274 of the 288 contigs that are not chromosomes repeat sequence that the genome already has, and are left out of the mapping reference. Fourteen stay in. Eight of those are from a fungus that is also in the short reads of the leaves.
+* **False second copies.** 16 stretches that the genome holds twice and the tree has once are replaced by N in the mapping reference (7.1 Mbp, 0.67% of the nuclear genome). Most of it is on chromosomes 3 and 5 of the *decipiens*-like haplotype, which hold copies of the *virginea*-like chromosomes there.
+* **Decoys for DNA of other organisms.** 0.82% of the reads did not map. They were assembled into 92,020 contigs (106.9 Mbp) and added to the reference as decoys: sequences on which nothing is called, and which give reads that are not the plant's a place to map. With them, 0.48% of the reads do not map. The decoys that can be named are mostly fungal. They took nothing from the plant: depth on the chromosomes changed by 0.014% at most in a library.
+* **The genome has very few wrong bases.** In the 975 Mbp of normal read depth, 115 single bases have 90% or more of the reads against them. The errors of the genome are runs of one base that are a base short, the known weakness of Nanopore reads: a fifth of all runs of 10 bases, and half of all runs of 12.
+* **The genome was corrected at 79,527 sites,** by one rule for every kind of change and every sequence. A site is changed if at least 90% of the reads do not show the genome's sequence, at least 50% agree on one alternative, and its read depth is between a quarter and double the usual depth. 78,935 of the changes are length changes in runs of one base, and 171 replace a base. The 21-mers of the reads fit the corrected genome better: its quality value by Merqury went from 56.3 to 58.0.
+* **All libraries were mapped three times:** to the genome with the false copies masked, to that genome with decoys, and to the corrected genome. No read was lost. In the third mapping, which the later stages use, a median of 99.65% of a library's reads map. Depth per branch is 15.4× on each haplotype (11.8× for branch B, 13.3× to 17.7× for the others).
+* **No change is undone by the third mapping.** With the rule of the correction applied to it, none of the 79,527 changes has 90% or more of the reads against the new sequence. 469 other sites would pass the rule now. They are listed and left as they are.
+* **The mask.** No somatic mutation is called in 22.0 Mbp, 2.05% of the two haplotypes: the 7.1 Mbp that are N, and 14.9 Mbp that stay in the reference and are not used. Those are near-identical stretches that the tree has twice, arrays of repeats, stretches of odd read depth, and stretches where branches differ in read depth. The mask is one file, [`stage_01_genome/report_files/mask_round3.bed`](stage_01_genome/report_files/mask_round3.bed).
+* **Branches differ in the number of copies at seven large stretches,** and the same groups of branches come up each time: A with D; G, H and P; K with Q; L, R, S and T; N with O. One is a deletion of about 100 kb that L, R, S and T share. 14,275 sites at which branches differ cleanly in the reads, found without a variant caller, fall into the same groups. This is the first signal of how the stems are related.
+* **Libraries.** 47 of the 48 libraries are used. One library was labelled ambiguously and was not included: at sites that tell branches apart, its reads are those of L or R, not of B. `MMGA`, of branch G, holds reads of branch O, about a tenth of its reads. `MMEA`, of branch E, differs from the other two leaves of E in read depth at three stretches, and its reads are those of E. Both stay in their branches and are watched.
 * **Duplicates.** 2.6% of read pairs are copies of another pair, most of them made within a sequencing run. Whether the libraries are PCR-free stays open, so no later step relies on it.
-* **Still to come:** decoys from the reads that do not map, correcting the genome, and masking repeats.
+* **Written rules decide all of this.** No rule names a sequence or a position, so the stage can be run again on a new version of the genome.
+* **Left for stage 2:** the read filters for calling, repeats, and the limits on read depth at a site.
 
-To reproduce what has been run, from the top folder of the repo, in the conda environment of `environment.yml`, after the `trim` target of stage 0:
+To reproduce, from the top folder of the repo, in the conda environment of `environment.yml`, after the `trim` target of stage 0, run the targets one at a time, in this order:
 
 ```bash
-snakemake -s stage_01_genome/Snakefile --cores 40 contigs      # the contigs that the assembly left out
-snakemake -s stage_01_genome/Snakefile --cores 40 duplicates   # contigs that repeat a chromosome
-snakemake -s stage_01_genome/Snakefile --cores 40 unmasked     # the reference before masking
-snakemake -s stage_01_genome/Snakefile --cores 40 probe        # three libraries mapped, for read depth
-snakemake -s stage_01_genome/Snakefile --cores 40 copies       # what is masked and what is not used
-snakemake -s stage_01_genome/Snakefile --cores 40 reference    # the mapping reference
-snakemake -s stage_01_genome/Snakefile --cores 48 mapping --config 'threads={"bwa": 20, "sort": 4, "samtools": 8}'   # all libraries mapped
-snakemake -s stage_01_genome/Snakefile --cores 48 mapping_report   # the mapping, checked
+snakemake -s stage_01_genome/Snakefile --cores 48 <target> --sdm conda
+
+# the genome checked against itself, and the mapping reference
+#   contigs  duplicates  unmasked  probe  copies  reference
+# all libraries mapped, and the mapping checked
+#   mapping  mapping_report
+# the reads that did not map, assembled into decoys, and all libraries mapped again
+#   unmapped_reads  unmapped_assembly  unmapped_describe  decoy_reference  decoy_trial  mapping_decoys  mapping_decoys_report
+# where the reads disagree with the genome
+#   read_classes  pileups  disagreement_sites  organelles  kmers
+# the genome corrected, and all libraries mapped a third time
+#   correction_pileups  correction  mapping_corrected
+# the third mapping checked, the mask, the correction counted again, and the libraries checked
+#   lists_corrected  mapping_corrected_report  mask  correction_recount  library_check
 ```
 
-The report also has the BLAST searches that name the fungus, which need 319 GB of NCBI databases.
+The report gives the full command for each target, with its options and run time, and says how to run the stage again on a new version of the genome. It also has the BLAST searches that name the fungus and the decoys, which need 319 GB of NCBI databases.
