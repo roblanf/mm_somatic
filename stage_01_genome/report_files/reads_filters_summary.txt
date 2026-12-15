@@ -1,0 +1,88 @@
+Filters on reads: what each cutoff would keep
+==============================================
+
+Libraries in use: 47. Central values: mapping quality 30 or more, flagged as a proper pair,
+clipped share 10% or less. They are where each cutoff is varied from, not decisions.
+
+1. Where the reads are (all libraries in use)
+   reads                                    2,009,864,212
+   did not map                                  9,579,151  (0.477%)
+   mapped                                   2,000,285,061
+     on decoys                                  7,488,000  (0.373%)
+     on other sequences (organelles ...)      107,342,678  (5.341%)
+     on the haplotypes                      1,885,454,383  (93.810%)
+       of them duplicates                      53,037,867  (2.813%)
+   'the reads' below: on the haplotypes, not duplicates  1,832,416,516
+   supplementary alignments (second parts of split reads, not counted as reads)  4,469,165
+
+2. The three central filters on 'the reads' (all libraries in use)
+   filter                               passes     alone it removes   only it removes
+   mapping quality 30 or more          91.842%     8.158%            7.788%
+   proper pair                         99.484%     0.516%            0.289%
+   clipped share 10% or less           98.554%     1.446%            1.183%
+   in order: mapping quality 91.842%, then proper pair 91.529%, then clipping 90.346%
+   aligned bases that pass all three: 90.943%
+   by library, reads that pass all three: 89.86% (MMSC) to 90.58% (MMDA)
+
+3. Clipping cutoff: reads kept, of the reads that pass the mapping quality and pair filters
+   clipped share at most    all libraries   lowest library   highest library   aligned bases kept
+      0%                       97.787%         97.466%          98.240%           98.294%
+      5%                       98.321%         98.077%          98.647%           98.815%
+     10%                       98.707%         98.531%          98.942%           99.173%
+     20%                       99.091%         98.963%          99.239%           99.499%
+     50%                       99.668%         99.582%          99.713%           99.887%
+    100%                      100.000%        100.000%         100.000%          100.000%
+
+4. Mapping quality cutoff: reads kept, of the reads that pass the pair and clipping filters
+   mapping quality at least   all libraries   lowest library   highest library
+      0                        100.000%        100.000%         100.000%
+      1                         94.981%         94.682%          95.232%
+     10                         94.790%         94.491%          95.041%
+     20                         94.528%         94.225%          94.777%
+     30                         92.064%         91.724%          92.322%
+     40                         91.729%         91.387%          91.986%
+     50                         81.924%         81.649%          82.148%
+     60                         79.719%         79.449%          79.954%
+
+5. Differences per 100 aligned bases: reads kept, of the reads that pass the three central filters
+   differences at most   all libraries   lowest library   highest library
+      0                    81.999%         80.954%          83.274%
+      1                    93.262%         92.370%          94.269%
+      2                    97.040%         96.518%          97.636%
+      3                    97.855%         97.450%          98.320%
+      4                    98.653%         98.373%          98.974%
+      5                    98.950%         98.725%          99.208%
+     10                    99.819%         99.776%          99.867%
+     20                    99.999%         99.998%          99.999%
+
+6. Mapping quality of the mate, and read length: reads kept, of the reads that pass the three central filters
+   mate at mapping quality 1 or more      99.991%   (libraries 99.989% to 99.993%)
+   mate at mapping quality 30 or more     99.941%   (libraries 99.928% to 99.955%)
+   read of  25 bases or more             100.000%   (libraries 100.000% to 100.000%)
+   read of  50 bases or more              99.986%   (libraries 99.984% to 99.987%)
+   read of  75 bases or more              99.950%   (libraries 99.926% to 99.962%)
+   read of 100 bases or more              99.817%   (libraries 99.683% to 99.902%)
+   read of 125 bases or more              99.462%   (libraries 99.052% to 99.724%)
+   read of 150 bases or more              98.768%   (libraries 97.953% to 99.307%)
+
+7. The clipped reads (all libraries in use, 'the reads'): what else is known about them
+   clipped %      reads   % of reads  5' end  3' end  both   mapq+pair pass  no difference  over 5 per 100  other part aligned
+         0 1,788,462,863     97.601     0.0     0.0    0.0        91.7            82.4            0.8             0.0
+       1-5   10,141,153      0.553    16.3    83.1    0.6        88.3            30.2           20.0             0.0
+      6-10    7,322,079      0.400    15.3    82.3    2.4        88.6            29.2           27.7             0.0
+     11-20    7,324,121      0.400    12.3    83.2    4.5        87.8            31.3           31.6             5.9
+     21-50   11,569,455      0.631    10.2    80.1    9.6        83.7            35.5           33.3            17.8
+    51-100    7,596,845      0.415     3.5    63.8   32.6        73.2            47.1           30.5            13.6
+
+8. By class of sequence (all libraries in use; shares are of the reads that are not duplicates)
+   class               reads   duplicates  mapq pass  mapq 0  proper pair  not clipped  clip pass  pass all
+   dec:chromosome   959,815,445      2.83%     91.53%    5.25%     99.48%       97.63%     98.58%    90.07%
+   vir:chromosome   909,746,157      2.80%     92.30%    4.79%     99.49%       97.56%     98.53%    90.76%
+   pltd              71,397,058      3.72%     62.89%   32.19%     99.81%       98.46%     99.18%    62.35%
+   mito              25,520,433      2.92%     88.58%    8.35%     99.62%       98.48%     99.17%    87.63%
+   dec:unplaced      15,808,745      2.72%     84.97%   11.48%     99.44%       97.78%     98.81%    83.72%
+   unmapped           9,579,151
+   decoy              7,488,000     18.12%     93.15%    2.32%     85.69%       82.55%     86.81%    77.07%
+   phix               7,257,926      6.60%     99.97%    0.00%     96.46%       96.03%     97.13%    94.65%
+   una                3,167,261      0.50%      3.53%   94.70%     98.70%       95.92%     97.81%     3.23%
+   vir:unplaced          84,036      1.35%      0.06%   99.47%     99.44%       98.14%     98.95%     0.06%

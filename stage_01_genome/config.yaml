@@ -335,3 +335,111 @@ unmapped:
   exclusion_rules: [E7]
   # libraries that are mapped first, as a trial of the reference with decoys (`decoy_trial` target)
   trial_libraries: [MMEA, MMQB]
+
+# Where the reads disagree with the reference (targets `read_classes` and `disagreement_sites`):
+# the measurements from which the filters on reads and the rule for correcting the genome are
+# chosen. Nothing here filters a read or changes the genome. The CRAM files are those of the
+# reference with decoys (unmapped.decoy_reference).
+disagreements:
+  # --- every alignment of every library, sorted into classes (scripts/read_classes.awk)
+  # a clipped end of at least this many bases is listed with its position ...
+  break_min_clip_bp: 10
+  # ... in two classes of mapping quality: this or more, and below
+  break_mapq: 30
+  # upper ends of the classes of clipped share (% of the read) in the table of the clipped reads
+  clip_classes: [5, 10, 20, 50, 100]
+  # --- positions where many reads are clipped at the same place (scripts/clip_breaks.py)
+  # a break has at least this many clipped ends in all libraries in use together
+  break_min_ends: 10
+  # a break with the clipped bases to the right, and one with them to the left within this many
+  # bases of it, are two-sided: reads from both sides stop at the same place
+  break_pair_bp: 20
+  # a branch is `without` a break if it has no clipped end there although at least this many were
+  # expected from its share of all reads
+  break_min_expected: 5
+  # lower ends of the classes of share (clipped ends of a break / depth of the window around it)
+  break_share_classes: [0, 0.1, 0.25, 0.5]
+  # what the reference is at a break: `at a run` if it has a run of at least break_run_bp copies
+  # of one base within break_context_bp bases of the break; `at a short repeat` if it repeats a
+  # unit of 2 to 6 bases at least break_repeat_copies times there
+  break_run_bp: 8
+  break_repeat_copies: 4
+  break_context_bp: 15
+  # --- position by position: bcftools mpileup of all libraries in use, one sample per branch
+  # (scripts/pileup_setting.sh), on the sequences of these parts, cut into chunks of chunk_bp bases
+  pileup_parts: [dec, vir, una]
+  chunk_bp: 2000000
+  # reads at one position beyond this number are not read: about 20 times the depth of a
+  # single-copy position in all libraries together. No position that deep is judged
+  max_depth: 5000
+  # a position is listed if at least this many reads, and at least this share of the reads, do
+  # not show the reference
+  list_min_reads: 5
+  list_min_share: 0.02
+  # The read filters and pileup options that are tried. `central` is the setting from which the
+  # others are reached; it is a starting point for the measurement, not a decision. Every value
+  # in `ladders` is tried with all the other options at their central value. One more setting,
+  # `unfiltered`, has no filter on reads at all (mapping quality 0, any pair, any clipping).
+  # The central setting is run on every chunk. The other settings are run on one chunk in every
+  # `ladder_every` (the first, the fifth ... in the order of the reference), which is enough to
+  # compare settings; the comparison uses the same chunks of the central setting.
+  ladder_every: 4
+  #   min_mapq           mapping quality of the read at least this
+  #   proper_pair        true: only reads flagged as a proper pair, and no supplementary alignments
+  #                      (the second and later parts of a read that was split)
+  #   max_clip_pct       at most this percentage of the read is clipped (100: no limit)
+  #   min_base_quality   a base is counted if its quality is at least this (bcftools' default is 1;
+  #                      of two reads of a pair that overlap, bcftools sets one base to quality 0,
+  #                      so that the piece of DNA is counted once)
+  #   baq                true: bcftools lowers base qualities where the alignment is uncertain
+  #   indel_model        how bcftools counts the reads for and against an indel. cns: the current
+  #                      way (profile illumina-1.20); legacy: the one before (profile illumina-1.18)
+  central: {min_mapq: 30, proper_pair: true, max_clip_pct: 10, min_base_quality: 20, baq: false, indel_model: cns}
+  ladders:
+    min_mapq: [0, 1, 20, 40, 60]
+    proper_pair: [false]
+    max_clip_pct: [0, 5, 20, 50, 100]
+    min_base_quality: [1, 13, 30]
+    baq: [true]
+    indel_model: [legacy]
+  # --- the sites: the positions that the pileups list (scripts/disagreement_sites.py)
+  # a length change is in a `run of one base` if the reference repeats that base at least min_run
+  # times there, and in a `short repeat` if it repeats a unit of 2 to 6 bases at least min_repeats times
+  min_run: 3
+  min_repeats: 2
+  # a branch judges a site if it has at least branch_min_reads reads there; it agrees with the
+  # alternative (or keeps the reference) if at least the share branch_share of its reads show it.
+  # These two are used for the fixed columns of the tables; the lists are the other values tried
+  branch_min_reads: 8
+  branch_share: 0.9
+  branch_reads_tried: [1, 5, 8, 10]
+  branch_shares_tried: [0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+  # sites where at least this share of the reads do not show the reference are kept as a table
+  # in report_files/
+  candidate_share: 0.5
+  # lower ends of the bands of share (%) in which the sites are described, and the cutoffs that
+  # the figures mark
+  bands: [10, 50, 90, 95, 99, 100]
+  marked: [50, 90, 95, 99]
+  # relative depth (1 = single-copy depth of the pileup) outside these two is `low` or `high`
+  depth_low: 0.5
+  depth_high: 1.5
+  # the same two limits measured as cutoffs (scripts/disagreement_depth.py): classes of relative
+  # depth depth_step wide up to depth_top, sites from the share depth_share (%) as the candidates
+  # for a change, and the limits that the summary lists
+  depth_step: 0.05
+  depth_top: 2
+  depth_share: 90
+  depth_lower_tried: [0, 0.25, 0.4, 0.5, 0.6, 0.7, 0.75, 0.8]
+  depth_upper_tried: [1.25, 1.3, 1.4, 1.5, 1.75, 2]
+  # the sites along the chromosomes (scripts/disagreement_along.py): the window, the shares (%) from
+  # which a run of one base and any other site count, and the share of a window that must be
+  # usable (not N, not in a masked or excluded stretch) for the window to be ranked
+  along_window_bp: 1000000
+  along_majority: 50
+  along_high: 90
+  along_min_usable: 0.5
+  # classes of distance (bases) from a site to the next one
+  near_bp: [10, 100, 1000]
+  # the summary lists this many of the most common patterns of branches
+  top_patterns: 20

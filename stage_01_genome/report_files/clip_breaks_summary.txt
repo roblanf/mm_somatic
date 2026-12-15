@@ -1,0 +1,64 @@
+Positions where many reads are clipped at the same place
+=========================================================
+
+Libraries in use: 47. A clipped end has the number of clipped bases and the mapping quality set in config
+(disagreements.break_min_clip_bp, .break_mapq = 30). A break has 10 clipped ends or more. Single-copy depth
+(median of the 1 kb windows of the chromosomes, mapping quality 30 or more): 239.3.
+
+1. All positions and sides with a clipped end, on the sequences that are not decoys
+   positions and sides            20,031,920   clipped ends   30,643,808
+   with 1            clipped ends   17,634,236   clipped ends   17,634,236  (57.5%)
+   with 2 to 4       clipped ends    1,865,455   clipped ends    4,405,843  (14.4%)
+   with 5 to 9       clipped ends      267,815   clipped ends    1,713,649  (5.6%)
+   with 10 to 49     clipped ends      242,378   clipped ends    5,117,587  (16.7%)
+   with 50 or more   clipped ends       22,036   clipped ends    1,772,493  (5.8%)
+
+2. The breaks (10 clipped ends or more), by group
+   group             breaks   beside N or a sequence end   two-sided   with branches without
+   chromosomes      253,262              3                  123,159            160
+   mito                 798              6                      329              5
+   phix               3,025            431                    3,000             12
+   pltd               4,687             26                    2,265             15
+   stretches          1,025              8                      397              3
+   una                  116              9                       10              7
+   unplaced           1,501              1                      767              2
+
+3. Breaks of the chromosomes (outside masked and excluded stretches, not beside N): 253,259, by share of the depth
+   share                 breaks   two-sided   every branch has ends   with branches without
+   0 to under 0.1       140,573      61,663             64                       0
+   0.1 to under 0.25     96,550      51,643         12,627                       0
+   0.25 to under 0.5     15,395       9,687          9,491                     149
+   0.5 or more              741         166            311                      11
+
+4. The same breaks by what the reference is within 15 bases of them: a run of 8 or more of one base,
+   a unit of 2 to 6 bases repeated 4 times or more, or neither (elsewhere)
+   share                 breaks   at a run of one base   at a short repeat   elsewhere   elsewhere and two-sided   elsewhere with branches without
+   0 to under 0.1       140,573     118,920 (84.6%)      10,166 ( 7.2%)      11,487            263                         0
+   0.1 to under 0.25     96,550      88,315 (91.5%)       4,272 ( 4.4%)       3,963             94                         0
+   0.25 to under 0.5     15,395      14,482 (94.1%)         218 ( 1.4%)         695             24                        30
+   0.5 or more              741         604 (81.5%)          21 ( 2.8%)         116              1                        10
+   all                  253,259     222,321 (87.8%)      14,677 ( 5.8%)      16,261            382                        40
+
+5. The 811 breaks elsewhere with a share of 0.25 or more, per chromosome
+   dec_Chr01_RagTag           28   two-sided     0   with branches without     0
+   dec_Chr02_RagTag           52   two-sided     0   with branches without     5
+   dec_Chr03_RagTag           40   two-sided     5   with branches without     4
+   dec_Chr04_RagTag           29   two-sided     4   with branches without     2
+   dec_Chr05_RagTag           35   two-sided     0   with branches without     1
+   dec_Chr06_RagTag           40   two-sided     0   with branches without     2
+   dec_Chr07_RagTag           38   two-sided     0   with branches without     2
+   dec_Chr08_RagTag           49   two-sided     0   with branches without     2
+   dec_Chr09_RagTag           22   two-sided     1   with branches without     0
+   dec_Chr10_RagTag           36   two-sided     1   with branches without     2
+   dec_Chr11_RagTag           37   two-sided     2   with branches without     2
+   vir_Chr01_RagTag           43   two-sided     0   with branches without     4
+   vir_Chr02_RagTag           34   two-sided     1   with branches without     0
+   vir_Chr03_RagTag           46   two-sided     4   with branches without     0
+   vir_Chr04_RagTag           18   two-sided     1   with branches without     2
+   vir_Chr05_RagTag           38   two-sided     3   with branches without     4
+   vir_Chr06_RagTag           42   two-sided     0   with branches without     2
+   vir_Chr07_RagTag           39   two-sided     0   with branches without     2
+   vir_Chr08_RagTag           58   two-sided     0   with branches without     2
+   vir_Chr09_RagTag           23   two-sided     0   with branches without     0
+   vir_Chr10_RagTag           32   two-sided     1   with branches without     0
+   vir_Chr11_RagTag           32   two-sided     2   with branches without     2

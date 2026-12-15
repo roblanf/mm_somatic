@@ -1,8 +1,10 @@
 # Stage 1: genome. Check the contigs that the assembly left out, find the stretches that the
 # assembly holds more often or less often than the tree does, build the mapping reference, map the
 # trimmed reads of stage 0 to it and measure the result. Then assemble the reads that did not
-# map, add the contigs to the reference as decoys, and map again.
-# (Polishing and repeat masking will be added to this stage once the mapping has been looked at.)
+# map, add the contigs to the reference as decoys, and map again. Then measure where and how the
+# reads of that second mapping disagree with the reference.
+# (Correcting the genome and repeat masking will be added to this stage once the thresholds for
+# the correction have been decided from that measurement.)
 #
 # No rule or script names a sequence or a position of the genome. The genome files, and every
 # threshold, are in config.yaml. The part names of the two haplotypes (dec, vir) are fixed in the
@@ -48,6 +50,28 @@
 #   mapping_decoys_report  what the decoys changed, read by read and window by window; what that
 #              adds to the stretches that are not used (rule E7, scripts/decoy_exclusions.py); and
 #              the checks of `mapping_report` again, each table set against the one of the first mapping
+# Five targets that measure the disagreements between the reads and the reference before anything
+# is corrected (read-only on the CRAM files of the mapping with decoys; they change nothing):
+#   read_classes    every alignment of every library tallied by what a read filter can use (pair,
+#                   mapping quality, clipped share, differences, length, class of sequence), and
+#                   every position where clipped ends pile up; then, for every cutoff, the reads
+#                   that it keeps (scripts/read_classes.awk, read_filters.py, clip_breaks.py)
+#   pileups         bcftools mpileup, one sample per branch, in chunks: under the central setting
+#                   of the read filters on the whole nuclear genome, and under every other setting
+#                   (one option changed at a time; config: disagreements.ladders) on one chunk in
+#                   every `ladder_every` (scripts/pileup_setting.sh)
+#   disagreement_sites  the positions where reads disagree with the reference, described: kind,
+#                   share of the reads, what each branch says, the count at every cutoff, and the
+#                   limits on depth as cutoffs, and the sites along the chromosomes
+#                   (scripts/disagreement_sites.py, disagreement_figures.py, disagreement_depth.py,
+#                   disagreement_along.py, disagreement_spectrum.py)
+#   organelles      the chloroplast and mitochondrion, piled up on their own with an explicit depth
+#                   limit, on all read pairs and on random shares of them (scripts/organelle_sites.py)
+#   kmers           a check that does not go through the mapping (needs `--sdm conda`, see
+#                   envs/kmers.yaml): the 21-mers of all reads in use counted (meryl), the quality
+#                   value of each haplotype (Merqury), the read count of the k-mer at every position
+#                   of the haplotypes, and Merfin's answer on every site of `disagreement_sites`
+#                   (scripts/kmer_low_runs.awk, kmer_candidates.py, kmer_checks.py)
 # And seven targets for naming sequence that is not the plant's (they feed README.md, not the reference):
 #   unmapped_names  what the contigs from unmapped reads are: BLAST in windows like blast_unplaced
 #                   (the second, slower search only for the longer contigs:
@@ -83,7 +107,13 @@
 #   numactl --cpunodebind=0 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 28 decoy_trial
 #   numactl --cpunodebind=0 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 48 mapping_decoys
 #   numactl --cpunodebind=0 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 48 mapping_decoys_report
-# (a target comes before --config on the command line), and for the BLAST targets (8 download
+#   numactl --cpunodebind=0 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 48 read_classes
+#   numactl --cpunodebind=0 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 48 --resources merge=8 pileups
+#   numactl --cpunodebind=0 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 8 disagreement_sites
+#   numactl --cpunodebind=0 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 8 --resources merge=1 organelles
+#   numactl --cpunodebind=0 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 48 kmers --sdm conda
+# (`merge` limits how many jobs read all CRAM files at once; a target comes before --config and
+# before --sdm on the command line), and for the BLAST targets (8 download
 # streams; one search uses 32 threads):
 #   numactl --cpunodebind=0 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 32 unmapped_names
 #   numactl --cpunodebind=0 --preferred=0 snakemake -s stage_01_genome/Snakefile --cores 32 unmapped_left
@@ -2824,3 +2854,152 @@ rule unmapped_left:
         f"{REP}/unmapped_one_quality.tsv",
         f"{REP}/unmapped_one_quality_summary.txt",
         f"{REP}/unmapped_left_sample.tsv",
+
+
+# ------------------------------------------- round 3, measured first: the reads, by every cutoff
+# Before the genome is corrected, the disagreements between the reads and the reference are
+# measured: this part read by read, the next one position by position. Read-only on the CRAM files
+# of the reference with decoys. Nothing here filters a read: every property that a filter could
+# use is tallied at full resolution, so that any cutoff can be tried on the tables afterwards.
+#   scripts/read_classes.awk   one library: its alignments in classes, and its clipped ends
+
+DG = config["disagreements"]
+DIS = f"{OUT}/disagreements/{REF2}"
+NOT_USED = set(pd.read_csv(MR["libraries_not_used"], sep="\t", keep_default_na=False, dtype=str)["library"])
+USED = [library for library in LIBRARIES if library not in NOT_USED]
+
+
+rule dis_sequence_classes:
+    """Every sequence of the reference with decoys and its class: <part>:chromosome or
+    <part>:unplaced for the haplotypes (config: unplaced.chromosome_pattern), `decoy` for the
+    decoys, and the name of the part for every other sequence."""
+    input:
+        f"{OUT}/ref/{REF2}/ref.fa.fai",
+    output:
+        f"{DIS}/sequence_classes.tsv",
+    params:
+        haps=" ".join(HAPS),
+        pattern=UNP["chromosome_pattern"],
+        awk=r"""BEGIN {OFS = "\t"; n = split(haps, h, " "); for (i = 1; i <= n; i++) hap[h[i]] = 1}
+               {p = $1; sub(/_.*/, "", p); rest = substr($1, length(p) + 2)
+                print $1, (p in hap) ? p ":" ((rest ~ pat) ? "chromosome" : "unplaced") : ((p == decoy) ? "decoy" : p)}""",
+    shell:
+        "awk -F'\\t' -v haps='{params.haps}' -v pat='{params.pattern}' -v decoy={UM[decoy_prefix]} '{params.awk}' {input} > {output}"
+
+
+rule dis_stretches:
+    """The stretches that are masked, or that stay in the reference and are not used for calling,
+    merged into one BED file."""
+    input:
+        masked=f"{REP}/masked_regions.bed",
+        excluded=f"{REP}/excluded_regions_final.bed",
+    output:
+        f"{DIS}/stretches.bed",
+    shell:
+        "cat {input.masked} {input.excluded} | cut -f1-3 | LC_ALL=C sort -k1,1 -k2,2n | bedtools merge -i - > {output}"
+
+
+rule dis_read_classes:
+    """One library: every alignment in classes, and its clipped ends by position (columns at the
+    top of scripts/read_classes.awk). The base qualities are not decoded (required_fields); the
+    bases are, because samtools needs them for the count of differences (NM)."""
+    input:
+        awk=f"{SCRIPTS}/read_classes.awk",
+        cram=f"{OUT}/map/{REF2}/{{library}}.cram",
+        crai=f"{OUT}/map/{REF2}/{{library}}.cram.crai",
+        fa=f"{OUT}/ref/{REF2}/ref.fa",
+        classes=f"{DIS}/sequence_classes.tsv",
+        bed=f"{DIS}/stretches.bed",
+    output:
+        classes=f"{DIS}/reads/{{library}}.classes.tsv.gz",
+        breaks=f"{DIS}/reads/{{library}}.breaks.tsv.gz",
+    log:
+        f"{OUT}/logs/disagreements/{REF2}/read_classes_{{library}}.log",
+    params:
+        tmp=lambda w, output: output.breaks + ".tmp",
+    threads: 4
+    shell:
+        "(samtools view -@ 3 -T {input.fa} --input-fmt-option required_fields=0xBFF {input.cram} "
+        "| awk -v classes={input.classes} -v bed={input.bed} -v decoy={UM[decoy_prefix]}_ "
+        "-v minclip={DG[break_min_clip_bp]} -v q={DG[break_mapq]} -v breaks={params.tmp} -f {input.awk} "
+        "| LC_ALL=C sort | gzip -c > {output.classes} "
+        "&& LC_ALL=C sort -k1,1 -k2,2n -k3,3 -k4,4 {params.tmp} | gzip -c > {output.breaks} "
+        "&& rm -f {params.tmp}) 2> {log}"
+
+
+rule dis_read_filters:
+    """All libraries: what every cutoff on reads would keep (scripts/read_filters.py). The central
+    values are those of the pileups (disagreements.central)."""
+    input:
+        script=f"{SCRIPTS}/read_filters.py",
+        classes=expand(f"{DIS}/reads/{{library}}.classes.tsv.gz", library=LIBRARIES),
+        libraries=config["libraries"],
+        not_used=MR["libraries_not_used"],
+    output:
+        libraries=f"{REP}/reads_filters_libraries.tsv",
+        cutoffs=f"{REP}/reads_cutoffs.tsv.gz",
+        clipped=f"{REP}/reads_clipped.tsv",
+        classes=f"{REP}/reads_sequence_classes.tsv",
+        summary=f"{REP}/reads_filters_summary.txt",
+        cutoffs_figure=f"{REP}/reads_cutoffs.png",
+        clipped_figure=f"{REP}/reads_clipped.png",
+    log:
+        f"{OUT}/logs/disagreements/{REF2}/read_filters.log",
+    params:
+        haps=" ".join(HAPS),
+        clip_classes=" ".join(str(c) for c in DG["clip_classes"]),
+    shell:
+        "python {input.script} --classes-dir {DIS}/reads --libraries {input.libraries} --not-used {input.not_used} "
+        "--haplotypes {params.haps} --min-mapq {DG[central][min_mapq]} --max-clip {DG[central][max_clip_pct]} "
+        "--clip-classes {params.clip_classes} --libraries-table {output.libraries} --cutoffs-table {output.cutoffs} "
+        "--clipped-table {output.clipped} --classes-table {output.classes} --summary {output.summary} "
+        "--cutoffs-figure {output.cutoffs_figure} --clipped-figure {output.clipped_figure} > {log} 2>&1"
+
+
+rule dis_clip_breaks:
+    """All libraries in use: the positions where many reads are clipped at the same place
+    (scripts/clip_breaks.py). Depth comes from the mosdepth windows of rule depth."""
+    input:
+        script=f"{SCRIPTS}/clip_breaks.py",
+        breaks=expand(f"{DIS}/reads/{{library}}.breaks.tsv.gz", library=USED),
+        depth=expand(f"{OUT}/qc/map/{REF2}/depth/{{library}}.Q{DG['break_mapq']}.regions.bed.gz", library=USED),
+        libraries=config["libraries"],
+        not_used=MR["libraries_not_used"],
+        fa=f"{OUT}/ref/{REF2}/ref.fa",
+        fai=f"{OUT}/ref/{REF2}/ref.fa.fai",
+        n=f"{OUT}/ref/{REF2}/n.bed",
+        classes=f"{DIS}/sequence_classes.tsv",
+        stretches=f"{DIS}/stretches.bed",
+    output:
+        table=f"{DIS}/clip_breaks.tsv.gz",
+        histogram=f"{REP}/clip_breaks_histogram.tsv",
+        summary=f"{REP}/clip_breaks_summary.txt",
+        figure=f"{REP}/clip_breaks.png",
+    log:
+        f"{OUT}/logs/disagreements/{REF2}/clip_breaks.log",
+    params:
+        haps=" ".join(HAPS),
+        share_classes=" ".join(str(x) for x in DG["break_share_classes"]),
+    shell:
+        "python {input.script} --breaks-dir {DIS}/reads --libraries {input.libraries} --not-used {input.not_used} "
+        "--depth-dir {OUT}/qc/map/{REF2}/depth --mapq {DG[break_mapq]} --reference {input.fa} --fai {input.fai} --n-bed {input.n} "
+        "--run-bp {DG[break_run_bp]} --repeat-copies {DG[break_repeat_copies]} --context-bp {DG[break_context_bp]} "
+        "--sequence-classes {input.classes} --stretches {input.stretches} --haplotypes {params.haps} "
+        "--min-ends {DG[break_min_ends]} --near-n {UM[near_n_bp]} --pair-bp {DG[break_pair_bp]} "
+        "--min-expected {DG[break_min_expected]} --share-classes {params.share_classes} --table {output.table} "
+        "--histogram {output.histogram} --summary {output.summary} --figure {output.figure} > {log} 2>&1"
+
+
+rule read_classes_libraries:
+    input:
+        expand(f"{DIS}/reads/{{library}}.classes.tsv.gz", library=LIBRARIES),
+
+
+rule read_classes:
+    input:
+        f"{REP}/reads_filters_summary.txt",
+        f"{REP}/reads_cutoffs.png",
+        f"{REP}/reads_clipped.png",
+        f"{REP}/clip_breaks_summary.txt",
+        f"{REP}/clip_breaks.png",
+        f"{DIS}/clip_breaks.tsv.gz",
