@@ -1608,6 +1608,505 @@ The table per library is [`report_files/unmapped_left_sample.tsv`](report_files/
 - **What the decoys without a match are.** 67.3 Mbp of decoys match nothing. Their GC, and the second search of the long ones, point to fungi. For the short ones that is not shown.
 - **Whether a decoy is one organism, and which species.** Contigs were not sorted into genomes, so the widespread fungus may be several. The rRNA matches are pieces of at most 850 bases.
 
+## Where the reads disagree with the genome
+
+On 14 and 15 December 2026 the disagreements between the short reads and the reference were measured, before anything is corrected. The question is which thresholds to use: which reads count as evidence, and what share of them must disagree with the reference before the reference is changed. **Nothing in this section changes the genome or the alignments, and no threshold is decided here.** Every number comes from the alignments of round 2, and from the 47 libraries in use.
+
+**Everything here is inferred from the reads.** Where this section says that the reference is wrong at a site, or that branches differ, it means that the reads say so under the rule that is stated. Nothing has been checked against anything but short reads.
+
+Every cutoff that could be set is shown as a curve: the cutoff on one axis, what it keeps or changes on the other. Where one value had to be fixed to measure another, the *central setting* was used: mapping quality 30 or more, mapped as a proper pair, at most 10% of the read clipped, base quality 20 or more. **The central setting is a starting point for the measurement, not a decision.** The open decisions are listed in *What it means for the next steps*.
+
+### Method
+
+- **Tally every alignment** (`scripts/read_classes.awk`, one pass over each CRAM file). Each alignment is put in a class by everything a read filter could use: first or second read, duplicate, how the pair mapped, mapping quality, the share of the read that is clipped and at which end, read length, differences from the reference per 100 aligned bases, mapping quality of the mate, the class of sequence it is on, and whether it is in a masked or excluded stretch. The table has one row per class with its count, so any cutoff can be applied to it afterwards.
+- **The reads** in the tables below are the primary alignments on the two haplotypes that are not duplicates: 1,832 million of the 2,010 million reads of the 47 libraries.
+- **Clip positions.** The same pass writes down every position at which a read is clipped by 10 bases or more. A *break* is a position and side with 10 or more such clipped ends from reads at mapping quality 30 or more, over all libraries (`scripts/clip_breaks.py`). The *share* of a break is its clipped ends over the read depth of the 1 kb window around it.
+- **Pileup.** `bcftools mpileup` 1.24 on the reads that pass a setting of the filters, with the reads of each branch as one sample. No read is realigned and no base quality is adjusted (`-B`), overlapping bases of a pair are counted once, and at most 5,000 reads are read at a position. Insertions and deletions use the current model of bcftools (`--indels-cns`). The genome is cut into 558 chunks of 2 Mbp (`scripts/pileup_setting.sh`).
+- **The central setting was run on every chunk:** both haplotypes and the unassigned contigs, 1,072 Mbp. **Seventeen other settings** each change one option, and were run on one chunk in every four (140 chunks, 264 Mbp of the chromosomes): mapping quality 0, 1, 20, 40 and 60; pairs that are not proper allowed; clipping of 0%, 5%, 20%, 50% and any; base quality 1, 13 and 30; base qualities adjusted for alignment (BAQ); the older indel model of bcftools; and no read filter at all.
+- **A site** is a position that the pileup lists: at least 5 reads, and at least 2% of the reads, do not show the reference. Its *alternative* is the allele, other than the reference, that most reads show.
+- **Two shares** are kept apart for every site. *Not the reference*: the reads that do not show the reference, of all reads counted. *One alternative*: the reads that show the alternative. They are the same for a clean substitution. They differ where the reads agree that the reference is wrong but not on what is right, which is common in runs of one base.
+- **Four kinds of site:** a substitution; a length change in a *run of one base* (three or more of the same base in the reference); a length change in a *short repeat* (a unit of 2 to 6 bases, two or more copies); any other insertion or deletion.
+- **What a branch says.** A branch *judges* a site if it has 8 reads or more there. It *agrees* (A) if 90% or more of them show the alternative, *keeps the reference* (R) if 90% or more show the reference, and is *mixed* (M) otherwise. The pattern of a site is that letter for each of the 16 branches, in the order A B D E G H J K L N O P Q R S T.
+- **Depth.** The single-copy depth is the median number of reads counted per position of the chromosomes under the central setting: 230. A site has *normal* depth between 0.5 and 1.5 times that. These two limits are cutoffs like the others, and have a figure of their own (`scripts/disagreement_depth.py`).
+- **Along the chromosomes,** the sites are counted in windows of 1 Mbp (`scripts/disagreement_along.py`).
+- **The base changes** of the substitution sites are counted by class of site, with the two strands taken together (`scripts/disagreement_spectrum.py`).
+- **The tables on sites are for the chromosomes outside the masked and excluded stretches,** 1,052 Mbp, unless a table says otherwise (`scripts/disagreement_sites.py`, whose first lines define every word used here).
+- **The organelles** have far more reads and were piled up on their own (*The organelles* below).
+- **K-mers** give a check that does not go through the mapping (*The k-mers of the reads* below).
+
+### Which reads: every cutoff against the reads it keeps
+
+| All 47 libraries | Reads | Share |
+|---|---|---|
+| Reads | 2,009,864,212 | |
+| Did not map | 9,579,151 | 0.477% |
+| On a decoy | 7,488,000 | 0.373% |
+| On the organelles, PhiX or the unassigned contigs | 107,342,678 | 5.341% |
+| On the two haplotypes | 1,885,454,383 | 93.810% |
+| Duplicates among them | 53,037,867 | 2.813% of them |
+| **The reads** (on the haplotypes, not duplicates) | 1,832,416,516 | |
+
+| Central filter | Reads that pass | Reads that only this filter removes |
+|---|---|---|
+| Mapping quality 30 or more | 91.842% | 7.788% |
+| Proper pair | 99.484% | 0.289% |
+| At most 10% of the read clipped | 98.554% | 1.183% |
+| All three | 90.346% (90.943% of the aligned bases) | |
+
+![Reads kept at every value of four cutoffs](report_files/reads_cutoffs.png)
+
+*Reads kept at every value of a cutoff, for all libraries together (blue) and for each library (grey). Each panel varies one cutoff and holds the others at the central setting.*
+
+- **Mapping quality decides most, and it has steps, not a slope.** Of the reads that pass the other two filters, a cutoff of 1 keeps 94.98%: the 5.02% below it are reads that fit two places equally well. From 1 to 27 hardly anything changes (93.74% at 27). Then come three steps: to 92.08% at 28, to 88.56% at 41, and to 81.99% at 49. A cutoff of 60 keeps 79.72%.
+- **So there are four choices of mapping quality that differ,** and round numbers name them: 1 (94.98%), 20 (94.53%, the same plateau), 30 (92.06%; 40 keeps 91.73%), and 60 (79.72%). What each does to the sites is in *The read filters and the sites* below.
+- **The pair filter removes 0.29% of the reads** that the others keep.
+- **No clipping cutoff can remove more than 2.21% of the reads.** Of the reads that pass the mapping quality and pair filters, 97.79% are not clipped at all. A cutoff of 5% keeps 98.32%, 10% keeps 98.71%, 20% keeps 99.09%, and 50% keeps 99.67%.
+- **Two more filters were measured, and neither is part of the central setting.** Of the reads that pass the three central filters, 82.00% have no difference from the reference, 97.04% have at most 2 differences per 100 aligned bases, and 98.95% at most 5. A read length of 100 bases or more keeps 99.82%, and a mate at mapping quality 30 or more keeps 99.94%.
+- **The libraries behave alike.** The reads that pass all three central filters are 89.86% (MMSC) to 90.58% (MMDA) of a library's reads.
+
+![The clipped reads](report_files/reads_clipped.png)
+
+*Left: how much of a read is clipped, for the 2.40% of reads that are clipped at all. Middle: what else is known about reads by how much is clipped. Right: reads clipped by more than 10%, per library.*
+
+| Clipped share of the read | Reads | Share of the reads | Clipped at the 3′ end | Pass mapping quality and pair | Aligned part without a difference | More than 5 differences per 100 | Another part aligned elsewhere |
+|---|---|---|---|---|---|---|---|
+| 0 | 1,788,462,863 | 97.601% | | 91.7% | 82.4% | 0.8% | 0.0% |
+| 1 to 5% | 10,141,153 | 0.553% | 83.1% | 88.3% | 30.2% | 20.0% | 0.0% |
+| 6 to 10% | 7,322,079 | 0.400% | 82.3% | 88.6% | 29.2% | 27.7% | 0.0% |
+| 11 to 20% | 7,324,121 | 0.400% | 83.2% | 87.8% | 31.3% | 31.6% | 5.9% |
+| 21 to 50% | 11,569,455 | 0.631% | 80.1% | 83.7% | 35.5% | 33.3% | 17.8% |
+| 51 to 100% | 7,596,845 | 0.415% | 63.8% | 73.2% | 47.1% | 30.5% | 13.6% |
+
+- **A clipped read is a different kind of read, however little is clipped.** Of the reads that are not clipped, 0.8% have more than 5 differences per 100 aligned bases. Of the reads clipped by 1 to 5%, 20.0% do, and the figure is 28% to 33% for every class above that.
+- **Most clipping is at the end of the read** (the 3′ end: 80% to 83% of the clipped reads up to a clipped share of 50%), where base quality is lowest.
+- **Mapping quality does not catch them:** 84% to 89% of the reads clipped by up to 50% pass the mapping quality and pair filters.
+- **Few clipped reads are split reads.** A second part of the read is aligned elsewhere for 5.9% of the reads clipped by 11 to 20%, and for 17.8% of those clipped by 21 to 50%.
+- **By class of sequence,** 90.07% of the reads on the `dec` chromosomes and 90.76% on the `vir` chromosomes pass all three filters. On the chloroplast 62.35% do, because 32.19% of its reads have mapping quality 0 (the two copies of its inverted repeat). On the mitochondrion 87.63% do.
+
+The numbers are in [`report_files/reads_filters_summary.txt`](report_files/reads_filters_summary.txt). Every point of the curves is in [`report_files/reads_cutoffs.tsv.gz`](report_files/reads_cutoffs.tsv.gz), the classes of clipping in [`report_files/reads_clipped.tsv`](report_files/reads_clipped.tsv), each library in [`report_files/reads_filters_libraries.tsv`](report_files/reads_filters_libraries.tsv), and each class of sequence in [`report_files/reads_sequence_classes.tsv`](report_files/reads_sequence_classes.tsv).
+
+### Where clipped reads pile up
+
+![Clipped ends by position](report_files/clip_breaks.png)
+
+*Left: positions by how many clipped ends they hold. Right: the breaks of the chromosomes by their share of the depth, coloured by what the reference is at the break.*
+
+| Breaks of the chromosomes, by share of the depth | Breaks | At a run of 8 or more of one base | At a short repeat | Elsewhere | Elsewhere, with branches that have no clipped end |
+|---|---|---|---|---|---|
+| Under 0.1 | 140,573 | 118,920 (84.6%) | 10,166 (7.2%) | 11,487 | 0 |
+| 0.1 to under 0.25 | 96,550 | 88,315 (91.5%) | 4,272 (4.4%) | 3,963 | 0 |
+| 0.25 to under 0.5 | 15,395 | 14,482 (94.1%) | 218 (1.4%) | 695 | 30 |
+| 0.5 or more | 741 | 604 (81.5%) | 21 (2.8%) | 116 | 10 |
+| All | 253,259 | 222,321 (87.8%) | 14,677 (5.8%) | 16,261 | 40 |
+
+- **Most clipped ends are alone.** Of 30.6 million clipped ends, 57.5% are the only one at their position. 253,259 positions of the chromosomes hold 10 or more.
+- **Nearly all of those positions are at a run of one base.** At 87.8% of the breaks the reference has a run of 8 or more of one base within 15 bases, and at a further 5.8% a short repeat. The aligner clips a read there because the read and the reference differ in the length of the run, which is what the pileup shows as well (*Runs of one base* below).
+- **16,261 breaks are elsewhere,** and 811 of them have a share of 0.25 or more. These are the candidates for a difference in structure between the reference and the tree. They are spread over all 22 chromosomes (18 to 58 on each).
+- **40 breaks elsewhere are missing from some branches,** which is what a rearrangement in part of the tree would look like. They are listed for the analysis of structure and are not followed up here.
+
+The numbers are in [`report_files/clip_breaks_summary.txt`](report_files/clip_breaks_summary.txt). The list of every break (7 MB) is not in the repository: the workflow writes it to `results/stage_01_genome/disagreements/round2/clip_breaks.tsv.gz`.
+
+### The sites: how many, and of what kind
+
+Under the central setting, 92.60% of the positions of the chromosomes have normal depth, 7.35% have less and 0.05% more. 517,328 sites are listed on the chromosomes: 200,374 substitutions, 231,799 length changes in runs of one base, 59,334 in short repeats, and 25,821 other insertions and deletions. Most of them are at a low share and are sequencing errors, differences among branches or copies; they are not candidates for a correction.
+
+![Sites by share](report_files/disagreements_share.png)
+
+*Sites by the share of reads that disagree with the reference, for each kind of site and both shares. The dashed lines mark 50%, 90%, 95% and 99%.*
+
+![Sites at or above every cutoff](report_files/disagreements_cutoffs.png)
+
+*How many sites a cutoff on the share would change, for every cutoff from 50% to 100%. Left and middle: by kind, for the two shares. Right: all kinds, when every branch is also asked to reach a share of its own.*
+
+| Share at least | Substitutions | Runs of one base | Short repeats | Other indels | All | Per Mbp |
+|---|---|---|---|---|---|---|
+| **Reads that show one alternative** | | | | | | |
+| 50% | 8,656 | 145,523 | 5,466 | 2,010 | 161,655 | 153.6 |
+| 80% | 2,078 | 83,266 | 1,648 | 761 | 87,753 | 83.4 |
+| 90% | 303 | 38,244 | 751 | 339 | 39,637 | 37.7 |
+| 95% | 146 | 14,491 | 280 | 160 | 15,077 | 14.3 |
+| 99% | 116 | 1,987 | 59 | 66 | 2,228 | 2.1 |
+| 100% | 113 | 849 | 31 | 52 | 1,045 | 1.0 |
+| **Reads that do not show the reference** | | | | | | |
+| 50% | 8,732 | 155,409 | 9,825 | 2,420 | 176,386 | 167.6 |
+| 80% | 2,095 | 122,264 | 3,122 | 926 | 128,407 | 122.0 |
+| 90% | 311 | 78,525 | 1,403 | 444 | 80,683 | 76.7 |
+| 95% | 153 | 39,562 | 681 | 233 | 40,629 | 38.6 |
+| 99% | 124 | 6,779 | 105 | 80 | 7,088 | 6.7 |
+| 100% | 122 | 2,533 | 49 | 60 | 2,764 | 2.6 |
+
+- **The reference has very few wrong bases.** 303 substitutions reach a share of 90%, and 116 reach 99%: one in 3.5 million positions, and one in 9 million. Most of those are at low depth, where few reads decide. At normal depth 115 substitutions reach 90%, and 22 reach 99% (*The depth of a site* below).
+- **Nearly everything above 90% is a length change in a run of one base:** 38,244 of 39,637 sites (96.5%) by one alternative, and 78,525 of 80,683 (97.3%) by reads that do not show the reference.
+- **For substitutions the two shares are the same. For runs they are far apart:** 78,525 runs have 90% of the reads against the reference, and at 38,244 of them 90% of the reads agree on what the length should be.
+- **For substitutions, any cutoff from 90% to 99% gives nearly the same list** (303, 146, 116 sites). The cutoff decides how many runs of one base are changed, and little else.
+
+### Runs of one base
+
+![Runs of one base](report_files/disagreements_runs.png)
+
+*Top left: how many runs of each length the chromosomes have. Top right: the share of the runs of each length at which the reads show another length than the reference. Bottom left: at the sites where most reads show a run one base longer, the share of the reads that show it, by length of the run. Bottom right: the two shares against each other, for every listed run.*
+
+| Length of the run in the reference | Runs in the chromosomes | Sites listed | 50% or more of the reads show one other length | of the runs | 90% or more | 95% or more | The reads show a longer run (of the sites at 50% or more) |
+|---|---|---|---|---|---|---|---|
+| 3 to 7 | 64,785,537 | 4,527 | 1,379 | 0.002% | 1,075 | 988 | 92.7% |
+| 8 | 262,709 | 1,400 | 766 | 0.29% | 520 | 467 | 92.6% |
+| 9 | 154,477 | 7,564 | 6,354 | 4.11% | 5,185 | 4,319 | 98.7% |
+| 10 | 140,246 | 32,118 | 26,126 | 18.63% | 16,840 | 6,645 | 99.3% |
+| 11 | 69,165 | 41,271 | 25,002 | 36.15% | 9,201 | 1,650 | 98.6% |
+| 12 | 46,901 | 38,929 | 22,936 | 48.90% | 4,007 | 326 | 97.8% |
+| 13 | 32,628 | 30,044 | 19,001 | 58.24% | 1,082 | 59 | 97.1% |
+| 14 | 25,040 | 23,450 | 15,608 | 62.33% | 247 | 18 | 96.7% |
+| 15 | 19,208 | 17,636 | 11,414 | 59.42% | 52 | 4 | 95.6% |
+| 16 to 19 | 34,882 | 29,238 | 15,577 | 44.66% | 27 | 9 | 84.4% |
+| 20 or more | 13,450 | 5,622 | 1,360 | 10.11% | 8 | 6 | 31.8% |
+| All | | 231,799 | 145,523 | | 38,244 | 14,491 | 95.7% |
+
+- **The reference is short by a base in a large share of its long runs.** From a length of 9 the share of runs at which most reads show another length rises steeply: 4% of the runs of 9, 19% of the runs of 10, 36% of the runs of 11, and about half to 60% of the runs of 12 to 16.
+- **The disagreement goes one way.** At 95.7% of these sites the reads show a longer run than the reference, and at 67.3% the difference is exactly one base. Errors of the short reads would go both ways. This is the known weakness of Nanopore reads in runs of one base: the assembly has them too short.
+- **The longer the run, the less the reads agree with each other.** At runs of 10, a quarter of the sites at 50% or more also reach 95%. At runs of 13 it is 0.3%. So a cutoff on the share is, for runs, a cutoff on their length: 95% changes hardly any run of 12 bases or more, 90% hardly any of 14 or more, and 50% few of 20 or more.
+- **That is the reads' own error, and it can be measured.** The table below takes the sites of normal depth at which most reads show a run one base longer than the reference. The share of the reads that still show the reference length rises by 2 to 3 points with every base of the run: 3.0% at a run of 9, 8.1% at 11, 15.7% at 14, 27.1% at 18. Short reads lose a base in a long run that often. So the share of the reads that agree on the longer run has a ceiling, and the ceiling falls with the length of the run. The organelles show the same at 5,000 to 60,000 reads per site (*The organelles* below).
+- **No single cutoff on the share fits every run.** The median site of a run of 9 is at 97.0%, of a run of 11 at 90.1%, and of a run of 14 at 79.1%. A cutoff of 95% misses most runs of 10 or more that are wrong, and a cutoff of 90% misses half of the runs of 11 and nearly all of 14 or more.
+
+| Length of the run in the reference | Sites of normal depth where most reads show one base more | Reads that show the longer run, median site | 10% of the sites are below | 90% of the sites are below | Reads that show the reference length, median site |
+|---|---|---|---|---|---|
+| 8 | 450 | 98.7% | 76.1% | 99.6% | 1.3% |
+| 9 | 4,809 | 97.0% | 93.4% | 98.7% | 3.0% |
+| 10 | 17,411 | 93.7% | 86.7% | 96.8% | 5.7% |
+| 11 | 14,756 | 90.1% | 82.4% | 94.7% | 8.1% |
+| 12 | 12,722 | 86.7% | 78.4% | 92.4% | 10.4% |
+| 13 | 9,904 | 82.6% | 73.8% | 89.6% | 13.2% |
+| 14 | 7,408 | 79.1% | 70.2% | 86.7% | 15.7% |
+| 15 | 4,220 | 75.2% | 65.8% | 83.3% | 18.5% |
+| 16 | 1,714 | 71.9% | 61.9% | 80.7% | 21.2% |
+| 17 | 490 | 67.9% | 58.6% | 78.8% | 24.0% |
+| 18 | 109 | 63.5% | 53.7% | 75.2% | 27.1% |
+- **Above about 20 bases the short reads cannot tell.** There the reads more often show a shorter run than the reference (68% of the sites). Short reads lose bases in a run, more of them the longer the run, so a shorter run in the reads is what their own error looks like, and no cutoff should be trusted.
+- **These runs are also where the clipped reads pile up** (*Where clipped reads pile up* above): a read that ends inside a run that is too short in the reference is clipped or aligned with mismatches. So the wrong runs do harm beyond their own position.
+
+| Runs of one base: reads that do not show the reference | under 50% of the reads show one alternative | 50 to under 90% | 90% or more | All |
+|---|---|---|---|---|
+| 50 to under 90% | 9,482 | 67,402 | | 76,884 |
+| 90 to under 95% | 255 | 18,531 | 20,177 | 38,963 |
+| 95 to under 99% | 128 | 18,123 | 14,532 | 32,783 |
+| 99% or more | 21 | 3,223 | 3,535 | 6,779 |
+
+- **At 39,877 runs, 90% or more of the reads reject the reference and 50 to 90% agree on one other length.** A rule on one share alone either leaves these (one alternative at 90%) or has no say on what to change them to (not the reference at 90%). A rule with two numbers handles them: change the site if at least 90% of the reads do not show the reference and at least 50% show the same alternative. That is 78,121 runs.
+
+### What the branches say
+
+![What the sites in each band are](report_files/disagreements_bands.png)
+
+*For each band of share: what the branches say (left) and the kind of site (right).*
+
+![The branches, one by one](report_files/disagreements_branches.png)
+
+*Left: of the sites at 90% or more, how many pass when every branch must have a number of reads and a share of its own. Middle: the sites where the branches differ, by how many branches show the alternative. Right: the same sites by their share in all reads.*
+
+| Band of share (one alternative) | Sites | Every branch agrees | Branches differ | Some branch mixed | No branch judges | Depth normal |
+|---|---|---|---|---|---|---|
+| 10 to under 50% | 175,381 | 188 | 16,468 | 121,252 | 32,801 | 53.5% |
+| 50 to under 90% | 122,018 | 1,164 | 5,407 | 104,373 | 10,942 | 63.8% |
+| 90 to under 95% | 24,560 | 321 | 62 | 23,955 | 222 | 95.0% |
+| 95 to under 99% | 12,849 | 2,662 | 0 | 10,113 | 74 | 96.5% |
+| 99 to under 100% | 1,183 | 996 | 0 | 187 | 0 | 98.0% |
+| 100% | 1,045 | 888 | 0 | 0 | 157 | 79.5% |
+
+- **Asking every branch to agree at 90% does not work.** A branch has about 14 reads at a site. Of the 39,637 sites at 90% or more, 1,363 have 8 reads or more and a share of 90% or more in every one of the 16 branches. With one read or more and a share of 50% or more in every branch it is 38,277. The rule that the plan had in mind throws out 97% of the sites for want of reads, not for want of agreement.
+- **The useful question is the other way round: does any branch keep the reference?** Of the sites at 90% or more, 103 have a branch with 8 reads or more that shows the reference at 90% or more. At 95% or more, none has.
+- **14,275 sites differ cleanly among branches:** every branch judges, and each branch either agrees or keeps the reference. 12,573 of them are substitutions. These are differences among the stems of the tree, which is what the project is after, and they are found here without any caller.
+- **They fall into few groups.** 49 patterns hold all 14,275 sites, and 28 patterns hold all but 27 of them. The groups nest like a tree, and they are the groups that the changes in copy number gave (*Branches differ in the number of copies*): A with D, then E, then B; G with P, then H; N with O; K with Q, then J; L with R, and S with T.
+
+| Branches that show the alternative | Sites | Substitutions | Median share in all reads |
+|---|---|---|---|
+| J, K, Q | 1,496 | 1,266 | 18.5% |
+| All but L, R, S, T | 1,357 | 1,190 | 75.1% |
+| A, B, D, E, G, H, P | 1,287 | 1,151 | 43.3% |
+| N | 1,116 | 984 | 7.2% |
+| N, O | 1,008 | 885 | 13.5% |
+| G, H, P | 865 | 731 | 17.3% |
+| O | 688 | 648 | 6.2% |
+| S, T | 632 | 570 | 12.1% |
+| L, R | 607 | 502 | 12.4% |
+| L, R, S, T | 602 | 530 | 24.6% |
+| All but J, K, Q | 548 | 510 | 81.2% |
+| E | 523 | 466 | 7.0% |
+| B | 509 | 495 | 4.9% |
+| J | 448 | 413 | 6.1% |
+| K, Q | 448 | 377 | 12.5% |
+| A, D | 444 | 374 | 14.1% |
+| A, B, D, E | 332 | 293 | 25.9% |
+| H | 225 | 186 | 6.7% |
+| A, B, D, E, G, H, N, O, P | 214 | 185 | 57.0% |
+| A, D, E | 186 | 160 | 20.8% |
+| All but K, Q | 170 | 157 | 87.4% |
+| All but L, R | 97 | 84 | 87.6% |
+| All but S, T | 58 | 50 | 87.0% |
+
+- **At 2,444 sites the reference holds an allele that only a minority of the branches have,** and the share in all reads is between 57% and 88%: the reference agrees with L, R, S and T against all others at 1,357 sites, with J, K and Q at 548, with K and Q at 170, with L and R at 97, with S and T at 58, and with those seven branches together at 214. By the reads these are not errors of the assembly. They are places where the tree is not one genome, and the reference shows one of its versions.
+- **The reference is not the image of one stem.** It shares alleles with groups that exclude each other: with L and R against S and T, and with S and T against L and R; with L, R, S and T against J, K and Q, and the reverse. One stem cannot do that. The simplest reading, and it is a reading, is that the DNA for the assembly came from more than one stem, or from tissue that mixes their lineages, among the group J, K, L, Q, R, S, T. The reference never agrees with a group among the other nine branches against the rest (4 sites against 1,287 for A, B, D, E, G, H, P).
+- **Substitutions between 50% and 90% are mostly of this kind.** Of 8,353, the branches differ cleanly at 4,520, no branch judges at 2,723 (low depth), and every branch agrees at 76.
+
+| Clean differences among branches (substitutions) | Sites | C to T | T to C | Other changes |
+|---|---|---|---|---|
+| The reference has the allele of most branches | 10,369 | 59.3% | 12.0% | 28.7% |
+| The reference has the allele of the fewer branches | 2,204 | 15.2% | 55.6% | 29.1% |
+| of those: all branches but L, R, S, T show the alternative | 1,190 | 11.6% | 59.7% | 28.7% |
+| all but J, K, Q | 510 | 10.6% | 61.2% | 28.2% |
+| all but K, Q | 157 | 10.2% | 54.8% | 35.0% |
+| all but L, R | 84 | 9.5% | 61.9% | 28.6% |
+| all but S, T | 50 | 4.0% | 82.0% | 14.0% |
+
+*The change is from the reference base to the alternative, with both strands together: C to T includes G to A, and T to C includes A to G (`scripts/disagreement_spectrum.py`).*
+
+- **The base changes say which allele is the new one.** A mutation is most often C to T. Where the reference has the allele of most branches, 59.3% of the sites are C to T and 12.0% are T to C: the branches that show the alternative have the mutation. Where the reference has the allele of the fewer branches it is the mirror image, 15.2% and 55.6%: there the reference has the mutation, and most branches the base from before it.
+- **This holds for every group of branches with 50 sites or more.** Each of the 23 groups that show the alternative against the rest is mostly C to T (41.6% to 76.3%). Each of the five groups that the reference sides with against the rest is mostly T to C (54.8% to 82.0%).
+- **So the reference holds mutations of five groups: L, R, S and T; J, K and Q; K and Q; L and R; S and T.** These are new alleles in each case, so the finding does not depend on where the tree is rooted. It is the same reading as above: the assembly is not the image of one stem.
+
+### The depth of a site
+
+![Depth and the sites](report_files/disagreements_depth.png)
+
+*Top left: the positions of the chromosomes by depth. Top right: how often each class of site occurs among the positions at each depth. Bottom: what a lower and an upper limit on depth keep. Depth is relative to the single-copy depth of 230 reads; the grey band and the dashed lines mark the limits used in the other tables, 0.5 and 1.5.*
+
+| Depth, relative to single-copy | Positions | Substitutions at 90% or more, per Mbp | Indels at 90% or more, per Mbp | Clean differences among branches, per Mbp | Other substitutions at 10 to 90%, per Mbp |
+|---|---|---|---|---|---|
+| 0 to 0.25 | 49,303,014 | 3.27 | 6.43 | 0.00 | 346.92 |
+| 0.25 to 0.5 | 28,031,522 | 1.43 | 51.98 | 0.00 | 705.46 |
+| 0.5 to 0.75 | 69,916,537 | 0.29 | 106.53 | 0.16 | 164.10 |
+| 0.75 to 1.25 | 868,603,490 | 0.11 | 34.59 | 13.53 | 11.61 |
+| 1.25 to 1.5 | 36,050,719 | 0.17 | 5.30 | 22.97 | 5.99 |
+| 1.5 to 2 | 224,429 | 8.91 | 17.82 | 13.37 | 360.92 |
+| 2 or more | 343,772 | 26.18 | 14.54 | 0.00 | 351.98 |
+
+For this table and figure the excluded stretches are counted with the chromosomes, so that sites and positions cover the same sequence: that gives 331 substitutions at 90% or more, where the tables above have 303.
+
+- **Sites at a middle share crowd where depth is off.** Substitutions at 10 to 90% that are not clean differences among branches are 12 per Mbp between 0.75 and 1.25 of single-copy depth, 164 per Mbp between 0.5 and 0.75, and 350 to 700 per Mbp below 0.5 and above 1.5. These are reads of two copies mapped to one place, or of one place split over two.
+- **Most wrong bases of the reference are at low depth too.** Of the 331 substitutions at 90% or more, 60.7% are below 0.5 of single-copy depth, in 7.35% of the positions. In sequence of normal depth there are 119.
+- **The upper limit of 1.5 costs nothing.** Only 0.05% of the positions are above it, with thirty times the rate of sites at a middle share. A limit of 1.25 would remove 3.4% of the positions and 6.6% of the clean differences among branches, and the sequence between 1.25 and 1.5 is the cleanest there is.
+- **The lower limit is the one that matters.** At 0.5 it keeps 92.60% of the positions and 37.0% of the substitutions at a middle share. At 0.75 it keeps 85.96% and 17.5%. So the last 6.6% of the positions, between 0.5 and 0.75, hold as many of those sites as all the sequence above.
+- **A lower limit must not be applied to the depth of an indel as the pileup gives it.** Fewer reads are counted at an insertion or deletion than at the positions beside it, so indels sit at lower depth in this figure: a lower limit of 0.75 keeps 86.0% of the positions and 76.6% of the indels at 90% or more. For a rule on runs of one base, depth is better taken from the positions beside the run.
+- **The clean differences among branches say nothing about the lower limit.** A branch judges with 8 reads, so such a site needs 128 reads, which is 0.56 of single-copy depth. There are none below that by definition.
+
+The numbers are in [`report_files/disagreements_depth_summary.txt`](report_files/disagreements_depth_summary.txt), and every class of depth in [`report_files/disagreements_depth.tsv`](report_files/disagreements_depth.tsv).
+
+### Where along the chromosomes
+
+![Sites along the chromosomes](report_files/disagreements_along.png)
+
+*Sites per Mbp in windows of 1 Mbp along the 22 chromosomes, one panel per class of site. Grey: less than half of the window can be used (N, or a masked or excluded stretch).*
+
+| Class of site | Sites | Per Mbp, `dec` | Per Mbp, `vir` | Lowest and highest chromosome, per Mbp | Share of the sites in the 5% of windows with most |
+|---|---|---|---|---|---|
+| Runs of one base, 50% or more of the reads show one other length | 145,523 | 134.37 | 146.32 | 126.16 to 157.10 | 6.6% |
+| Substitutions, 90% or more | 303 | 0.31 | 0.27 | 0.13 to 0.54 | 40.1% |
+| Other insertions and deletions, 90% or more | 1,090 | 1.07 | 1.03 | 0.80 to 1.33 | 18.6% |
+| Clean differences among branches | 12,573 | 12.03 | 12.20 | 10.26 to 13.78 | 9.5% |
+| Other substitutions, 10 to 90% | 58,204 | 54.31 | 57.93 | 50.35 to 59.94 | 7.3% |
+
+- **No chromosome and no region stands out.** Every class with enough sites to tell is spread evenly. The chromosomes differ by a factor of 1.2 to 1.3, and the 5% of windows with most sites hold 6.6% to 9.5% of them, where an even spread gives 5%.
+- **The two haplotypes are alike.** The `vir` chromosomes have 9% more runs that are too short (146 against 134 per Mbp) and 7% more substitutions at a middle share. The rest is the same.
+- **So the errors of the reference come from how it was made, not from where they are.** There is no region to set aside, and one rule can correct the whole genome.
+- **The wrong bases are too few to show a pattern.** 812 of the 1,045 windows have no substitution at 90% or more. The window with most has 11 (`dec` chromosome 1, 29 to 30 Mbp). All 11 are at low depth, and ten of them lie in the 5.6 kb between two stretches that are not used.
+- **The differences among branches are everywhere,** at 5 to 20 per Mbp in 90% of the windows. No part of the genome is without them, and none is crowded with them.
+
+The numbers are in [`report_files/disagreements_along_summary.txt`](report_files/disagreements_along_summary.txt), every window in [`report_files/disagreements_windows.tsv`](report_files/disagreements_windows.tsv), and every chromosome in [`report_files/disagreements_by_sequence.tsv`](report_files/disagreements_by_sequence.tsv).
+
+### What each cutoff for changing the genome would do
+
+| Cutoff on the share of reads that show one alternative | Sites changed | Substitutions | Runs of one base | Of the substitutions: branches differ | Sites where a branch keeps the reference | Sites at normal depth where no branch keeps the reference | Substitutions among those |
+|---|---|---|---|---|---|---|---|
+| 50% | 161,655 | 8,656 | 145,523 | 4,570 | 10,510 | 106,026 | 300 |
+| 90% | 39,637 | 303 | 38,244 | 50 | 103 | 37,628 | 49 |
+| 95% | 15,077 | 146 | 14,491 | 0 | 0 | 14,392 | 28 |
+| 99% | 2,228 | 116 | 1,987 | 0 | 0 | 1,990 | 22 |
+
+**More than 50%.**
+- *For:* it is the only cutoff that reaches most of the runs that are too short in the reference (145,523), up to a length of about 19. It makes the reference the consensus of the tree, not of the stems that were sequenced for the assembly.
+- *Against:* it changes 4,570 substitutions at which the branches differ, and 10,510 sites at which some branch keeps the reference at 90% or more. At those sites the reads show two alleles in the tree, and a correction step would be choosing between them. Asking the branches removes those, and leaves 300 substitutions at normal depth. 251 of them are between 50% and 90%, and they are not plain errors either: 72.9% are C to T, the depth of the median site is 0.67, and some branch is mixed at 245. What they are is not known. Between 50% and 90% only 63.8% of the sites have normal depth, so many are in copies and other trouble. And at runs of 14 or more the reads agree so little that the most common length is often not the right one (*The k-mers of the reads* below).
+
+**More than 90%.**
+- *For:* it changes 39,637 sites, of which 37,628 have normal depth and no branch that keeps the reference. It leaves the sites where the tree has two alleles, except those where a single branch differs: 15 of 16 branches is 93.75%, so one branch can be outvoted.
+- *Against:* 103 sites have a branch that keeps the reference, 50 of them substitutions. These need the question to the branches (no branch keeps the reference), which removes them. It leaves three quarters of the runs that are too short (107,279 runs between 50% and 90%).
+
+**More than 95%.**
+- *For:* no site at this cutoff has a branch that keeps the reference, so the rule needs no second condition. 95% of its sites have normal depth.
+- *Against:* it changes 15,077 sites, and leaves 24,560 between 90% and 95% that are nearly all (23,753) runs of one base where the reads reject the reference. For substitutions it differs from 90% by 157 sites and from 99% by 30. Its work is done on runs of 9 to 11 bases only.
+
+**More than 99%.**
+- *For:* only sites where nearly every read agrees are changed: 2,228 sites, among them 116 substitutions.
+- *Against:* at a depth of 230, two or three stray reads decide. A site with one read from a copy elsewhere, or one sequencing error, fails. It leaves 94% of what 90% would change, nearly all of it runs of 9 to 12 bases that the reads reject at 90% or more.
+
+- **Which share the rule means matters more than the number.** At 90%, "one alternative" changes 39,637 sites and "not the reference" 80,683. The two-number rule above (90% not the reference, and 50% one alternative) changes 80,217 sites.
+- **The depth of the site belongs in the rule.** Of the sites at 90% or more (one alternative), 37,731 have normal depth and 1,906 do not. At 100% it is 831 of 1,045: a site where every read disagrees is often a site with few reads.
+- **For substitutions the choice hardly matters.** In sequence of normal depth, with no branch that keeps the reference, 49 substitutions are changed at 90%, 28 at 95% and 22 at 99%. The choice of cutoff is a choice about runs of one base.
+- **A stricter cutoff does not make the changed runs more certain.** The k-mers confirm the runs of 9 to 12 bases equally often under every one of these cutoffs (*The rules compared*, in *The k-mers of the reads* below). What a stricter cutoff does to runs is change fewer of them.
+
+### The read filters and the sites
+
+Every filter on reads was varied in turn, with the others at the central setting, on one chunk in every four: 264.2 Mbp of the chromosomes, 25.1% of them. Two things are counted for each setting. *What it keeps:* the 3,112 clean differences among branches in those chunks (substitutions at which every branch judges, and each agrees or keeps the reference) are the sites whose reads a filter should keep, and the reads that show the alternative at them are counted. *What it lets in:* the other substitutions at a share under 10%, which are mostly errors.
+
+![What each cutoff on reads does to the sites](report_files/disagreements_read_filters.png)
+
+*Each column varies one cutoff; the central value is ringed. Rows: positions with normal depth; reads kept at the clean differences among branches; other substitutions at a low share; substitutions and indels at a middle share; all sites at 90% or more.*
+
+| Setting | Positions with normal depth | Clean differences still listed | Reads with the alternative at them, of central | Other substitutions under 10% | Sites at 90% or more (substitutions, indels) |
+|---|---|---|---|---|---|
+| **Central** | 91.70% | 3,112 | 100.0% | 32,282 | 73, 9,660 |
+| Mapping quality 0 | 97.92% | 3,112 | 100.8% | 37,137 | 66, 9,693 |
+| Mapping quality 1 | 94.19% | 3,112 | 100.7% | 34,535 | 72, 9,737 |
+| Mapping quality 20 | 93.84% | 3,112 | 100.6% | 33,012 | 72, 9,706 |
+| Mapping quality 40 | 91.45% | 3,112 | 99.7% | 31,810 | 71, 9,627 |
+| Mapping quality 60 | 80.20% | 3,018 | 87.4% | 26,592 | 80, 9,027 |
+| Pairs that are not proper allowed | 91.72% | 3,112 | 100.3% | 32,533 | 77, 9,663 |
+| No clipping (0%) | 91.42% | 3,112 | 99.5% | 25,363 | 88, 9,676 |
+| Clipping up to 5% | 91.57% | 3,112 | 99.8% | 28,686 | 79, 9,717 |
+| Clipping up to 20% | 91.84% | 3,112 | 100.1% | 37,095 | 79, 9,565 |
+| Clipping up to 50% | 92.06% | 3,112 | 100.2% | 44,726 | 78, 9,416 |
+| Any clipping | 92.12% | 3,112 | 100.3% | 47,161 | 74, 9,335 |
+| Base quality 1 | 92.11% | 3,112 | 103.5% | 1,531,222 | 49, 9,651 |
+| Base quality 13 | 92.07% | 3,112 | 103.4% | 1,214,655 | 52, 9,652 |
+| Base quality 30 | 91.32% | 3,112 | 97.3% | 21,478 | 93, 10,188 |
+| Base qualities adjusted (BAQ) | 91.56% | 3,112 | 98.9% | 12,490 | 51, 9,670 |
+| No filter on reads | 98.38% | 3,112 | 101.4% | 56,814 | 56, 9,231 |
+
+- **Which sites reach 90% hardly depends on the read filters.** Across all these settings there are 49 to 93 substitutions and 9,027 to 10,188 indels at 90% or more in the sample. So the read filters matter little for the correction of the genome. They matter for calling, where the sites at a low share are the false calls.
+- **Clipped reads bring errors out of proportion to their number.** With no clipped read at all, 99.5% of the reads that show the alternative at the clean differences are kept, and there are 25,363 other low-share substitutions. A cutoff of 10% adds 0.5% of reads and 27% more such sites (32,282). Any clipping adds 0.8% of reads and 86% more (47,161). A cutoff of 5% is between (28,686).
+- **Mapping quality from 1 to 40 changes little on the sites,** and much on how much of the genome is covered. Positions with normal depth are 94.19% at a cutoff of 1, 93.84% at 20, 91.70% at 30 and 91.45% at 40. A cutoff of 60 leaves 80.20%, loses 12.6% of the reads with the alternative at the clean differences, and loses 94 of the 3,112 clean differences altogether.
+- **The correction does not depend on the cutoff on mapping quality.** In the sample, 20,417 sites have 90% or more of the reads against the reference under the central setting. With reads of every mapping quality counted, 20,176 of them are still on the list, 241 are not, and 374 are new. With no clipped read at all it is 19,668, 749 and 1,158.
+- **The pair filter costs 0.3% of the reads with the alternative at the clean differences, and removes 0.8% of the low-share sites.** It does little either way on these alignments.
+- **Base quality is the strongest filter by far.** Counting bases of quality 13 to 19 adds 3.4% of the reads with the alternative and multiplies the low-share substitutions by 38 (1,214,655 against 32,282). A cutoff of 30 costs 2.7% of the reads with the alternative and removes a third of the low-share sites (21,478).
+- **Adjusting base qualities for alignment (BAQ) removes 61% of the low-share substitutions** (12,490 against 32,282) and costs 1.1% of the reads with the alternative. It lowers the quality of bases that may be misaligned next to an insertion or deletion. That so many low-share sites go suggests that many of them sit beside runs of one base that are too short in the reference, and would go with the correction. This is to be tested on the third mapping before BAQ is taken up or left.
+
+**The indel model decides what the runs look like.** With the older model of bcftools (`-X illumina-1.18`), the same reads give 443 indels at 90% or more in the sample, against 9,660 with the current one (`--indels-cns`), and 37,408 under 10% against 11,798. Substitutions are untouched. The older model counts a read that does not span a run cleanly as a read for the reference. Which model is right is not a matter of opinion: the k-mers of the reads do not go through either (*The k-mers of the reads* below).
+
+The numbers are in [`report_files/disagreements_summary.txt`](report_files/disagreements_summary.txt) (parts 1 to 9). The tables behind the figures: [`disagreements_by_share.tsv.gz`](report_files/disagreements_by_share.tsv.gz) (sites at every whole percent of share, per setting), [`disagreements_cutoffs.tsv.gz`](report_files/disagreements_cutoffs.tsv.gz) (sites at or above every cutoff, with and without conditions on the branches and on depth), [`disagreements_bands.tsv`](report_files/disagreements_bands.tsv), [`disagreements_two_shares.tsv`](report_files/disagreements_two_shares.tsv), [`disagreements_runs.tsv`](report_files/disagreements_runs.tsv), [`disagreements_branch_patterns.tsv`](report_files/disagreements_branch_patterns.tsv) and [`disagreements_settings.tsv`](report_files/disagreements_settings.tsv). The base changes are in [`disagreements_spectrum_summary.txt`](report_files/disagreements_spectrum_summary.txt), [`disagreements_spectrum.tsv`](report_files/disagreements_spectrum.tsv) and [`disagreements_spectrum_patterns.tsv`](report_files/disagreements_spectrum_patterns.tsv). Two lists are not in the repository, and the workflow writes them to `results/stage_01_genome/disagreements/round2/sites/`: every listed site (`sites.tsv.gz`, 36 MB), and every site with a share of 50% or more with what each branch shows (`candidates.tsv.gz`, 14 MB).
+
+### The k-mers of the reads
+
+This check does not go through the mapping. The 21-mers of the trimmed reads of all 47 libraries were counted with meryl and added up (the *pool*). Every 21-mer of the two haplotypes was then looked up in the pool.
+
+- **Merqury** counts the k-mers of the reference that no read has, and turns that into a quality value (QV).
+- **Low runs.** A k-mer of the reference is *low* if the reads have it fewer than 50 times. Consecutive low k-mers make a *low run* (`scripts/kmer_low_runs.awk`). One wrong base makes a low run of 21 k-mers.
+- **Merfin** was asked about every site of the haplotypes at which 10% or more of the reads do not show the reference, 342,288 sites: do the k-mers of the reads fit the sequence better with the change or without it? It would make 116,942 of the changes.
+- **GenomeScope** gave the count of a k-mer that is on one haplotype only, which Merfin needs: 225. Its fit is in [`report_files/kmers_genomescope.png`](report_files/kmers_genomescope.png).
+
+![The k-mers of the reads against the reference](report_files/kmers.png)
+
+*Top: the k-mers of the reads by count; the k-mers of the chromosomes by how often the reads have them; and the quality value of each haplotype when a k-mer must be in more than one read to count as found. Bottom: the sites of the pileup that lie in a low run; the sites that Merfin would change, by share and kind; and the same for runs of one base, by length of the run.*
+
+| | `dec` | `vir` | Both haplotypes |
+|---|---|---|---|
+| K-mers of the reference | 547,592,367 | 513,253,745 | 1,060,846,112 |
+| In no read | 30,678 | 21,453 | 52,131 |
+| Quality value (Merqury) | 55.74 | 57.01 | 56.31 |
+| Quality value if a k-mer must be in 5 reads | 50.40 | 50.88 | 50.62 |
+| In 20 reads | 45.50 | 45.78 | 45.64 |
+| In 50 reads | 42.06 | 42.33 | 42.19 |
+
+- **The pool** holds 262 billion 21-mers. 10.0 billion are different, and 8.2 billion of those were seen once: errors of the reads. K-mers that are on one haplotype only peak at a count of 225, and k-mers on both at 444.
+- **By Merqury's measure the reference is very good:** a quality value of 56.3, which is one wrong base in about 430,000.
+- **That measure does not see the runs that are too short.** A read that loses a base in a run has exactly the k-mers of a reference that is one base short, so Merqury finds them. If a k-mer must be in 20 reads to count as found, the quality value is 45.6 (608,295 k-mers not found), and with 50 reads it is 42.2 (1,343,690).
+- **The low runs and the pileup point at the same places.** The chromosomes have 97,855 low runs whose lowest count is under 20. 66,288 of them (68%) hold a site of the pileup, and 62,554 hold a site at which 50% or more of the reads show one alternative.
+- **The k-mers support the same substitutions.** Of the 115 substitutions at 90% or more and normal depth, Merfin would change 103.
+
+| Length of the run in the reference | Share 50 to under 90%: sites, and Merfin would change | Share 90 to under 95% | Share 95 to under 99% | In a low run (all sites at 50% or more) |
+|---|---|---|---|---|
+| 9 | 322, 60.2% | 514, 73.0% | 3,659, 72.9% | 69.0% |
+| 10 | 3,450, 72.9% | 8,328, 79.6% | 5,598, 81.3% | 75.0% |
+| 11 | 7,185, 82.2% | 6,368, 85.3% | 1,201, 85.0% | 78.6% |
+| 12 | 9,422, 78.5% | 3,114, 78.3% | 186, 74.2% | 66.9% |
+| 13 | 9,060, 56.7% | 831, 49.7% | 13, 53.8% | 34.6% |
+| 14 | 7,242, 19.7% | 166, 15.1% | | 7.0% |
+| 15 | 4,206, 2.9% | 14, 7.1% | | 1.5% |
+| 16 | 1,714, 1.2% | | | 1.1% |
+
+*Runs of one base at which the reads show one base more than the reference, at normal depth: what Merfin says, by length of the run and by the share of the reads that show the longer run.*
+
+- **Runs of 9 to 12 bases are confirmed, and the share of the reads makes no difference.** Merfin would change 73% to 82% of the runs of 10 to 12 at a share of 50 to 90%, and 74% to 85% of those at 90% or more. A run of 11 at which 60% of the reads show the longer run is as likely to be wrong in the reference as one at 97%. This is what the ceiling on the share predicts (*Runs of one base*).
+- **Where most reads keep the reference, Merfin keeps it too:** it would change 5.0% of the runs at a share of 10 to 50% (normal depth).
+- **From 14 bases on, the k-mers cannot tell.** Merfin's answer falls to 57% at runs of 13, 20% at 14 and 3% at 15, at every share alike, and the low runs stop at the same length. A 21-mer that holds a run of 14 has 7 bases left for the sequence beside it, and is found at many runs of the genome. So for runs of 14 to 19 there is the pileup alone. What speaks for the pileup there is the direction: the reads show a longer run at 97% of the sites at runs of 14, 96% at 15 and 84% at 16 to 19, where the errors of short reads make runs shorter.
+- **About a fifth of the runs of 9 to 12 are not confirmed, at any share.** Whether the k-mers cannot see those, or the pileup is wrong there, is not known.
+- **Length changes in short repeats are not confirmed.** Merfin would change 9.9% of those at a share of 90 to 95% and 40.6% of those at 95 to 99% (normal depth), and few of them lie in a low run (8.5% and 37.6%). The k-mers of a repeat are found at many repeats, so this may be the same blindness as for long runs. The 751 short repeats at 90% or more stay open.
+- **K-mers alone cannot tell an error from an allele.** Of the 2,177 clean differences among branches at a share of 50 to 90%, Merfin would change 1,951 (89.6%). Those are sites where the tree has two alleles and the reference has the rarer one. A correction from pooled reads, by k-mers or by pileup, overwrites them unless the branches are asked.
+- **The indel model is settled for runs.** The current model of bcftools lists these runs, and the older model does not (*The read filters and the sites*). The k-mers side with the current model.
+
+**The rules compared.** The table takes the sites of normal depth at which no branch keeps the reference. For each rule it gives the sites that the rule would change, and the share of them that Merfin would change too. The rules are the four cutoffs on the reads that show one alternative, and two rules with two numbers. No rule is chosen here.
+
+| Rule | Substitutions | Runs under 9 bases | Runs of 9 to 12 | Runs of 13 | Runs of 14 to 19 | Short repeats | Other indels | All |
+|---|---|---|---|---|---|---|---|---|
+| 50% show one alternative | 300, 85.3% | 1,573, 79.0% | 67,116, 80.6% | 14,281, 57.3% | 19,033, 11.3% | 2,998, 5.6% | 682, 44.3% | 106,026, 62.6% |
+| 90% | 49, 85.7% | 1,454, 81.6% | 33,922, 80.5% | 995, 49.4% | 231, 13.0% | 707, 22.6% | 270, 64.4% | 37,628, 78.1% |
+| 95% | 28, 89.3% | 1,365, 82.3% | 12,547, 78.8% | 47, 44.7% | 11, 0.0% | 264, 43.9% | 130, 74.6% | 14,392, 78.3% |
+| 99% | 22, 95.5% | 960, 82.5% | 904, 77.4% | 2 | 1 | 52, 57.7% | 49, 93.9% | 1,990, 79.8% |
+| 90% do not show the reference, and 50% show one alternative | 49, 85.7% | 1,501, 82.0% | 54,911, 81.8% | 6,574, 58.8% | 4,636, 13.8% | 1,186, 13.6% | 345, 64.6% | 69,211, 73.8% |
+| 95% do not show the reference, and 50% show one alternative | 28, 89.3% | 1,450, 83.0% | 29,296, 82.6% | 2,902, 59.8% | 1,640, 13.7% | 604, 19.4% | 194, 75.8% | 36,119, 76.5% |
+
+- **For runs of up to 12 bases a stricter cutoff buys nothing.** Merfin would change 77% to 83% of the runs of 9 to 12 under every rule. The rule at 50% changes 67,116 of them and the rule at 99% changes 904. The runs that a stricter rule leaves alone are confirmed as often as the runs it changes.
+- **What the rule at 50% adds beyond that, the k-mers cannot check:** 14,281 runs of 13 bases and 19,033 runs of 14 to 19.
+- **The rules with two numbers sit between.** With 90% of the reads against the reference and 50% for one alternative, 54,911 runs of 9 to 12 are changed (81.8% confirmed), and 4,636 runs of 14 to 19.
+- **For substitutions and other indels a stricter cutoff does buy something, on few sites.** Merfin would change 85.3% of the 300 substitutions at 50%, and 95.5% of the 22 at 99%. For other indels it is 44.3% of 682 and 93.9% of 49.
+- **Short repeats are confirmed least under every rule:** 5.6% at 50%, and 57.7% at 99%.
+
+The numbers are in [`report_files/kmers_summary.txt`](report_files/kmers_summary.txt). The tables: [`kmers_qv.tsv`](report_files/kmers_qv.tsv) (quality value per haplotype and chromosome, at every threshold), [`kmers_low_runs.tsv`](report_files/kmers_low_runs.tsv), [`kmers_sites.tsv`](report_files/kmers_sites.tsv) (sites by kind and share: in a low run, and what Merfin says) [`kmers_run_lengths.tsv`](report_files/kmers_run_lengths.tsv) (the same by length of the run) and [`kmers_rules.tsv`](report_files/kmers_rules.tsv) (the rules compared).
+
+### The organelles
+
+The chloroplast (160,190 bp) and the three sequences of the mitochondrion (355,146, 79,427 and 23,355 bp) have far more reads than the chromosomes, so they were piled up on their own (`scripts/organelle_sites.py`). Three things differ from the pileup of the chromosomes. The limit on the reads that are read at a position is 100,000 and is set in the config; the highest depth of any position is 80,129. The pileup was run under the central setting and again without the cutoff on mapping quality. And it was run on all read pairs, on a random 10% and on a random 1% of them.
+
+| Sequence | Median depth, central setting | Median depth, no cutoff on mapping quality | Positions without a read, central setting | Sites at 50% or more (one alternative) | Sites at 90% or more |
+|---|---|---|---|---|---|
+| Chloroplast `pltd_ctg000001c` | 52,236 | 60,405 | 49,696 | 12 | 7 |
+| Mitochondrion `mito_ctg000001l` | 7,117 | 7,328 | 17,430 | 11 | 5 |
+| Mitochondrion `mito_ctg000002l` | 8,244 | 8,262 | 290 | 1 | 0 |
+| Mitochondrion `mito_ctg000003c` | 6,097 | 6,163 | 0 | 4 | 1 |
+
+- **The cutoff on mapping quality removes the inverted repeat of the chloroplast.** 49,696 of its positions have no read at mapping quality 30 or more, because the two copies of the repeat are identical. For the organelles the pileup without that cutoff is the one to use. Elsewhere the two agree: of the 14 sites at 90% or more without the cutoff, 13 are at 90% or more with it.
+- **The organelle sequences have no wrong base.** No substitution has 90% or more of the reads against the reference.
+- **Their errors are those of the chromosomes: runs of A or T that are a base short.** All 13 sites at 90% or more are runs of 10 or 11 bases at which the reads show one base more.
+- **Depth does not lift the ceiling on the share.** At those 13 sites, 90.5% to 96.1% of 5,261 to 61,651 reads show the longer run, and every branch alone says the same within a few points. On the chromosomes, at 230 reads, the median site is at 93.7% for a run of 10 and at 90.1% for a run of 11 (*Runs of one base*). So the reads that still show the reference length are errors of the reads, and more reads do not remove them.
+- **Longer runs fall below 90% here too.** At 14 more runs, of 11 to 14 bases, 69.4% to 89.8% of 2,371 to 39,959 reads show one longer run: one base more at 9 of them, two more at 4, and three more at 1.
+- **A wrong run makes false substitutions beside it.** At 7 of those 14 runs, 10.8% to 29.5% of the reads also show a substitution at the base before the run: the base of the run in its place. This is how the aligner fits a longer run into a reference that is too short, and it is seen here at thousands of reads.
+- **With fewer reads, chance decides at a cutoff of 90%.** On 10% of the read pairs (median depth 609 to 5,215), all 13 sites are at 90% or more again. On 1% of them (61 to 514), all 13 are listed with the same alternative, 8 are at 90% or more, and 2 other sites reach 90%. The chromosomes have 230 reads.
+
+**The mitochondrion differs among branches.** At 16 sites of the mitochondrion every branch has reads, some branches show the alternative in most of their reads and others in under 10%. The chloroplast has no such site.
+
+| Sequence | Position | Reference > alternative | Branches that show the alternative | Lowest share among them | Highest share among the other branches |
+|---|---|---|---|---|---|
+| `mito_ctg000001l` | 2,275 | T > A | N | 99.6% | 1.6% |
+| | 24,233 and 24,234 | T > G and C > A | S, T | 99.8% | 0.5% |
+| | 49,498 | C > G | A, B, D, E, N, O | 99.5% | 2.1% |
+| | 65,334 | a run of 11 T, one more | all but O | 82.1% | 2.7% |
+| | 78,865 | G > A | O | 99.7% | 6.2% |
+| | 101,153 | C > A | A, D, E | 99.7% | 0.8% |
+| | 129,853 | T > G | H | 99.5% | 0.0% |
+| | 130,115 | T > G | A, B, D, E, H, J, K, N, O, Q | 99.6% | 7.6% |
+| | 130,291 | G > C | N | 99.2% | 0.3% |
+| | 167,200 | A > T | G, H, P | 95.8% | 27.3% |
+| | 268,047 | G > T | O | 100.0% | 6.9% |
+| `mito_ctg000002l` | 22,652 | A > G | H | 81.5% | 36.8% |
+| `mito_ctg000003c` | 21,503 | C > A | N | 100.0% | 0.7% |
+| | 21,742 | A > T | A, B, D, E | 100.0% | 0.4% |
+| | 47,359 | C > A | E | 100.0% | 0.3% |
+
+- **The reads say that the stems differ here.** At 13 of the 15 substitutions the branches that show the alternative have it in 99% or more of their reads. A copy of mitochondrial sequence in the chromosomes cannot do that: at 230 reads among 6,000 to 8,000 it would be under 4% of the reads.
+- **The groups are mostly those of the chromosomes** (*What the branches say*): S with T; A with D and E; A with B, D and E; G with H and P; and the single branches N, O, H and E. Two sites do not fit them: one is shared by A, B, D, E, N and O, and one by A, B, D, E, H, J, K, N, O and Q. A cell has many copies of the mitochondrial genome, and a difference among them can be lost or fixed in each stem on its own.
+- **13 of the 15 substitutions are transversions,** where the clean differences on the chromosomes are 71.2% transitions. This is not followed up here.
+- **So the question to the branches matters for the mitochondrion.** At position 65,334 of `mito_ctg000001l`, 85.6% of all reads show a run one base longer than the reference, and branch O shows the reference.
+
+The numbers are in [`report_files/organelles_summary.txt`](report_files/organelles_summary.txt), and every listed site of every run, with the share in each branch, in [`report_files/organelles_sites.tsv`](report_files/organelles_sites.tsv).
+
+### What this cannot show (disagreements)
+
+- **What is right at a run of 14 bases or more.** The pileup says that the reference is short at most of them, and the k-mers cannot check it. From about 20 bases most disagreements go the other way, towards a shorter run, which is the direction of the reads' own error. The reads do cross these runs (a read has 150 bases), but the number of bases that they show in one cannot be trusted.
+- **Why a fifth of the runs of 9 to 12 are not confirmed by the k-mers,** and whether the reference or the reads are right about the length changes in short repeats.
+- **Structure.** The positions where clipped reads pile up away from runs and repeats were counted and not looked at. A difference longer than the aligner opens as a gap is not in the pileup at all.
+- **How the read filters act together.** Each was varied alone, on a quarter of the chromosomes.
+- **The 7.35% of the positions at low depth.** Most reads there have low mapping quality, so the share of the reads that pass says little about the sequence. Whatever the rule, these positions are corrected on thin evidence or not at all.
+- **What changes once the reference is corrected.** The reads of round 2 are aligned to a reference with runs that are too short, and are clipped or misaligned around them. Some of the sites at a low share are made by that. How many is seen on the third mapping.
+- **Which stems the assembly came from.** The alleles that the reference shares with some branches and not with others say that it is not the image of one stem. That is a reading of the reads, not a record of what was sampled.
+- **What the differences in the mitochondrion are.** They are listed, and they follow the stems. Whether each is a change of one base or the edge of a rearrangement was not looked at.
+- **Sites that the pileup does not list.** A position is listed with 5 reads and 2% of the reads against the reference. That is far below any cutoff for the correction, and it is not a rule for calling.
+
 ## BLAST databases
 
 To name the other organism, and later the contigs that will be assembled from unmapped reads, the workflow keeps local copies of NCBI's ready-made BLAST databases. A search sent to NCBI's own servers (`blastn -remote`) was tried first: one 50 kb contig against `nt` gave no answer in 15 minutes.
